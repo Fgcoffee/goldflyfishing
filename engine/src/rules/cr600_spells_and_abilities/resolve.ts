@@ -877,6 +877,10 @@ function referredPlayers(resolution: Resolution, effect: Effect): PlayerId[] | n
   if (scope === PS.CHOSEN_PLAYER) return living(resolution.game, resolution.chosenPlayers);
   const e = triggerEventOf(resolution);
   if (scope === PS.TRIGGER_PLAYER) return e === null || e.player === NO_PLAYER ? [] : [e.player];
+  // "It deals that much damage to each other opponent" (Hydra Omnivore).
+  if (scope === PS.TRIGGER_OTHER_OPPONENTS) {
+    return e === null || e.player === NO_PLAYER ? [] : livingPlayers(resolution.game).map((p) => p.id).filter((p) => p !== resolution.controller && p !== e.player);
+  }
   // CR 508.3a: the ATTACKS event's defending player, as it attacked.
   if (scope === PS.ATTACKED_PLAYER) return e === null || e.kind !== EventKind.ATTACKS || e.amount === NO_PLAYER ? [] : [e.amount as PlayerId];
   if (scope === PS.TRIGGER_OBJECT_CONTROLLER || scope === PS.TRIGGER_OBJECT_OWNER) {

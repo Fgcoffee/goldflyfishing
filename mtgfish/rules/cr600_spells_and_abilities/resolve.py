@@ -753,6 +753,10 @@ def _referred_players(resolution: Resolution, effect: Effect) -> list[PlayerId] 
         if event is None or event.player == NO_PLAYER:
             return []
         return [event.player]
+    if scope is PlayerScope.TRIGGER_OTHER_OPPONENTS:
+        if event is None or event.player == NO_PLAYER:
+            return []
+        return [p.id for p in resolution.game.living_players if p.id not in (resolution.controller, event.player)]
     if scope is PlayerScope.ATTACKED_PLAYER:
         # CR 508.3a: the ATTACKS event's defending player, as it attacked.
         if event is None or event.kind is not EventKind.ATTACKS or event.amount == NO_PLAYER:

@@ -1651,38 +1651,45 @@
        },
        {
         "$": "Effect",
-        "children": [
+        "duration": 1,
+        "granted_abilities": [
          {
-          "$": "Effect",
-          "amount": {
-           "$": "Value",
-           "constant": 1
-          },
-          "kind": 20,
-          "players": {
-           "$": "PlayerFilter"
-          },
-          "text": "draw"
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 20,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "draw"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever that creature deals combat damage to a player , you draw a card .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             61
+            ]
+           },
+           "source": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "text": "whenever something deals combat damage to a player",
+           "to_player": true
+          }
          }
         ],
-        "duration": 1,
         "kind": 213,
         "repeats": true,
-        "text": "delayed trigger this turn",
-        "trigger": {
-         "$": "TriggerCondition",
-         "event_kinds": {
-          "$set": [
-           61
-          ]
-         },
-         "source": {
-          "$": "ObjectFilter",
-          "remembered": true
-         },
-         "text": "whenever something deals combat damage to a player",
-         "to_player": true
-        }
+        "text": "until end of turn, whenever"
        }
       ],
       "kind": 2,

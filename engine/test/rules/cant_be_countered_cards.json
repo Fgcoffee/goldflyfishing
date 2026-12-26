@@ -1945,12 +1945,67 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "copy-spell",
-        "text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "may choose new targets"
+            ],
+            "kind": 101,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true,
+             "zones": {
+              "$set": [
+               4
+              ]
+             }
+            },
+            "text": "copy"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever you cast an instant or sorcery spell , copy that spell . You may choose new targets for the copy .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "is_ability": false,
+            "types_any": 192,
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "text": "whenever a player casts a spell"
+          }
+         }
+        ],
+        "kind": 213,
+        "text": "the next time this turn"
        }
       ],
-      "kind": 3,
+      "kind": 0,
       "text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
      }
     ],

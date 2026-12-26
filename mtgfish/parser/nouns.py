@@ -2194,6 +2194,7 @@ def _known_card_name(stream: Stream) -> tuple[str, int]:
 
 _PLAYER_PHRASES: tuple[tuple[str, PlayerScope], ...] = (
     ("each opponent", PlayerScope.EACH_OPPONENT),
+    ("each other opponent", PlayerScope.TRIGGER_OTHER_OPPONENTS),
     ("each other player", PlayerScope.EACH_OPPONENT),
     ("each player", PlayerScope.EACH_PLAYER),
     ("target opponent", PlayerScope.TARGET_OPPONENT),

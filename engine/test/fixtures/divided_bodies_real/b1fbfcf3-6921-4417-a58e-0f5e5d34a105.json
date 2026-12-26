@@ -69,9 +69,16 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "enters-with-counters",
-       "text": "this enters with a loyalty counter on it for each time you've cast a commander from the command zone this game."
+       "kind": 72,
+       "amount": {
+        "$": "Value",
+        "kind": 22080,
+        "players": {
+         "$": "PlayerFilter"
+        }
+       },
+       "counter_type": "loyalty",
+       "text": "enters with counters"
       }
      ],
      "text": "this enters with a loyalty counter on it for each time you've cast a commander from the command zone this game."

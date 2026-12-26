@@ -430,7 +430,7 @@ function collectDelayed(game: Game, e: GameEvent, found: Found): void {
     if (delayed.own !== undefined) {
       // CR 603.7d-e: "you" is who controlled the spell or ability that set it up.
       const watcher = source.controller === delayed.controller ? source : { ...source, controller: delayed.controller };
-      if (!conditionMet(game, watcher, trigger, e)) continue;
+      if (!conditionMet(game, watcher, trigger, e, true)) continue; // whatever zone its maker is in (CR 603.7d)
       found.push([watcher, delayed.own]);
       if (!delayed.repeating) delayed.expired = true;
       continue;
@@ -684,12 +684,12 @@ function attacksWhatItNames(game: Game, source: GameObject, attacked: number, e:
 }
 
 /** Whether this trigger fires for this event. */
-export function conditionMet(game: Game, source: GameObject, trigger: TriggerCondition, e: GameEvent): boolean {
+export function conditionMet(game: Game, source: GameObject, trigger: TriggerCondition, e: GameEvent, delayed = false): boolean {
   const alternatives = list(trigger.alternatives);
   if (alternatives.length > 0) {
     // A disjunction; an intervening-if written after it belongs to the whole (CR 603.4).
     return (
-      alternatives.some((alt) => alternativeFunctionsHere(source, trigger, alt) && conditionMet(game, source, alt, e)) &&
+      alternatives.some((alt) => (delayed || alternativeFunctionsHere(source, trigger, alt)) && conditionMet(game, source, alt, e)) &&
       checkInterveningIf(game, source, trigger, e)
     );
   }

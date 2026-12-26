@@ -1,0 +1,3748 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 7926,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Noxious Assault",
+     "oracle_text": "Creatures you control get +2/+2 until end of turn. Whenever a creature blocks this turn, its controller gets a poison counter.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Noxious Assault",
+   "oracle_id": "95c0611a-b6f1-4cb8-8b47-73aa9c2a7d2c",
+   "scryfall_uri": "https://scryfall.com/card/one/176/noxious-assault?utm_source=api"
+  },
+  "card_hash": "dd98ff2161493d47cde76724b789197d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +2/+2"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 57,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 13005
+            },
+            "text": "poison counters"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever a creature blocks , its controller gets a poison counter .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             103
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "types_all": 4
+           },
+           "text": "whenever something blocks"
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever"
+       }
+      ],
+      "kind": 0,
+      "text": "Creatures you control get +2/+2 until end of turn. Whenever a creature blocks this turn, its controller gets a poison counter."
+     }
+    ],
+    "card_hash": "dd98ff2161493d47cde76724b789197d",
+    "face": 0,
+    "face_name": "Noxious Assault",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Noxious Assault",
+    "oracle_id": "95c0611a-b6f1-4cb8-8b47-73aa9c2a7d2c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Noxious Assault",
+  "oracle_id": "95c0611a-b6f1-4cb8-8b47-73aa9c2a7d2c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 5,
+   "commander_legal": true,
+   "edhrec_rank": 4539,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 5,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Vizkopa Guildmage",
+     "oracle_text": "{1}{W}{B}: Target creature gains lifelink until end of turn.\n{1}{W}{B}: Whenever you gain life this turn, each opponent loses that much life.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Vizkopa Guildmage",
+   "oracle_id": "f19e7c5c-67fa-4ae4-89b8-afa0e08a6c48",
+   "scryfall_uri": "https://scryfall.com/card/ima/211/vizkopa-guildmage?utm_source=api"
+  },
+  "card_hash": "9b8e73901806f0f3a3ce036f382c25b7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "lifelink",
+          "kind": 3,
+          "text": "lifelink"
+         }
+        ],
+        "is_targeted": true,
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gains lifelink"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{W}{B}: Target creature gains lifelink until end of turn."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "kind": 52,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 3
+            },
+            "text": "lose life"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever you gain life , each opponent loses that much life .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             62
+            ]
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "text": "whenever a player gains life"
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{W}{B}: Whenever you gain life this turn, each opponent loses that much life."
+     }
+    ],
+    "card_hash": "9b8e73901806f0f3a3ce036f382c25b7",
+    "face": 0,
+    "face_name": "Vizkopa Guildmage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vizkopa Guildmage",
+    "oracle_id": "f19e7c5c-67fa-4ae4-89b8-afa0e08a6c48"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vizkopa Guildmage",
+  "oracle_id": "f19e7c5c-67fa-4ae4-89b8-afa0e08a6c48"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 19,
+   "commander_legal": true,
+   "edhrec_rank": 3448,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 19,
+     "has_mana_cost": true,
+     "keywords": [
+      "Grand Summon"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Yuna, Grand Summoner",
+     "oracle_text": "Grand Summon — {T}: Add one mana of any color. When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it.\nWhenever another permanent you control is put into a graveyard from the battlefield, if it had one or more counters on it, you may put that number of +1/+1 counters on target creature.",
+     "power": "1",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Cleric"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Yuna, Grand Summoner",
+   "oracle_id": "ba72d4a9-6f36-4796-bd71-2342fa9b4a30",
+   "scryfall_uri": "https://scryfall.com/card/pw25/16/yuna-grand-summoner?utm_source=api"
+  },
+  "card_hash": "efac96de809d63b02fa207c674b6f5b2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 2
+            },
+            "counter_type": "+1/+1",
+            "keywords": [
+             "as it enters"
+            ],
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "it enters with counters"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever you cast a creature spell , that creature enters with two additional +1/+1 counters on it .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "is_ability": false,
+            "types_all": 4,
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "text": "whenever a player casts a spell"
+          }
+         }
+        ],
+        "kind": 213,
+        "text": "the next time this turn"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any color. When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-you-may-put",
+        "text": "you may put that number of +1/+1 counters on target creature ."
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever another permanent you control is put into a graveyard from the battlefield, if it had one or more counters on it, you may put that number of +1/+1 counters on target creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "other_than_source": true
+       },
+       "text": "whenever something is put into a graveyard",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "efac96de809d63b02fa207c674b6f5b2",
+    "face": 0,
+    "face_name": "Yuna, Grand Summoner",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 24,
+      "reason": "not fully consumed",
+      "remaining": [
+       "you",
+       "may",
+       "put",
+       "that",
+       "number",
+       "of",
+       "+1/+1",
+       "counters",
+       "on",
+       "target",
+       "creature",
+       "."
+      ],
+      "rule": "triggered",
+      "text": "Whenever another permanent you control is put into a graveyard from the battlefield, if it had one or more counters on it, you may put that number of +1/+1 counters on target creature."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Yuna, Grand Summoner",
+    "oracle_id": "ba72d4a9-6f36-4796-bd71-2342fa9b4a30"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Yuna, Grand Summoner",
+  "oracle_id": "ba72d4a9-6f36-4796-bd71-2342fa9b4a30"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 21760,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Wall of Stone",
+     "oracle_text": "Defender (This creature can't attack.)",
+     "power": "0",
+     "toughness": "8",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wall"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Wall of Stone",
+   "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+   "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+  },
+  "card_hash": "113b7db2f43728ab2e2fe0b50e376f32",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     }
+    ],
+    "card_hash": "113b7db2f43728ab2e2fe0b50e376f32",
+    "face": 0,
+    "face_name": "Wall of Stone",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wall of Stone",
+    "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wall of Stone",
+  "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 4784,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Bonus Round",
+     "oracle_text": "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Bonus Round",
+   "oracle_id": "40ab2b22-9cf6-4a73-a05f-6ce496d10bf7",
+   "scryfall_uri": "https://scryfall.com/card/bbd/56/bonus-round?utm_source=api"
+  },
+  "card_hash": "bdda6d73e4707700d43feb6a662b13d7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "may choose new targets"
+            ],
+            "kind": 101,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 13002
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "copy"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever a player casts an instant or sorcery spell , that player copies it and may choose new targets for the copy .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 2
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "is_ability": false,
+            "types_any": 192,
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "text": "whenever a player casts a spell"
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever"
+       }
+      ],
+      "kind": 0,
+      "text": "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy."
+     }
+    ],
+    "card_hash": "bdda6d73e4707700d43feb6a662b13d7",
+    "face": 0,
+    "face_name": "Bonus Round",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bonus Round",
+    "oracle_id": "40ab2b22-9cf6-4a73-a05f-6ce496d10bf7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bonus Round",
+  "oracle_id": "40ab2b22-9cf6-4a73-a05f-6ce496d10bf7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1077,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Hunter's Insight",
+     "oracle_text": "Choose target creature you control. Whenever that creature deals combat damage to a player or planeswalker this turn, draw that many cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Hunter's Insight",
+   "oracle_id": "cf8a0782-f545-445e-abac-d9063dad696b",
+   "scryfall_uri": "https://scryfall.com/card/cmm/296/hunters-insight?utm_source=api"
+  },
+  "card_hash": "1b0d260dbe0d9486c3a5e62fae1ba7ea",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "kind": 20,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "draw"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever that creature deals combat damage to a player or planeswalker , draw that many cards .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "alternatives": [
+            {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               61
+              ]
+             },
+             "source": {
+              "$": "ObjectFilter",
+              "remembered": true
+             },
+             "text": "whenever something deals combat damage to a player",
+             "to_player": true
+            },
+            {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               61
+              ]
+             },
+             "source": {
+              "$": "ObjectFilter",
+              "remembered": true
+             },
+             "subject": {
+              "$": "ObjectFilter",
+              "types_all": 32
+             },
+             "text": "whenever something deals combat damage to a planeswalker"
+            }
+           ],
+           "event_kinds": {
+            "$set": [
+             61
+            ]
+           },
+           "source": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "text": "whenever something deals combat damage to a player or permanent"
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever"
+       }
+      ],
+      "kind": 0,
+      "text": "Choose target creature you control. Whenever that creature deals combat damage to a player or planeswalker this turn, draw that many cards."
+     }
+    ],
+    "card_hash": "1b0d260dbe0d9486c3a5e62fae1ba7ea",
+    "face": 0,
+    "face_name": "Hunter's Insight",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hunter's Insight",
+    "oracle_id": "cf8a0782-f545-445e-abac-d9063dad696b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hunter's Insight",
+  "oracle_id": "cf8a0782-f545-445e-abac-d9063dad696b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 1799,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Menace"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Massacre Girl",
+     "oracle_text": "Menace\nWhen Massacre Girl enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Assassin"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Massacre Girl",
+   "oracle_id": "63e6cb7d-cc27-4200-85fc-ff6472318c1a",
+   "scryfall_uri": "https://scryfall.com/card/dsc/146/massacre-girl?utm_source=api"
+  },
+  "card_hash": "5465da99c07128d68b47ab65ebe5ed72",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Menace",
+      "kind": 3,
+      "text": "Menace"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "other_than_source": true,
+         "types_all": 4
+        },
+        "text": "gets -1/-1"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": -1
+            },
+            "amount2": {
+             "$": "Value",
+             "constant": -1
+            },
+            "duration": 1,
+            "kind": 140,
+            "targets": {
+             "$": "ObjectFilter",
+             "other_than_source": true,
+             "types_all": 4
+            },
+            "text": "gets -1/-1"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever a creature dies , each creature other than this gets -1/-1 until end of turn .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             3
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "types_all": 4
+           },
+           "text": "whenever something dies",
+           "uses_last_known_information": true
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than this gets -1/-1 until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "5465da99c07128d68b47ab65ebe5ed72",
+    "face": 0,
+    "face_name": "Massacre Girl",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Massacre Girl",
+    "oracle_id": "63e6cb7d-cc27-4200-85fc-ff6472318c1a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Massacre Girl",
+  "oracle_id": "63e6cb7d-cc27-4200-85fc-ff6472318c1a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 9,
+   "commander_legal": true,
+   "edhrec_rank": 8141,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 9,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Showdown of the Skalds",
+     "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Exile the top four cards of your library. Until the end of your next turn, you may play those cards.\nII, III — Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Saga"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 8,
+   "mana_value": 4,
+   "name": "Showdown of the Skalds",
+   "oracle_id": "6107f9aa-3373-4166-b4b8-a26fd6d69c72",
+   "scryfall_uri": "https://scryfall.com/card/khm/229/showdown-of-the-skalds?utm_source=api"
+  },
+  "card_hash": "bd669732f5986bbde9f17322f960ad89",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "chapter": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 4
+         },
+         "from_top": 4,
+         "owner": 1,
+         "zones": {
+          "$set": [
+           0
+          ]
+         }
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "duration": 4,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may play from elsewhere"
+         },
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 2,
+      "text": "Exile the top four cards of your library. Until the end of your next turn, you may play those cards.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 1,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 1"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "+1/+1",
+            "is_targeted": true,
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 4
+            },
+            "text": "add counters"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever you cast a spell , put a +1/+1 counter on target creature you control .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "is_ability": false,
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "text": "whenever a player casts a spell"
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 2,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 2"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "+1/+1",
+            "is_targeted": true,
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 4
+            },
+            "text": "add counters"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever you cast a spell , put a +1/+1 counter on target creature you control .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "is_ability": false,
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "text": "whenever a player casts a spell"
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 3,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 3"
+      }
+     }
+    ],
+    "card_hash": "bd669732f5986bbde9f17322f960ad89",
+    "face": 0,
+    "face_name": "Showdown of the Skalds",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Showdown of the Skalds",
+    "oracle_id": "6107f9aa-3373-4166-b4b8-a26fd6d69c72"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Showdown of the Skalds",
+  "oracle_id": "6107f9aa-3373-4166-b4b8-a26fd6d69c72"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 6,
+   "commander_legal": true,
+   "edhrec_rank": 6245,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 6,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Duskmantle Guildmage",
+     "oracle_text": "{1}{U}{B}: Whenever a card is put into an opponent's graveyard from anywhere this turn, that player loses 1 life.\n{2}{U}{B}: Target player mills two cards.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Duskmantle Guildmage",
+   "oracle_id": "ec44ca05-6b10-4be2-b4df-967535967fce",
+   "scryfall_uri": "https://scryfall.com/card/gtc/158/duskmantle-guildmage?utm_source=api"
+  },
+  "card_hash": "7e74de7fea85b9b47571e432555dc3df",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 52,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 13006
+            },
+            "text": "lose life"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever a card is put into an opponent's graveyard from anywhere , that player loses 1 life .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             4
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "owner": 2,
+            "zones": {
+             "$set": []
+            }
+           },
+           "text": "whenever something is put into a graveyard",
+           "uses_last_known_information": true
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{U}{B}: Whenever a card is put into an opponent's graveyard from anywhere this turn, that player loses 1 life."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "mill"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{U}{B}: Target player mills two cards."
+     }
+    ],
+    "card_hash": "7e74de7fea85b9b47571e432555dc3df",
+    "face": 0,
+    "face_name": "Duskmantle Guildmage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Duskmantle Guildmage",
+    "oracle_id": "ec44ca05-6b10-4be2-b4df-967535967fce"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Duskmantle Guildmage",
+  "oracle_id": "ec44ca05-6b10-4be2-b4df-967535967fce"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 26,
+   "commander_legal": true,
+   "edhrec_rank": 7121,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 26,
+     "has_mana_cost": true,
+     "keywords": [
+      "Spiritual Leader",
+      "Psychic Stimulus"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Magus Lucea Kane",
+     "oracle_text": "Spiritual Leader — At the beginning of combat on your turn, put a +1/+1 counter on target creature.\nPsychic Stimulus — {T}: Add {C}{C}. When you next cast a spell with {X} in its mana cost or activate an ability with {X} in its activation cost this turn, copy that spell or ability. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)",
+     "power": "1",
+     "produced_mana": [
+      "C"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Tyranid",
+       "Wizard"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Magus Lucea Kane",
+   "oracle_id": "ae9f5c80-bc96-4ab3-bb5b-e8bd470e9eab",
+   "scryfall_uri": "https://scryfall.com/card/40k/7/magus-lucea-kane?utm_source=api"
+  },
+  "card_hash": "3f94a584965a051545d00275d8ea93bb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "is_targeted": true,
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "add counters"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, put a +1/+1 counter on target creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "may choose new targets"
+            ],
+            "kind": 101,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true,
+             "zones": {
+              "$set": [
+               4
+              ]
+             }
+            },
+            "text": "copy"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever you cast a spell with {X} in its mana cost or activate an ability with {X} in its activation cost , copy that spell or ability . You may choose new targets for the copy .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "alternatives": [
+            {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               20
+              ]
+             },
+             "players": {
+              "$": "PlayerFilter"
+             },
+             "subject": {
+              "$": "ObjectFilter",
+              "count": {
+               "$": "Value",
+               "constant": 1
+              },
+              "is_ability": false,
+              "mana_cost_has_x": true,
+              "zones": {
+               "$set": [
+                4
+               ]
+              }
+             },
+             "text": "whenever a player casts a spell"
+            },
+            {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               22
+              ]
+             },
+             "players": {
+              "$": "PlayerFilter"
+             },
+             "subject": {
+              "$": "ObjectFilter",
+              "is_ability": true,
+              "mana_cost_has_x": true,
+              "zones": {
+               "$set": [
+                4
+               ]
+              }
+             },
+             "text": "whenever an ability is activated"
+            }
+           ],
+           "event_kinds": {
+            "$set": [
+             20,
+             22
+            ]
+           },
+           "text": "whenever a player casts a spell or whenever an ability is activated"
+          }
+         }
+        ],
+        "kind": 213,
+        "text": "the next time this turn"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}. When you next cast a spell with {X} in its mana cost or activate an ability with {X} in its activation cost this turn, copy that spell or ability. You may choose new targets for the copy."
+     }
+    ],
+    "card_hash": "3f94a584965a051545d00275d8ea93bb",
+    "face": 0,
+    "face_name": "Magus Lucea Kane",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Magus Lucea Kane",
+    "oracle_id": "ae9f5c80-bc96-4ab3-bb5b-e8bd470e9eab"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Magus Lucea Kane",
+  "oracle_id": "ae9f5c80-bc96-4ab3-bb5b-e8bd470e9eab"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 24934,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Cinder Elemental",
+     "oracle_text": "{X}{R}, {T}, Sacrifice this creature: It deals X damage to any target.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Cinder Elemental",
+   "oracle_id": "01805d0d-3a72-4d26-9475-3e68c278b7fe",
+   "scryfall_uri": "https://scryfall.com/card/jmp/304/cinder-elemental?utm_source=api"
+  },
+  "card_hash": "aee3b4aa62ddd6676a91ee7dab0b1f92",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "kind": 1,
+            "text": "{X}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 1,
+      "text": "{X}{R}, {T}, Sacrifice this creature: It deals X damage to any target."
+     }
+    ],
+    "card_hash": "aee3b4aa62ddd6676a91ee7dab0b1f92",
+    "face": 0,
+    "face_name": "Cinder Elemental",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cinder Elemental",
+    "oracle_id": "01805d0d-3a72-4d26-9475-3e68c278b7fe"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cinder Elemental",
+  "oracle_id": "01805d0d-3a72-4d26-9475-3e68c278b7fe"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 4166,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Hydra Omnivore",
+     "oracle_text": "Whenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.",
+     "power": "8",
+     "toughness": "8",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Hydra"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Hydra Omnivore",
+   "oracle_id": "8f504855-f3df-4284-a189-e799bcddf620",
+   "scryfall_uri": "https://scryfall.com/card/dsc/185/hydra-omnivore?utm_source=api"
+  },
+  "card_hash": "ee39d3182aa49e3a9181f867e7d79eca",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 25
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13009
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever something deals combat damage to a player",
+       "to_player": true
+      }
+     }
+    ],
+    "card_hash": "ee39d3182aa49e3a9181f867e7d79eca",
+    "face": 0,
+    "face_name": "Hydra Omnivore",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hydra Omnivore",
+    "oracle_id": "8f504855-f3df-4284-a189-e799bcddf620"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hydra Omnivore",
+  "oracle_id": "8f504855-f3df-4284-a189-e799bcddf620"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 3984,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Chaos",
+      "Menace"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Vincent, Vengeful Atoner",
+     "oracle_text": "Menace\nWhenever one or more creatures you control deal combat damage to a player, put a +1/+1 counter on Vincent.\nChaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Assassin"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Vincent, Vengeful Atoner",
+   "oracle_id": "b8961205-87fa-4cce-aba9-84fa2f91a67f",
+   "scryfall_uri": "https://scryfall.com/card/fic/64/vincent-vengeful-atoner?utm_source=api"
+  },
+  "card_hash": "3588f6be8ae9241c866a6358bfbcf084",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Menace",
+      "kind": 3,
+      "text": "Menace"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever one or more creatures you control deal combat damage to a player, put a +1/+1 counter on this.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "batched": true,
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "types_all": 4
+       },
+       "text": "whenever something deals combat damage to a player",
+       "to_player": true
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "kind": 50,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13009
+          },
+          "text": "deal damage"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "power": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 7
+           }
+          },
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "its power ..."
+        },
+        "kind": 1,
+        "text": "if ..."
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this deals combat damage to an opponent, it deals that much damage to each other opponent if its power is 7 or greater.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever something deals combat damage to a player",
+       "to_player": true
+      }
+     }
+    ],
+    "card_hash": "3588f6be8ae9241c866a6358bfbcf084",
+    "face": 0,
+    "face_name": "Vincent, Vengeful Atoner",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vincent, Vengeful Atoner",
+    "oracle_id": "b8961205-87fa-4cce-aba9-84fa2f91a67f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vincent, Vengeful Atoner",
+  "oracle_id": "b8961205-87fa-4cce-aba9-84fa2f91a67f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 5513,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Arcbond",
+     "oracle_text": "Choose target creature. Whenever that creature is dealt damage this turn, it deals that much damage to each other creature and each player.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Arcbond",
+   "oracle_id": "01790829-cc03-430f-a899-2f274b7dbf62",
+   "scryfall_uri": "https://scryfall.com/card/frf/91/arcbond?utm_source=api"
+  },
+  "card_hash": "4e178bea5c610192e328c5d8cccc5840",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "damage_source": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "kind": 50,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 2
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "other_than_source": true,
+             "types_all": 4
+            },
+            "text": "deal damage"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever that creature is dealt damage , it deals that much damage to each other creature and each player .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             60,
+             61
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "text": "whenever something happens to it"
+          }
+         }
+        ],
+        "kind": 213,
+        "repeats": true,
+        "text": "until end of turn, whenever"
+       }
+      ],
+      "kind": 0,
+      "text": "Choose target creature. Whenever that creature is dealt damage this turn, it deals that much damage to each other creature and each player."
+     }
+    ],
+    "card_hash": "4e178bea5c610192e328c5d8cccc5840",
+    "face": 0,
+    "face_name": "Arcbond",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Arcbond",
+    "oracle_id": "01790829-cc03-430f-a899-2f274b7dbf62"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Arcbond",
+  "oracle_id": "01790829-cc03-430f-a899-2f274b7dbf62"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 7910,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Runadi, Behemoth Caller",
+     "oracle_text": "Whenever you cast a creature spell with mana value 5 or greater, that creature enters with X additional +1/+1 counters on it, where X is its mana value minus 4.\nCreatures you control with three or more +1/+1 counters on them have haste.\n{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Cat",
+       "Shaman"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Runadi, Behemoth Caller",
+   "oracle_id": "95dc1f55-9dad-4a35-ac5e-abc53d442ffb",
+   "scryfall_uri": "https://scryfall.com/card/plst/J22-44/runadi-behemoth-caller?utm_source=api"
+  },
+  "card_hash": "4b6b4eeec3964ba8a51d6e120a527809",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 13,
+         "operands": [
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "kind": 5
+          },
+          {
+           "$": "Value",
+           "constant": 4
+          }
+         ]
+        },
+        "counter_type": "+1/+1",
+        "keywords": [
+         "as it enters"
+        ],
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "it enters with counters"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a creature spell with mana value 5 or greater, that creature enters with X additional +1/+1 counters on it, where X is its mana value minus 4.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "mana_value": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 5
+         }
+        },
+        "types_all": 4,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-plain-creatures-you-control",
+        "text": "Creatures you control with three or more +1/+1 counters on them have haste ."
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control with three or more +1/+1 counters on them have haste."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "4b6b4eeec3964ba8a51d6e120a527809",
+    "face": 0,
+    "face_name": "Runadi, Behemoth Caller",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "not fully consumed",
+      "remaining": [
+       "Creatures",
+       "you",
+       "control",
+       "with",
+       "three",
+       "or",
+       "more",
+       "+1/+1",
+       "counters",
+       "on",
+       "them",
+       "have",
+       "haste",
+       "."
+      ],
+      "rule": "plain",
+      "text": "Creatures you control with three or more +1/+1 counters on them have haste."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Runadi, Behemoth Caller",
+    "oracle_id": "95dc1f55-9dad-4a35-ac5e-abc53d442ffb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Runadi, Behemoth Caller",
+  "oracle_id": "95dc1f55-9dad-4a35-ac5e-abc53d442ffb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 20871,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Healing Salve",
+     "oracle_text": "Choose one —\n• Target player gains 3 life.\n• Prevent the next 3 damage that would be dealt to any target this turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Healing Salve",
+   "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c",
+   "scryfall_uri": "https://scryfall.com/card/dvd/14/healing-salve?utm_source=api"
+  },
+  "card_hash": "f72b37d43c95bbc5a71008afb14c46fa",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "is_targeted": true,
+            "kind": 51,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 4
+            },
+            "text": "gain life"
+           }
+          ],
+          "kind": 0,
+          "text": "Target player gains 3 life."
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "duration": 1,
+            "is_targeted": true,
+            "kind": 55,
+            "targets": {
+             "$": "ObjectFilter",
+             "includes_players": true,
+             "types_any": 38
+            },
+            "text": "prevent damage"
+           }
+          ],
+          "kind": 0,
+          "text": "Prevent the next 3 damage that would be dealt to any target this turn."
+         }
+        ],
+        "kind": 3,
+        "text": "Choose one -"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 0,
+      "text": "Choose one -"
+     }
+    ],
+    "card_hash": "f72b37d43c95bbc5a71008afb14c46fa",
+    "face": 0,
+    "face_name": "Healing Salve",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Healing Salve",
+    "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Healing Salve",
+  "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 10603,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Colossal Dreadmaw",
+     "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dinosaur"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Colossal Dreadmaw",
+   "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+   "scryfall_uri": "https://scryfall.com/card/j25/646/colossal-dreadmaw?utm_source=api"
+  },
+  "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     }
+    ],
+    "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+    "face": 0,
+    "face_name": "Colossal Dreadmaw",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Colossal Dreadmaw",
+    "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Colossal Dreadmaw",
+  "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6330,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Divination",
+     "oracle_text": "Draw two cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Divination",
+   "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+   "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+  },
+  "card_hash": "447c59487dc6c2e341d38d58da914c11",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw two cards."
+     }
+    ],
+    "card_hash": "447c59487dc6c2e341d38d58da914c11",
+    "face": 0,
+    "face_name": "Divination",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Divination",
+    "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Divination",
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3460,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill"
+     ],
+     "loyalty": "3",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Jace Beleren",
+     "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Jace"
+      ],
+      "supertypes": 2,
+      "types": 32
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Jace Beleren",
+   "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+   "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+  },
+  "card_hash": "e9f7cd743f09245582ffacc1bbcdc2cf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "kind": 34,
+         "text": "+2"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "draw"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "+2: Each player draws a card.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -1
+         },
+         "kind": 34,
+         "text": "-1"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "draw"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-1: Target player draws a card.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -10
+         },
+         "kind": 34,
+         "text": "-10"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 20
+        },
+        "is_targeted": true,
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "mill"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-10: Target player mills twenty cards.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "e9f7cd743f09245582ffacc1bbcdc2cf",
+    "face": 0,
+    "face_name": "Jace Beleren",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Jace Beleren",
+    "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Jace Beleren",
+  "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 4552,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Fireball",
+     "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\nFireball deals X damage divided evenly, rounded down, among any number of targets.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Fireball",
+   "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+   "scryfall_uri": "https://scryfall.com/card/clb/175/fireball?utm_source=api"
+  },
+  "card_hash": "950d5fca1be1c7839571069b0109b7dd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "This spell costs {1} more to cast for each target beyond the first."
+       }
+      ],
+      "kind": 3,
+      "text": "This spell costs {1} more to cast for each target beyond the first."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "damage-to-described-recipients",
+        "text": "this deals X damage divided evenly, rounded down, among any number of targets."
+       }
+      ],
+      "kind": 3,
+      "text": "this deals X damage divided evenly, rounded down, among any number of targets."
+     }
+    ],
+    "card_hash": "950d5fca1be1c7839571069b0109b7dd",
+    "face": 0,
+    "face_name": "Fireball",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fireball",
+    "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fireball",
+  "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 2277,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Treasure",
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Sword of Wealth and Power",
+     "oracle_text": "Equipped creature gets +2/+2 and has protection from instants and from sorceries.\nWhenever equipped creature deals combat damage to a player, create a Treasure token. When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\nEquip {2}",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Sword of Wealth and Power",
+   "oracle_id": "b3a80545-9a8a-46b2-9d8c-b0d66fb68a5d",
+   "scryfall_uri": "https://scryfall.com/card/big/26/sword-of-wealth-and-power?utm_source=api"
+  },
+  "card_hash": "4f2bfa52f76494d24385849386bfec05",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 2
+          },
+          "duration": 0,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "gets +2/+2"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "Protection",
+            "kind": 3,
+            "quality": {
+             "$": "ObjectFilter",
+             "types_all": 64,
+             "zones": {
+              "$set": []
+             }
+            },
+            "text": "Protection"
+           },
+           {
+            "$": "Ability",
+            "keyword": "Protection",
+            "kind": 3,
+            "quality": {
+             "$": "ObjectFilter",
+             "types_all": 128,
+             "zones": {
+              "$set": []
+             }
+            },
+            "text": "Protection"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "and has Protection, Protection"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +2/+2 and has protection from instants and from sorceries."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Treasure"
+         ],
+         "types": 1
+        }
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "may choose new targets"
+            ],
+            "kind": 101,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true,
+             "zones": {
+              "$set": [
+               4
+              ]
+             }
+            },
+            "text": "copy"
+           }
+          ],
+          "kind": 2,
+          "text": "Whenever you cast an instant or sorcery spell , copy that spell . You may choose new targets for the copy .",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "count": {
+             "$": "Value",
+             "constant": 1
+            },
+            "is_ability": false,
+            "types_any": 192,
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "text": "whenever a player casts a spell"
+          }
+         }
+        ],
+        "kind": 213,
+        "text": "the next time this turn"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever equipped creature deals combat damage to a player, create a Treasure token. When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "text": "whenever something deals combat damage to a player",
+       "to_player": true
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {2}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "4f2bfa52f76494d24385849386bfec05",
+    "face": 0,
+    "face_name": "Sword of Wealth and Power",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sword of Wealth and Power",
+    "oracle_id": "b3a80545-9a8a-46b2-9d8c-b0d66fb68a5d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sword of Wealth and Power",
+  "oracle_id": "b3a80545-9a8a-46b2-9d8c-b0d66fb68a5d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ }
+]

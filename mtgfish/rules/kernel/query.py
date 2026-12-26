@@ -511,6 +511,9 @@ class PlayerScope(IntEnum):
     #: The player an earlier instruction of the same resolution targeted -
     #: "Target player mills three cards. *That player* ..." (CR 115.1, 608.2c).
     CHOSEN_PLAYER = 13008
+    #: "Whenever this deals combat damage to an opponent, it deals that much
+    #: damage to *each other opponent*": every opponent but the event's.
+    TRIGGER_OTHER_OPPONENTS = 13009
     #: CR 303.4b: "enchanted player" - the player the source Aura is
     #: attached to. Nobody when the source enchants no player.
     ENCHANTED_PLAYER = 14001
@@ -535,6 +538,7 @@ class PlayerFilter:
         return self.scope not in (
             PlayerScope.EACH_PLAYER,
             PlayerScope.EACH_OPPONENT,
+            PlayerScope.TRIGGER_OTHER_OPPONENTS,
         )
 
     def __str__(self) -> str:
@@ -564,6 +568,7 @@ class PlayerFilter:
             PlayerScope.TRIGGER_OBJECT_OWNER: "the owner of the object the trigger is about",
             PlayerScope.AFFECTED_CONTROLLER: "the player it acts on (or its controller)",
             PlayerScope.CHOSEN_PLAYER: "the player targeted earlier",
+            PlayerScope.TRIGGER_OTHER_OPPONENTS: "each other opponent",
             PlayerScope.ENCHANTED_PLAYER: "enchanted player",
             PlayerScope.ENCHANTED_PERMANENT_CONTROLLER: "enchanted permanent's controller",
         }

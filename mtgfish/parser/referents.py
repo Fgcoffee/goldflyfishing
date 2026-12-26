@@ -169,6 +169,10 @@ def bind_ability(ability: Ability) -> Ability:
         ability = replace(ability, effects=effects)
     if _mentions_referred(ability):
         raise Unbound("unbound player reference")
+    if _mentions_referred(ability, PlayerScope.TRIGGER_OTHER_OPPONENTS) and not (
+        ability.trigger is not None and _initial_state(ability).player == PlayerFilter(PlayerScope.TRIGGER_PLAYER)
+    ):
+        raise Unbound("other than an opponent no event names")
     if ability.trigger is not None:
         subject = ability.trigger.subject
         if subject is not None and (subject.attacks or subject.blocks):
@@ -890,8 +894,8 @@ def _single(effect: Effect) -> bool:
     return one and not spec.up_to
 
 
-def _mentions_referred(root) -> bool:
-    """Whether an unresolved "that player" is left anywhere in the IR."""
+def _mentions_referred(root, scope: PlayerScope = PlayerScope.REFERRED_PLAYER) -> bool:
+    """Whether an unresolved "that player" (or another scope) is anywhere in the IR."""
     stack = [root]
     seen: set[int] = set()
     while stack:
@@ -900,7 +904,7 @@ def _mentions_referred(root) -> bool:
             continue
         seen.add(id(node))
         if isinstance(node, PlayerFilter):
-            if node.scope is PlayerScope.REFERRED_PLAYER:
+            if node.scope is scope:
                 return True
         if dataclasses.is_dataclass(node) and not isinstance(node, type):
             for field in dataclasses.fields(node):
