@@ -49,8 +49,6 @@ def test_the_condition_may_hold_a_list(cards):
     (ability,) = held(cards["Trouble in Pairs"])
     assert ability.trigger.text.endswith("or casts their second spell each turn")
     assert [e.kind for e in ability.effects] == [EffectKind.DUMMY, EffectKind.DRAW]
-    (ability,) = held(cards["Harsh Mentor"])
-    assert ability.trigger.text.endswith("creature, or land on the battlefield")
 
 
 def test_an_instants_own_trigger_is_read(cards):

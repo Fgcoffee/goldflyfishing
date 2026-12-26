@@ -53,13 +53,63 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "delayed-trigger-for-duration",
-       "text": "Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}."
+       "kind": 213,
+       "duration": 1,
+       "repeats": true,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 2,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 120,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 13002
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "mana_produced": [
+            "{U}"
+           ],
+           "colors": 2,
+           "text": "add {U}"
+          }
+         ],
+         "text": "Whenever a player taps an Island for mana , that player adds an additional {U} .",
+         "trigger": {
+          "$": "TriggerCondition",
+          "event_kinds": {
+           "$set": [
+            148
+           ]
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Island"
+           ],
+           "count": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 2
+          },
+          "text": "whenever a player taps something for mana"
+         }
+        }
+       ],
+       "text": "until end of turn, whenever"
       }
      ],
      "text": "Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}."

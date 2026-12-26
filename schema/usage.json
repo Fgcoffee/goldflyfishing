@@ -4,26 +4,26 @@
   "AbilityKind": [
    {
     "member": "STATIC",
-    "faces": 19319,
-    "fully_read_faces": 16385,
+    "faces": 19303,
+    "fully_read_faces": 16414,
     "bench_faces": 113
    },
    {
     "member": "TRIGGERED",
-    "faces": 15187,
-    "fully_read_faces": 11835,
+    "faces": 15234,
+    "fully_read_faces": 11957,
     "bench_faces": 77
    },
    {
     "member": "ACTIVATED",
-    "faces": 10188,
-    "fully_read_faces": 8702,
+    "faces": 10189,
+    "fully_read_faces": 8733,
     "bench_faces": 77
    },
    {
     "member": "SPELL",
-    "faces": 7091,
-    "fully_read_faces": 5469,
+    "faces": 7111,
+    "fully_read_faces": 5511,
     "bench_faces": 67
    }
   ],
@@ -60,8 +60,8 @@
    },
    {
     "member": "CAST_SPELL",
-    "faces": 436,
-    "fully_read_faces": 384,
+    "faces": 438,
+    "fully_read_faces": 385,
     "bench_faces": 2
    },
    {
@@ -84,8 +84,8 @@
    },
    {
     "member": "BE_BLOCKED",
-    "faces": 412,
-    "fully_read_faces": 380,
+    "faces": 413,
+    "fully_read_faces": 382,
     "bench_faces": 1
    },
    {
@@ -97,7 +97,7 @@
    {
     "member": "CAST_AS_THOUGH_FLASH",
     "faces": 46,
-    "fully_read_faces": 42,
+    "fully_read_faces": 43,
     "bench_faces": 1
    },
    {
@@ -126,8 +126,8 @@
    },
    {
     "member": "PLAY_LAND",
-    "faces": 247,
-    "fully_read_faces": 216,
+    "faces": 249,
+    "fully_read_faces": 217,
     "bench_faces": 0
    },
    {
@@ -177,19 +177,19 @@
    {
     "member": "ALWAYS",
     "faces": 33824,
-    "fully_read_faces": 27687,
+    "fully_read_faces": 27798,
     "bench_faces": 239
    },
    {
     "member": "CONTROLS_MATCHING",
-    "faces": 1145,
-    "fully_read_faces": 1065,
+    "faces": 1147,
+    "fully_read_faces": 1071,
     "bench_faces": 12
    },
    {
     "member": "NOT",
     "faces": 340,
-    "fully_read_faces": 312,
+    "fully_read_faces": 313,
     "bench_faces": 4
    },
    {
@@ -201,31 +201,31 @@
    {
     "member": "IS_YOUR_TURN",
     "faces": 499,
-    "fully_read_faces": 433,
+    "fully_read_faces": 434,
     "bench_faces": 2
    },
    {
     "member": "OBJECT_COUNT",
-    "faces": 472,
-    "fully_read_faces": 420,
+    "faces": 473,
+    "fully_read_faces": 423,
     "bench_faces": 2
    },
    {
     "member": "REMEMBERED_MATCHES",
-    "faces": 333,
-    "fully_read_faces": 313,
+    "faces": 334,
+    "fully_read_faces": 314,
     "bench_faces": 2
    },
    {
     "member": "VALUE_COMPARE",
     "faces": 519,
-    "fully_read_faces": 479,
+    "fully_read_faces": 480,
     "bench_faces": 1
    },
    {
     "member": "WAS_KICKED",
-    "faces": 265,
-    "fully_read_faces": 242,
+    "faces": 267,
+    "fully_read_faces": 244,
     "bench_faces": 1
    },
    {
@@ -236,26 +236,26 @@
    },
    {
     "member": "COUNTER_COUNT",
-    "faces": 314,
-    "fully_read_faces": 260,
+    "faces": 315,
+    "fully_read_faces": 261,
     "bench_faces": 0
    },
    {
     "member": "EVENT_THIS_TURN",
-    "faces": 258,
-    "fully_read_faces": 234,
+    "faces": 259,
+    "fully_read_faces": 236,
     "bench_faces": 0
    },
    {
     "member": "AND",
     "faces": 174,
-    "fully_read_faces": 155,
+    "fully_read_faces": 156,
     "bench_faces": 0
    },
    {
     "member": "IS_STEP",
     "faces": 126,
-    "fully_read_faces": 90,
+    "fully_read_faces": 91,
     "bench_faces": 0
    },
    {
@@ -472,50 +472,50 @@
   "CostKind": [
    {
     "member": "MANA",
-    "faces": 9000,
-    "fully_read_faces": 7707,
+    "faces": 9005,
+    "fully_read_faces": 7740,
     "bench_faces": 52
    },
    {
     "member": "TAP_SELF",
-    "faces": 4374,
-    "fully_read_faces": 3730,
+    "faces": 4375,
+    "fully_read_faces": 3747,
     "bench_faces": 46
    },
    {
     "member": "SACRIFICE",
-    "faces": 2090,
+    "faces": 2091,
     "fully_read_faces": 1876,
     "bench_faces": 23
    },
    {
     "member": "LOYALTY",
     "faces": 335,
-    "fully_read_faces": 246,
+    "fully_read_faces": 247,
     "bench_faces": 6
    },
    {
     "member": "PAY_LIFE",
     "faces": 246,
-    "fully_read_faces": 225,
+    "fully_read_faces": 226,
     "bench_faces": 6
    },
    {
     "member": "DISCARD",
     "faces": 951,
-    "fully_read_faces": 870,
+    "fully_read_faces": 871,
     "bench_faces": 2
    },
    {
     "member": "TAP_OTHER",
-    "faces": 510,
-    "fully_read_faces": 429,
+    "faces": 511,
+    "fully_read_faces": 432,
     "bench_faces": 1
    },
    {
     "member": "REMOVE_COUNTERS",
     "faces": 307,
-    "fully_read_faces": 277,
+    "fully_read_faces": 278,
     "bench_faces": 1
    },
    {
@@ -533,12 +533,12 @@
    {
     "member": "RETURN_TO_HAND",
     "faces": 161,
-    "fully_read_faces": 138,
+    "fully_read_faces": 139,
     "bench_faces": 0
    },
    {
     "member": "UNPARSED",
-    "faces": 132,
+    "faces": 130,
     "fully_read_faces": 1,
     "bench_faces": 0
    },
@@ -624,14 +624,14 @@
   "Duration": [
    {
     "member": "PERMANENT",
-    "faces": 6080,
-    "fully_read_faces": 5529,
+    "faces": 6087,
+    "fully_read_faces": 5548,
     "bench_faces": 60
    },
    {
     "member": "END_OF_TURN",
-    "faces": 5146,
-    "fully_read_faces": 4891,
+    "faces": 5231,
+    "fully_read_faces": 4976,
     "bench_faces": 16
    },
    {
@@ -648,8 +648,8 @@
    },
    {
     "member": "END_OF_YOUR_NEXT_TURN",
-    "faces": 67,
-    "fully_read_faces": 60,
+    "faces": 68,
+    "fully_read_faces": 61,
     "bench_faces": 0
    },
    {
@@ -660,8 +660,8 @@
    },
    {
     "member": "WHILE_SOURCE_TAPPED",
-    "faces": 28,
-    "fully_read_faces": 28,
+    "faces": 29,
+    "fully_read_faces": 29,
     "bench_faces": 0
    },
    {
@@ -692,194 +692,194 @@
   "EffectKind": [
    {
     "member": "DUMMY",
-    "faces": 10529,
-    "fully_read_faces": 4545,
+    "faces": 10341,
+    "fully_read_faces": 4473,
     "bench_faces": 49
    },
    {
     "member": "ADD_MANA",
-    "faces": 2182,
-    "fully_read_faces": 2033,
+    "faces": 2185,
+    "fully_read_faces": 2037,
     "bench_faces": 46
    },
    {
     "member": "OPTIONAL",
-    "faces": 2750,
-    "fully_read_faces": 2592,
+    "faces": 2764,
+    "fully_read_faces": 2613,
     "bench_faces": 28
    },
    {
     "member": "DRAW",
-    "faces": 3315,
-    "fully_read_faces": 3033,
+    "faces": 3327,
+    "fully_read_faces": 3050,
     "bench_faces": 24
    },
    {
     "member": "DESTROY",
-    "faces": 1434,
-    "fully_read_faces": 1338,
+    "faces": 1438,
+    "fully_read_faces": 1344,
     "bench_faces": 23
    },
    {
     "member": "RESTRICTION",
-    "faces": 1434,
-    "fully_read_faces": 1304,
+    "faces": 1435,
+    "fully_read_faces": 1306,
     "bench_faces": 23
    },
    {
     "member": "GRANT_ABILITY",
-    "faces": 4431,
-    "fully_read_faces": 4149,
+    "faces": 4443,
+    "fully_read_faces": 4167,
     "bench_faces": 22
    },
    {
     "member": "SEQUENCE",
-    "faces": 2945,
-    "fully_read_faces": 2680,
+    "faces": 2950,
+    "fully_read_faces": 2692,
     "bench_faces": 22
    },
    {
     "member": "LOSE_LIFE",
-    "faces": 948,
-    "fully_read_faces": 877,
+    "faces": 956,
+    "fully_read_faces": 885,
     "bench_faces": 22
    },
    {
     "member": "SEARCH_LIBRARY",
     "faces": 957,
-    "fully_read_faces": 911,
+    "fully_read_faces": 912,
     "bench_faces": 19
    },
    {
     "member": "DAMAGE",
-    "faces": 2287,
-    "fully_read_faces": 2131,
+    "faces": 2301,
+    "fully_read_faces": 2152,
     "bench_faces": 16
    },
    {
     "member": "MODIFY_PT",
-    "faces": 4839,
-    "fully_read_faces": 4525,
+    "faces": 4854,
+    "fully_read_faces": 4550,
     "bench_faces": 14
    },
    {
     "member": "CREATE_TOKEN",
-    "faces": 3129,
-    "fully_read_faces": 2873,
+    "faces": 3138,
+    "fully_read_faces": 2891,
     "bench_faces": 14
    },
    {
     "member": "TAP",
     "faces": 1430,
-    "fully_read_faces": 1353,
+    "fully_read_faces": 1355,
     "bench_faces": 14
    },
    {
     "member": "UNLESS_PAYS",
-    "faces": 560,
-    "fully_read_faces": 476,
+    "faces": 561,
+    "fully_read_faces": 480,
     "bench_faces": 14
    },
    {
     "member": "CHOOSE_MODE",
-    "faces": 1237,
-    "fully_read_faces": 1109,
+    "faces": 1238,
+    "fully_read_faces": 1113,
     "bench_faces": 13
    },
    {
     "member": "EXILE",
-    "faces": 1537,
-    "fully_read_faces": 1374,
+    "faces": 1548,
+    "fully_read_faces": 1388,
     "bench_faces": 12
    },
    {
     "member": "MODIFY_COST",
-    "faces": 454,
-    "fully_read_faces": 409,
+    "faces": 455,
+    "fully_read_faces": 411,
     "bench_faces": 12
    },
    {
     "member": "GAIN_LIFE",
-    "faces": 1538,
-    "fully_read_faces": 1435,
+    "faces": 1542,
+    "fully_read_faces": 1441,
     "bench_faces": 11
    },
    {
     "member": "COUNTER_SPELL",
-    "faces": 632,
-    "fully_read_faces": 548,
+    "faces": 651,
+    "fully_read_faces": 570,
     "bench_faces": 11
    },
    {
     "member": "CONDITIONAL",
-    "faces": 1498,
-    "fully_read_faces": 1410,
+    "faces": 1504,
+    "fully_read_faces": 1417,
     "bench_faces": 10
    },
    {
     "member": "PUT_ONTO_BATTLEFIELD",
-    "faces": 1308,
-    "fully_read_faces": 1192,
+    "faces": 1312,
+    "fully_read_faces": 1201,
     "bench_faces": 10
    },
    {
     "member": "PUT_ON_LIBRARY",
     "faces": 534,
-    "fully_read_faces": 503,
+    "fully_read_faces": 505,
     "bench_faces": 9
    },
    {
     "member": "LOOK_AT_TOP",
     "faces": 493,
-    "fully_read_faces": 467,
+    "fully_read_faces": 468,
     "bench_faces": 8
    },
    {
     "member": "ADD_COUNTERS",
-    "faces": 3264,
-    "fully_read_faces": 2914,
+    "faces": 3289,
+    "fully_read_faces": 2944,
     "bench_faces": 7
    },
    {
     "member": "SACRIFICE",
-    "faces": 1070,
-    "fully_read_faces": 976,
+    "faces": 1075,
+    "fully_read_faces": 983,
     "bench_faces": 7
    },
    {
     "member": "MOVE_ZONE",
     "faces": 585,
-    "fully_read_faces": 545,
+    "fully_read_faces": 546,
     "bench_faces": 7
    },
    {
     "member": "RETURN_TO_HAND",
-    "faces": 1201,
-    "fully_read_faces": 1119,
+    "faces": 1204,
+    "fully_read_faces": 1128,
     "bench_faces": 6
    },
    {
     "member": "PAY_COST",
-    "faces": 487,
-    "fully_read_faces": 452,
+    "faces": 491,
+    "fully_read_faces": 456,
     "bench_faces": 6
    },
    {
     "member": "REPLACEMENT",
-    "faces": 281,
-    "fully_read_faces": 265,
+    "faces": 282,
+    "fully_read_faces": 266,
     "bench_faces": 6
    },
    {
     "member": "ATTACH",
     "faces": 703,
-    "fully_read_faces": 620,
+    "fully_read_faces": 622,
     "bench_faces": 5
    },
    {
     "member": "PERMISSION",
-    "faces": 657,
-    "fully_read_faces": 582,
+    "faces": 659,
+    "fully_read_faces": 584,
     "bench_faces": 5
    },
    {
@@ -890,14 +890,14 @@
    },
    {
     "member": "UNTAP",
-    "faces": 629,
-    "fully_read_faces": 601,
+    "faces": 631,
+    "fully_read_faces": 603,
     "bench_faces": 4
    },
    {
     "member": "DELAYED_TRIGGER",
-    "faces": 553,
-    "fully_read_faces": 524,
+    "faces": 640,
+    "fully_read_faces": 604,
     "bench_faces": 3
    },
    {
@@ -908,8 +908,8 @@
    },
    {
     "member": "REFLEXIVE_TRIGGER",
-    "faces": 169,
-    "fully_read_faces": 154,
+    "faces": 172,
+    "fully_read_faces": 158,
     "bench_faces": 3
    },
    {
@@ -920,7 +920,7 @@
    },
    {
     "member": "REVEAL",
-    "faces": 165,
+    "faces": 166,
     "fully_read_faces": 163,
     "bench_faces": 2
    },
@@ -938,20 +938,20 @@
    },
    {
     "member": "NOTHING",
-    "faces": 1153,
-    "fully_read_faces": 1026,
+    "faces": 1160,
+    "fully_read_faces": 1037,
     "bench_faces": 1
    },
    {
     "member": "DISCARD",
-    "faces": 894,
-    "fully_read_faces": 838,
+    "faces": 896,
+    "fully_read_faces": 840,
     "bench_faces": 1
    },
    {
     "member": "ADD_TYPE",
     "faces": 817,
-    "fully_read_faces": 727,
+    "fully_read_faces": 729,
     "bench_faces": 1
    },
    {
@@ -962,8 +962,8 @@
    },
    {
     "member": "REMOVE_COUNTERS",
-    "faces": 213,
-    "fully_read_faces": 175,
+    "faces": 214,
+    "fully_read_faces": 176,
     "bench_faces": 1
    },
    {
@@ -986,20 +986,20 @@
    },
    {
     "member": "IF_YOU_DO",
-    "faces": 870,
-    "fully_read_faces": 825,
+    "faces": 878,
+    "fully_read_faces": 833,
     "bench_faces": 0
    },
    {
     "member": "SET_PT",
-    "faces": 616,
-    "fully_read_faces": 565,
+    "faces": 618,
+    "fully_read_faces": 568,
     "bench_faces": 0
    },
    {
     "member": "MILL",
     "faces": 478,
-    "fully_read_faces": 442,
+    "fully_read_faces": 444,
     "bench_faces": 0
    },
    {
@@ -1028,14 +1028,20 @@
    },
    {
     "member": "CAST_WITHOUT_PAYING",
-    "faces": 251,
-    "fully_read_faces": 211,
+    "faces": 254,
+    "fully_read_faces": 214,
     "bench_faces": 0
    },
    {
     "member": "SURVEIL",
     "faces": 227,
     "fully_read_faces": 211,
+    "bench_faces": 0
+   },
+   {
+    "member": "COPY_SPELL",
+    "faces": 191,
+    "fully_read_faces": 170,
     "bench_faces": 0
    },
    {
@@ -1048,12 +1054,6 @@
     "member": "REMOVE_ABILITIES",
     "faces": 128,
     "fully_read_faces": 116,
-    "bench_faces": 0
-   },
-   {
-    "member": "COPY_SPELL",
-    "faces": 124,
-    "fully_read_faces": 108,
     "bench_faces": 0
    },
    {
@@ -1076,20 +1076,20 @@
    },
    {
     "member": "PERPETUALLY",
-    "faces": 108,
-    "fully_read_faces": 89,
+    "faces": 109,
+    "fully_read_faces": 90,
     "bench_faces": 0
    },
    {
     "member": "DESIGNATE",
-    "faces": 105,
-    "fully_read_faces": 93,
+    "faces": 106,
+    "fully_read_faces": 94,
     "bench_faces": 0
    },
    {
     "member": "TOP_CARDS_UNTIL",
     "faces": 86,
-    "fully_read_faces": 79,
+    "fully_read_faces": 80,
     "bench_faces": 0
    },
    {
@@ -1117,6 +1117,12 @@
     "bench_faces": 0
    },
    {
+    "member": "BECOME_MONARCH",
+    "faces": 58,
+    "fully_read_faces": 45,
+    "bench_faces": 0
+   },
+   {
     "member": "ROLL_DICE",
     "faces": 58,
     "fully_read_faces": 54,
@@ -1126,12 +1132,6 @@
     "member": "SEEK",
     "faces": 58,
     "fully_read_faces": 40,
-    "bench_faces": 0
-   },
-   {
-    "member": "BECOME_MONARCH",
-    "faces": 57,
-    "fully_read_faces": 44,
     "bench_faces": 0
    },
    {
@@ -1185,7 +1185,7 @@
    {
     "member": "EXTRA_LAND_DROP",
     "faces": 35,
-    "fully_read_faces": 33,
+    "fully_read_faces": 34,
     "bench_faces": 0
    },
    {
@@ -1237,6 +1237,12 @@
     "bench_faces": 0
    },
    {
+    "member": "ADD_POISON",
+    "faces": 24,
+    "fully_read_faces": 24,
+    "bench_faces": 0
+   },
+   {
     "member": "CLASH",
     "faces": 24,
     "fully_read_faces": 24,
@@ -1249,14 +1255,14 @@
     "bench_faces": 0
    },
    {
-    "member": "ADD_POISON",
+    "member": "SWITCH_PT",
     "faces": 23,
-    "fully_read_faces": 23,
+    "fully_read_faces": 22,
     "bench_faces": 0
    },
    {
-    "member": "SWITCH_PT",
-    "faces": 23,
+    "member": "CHANGE_TARGETS",
+    "faces": 22,
     "fully_read_faces": 22,
     "bench_faces": 0
    },
@@ -1274,12 +1280,6 @@
    },
    {
     "member": "BECOME_RENOWNED",
-    "faces": 21,
-    "fully_read_faces": 20,
-    "bench_faces": 0
-   },
-   {
-    "member": "CHANGE_TARGETS",
     "faces": 21,
     "fully_read_faces": 20,
     "bench_faces": 0
@@ -1370,8 +1370,8 @@
    },
    {
     "member": "TIME_TRAVEL",
-    "faces": 8,
-    "fully_read_faces": 5,
+    "faces": 9,
+    "fully_read_faces": 6,
     "bench_faces": 0
    },
    {
@@ -1408,44 +1408,44 @@
   "EventKind": [
    {
     "member": "ENTERS_BATTLEFIELD",
-    "faces": 5827,
-    "fully_read_faces": 4764,
+    "faces": 5829,
+    "fully_read_faces": 4787,
     "bench_faces": 29
    },
    {
     "member": "UPKEEP",
-    "faces": 1426,
-    "fully_read_faces": 1081,
+    "faces": 1427,
+    "fully_read_faces": 1086,
     "bench_faces": 15
    },
    {
     "member": "ATTACKS",
-    "faces": 1811,
-    "fully_read_faces": 1382,
+    "faces": 1818,
+    "fully_read_faces": 1397,
     "bench_faces": 12
    },
    {
     "member": "DIES",
-    "faces": 1491,
-    "fully_read_faces": 1273,
+    "faces": 1502,
+    "fully_read_faces": 1284,
     "bench_faces": 9
    },
    {
     "member": "CAST_SPELL",
-    "faces": 1527,
-    "fully_read_faces": 1227,
+    "faces": 1565,
+    "fully_read_faces": 1278,
     "bench_faces": 8
    },
    {
     "member": "COMBAT_DAMAGE_DEALT",
-    "faces": 1139,
-    "fully_read_faces": 909,
+    "faces": 1158,
+    "fully_read_faces": 928,
     "bench_faces": 3
    },
    {
     "member": "END_STEP",
-    "faces": 997,
-    "fully_read_faces": 767,
+    "faces": 1001,
+    "fully_read_faces": 775,
     "bench_faces": 3
    },
    {
@@ -1457,25 +1457,25 @@
    {
     "member": "PHASE_BEGAN",
     "faces": 475,
-    "fully_read_faces": 336,
+    "fully_read_faces": 338,
     "bench_faces": 2
    },
    {
     "member": "DAMAGE_DEALT",
-    "faces": 254,
-    "fully_read_faces": 206,
+    "faces": 259,
+    "fully_read_faces": 211,
     "bench_faces": 2
    },
    {
     "member": "LEAVES_BATTLEFIELD",
-    "faces": 208,
-    "fully_read_faces": 161,
+    "faces": 209,
+    "fully_read_faces": 164,
     "bench_faces": 2
    },
    {
     "member": "LIFE_GAINED",
-    "faces": 101,
-    "fully_read_faces": 87,
+    "faces": 102,
+    "fully_read_faces": 88,
     "bench_faces": 2
    },
    {
@@ -1486,8 +1486,8 @@
    },
    {
     "member": "TAPPED_FOR_MANA",
-    "faces": 57,
-    "fully_read_faces": 49,
+    "faces": 60,
+    "fully_read_faces": 52,
     "bench_faces": 1
    },
    {
@@ -1505,19 +1505,19 @@
    {
     "member": "TARGETED",
     "faces": 360,
-    "fully_read_faces": 284,
+    "fully_read_faces": 287,
     "bench_faces": 0
    },
    {
     "member": "COUNTER_ADDED",
     "faces": 300,
-    "fully_read_faces": 225,
+    "fully_read_faces": 227,
     "bench_faces": 0
    },
    {
     "member": "BLOCKS",
-    "faces": 180,
-    "fully_read_faces": 138,
+    "faces": 182,
+    "fully_read_faces": 141,
     "bench_faces": 0
    },
    {
@@ -1528,14 +1528,14 @@
    },
    {
     "member": "ATTACKERS_DECLARED",
-    "faces": 163,
-    "fully_read_faces": 106,
+    "faces": 166,
+    "fully_read_faces": 110,
     "bench_faces": 0
    },
    {
     "member": "TAPPED",
     "faces": 121,
-    "fully_read_faces": 98,
+    "fully_read_faces": 99,
     "bench_faces": 0
    },
    {
@@ -1551,15 +1551,15 @@
     "bench_faces": 0
    },
    {
-    "member": "BECOMES_BLOCKED_BY",
-    "faces": 82,
-    "fully_read_faces": 81,
+    "member": "PUT_INTO_GRAVEYARD",
+    "faces": 84,
+    "fully_read_faces": 58,
     "bench_faces": 0
    },
    {
-    "member": "PUT_INTO_GRAVEYARD",
-    "faces": 81,
-    "fully_read_faces": 55,
+    "member": "BECOMES_BLOCKED_BY",
+    "faces": 82,
+    "fully_read_faces": 81,
     "bench_faces": 0
    },
    {
@@ -1590,6 +1590,12 @@
     "member": "ZONE_CHANGE",
     "faces": 46,
     "fully_read_faces": 39,
+    "bench_faces": 0
+   },
+   {
+    "member": "ABILITY_ACTIVATED",
+    "faces": 44,
+    "fully_read_faces": 33,
     "bench_faces": 0
    },
    {
@@ -1625,7 +1631,7 @@
    {
     "member": "EXPLOITED",
     "faces": 21,
-    "fully_read_faces": 19,
+    "fully_read_faces": 20,
     "bench_faces": 0
    },
    {
@@ -1727,7 +1733,7 @@
    {
     "member": "TOKEN_CREATED",
     "faces": 5,
-    "fully_read_faces": 4,
+    "fully_read_faces": 5,
     "bench_faces": 0
    },
    {
@@ -1824,20 +1830,20 @@
   "PlayerScope": [
    {
     "member": "YOU",
-    "faces": 15354,
-    "fully_read_faces": 13537,
+    "faces": 15423,
+    "fully_read_faces": 13647,
     "bench_faces": 141
    },
    {
     "member": "OPPONENT",
     "faces": 472,
-    "fully_read_faces": 415,
+    "fully_read_faces": 417,
     "bench_faces": 11
    },
    {
     "member": "EACH_OPPONENT",
-    "faces": 926,
-    "fully_read_faces": 824,
+    "faces": 937,
+    "fully_read_faces": 836,
     "bench_faces": 10
    },
    {
@@ -1848,26 +1854,26 @@
    },
    {
     "member": "REMEMBERED_CONTROLLER",
-    "faces": 202,
-    "fully_read_faces": 197,
+    "faces": 204,
+    "fully_read_faces": 200,
     "bench_faces": 5
    },
    {
     "member": "EACH_PLAYER",
-    "faces": 1045,
-    "fully_read_faces": 839,
+    "faces": 1052,
+    "fully_read_faces": 848,
     "bench_faces": 4
    },
    {
     "member": "TARGET_PLAYER",
     "faces": 628,
-    "fully_read_faces": 599,
+    "fully_read_faces": 600,
     "bench_faces": 4
    },
    {
     "member": "TRIGGER_PLAYER",
-    "faces": 304,
-    "fully_read_faces": 287,
+    "faces": 313,
+    "fully_read_faces": 295,
     "bench_faces": 3
    },
    {
@@ -1884,20 +1890,20 @@
    },
    {
     "member": "AFFECTED_CONTROLLER",
-    "faces": 121,
-    "fully_read_faces": 117,
+    "faces": 122,
+    "fully_read_faces": 118,
     "bench_faces": 1
    },
    {
     "member": "TRIGGER_SOURCE_CONTROLLER",
     "faces": 266,
-    "fully_read_faces": 201,
+    "fully_read_faces": 204,
     "bench_faces": 0
    },
    {
     "member": "TRIGGER_OBJECT_CONTROLLER",
-    "faces": 94,
-    "fully_read_faces": 92,
+    "faces": 96,
+    "fully_read_faces": 94,
     "bench_faces": 0
    },
    {
@@ -1913,15 +1919,15 @@
     "bench_faces": 0
    },
    {
-    "member": "REFERRED_PLAYER",
-    "faces": 27,
-    "fully_read_faces": 1,
-    "bench_faces": 0
-   },
-   {
     "member": "ENCHANTED_PERMANENT_CONTROLLER",
     "faces": 25,
     "fully_read_faces": 22,
+    "bench_faces": 0
+   },
+   {
+    "member": "REFERRED_PLAYER",
+    "faces": 24,
+    "fully_read_faces": 1,
     "bench_faces": 0
    },
    {
@@ -1937,6 +1943,12 @@
     "bench_faces": 0
    },
    {
+    "member": "TRIGGER_OTHER_OPPONENTS",
+    "faces": 6,
+    "fully_read_faces": 6,
+    "bench_faces": 0
+   },
+   {
     "member": "ATTACKED_PLAYER",
     "faces": 5,
     "fully_read_faces": 5,
@@ -1946,6 +1958,12 @@
     "member": "MONARCH",
     "faces": 4,
     "fully_read_faces": 1,
+    "bench_faces": 0
+   },
+   {
+    "member": "TRIGGER_OBJECT_OWNER",
+    "faces": 3,
+    "fully_read_faces": 3,
     "bench_faces": 0
    },
    {
@@ -1964,61 +1982,61 @@
   "ValueKind": [
    {
     "member": "CONSTANT",
-    "faces": 32840,
-    "fully_read_faces": 26718,
+    "faces": 32836,
+    "fully_read_faces": 26826,
     "bench_faces": 239
    },
    {
     "member": "COUNT",
-    "faces": 1478,
-    "fully_read_faces": 1375,
+    "faces": 1484,
+    "fully_read_faces": 1382,
     "bench_faces": 18
    },
    {
     "member": "PRODUCT",
-    "faces": 318,
-    "fully_read_faces": 292,
+    "faces": 320,
+    "fully_read_faces": 295,
     "bench_faces": 4
    },
    {
     "member": "X",
-    "faces": 625,
-    "fully_read_faces": 560,
+    "faces": 628,
+    "fully_read_faces": 564,
     "bench_faces": 3
    },
    {
     "member": "EVENT_AMOUNT",
-    "faces": 257,
-    "fully_read_faces": 223,
+    "faces": 268,
+    "fully_read_faces": 234,
     "bench_faces": 3
    },
    {
     "member": "COUNTERS",
-    "faces": 324,
+    "faces": 325,
     "fully_read_faces": 294,
     "bench_faces": 2
    },
    {
     "member": "MANA_VALUE",
-    "faces": 246,
-    "fully_read_faces": 233,
+    "faces": 248,
+    "fully_read_faces": 234,
     "bench_faces": 2
    },
    {
     "member": "DEVOTION",
     "faces": 57,
-    "fully_read_faces": 52,
+    "fully_read_faces": 53,
     "bench_faces": 2
    },
    {
     "member": "POWER",
-    "faces": 490,
-    "fully_read_faces": 453,
+    "faces": 495,
+    "fully_read_faces": 462,
     "bench_faces": 1
    },
    {
     "member": "DIFFERENCE",
-    "faces": 115,
+    "faces": 116,
     "fully_read_faces": 106,
     "bench_faces": 1
    },
@@ -2036,14 +2054,14 @@
    },
    {
     "member": "OBJECT_EVENTS_THIS_TURN",
-    "faces": 287,
-    "fully_read_faces": 269,
+    "faces": 289,
+    "fully_read_faces": 272,
     "bench_faces": 0
    },
    {
     "member": "TOUGHNESS",
-    "faces": 126,
-    "fully_read_faces": 118,
+    "faces": 127,
+    "fully_read_faces": 119,
     "bench_faces": 0
    },
    {
@@ -2073,7 +2091,7 @@
    {
     "member": "UNCHANGED",
     "faces": 59,
-    "fully_read_faces": 51,
+    "fully_read_faces": 52,
     "bench_faces": 0
    },
    {
@@ -2179,6 +2197,12 @@
     "bench_faces": 0
    },
    {
+    "member": "COMMANDER_CASTS",
+    "faces": 15,
+    "fully_read_faces": 14,
+    "bench_faces": 0
+   },
+   {
     "member": "BLOCKERS_OF_SOURCE",
     "faces": 12,
     "fully_read_faces": 12,
@@ -2249,85 +2273,85 @@
    {
     "member": "Ability",
     "faces": 33824,
-    "fully_read_faces": 27687,
+    "fully_read_faces": 27798,
     "bench_faces": 239
    },
    {
     "member": "Condition",
     "faces": 33824,
-    "fully_read_faces": 27687,
+    "fully_read_faces": 27798,
     "bench_faces": 239
    },
    {
     "member": "Cost",
     "faces": 33824,
-    "fully_read_faces": 27687,
+    "fully_read_faces": 27798,
     "bench_faces": 239
    },
    {
     "member": "Value",
-    "faces": 32962,
-    "fully_read_faces": 26840,
+    "faces": 32961,
+    "fully_read_faces": 26951,
     "bench_faces": 239
    },
    {
     "member": "Effect",
-    "faces": 32834,
-    "fully_read_faces": 26723,
+    "faces": 32833,
+    "fully_read_faces": 26834,
     "bench_faces": 239
    },
    {
     "member": "ObjectFilter",
-    "faces": 27795,
-    "fully_read_faces": 24098,
+    "faces": 27862,
+    "fully_read_faces": 24238,
     "bench_faces": 197
    },
    {
     "member": "PlayerFilter",
-    "faces": 17620,
-    "fully_read_faces": 15475,
+    "faces": 17696,
+    "fully_read_faces": 15600,
     "bench_faces": 151
    },
    {
     "member": "CostComponent",
-    "faces": 13004,
-    "fully_read_faces": 11031,
+    "faces": 13008,
+    "fully_read_faces": 11072,
     "bench_faces": 107
    },
    {
     "member": "ManaCost",
-    "faces": 13004,
-    "fully_read_faces": 11031,
+    "faces": 13008,
+    "fully_read_faces": 11072,
     "bench_faces": 107
    },
    {
     "member": "TriggerCondition",
-    "faces": 15478,
-    "fully_read_faces": 12114,
+    "faces": 15524,
+    "fully_read_faces": 12235,
     "bench_faces": 78
    },
    {
     "member": "ManaSymbol",
-    "faces": 9000,
-    "fully_read_faces": 7707,
+    "faces": 9005,
+    "fully_read_faces": 7740,
     "bench_faces": 52
    },
    {
     "member": "Restriction",
-    "faces": 1897,
-    "fully_read_faces": 1715,
+    "faces": 1900,
+    "fully_read_faces": 1719,
     "bench_faces": 28
    },
    {
     "member": "NumericConstraint",
-    "faces": 3973,
-    "fully_read_faces": 3610,
+    "faces": 3983,
+    "fully_read_faces": 3629,
     "bench_faces": 23
    },
    {
     "member": "TokenSpec",
-    "faces": 3129,
-    "fully_read_faces": 2873,
+    "faces": 3138,
+    "fully_read_faces": 2891,
     "bench_faces": 14
    },
    {
@@ -2339,7 +2363,7 @@
    {
     "member": "AdditionalCost",
     "faces": 747,
-    "fully_read_faces": 581,
+    "fully_read_faces": 584,
     "bench_faces": 6
    },
    {
@@ -2350,8 +2374,8 @@
    },
    {
     "member": "CopyExceptions",
-    "faces": 110,
-    "fully_read_faces": 104,
+    "faces": 119,
+    "fully_read_faces": 112,
     "bench_faces": 0
    }
   ],
@@ -2359,25 +2383,25 @@
    {
     "member": "Flying",
     "faces": 3314,
-    "fully_read_faces": 2744,
+    "fully_read_faces": 2754,
     "bench_faces": 9
    },
    {
     "member": "haste",
-    "faces": 855,
-    "fully_read_faces": 758,
+    "faces": 858,
+    "fully_read_faces": 761,
     "bench_faces": 9
    },
    {
     "member": "Equip",
     "faces": 621,
-    "fully_read_faces": 554,
+    "fully_read_faces": 556,
     "bench_faces": 5
    },
    {
     "member": "Haste",
     "faces": 485,
-    "fully_read_faces": 388,
+    "fully_read_faces": 392,
     "bench_faces": 5
    },
    {
@@ -2389,19 +2413,19 @@
    {
     "member": "Flash",
     "faces": 634,
-    "fully_read_faces": 538,
+    "fully_read_faces": 544,
     "bench_faces": 3
    },
    {
     "member": "lifelink",
-    "faces": 377,
-    "fully_read_faces": 317,
+    "faces": 378,
+    "fully_read_faces": 318,
     "bench_faces": 2
    },
    {
     "member": "Kicker",
     "faces": 235,
-    "fully_read_faces": 152,
+    "fully_read_faces": 153,
     "bench_faces": 2
    },
    {
@@ -2418,8 +2442,8 @@
    },
    {
     "member": "shroud",
-    "faces": 68,
-    "fully_read_faces": 63,
+    "faces": 69,
+    "fully_read_faces": 64,
     "bench_faces": 2
    },
    {
@@ -2436,20 +2460,20 @@
    },
    {
     "member": "trample",
-    "faces": 727,
-    "fully_read_faces": 650,
+    "faces": 729,
+    "fully_read_faces": 652,
     "bench_faces": 1
    },
    {
     "member": "flying",
-    "faces": 626,
-    "fully_read_faces": 591,
+    "faces": 627,
+    "fully_read_faces": 592,
     "bench_faces": 1
    },
    {
     "member": "Vigilance",
     "faces": 524,
-    "fully_read_faces": 439,
+    "fully_read_faces": 442,
     "bench_faces": 1
    },
    {
@@ -2473,13 +2497,13 @@
    {
     "member": "menace",
     "faces": 206,
-    "fully_read_faces": 185,
+    "fully_read_faces": 186,
     "bench_faces": 1
    },
    {
     "member": "double strike",
-    "faces": 163,
-    "fully_read_faces": 150,
+    "faces": 164,
+    "fully_read_faces": 151,
     "bench_faces": 1
    },
    {
@@ -2557,19 +2581,19 @@
    {
     "member": "Enchant",
     "faces": 1247,
-    "fully_read_faces": 1070,
+    "fully_read_faces": 1072,
     "bench_faces": 0
    },
    {
     "member": "Trample",
     "faces": 806,
-    "fully_read_faces": 661,
+    "fully_read_faces": 663,
     "bench_faces": 0
    },
    {
     "member": "vigilance",
     "faces": 522,
-    "fully_read_faces": 458,
+    "fully_read_faces": 461,
     "bench_faces": 0
    },
    {
@@ -2581,7 +2605,7 @@
    {
     "member": "Menace",
     "faces": 406,
-    "fully_read_faces": 316,
+    "fully_read_faces": 317,
     "bench_faces": 0
    },
    {
@@ -2592,8 +2616,8 @@
    },
    {
     "member": "indestructible",
-    "faces": 343,
-    "fully_read_faces": 307,
+    "faces": 344,
+    "fully_read_faces": 309,
     "bench_faces": 0
    },
    {
@@ -2611,19 +2635,19 @@
    {
     "member": "Lifelink",
     "faces": 235,
-    "fully_read_faces": 204,
+    "fully_read_faces": 205,
     "bench_faces": 0
    },
    {
     "member": "Ward",
     "faces": 196,
-    "fully_read_faces": 147,
+    "fully_read_faces": 150,
     "bench_faces": 0
    },
    {
     "member": "Crew",
     "faces": 192,
-    "fully_read_faces": 155,
+    "fully_read_faces": 157,
     "bench_faces": 0
    },
    {
@@ -2694,8 +2718,8 @@
    },
    {
     "member": "Unearth",
-    "faces": 63,
-    "fully_read_faces": 58,
+    "faces": 64,
+    "fully_read_faces": 59,
     "bench_faces": 0
    },
    {
@@ -2905,7 +2929,7 @@
    {
     "member": "Entwine",
     "faces": 32,
-    "fully_read_faces": 25,
+    "fully_read_faces": 26,
     "bench_faces": 0
    },
    {
@@ -2935,7 +2959,7 @@
    {
     "member": "Doctor's companion",
     "faces": 27,
-    "fully_read_faces": 20,
+    "fully_read_faces": 21,
     "bench_faces": 0
    },
    {
@@ -3031,7 +3055,7 @@
    {
     "member": "Exploit",
     "faces": 23,
-    "fully_read_faces": 19,
+    "fully_read_faces": 20,
     "bench_faces": 0
    },
    {
@@ -3355,7 +3379,7 @@
    {
     "member": "Banding",
     "faces": 13,
-    "fully_read_faces": 11,
+    "fully_read_faces": 12,
     "bench_faces": 0
    },
    {
@@ -3439,7 +3463,7 @@
    {
     "member": "Outlast",
     "faces": 12,
-    "fully_read_faces": 10,
+    "fully_read_faces": 11,
     "bench_faces": 0
    },
    {
@@ -3779,6 +3803,12 @@
     "bench_faces": 0
    },
    {
+    "member": "rebound",
+    "faces": 4,
+    "fully_read_faces": 4,
+    "bench_faces": 0
+   },
+   {
     "member": "skulk",
     "faces": 4,
     "fully_read_faces": 3,
@@ -3804,12 +3834,6 @@
    },
    {
     "member": "rampage",
-    "faces": 3,
-    "fully_read_faces": 3,
-    "bench_faces": 0
-   },
-   {
-    "member": "rebound",
     "faces": 3,
     "fully_read_faces": 3,
     "bench_faces": 0
@@ -3938,6 +3962,12 @@
     "member": "storm",
     "faces": 2,
     "fully_read_faces": 2,
+    "bench_faces": 0
+   },
+   {
+    "member": "sunburst",
+    "faces": 2,
+    "fully_read_faces": 1,
     "bench_faces": 0
    },
    {
@@ -4159,7 +4189,7 @@
    {
     "member": "ninjutsu",
     "faces": 1,
-    "fully_read_faces": 0,
+    "fully_read_faces": 1,
     "bench_faces": 0
    },
    {
@@ -4250,12 +4280,6 @@
     "member": "soulshift",
     "faces": 1,
     "fully_read_faces": 1,
-    "bench_faces": 0
-   },
-   {
-    "member": "sunburst",
-    "faces": 1,
-    "fully_read_faces": 0,
     "bench_faces": 0
    },
    {
