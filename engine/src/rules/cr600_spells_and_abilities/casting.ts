@@ -99,6 +99,12 @@ export function playLand(game: Game, playerId: PlayerId, act: Action, options: P
   const permission = options.atPriority && obj.zone !== Zone.HAND ? permissionsToPlay(game, Act.PLAY_LAND, obj, playerId, faceCharacteristics(game, obj, act.faceIndex))[0] ?? null : null;
   const permanent = moveObject(game, obj, Zone.BATTLEFIELD, { toPlayer: playerId });
   recordUse(game, permission);
+  if (permanent.zone !== Zone.BATTLEFIELD) {
+    // Lotus Vale unpaid: played (the land play is used, CR 305.2) but put into the graveyard instead (CR 614.1a).
+    p.landsPlayed += 1;
+    logRecord(game, `${p.name} plays ${nameOf(game, permanent)}; it goes to the graveyard instead`, { kind: "land", player: playerId });
+    return true;
+  }
   permanent.controller = playerId;
   permanent.faceIndex = act.faceIndex; // CR 712.12: an MDFC played as a land, face chosen
   invalidateAllCharacteristics(game);

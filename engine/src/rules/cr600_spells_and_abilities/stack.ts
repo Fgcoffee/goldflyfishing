@@ -222,6 +222,7 @@ function resolveSpell(game: Game, obj: GameObject): void {
         attachAuraOnEntry(game, obj, entering); // CR 608.3c: "put onto the battlefield ... attached"
       },
     });
+    if (permanent.zone !== Zone.BATTLEFIELD) return; // Mox Diamond unpaid: its owner's graveyard instead (CR 614.1a)
     permanent.controller = obj.controller;
     permanent.baseController = obj.baseController; // CR 110.2b
     carryEffectsOntoThePermanent(game, obj, permanent);

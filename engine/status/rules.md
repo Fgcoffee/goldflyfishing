@@ -2116,6 +2116,42 @@ things, which I haven't started (for the auditor to decide):
   spells (Mirror Strike, Kor Chant, Harm's Way, Captain's Maneuver ...),
   the untapped Bodyguards, Treacherous Link (to a player): 7 of 21 texts (4
   of 17 wordings). Test: `damage_redirect_real.test.ts`.
+- **Rules session, hand-over (25 Dec, late).** Mox Diamond is already
+  built (e7b193a). `unless-name-is-shared` dropped as the auditor asked.
+  I'm stopping here: this session re-reads about 900k tokens per step, so
+  a fresh builder will do the rest of the list much more cheaply. Notes
+  for whoever takes it:
+  - `mana-at-next-main-phase` (Mana Drain): needs the countered spell's
+    mana value kept with the delayed trigger (CR 603.7c: it uses the
+    value as it was when the delayed trigger was created).
+  - "Spend this mana only to ...": the engine already carries riders on
+    mana (mana/pool.ts ManaRider, dummies.ts tagMana / withColourLimit),
+    so an engine half means extending the rider with a spending filter
+    checked where the mana is spent (CR 106.6). In today's census most
+    of these texts are still `unread-*` or sit inside quoted abilities
+    (`group-has-quoted-ability`, `attached-object-static`), so most of
+    the work is on the parser side.
+  - `enters-tapped-unless-early-turn` (Starting Town): the kernel has
+    only the game's turn number; it needs a count of each player's own
+    turns (CR 500.1 / 103.8 for who starts).
+  - `protection-from-chosen-or-each`: Commander's Plate's text overlaps
+    attached-object-static; Order of the Stars needs the colour chosen as
+    it enters (as-enters-do).
+- **Built: `stated-replacement-effect`, the "would enter ... instead"
+  wordings** (25 Dec). Mox Diamond ("If this artifact would enter, you may
+  discard a land card instead. If you do, put this artifact onto the
+  battlefield. If you don't, put it into its owner's graveyard."), Lotus
+  Vale / Scorched Ruins ("sacrifice two untapped lands"), Heart of
+  Yavimaya, Kjeldoran Outpost, Lake of the Dead, Balduvian Trading Post,
+  Soldevi Excavations ("sacrifice [an untapped] <basic type>"). CR 614.1a,
+  614.12: the card's own replacement, applied as it would enter from any
+  zone (zones.ts moveObject). Unpaid: its owner's graveyard; a land
+  played that way still uses the land play (CR 305.2). Mox Diamond's "may"
+  defaults to discarding a land card when there is one; a sacrifice
+  without "may" is made when possible (CR 101.3), tapped lands first.
+  Doubt: token copies of these cards aren't covered (the hook reads only
+  cards). Refused: the other 65 stated-replacement texts. Test:
+  `enter_instead_real.test.ts`.
 - **attack-requirement, engine form (25 Dec), for the parser to read into.**
   DUMMY rule `attack-requirement` with `targets` (a target, or a group such
   as "creatures your opponents control", read as for any effect on
