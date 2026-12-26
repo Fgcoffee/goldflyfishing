@@ -1422,6 +1422,9 @@ Before each commit I compared the old parser's readings of every card that moved
 - F189 (fixed): awaken put its counters on a land whatever cost was paid, so all 15 cards couldn't be cast without a land and woke it for free, as a creature without haste. Its target and effect are there only for its cost (CR 702.113a-b).
 - F190 (fixed): "if this spell was kicked, ... target ..." asked for that target unkicked as well (Orim's Thunder, Probe). What was paid is settled first, and the targets follow from it (CR 601.2b-c, 702.33g). A kicked cast that lacks its target is no longer offered.
 - F191 (fixed): "each creature deals damage to itself equal to its power" (Wave of Reckoning, Solar Blaze) used the spell's power.
+- F192 (fixed): a dice roll whose results table couldn't be read ran without it: Lae'zel's Acrobatics exiled your creatures for good. Such a roll is switched off as a whole (CR 706.3).
+- F193 (fixed): Rakdos Ickspitter's "that creature's controller loses 1 life" made you lose the life.
+- F194 (fixed): "of the chosen name", "named this" and "with that name" are one name comparison now (CR 201.2); a few cards compared the name of the wrong object.
 - Two halves of a sentence about one untargeted group ("get +2/+2 and gain trample") are about the same objects, settled once (CR 611.2c, 613.6).
 - "For as long as ..." ends when it stops being true and doesn't start if it isn't (CR 611.2b); a permanent phasing out ends it (CR 702.26f).
 
@@ -1430,3 +1433,8 @@ Before each commit I compared the old parser's readings of every card that moved
 - Windfall counts what each player discarded before anybody draws, and the draws go in APNAP order (CR 101.4).
 - Academy Manufactor makes the event's Clues, Foods and Treasures one of each, once per Manufactor (CR 614.1a, 614.5, 616.1f).
 - Changed by the auditor: the extra tokens a replacement adds enter tapped or attacking when the tokens it adds them to do ("create a tapped Treasure token" with Academy Manufactor or Chatterfang), being part of the same instruction.
+
+**Rules, "attacks this turn if able" and "would enter ... instead" (aa87e32, e7b193a): right.**
+- The requirement is settled on the objects affected as it resolves and ends with the turn (CR 508.1d, 611.2c, 514.2).
+- Mox Diamond, Lotus Vale and the Ice Age lands: the choice is made before the permanent enters (CR 614.12, 614.13), so an unpaid one was never on the battlefield (CR 614.6), and playing it still uses the land for the turn (CR 305.2).
+- Not covered, noted: a token copy of one of them; a face-down Mox Diamond (it has no abilities, CR 708.2a) may wrongly ask.

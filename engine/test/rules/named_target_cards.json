@@ -100,7 +100,7 @@
              }
             ],
             "kind": 2,
-            "text": "When this creature dies , return it to the battlefield tapped under its owner's control .",
+            "text": "When this creature dies, return it to the battlefield tapped under its owner's control.",
             "trigger": {
              "$": "TriggerCondition",
              "event_kinds": {
@@ -123,7 +123,7 @@
            "$": "ObjectFilter",
            "types_all": 4
           },
-          "text": "gains When this creature dies , return it to the battlefield tapped under its owner's control ."
+          "text": "gains When this creature dies, return it to the battlefield tapped under its owner's control."
          }
         ],
         "duration": 1,

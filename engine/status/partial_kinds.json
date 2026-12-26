@@ -1185,6 +1185,8 @@
    "If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard."
   ],
   "rejected": [
+   "As long as this card is in your graveyard, if you would learn, you may instead return this card to the battlefield.",
+   "As long as this enchantment has six or more quest counters on it, if you would draw a card, you may instead search your library for a card, put that card into your hand, then shuffle.",
    "As long as you control a creature, if damage dealt to a planeswalker you control of the chosen type would result in all loyalty counters on it being removed, instead all but one of those counters are removed.",
    "If a Zombie you control would deal combat damage to a player, instead that player mills that many cards.",
    "If a card that has a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, exile it instead.",
@@ -1219,7 +1221,7 @@
    "If damage would be dealt to this while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from it.",
    "If damage would be dealt to this while it's equipped, prevent that damage. When damage is prevented this way, sacrifice an Equipment attached to this.",
    "If damage would be dealt to this while you're the monarch, prevent that damage and put that many +1/+1 counters on it.",
-   "If damage would be dealt to this, prevent that damage and put that many +1/+1 counters on him.",
+   "If damage would be dealt to this, prevent that damage and put that many +1/+1 counters on this.",
    "If damage would be dealt to this, prevent that damage, remove that many +1/+1 counters from this, and create that many 1/1 colorless Spirit creature tokens.",
    "If damage would be dealt to you, exile that many cards from your graveyard instead. If you can't, you lose the game.",
    "If damage would be dealt to you, prevent that damage and mill twice that many cards.",
@@ -1233,6 +1235,8 @@
    "If this would be put into a graveyard from the battlefield, instead exile it and take an extra turn after this one.",
    "If this would deal combat damage to a player, instead put that many +1/+1 counters on this and that player mills that many cards.",
    "If this would die, shuffle it into your library instead.",
+   "If you lose the flip, the next time it would deal combat damage this turn, it deals that damage to you instead.",
+   "If you win the flip, the next time that creature would deal combat damage this turn, it deals double that damage instead. If you lose the flip, the next time that creature would deal combat damage this turn, prevent that damage.",
    "If you would begin your draw step, you may skip that step instead. If you do, you gain 2 life.",
    "If you would begin your turn while this artifact is tapped, you may skip that turn instead. If you do, untap this artifact.",
    "If you would draw a card during your draw step, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk.",
