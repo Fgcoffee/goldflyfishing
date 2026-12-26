@@ -118,6 +118,10 @@
           "$": "ObjectFilter",
           "remembered": true
          },
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 13004
+         },
          "zone": 2,
          "text": "put onto the battlefield"
         }

@@ -4704,9 +4704,7 @@
   "oracle_id": "10bc98b0-3fdc-46d1-8d3b-6d160e9dd62f"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 10,
@@ -5020,9 +5018,39 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-youve-cast-this",
-        "text": "you've cast this turn ."
+        "amount": {
+         "$": "Value",
+         "event_kinds": [
+          20
+         ],
+         "filter": {
+          "$": "ObjectFilter",
+          "is_ability": false,
+          "types_any": 192,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 22004,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        },
+        "damage_source": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "deal damage"
        }
       ],
       "kind": 2,
@@ -5058,23 +5086,8 @@
     "card_hash": "8d5b2e9d0629def8cfcabcd4e4733c10",
     "face": 0,
     "face_name": "Sorcerer Class",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 25,
-      "reason": "not fully consumed",
-      "remaining": [
-       "you've",
-       "cast",
-       "this",
-       "turn",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "Whenever you cast an instant or sorcery spell, that spell deals damage to each opponent equal to the number of instant and sorcery spells you've cast this turn."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Sorcerer Class",
     "oracle_id": "19ba0f2d-4de3-49a0-be7d-da0aa220cd8a"

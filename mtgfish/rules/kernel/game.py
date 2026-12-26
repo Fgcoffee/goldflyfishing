@@ -267,6 +267,8 @@ class Game:
     turn_history: dict = field(default_factory=dict)
     #: CR 705: the coins the last flip instruction flipped, true for heads.
     coins_flipped: tuple[bool, ...] = ()
+    #: CR 701.30d: who won the last clash, or nobody.
+    clash_winner: PlayerId = NO_PLAYER
     #: F132: what this turn's spells and attacks were about, as (event kind,
     #: player, object id, characteristics then) - for an ordinal that names
     #: what it counts ("their first noncreature spell each turn", "this

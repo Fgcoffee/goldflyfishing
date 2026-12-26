@@ -322,7 +322,10 @@ function untapStep(game: Game): void {
   const active = game.activePlayer;
   for (const p of game.players) p.speedIncreasedThisTurn = false;
   // CR 701.15b: goad lasts until the goading player's next turn.
-  for (const id of game.battlefield) game.objects.get(id)?.goadedBy.delete(active);
+  for (const id of game.battlefield) {
+    const obj = game.objects.get(id);
+    if (obj !== undefined && !obj.goadedForGood.has(active)) obj.goadedBy.delete(active);
+  }
   for (const id of [...game.battlefield]) {
     const obj = game.objects.get(id);
     if (obj === undefined || obj.controller !== active) continue;

@@ -578,10 +578,6 @@ MATCHES = [
         "return-self-attached",
         "Return this card from your graveyard to the battlefield attached to that creature.",
     ),
-    (
-        "exiled-name-cant-be-cast",
-        "Your opponents can't cast spells with the same name as the exiled card.",
-    ),
     ("counter-spell-that-targets", "Counter target spell that targets a permanent you control."),
     ("lace-colour", "Target spell or permanent becomes red."),
     ("change-target-of-spell", "Change the target of target spell that targets only this."),

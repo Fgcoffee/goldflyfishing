@@ -235,7 +235,7 @@ export function chooseNewTargets(game: Game, copy: GameObject, controller: Playe
   const candidates = effects.map((effect) => candidatesFor(game, copy, effect, controller));
   const picked = chooser.call(agent, game, controller, copy.id, copy.targets, candidates);
   if (picked === null || picked === undefined || sameTargets(picked, copy.targets)) return;
-  const settled = settleTargetChoices(effects, candidates, picked, { fillRequired: true });
+  const settled = settleTargetChoices(game, effects, candidates, picked, { fillRequired: true });
   // CR 115.7f: a divided instruction keeps its division, so as many targets as it was divided among.
   copy.targets = settled.map((group, i) => ((copy.dividedAmounts[i]?.length ?? 0) > 0 && group.length !== copy.targets[i]!.length ? copy.targets[i]!.slice() : group));
   logRecord(game, "New targets are chosen for a copy", { kind: "copy", player: controller });

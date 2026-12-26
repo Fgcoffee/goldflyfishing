@@ -96,6 +96,8 @@ export interface Game {
   phase: Phase;
   step: Step;
   continuousEffects: ContinuousEffect[];
+  /** CR 701.30d: who won the last clash, or NO_PLAYER. */
+  clashWinner: PlayerId;
   pendingTriggers: unknown[];
   delayedTriggers: unknown[];
   /** Bumped whenever characteristics may have changed; caches compare to it. */
@@ -242,6 +244,7 @@ export function newGame(players: Player[], options: NewGameOptions = {}): Game {
     phase: Phase.BEGINNING,
     step: Step.UNTAP,
     continuousEffects: [],
+    clashWinner: NO_PLAYER,
     pendingTriggers: [],
     delayedTriggers: [],
     epoch: 0,
@@ -422,6 +425,11 @@ export function drawStepStartKey(player: PlayerId): string {
 
 export function turnHistoryCountKey(kind: number, player: PlayerId): string {
   return `${kind}|${player}|count`;
+}
+
+/** How many times this turn a player was dealt damage (`kind`: combat damage or other), not their creatures. */
+export function playerDamagedKey(kind: number, player: PlayerId): string {
+  return `${kind}|${player}|to them`;
 }
 
 /** Write a log entry stamped with the game's current time. */

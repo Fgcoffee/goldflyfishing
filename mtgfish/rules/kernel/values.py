@@ -63,6 +63,9 @@ def evaluate(
     if kind in (ValueKind.COIN_FLIPS_LOST, ValueKind.COINS_TAILS):
         return len(game.coins_flipped) - sum(game.coins_flipped)
 
+    if kind is ValueKind.TIMES_RESOLVED_THIS_TURN:
+        return game.turn_history.get(("times resolved", source), 0)
+
     if kind is ValueKind.EVENT_COUNT_THIS_TURN:
         return _this_turn(game, value, controller)
 
@@ -92,6 +95,11 @@ def evaluate(
             1
             for player in resolve_players(game, value.players, controller=controller)
             if game.player(player).is_active_in_game
+            and (
+                not value.event_kinds
+                or sum(game.turn_history.get((k, player, "count"), 0) for k in value.event_kinds)
+                >= max(1, value.constant)
+            )
         )
 
     if kind is ValueKind.X:

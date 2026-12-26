@@ -194,24 +194,6 @@ DUMMIES = (
             + r"\.",
         ),
     ),
-    Dummy(
-        "group-is-goaded",
-        "",
-        "",
-        whole=(
-            r"(?:enchanted creature|the tokens?|those tokens|it) (?:is|are) goaded"
-            r"(?: for (?:as long as|the rest of) [^.,:\"]+)?\.",
-        ),
-    ),
-    Dummy(
-        "no-longer-suspected-or-goaded",
-        "",
-        "",
-        whole=(
-            r"(?:this|it|all suspected creatures|each creature you control) (?:is|are) no longer"
-            r" (?:suspected|goaded)\.",
-        ),
-    ),
     # -- Standing rules and restrictions --------------------------------------------
     Dummy(
         "activated-abilities-cant-be-activated",
@@ -991,13 +973,6 @@ DUMMIES = (
         "",
         "",
         whole=(r"airbend (?:any number of|up to [a-z]+) (?:other )?target [^.,:\"]+\.",),
-    ),
-    Dummy(
-        "clash-with-named-player",
-        "you and the player named (the defending player) each clash: reveal the top card of your"
-        " library, then may put it on the bottom; the higher mana value wins",
-        "701.30b",
-        whole=(r"clash with (?:defending player|that player)\.",),
     ),
     Dummy(
         "manifest-counted",

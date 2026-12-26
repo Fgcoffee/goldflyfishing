@@ -349,6 +349,8 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       if (!hasType(chars, CardType.CREATURE)) return false;
       return spell.manaSpent > (chars.power ?? 0) || spell.manaSpent > (chars.toughness ?? 0);
     }
+    case ConditionKind.WON_THE_CLASH:
+      return controller !== NO_PLAYER && game.clashWinner === controller; // CR 701.30d
     case ConditionKind.IS_RENOWNED: {
       const obj = game.objects.get(source);
       return obj !== undefined && obj.renowned && obj.zone === Zone.BATTLEFIELD;
@@ -388,6 +390,7 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     case ConditionKind.WAS_KICKED: {
       // CR 702.33b: the optional additional cost was chosen at announcement.
       const spell = castObject(game, condition, source, event);
+      if (str(condition.keyword) === "tribute") return spell?.tributePaid ?? false; // CR 702.104b
       if (spell === undefined || spell.additionalCostsPaid.length === 0) return false;
       if (!str(condition.keyword)) return true;
       // CR 702.33e, 702.175b: a rider is linked to its own keyword's cost

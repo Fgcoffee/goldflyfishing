@@ -17,13 +17,14 @@ import type { GameObject } from "../kernel/gameobject";
 import { matchHooks } from "../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../kernel/ids";
 import { Rule, ruleIsSuspended } from "./cr100_game_concepts/rule_overrides";
-import type { Characteristics } from "./cr200_parts_of_a_card/characteristics";
+import { charsManaValue, type Characteristics } from "./cr200_parts_of_a_card/characteristics";
 import { registerStandingPermission, standingPermissionsInForce, type StandingPermission } from "./cr500_turn_structure/restrictions";
 import { additionalLandPlays } from "./dummies";
 import { flag, ir, list, num, numSet } from "./ir_read";
 import { isAbout, staticEffects } from "./static_effects";
 
 const EXTRA_LAND_DROP: number = ir("EffectKind.EXTRA_LAND_DROP");
+const MANA_VALUE: number = ir("ValueKind.MANA_VALUE");
 const PLAY_LAND: number = ActValues.PLAY_LAND!;
 const CAST_SPELL: number = ActValues.CAST_SPELL!;
 
@@ -72,7 +73,12 @@ export function permissionsToPlay(game: Game, act: number, obj: GameObject, play
     if (condition != null && num(condition.kind) !== 0 && !hooks.holds(game, condition, scope)) continue;
     out.push(permission);
   }
-  return out.sort((a, b) => Number(num(a.per_turn) > 0) - Number(num(b.per_turn) > 0) || Number(flag(b.any_mana)) - Number(flag(a.any_mana)));
+  return out.sort(
+    (a, b) =>
+      Number(num(a.per_turn) > 0) - Number(num(b.per_turn) > 0) ||
+      Number(flag(b.as_flash)) - Number(flag(a.as_flash)) ||
+      Number(flag(b.any_mana)) - Number(flag(a.any_mana)),
+  );
 }
 
 /** Cards outside the hand that some permission of this player might be about, in a fixed order. */
@@ -103,6 +109,12 @@ export function cardsNamedByPermissions(game: Game, act: number, playerId: Playe
 /** Count one use of a permission that has only so many each turn. */
 export function recordUse(game: Game, permission: StandingPermission | null): void {
   if (permission === null || num(permission.per_turn) === 0) return;
+  if (permission.key?.startsWith(GIVEN)) {
+    // "You may cast a spell from among those cards": that one, and no more.
+    game.standingPermissions = (game.standingPermissions as StandingPermission[]).filter((p) => p.key !== permission.key);
+    game.permissionsEpoch = -1;
+    return;
+  }
   const key = usesKey(permission);
   game.turnHistory.set(key, (game.turnHistory.get(key) ?? 0) + 1);
 }
@@ -121,6 +133,8 @@ export function permissionsFollow(game: Game, from: ObjectId, to: ObjectId): voi
   game.permissionsEpoch = -1;
 }
 
+const GIVEN = "given|";
+
 /**
  * "You may play those cards this turn", as a spell or ability resolves (CR
  * 611.2a): a permission for its stated time. About named cards, it names the
@@ -129,6 +143,8 @@ export function permissionsFollow(game: Game, from: ObjectId, to: ObjectId): voi
  */
 export function givePermission(game: Game, effect: Effect, named: readonly ObjectId[] | null, source: ObjectId, controller: PlayerId): void {
   if (named !== null && named.length === 0) return;
+  // One permission, whichever of its acts is used ("play a land or cast a spell").
+  const key = `${GIVEN}${source}|${game.epoch}|${game.standingPermissions.length}`;
   for (const r of list(effect.restrictions) as readonly Restriction[]) {
     let subject: ObjectFilter | null = r.subject ?? (named === null ? effect.targets ?? null : null);
     if (named !== null) subject = { ...(subject ?? { $: "ObjectFilter" }), specific: [...named], zones: { $set: [] } } as ObjectFilter;
@@ -141,7 +157,8 @@ export function givePermission(game: Game, effect: Effect, named: readonly Objec
       condition: { $: "Condition" },
       duration: num(effect.duration, Duration.END_OF_TURN),
       created_turn: game.turn,
-    } as Restriction);
+      key,
+    } as StandingPermission);
   }
 }
 
@@ -149,6 +166,25 @@ export function givePermission(game: Game, effect: Effect, named: readonly Objec
 
 /** An action's `alternativeCost` for "without paying its mana cost", clear of the card's own alternatives. */
 export const FREE_CAST = 1000;
+
+/** The first of an action's `alternativeCost`s for a cost a permission asks: "by sacrificing a land in addition to ...". */
+export const PRICED_CAST = 2000;
+
+/** The permissions among these that ask a cost of their own (CR 118.8, 118.9), in the order PRICED_CAST counts them. */
+export function pricedPermissions(permissions: readonly StandingPermission[]): StandingPermission[] {
+  return permissions.filter((p) => p.cost != null);
+}
+
+/** "Life equal to its mana value": the cost, for the face being cast (X in its mana cost is 0, CR 107.3b). */
+export function priceFor(asked: Restriction["cost"], chars: Characteristics): AlternativeCost {
+  const price = asked as AlternativeCost;
+  const components = list(price.cost.components).map((component) =>
+    component.amount != null && num(component.amount.kind) === MANA_VALUE && component.amount.filter == null
+      ? { ...component, amount: { $: "Value" as const, constant: charsManaValue(chars) } }
+      : component,
+  );
+  return { ...price, cost: { ...price.cost, components } };
+}
 
 /** CR 118.9a: casting without paying the mana cost is an alternative cost of nothing. */
 export const WITHOUT_PAYING: AlternativeCost = { $: "AlternativeCost", cost: { $: "Cost" }, text: "without paying its mana cost" };

@@ -174,7 +174,10 @@ class ValueKind(IntEnum):
     BLOCKERS_OF_SOURCE = 18001
     #: How many players ``players`` names, counting only those still in the
     #: game: "for each opponent you have" (CR 702.125a-b, undaunted). Players
-    #: who have left are not opponents any more.
+    #: who have left are not opponents any more. With ``event_kinds``, only
+    #: those it happened to this turn, at least ``constant`` times: "for each
+    #: opponent who drew two or more cards this turn", "the number of
+    #: opponents that were dealt combat damage this turn".
     PLAYER_COUNT = 18002
     #: "if you control seven or more lands *with different names*" (Field of
     #: the Dead): how many different names appear among the objects matching
@@ -207,6 +210,9 @@ class ValueKind(IntEnum):
     #: happened, under the control of one of ``players``. The per-turn tallies
     #: behind EVENT_COUNT_THIS_TURN know who and how many, not what.
     OBJECT_EVENTS_THIS_TURN = 22004
+    #: "If this is the second time this ability has resolved this turn" (Rumor
+    #: Gatherer): how often the resolving ability has, this time included.
+    TIMES_RESOLVED_THIS_TURN = 22006
     #: CR 122.1: "the number of experience counters you have" (Mizzix of the
     #: Izmagnus): a player's experience counters, like POISON_COUNTERS.
     EXPERIENCE = 22071
@@ -268,6 +274,11 @@ class Value:
             return "the mana spent to cast " + ("it" if self.of_affected else "this")
         if self.kind is ValueKind.BLOCKERS_OF_SOURCE:
             return "the number of creatures blocking this creature"
+        if self.kind is ValueKind.PLAYER_COUNT and self.event_kinds:
+            from .events import EventKind
+
+            what = "/".join(EventKind(k).name.lower().replace("_", " ") for k in self.event_kinds)
+            return f"the number of players ({self.players}) it happened to this turn ({what}), {self.constant} or more times"
         if self.kind is ValueKind.PLAYER_COUNT:
             if self.players is not None and self.players.scope is PlayerScope.EACH_OPPONENT:
                 return "the number of opponents you have"
@@ -677,6 +688,17 @@ class ObjectFilter:
     attacking: bool | None = None
     blocking: bool | None = None
     blocked: bool | None = None
+    #: Whom the attacking creature attacks (CR 508.6): "you", "you or yours"
+    #: (or a planeswalker you control), "yours" (only that), "opponents", "opponents or theirs",
+    #: "that player", "that player or theirs".
+    attacks: str = ""
+    #: Which attacking creature it blocks (CR 509.1h): "this" (the source),
+    #: "it" (what the resolution is about, or the source), "host" (what the
+    #: source is attached to).
+    blocks: str = ""
+    #: A designation it has: "suspected" (CR 701.60b), "goaded" (CR
+    #: 701.15b) or "renowned" (CR 702.112b).
+    designated: str = ""
     #: CR 701.54e: "your Ring-bearer" - the Ring-bearer of the player the
     #: filter is read for.
     ring_bearer: bool | None = None
@@ -813,7 +835,8 @@ class ObjectFilter:
     #: land cards that share a land type"): "different names", "different
     #: powers", "different mana values", "share a land type", "share a
     #: creature type", or "one of each" of ``any_of`` ("a Forest card and a
-    #: Plains card"). Read only where the chooser enforces it: searches.
+    #: Plains card"), read where searches choose; or "one graveyard" of
+    #: targets ("up to two target cards from a single graveyard", CR 601.2c).
     together: str = ""
     #: "any number of creature cards with total mana value 6 or less".
     total_mana_value: NumericConstraint | None = None
@@ -965,6 +988,10 @@ class ObjectFilter:
 
     def _state(self) -> list[str]:
         parts: list[str] = []
+        if self.attacks:
+            parts.append(f"attacking {self.attacks}")
+        if self.blocks:
+            parts.append(f"blocking {self.blocks}")
         flags = (
             ("attacking", "not attacking", self.attacking),
             ("blocking", "not blocking", self.blocking),
@@ -1136,6 +1163,8 @@ class ConditionKind(IntEnum):
     YOU_HAVE_MOST_LIFE = 2201
     #: CR 702.112b: whether this permanent is renowned.
     IS_RENOWNED = 18001
+    #: CR 701.30d: "if you win", "if you won" - the last clash.
+    WON_THE_CLASH = 70130
     #: CR 702.191a (increment): "if this permanent is a creature and the
     #: amount of mana spent to cast that spell is greater than this
     #: creature's power or this creature's toughness". "That spell" is the

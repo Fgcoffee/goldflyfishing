@@ -373,14 +373,6 @@ _KINDS = (
         whole=(r"[^.,\"]+? becomes saddled(?: until end of turn)?[^.\"]*\.",),
     ),
     Dummy(
-        "no-longer-suspected-or-goaded",
-        "the creatures named are no longer goaded, suspected or attached to that designation",
-        "701.15a",
-        whole=(
-            r"(?:then )?[^.,\"]+? (?:is|are) no longer (?:goaded|suspected|renowned|monstrous)\.",
-        ),
-    ),
-    Dummy(
         "becomes-stated-characteristics",
         "the objects named become what the words say (card types, creature types, colours, a name, base"
         " power and toughness, abilities), keeping what they were only where the words say so",

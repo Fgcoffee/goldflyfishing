@@ -784,16 +784,6 @@ DUMMIES = (
         ),
     ),
     Dummy(
-        "exiled-name-cant-be-cast",
-        "the named players can't cast spells with the same name as the card (or a card) exiled with"
-        " this",
-        "601.3",
-        whole=(
-            r"your opponents can't cast spells with the same name as (?:the exiled card|a card exiled"
-            r" with (?:this|cardname))\.",
-        ),
-    ),
-    Dummy(
         "counter-spell-that-targets",
         "counter target spell (or ability) that targets what is named: only such a spell can be"
         " chosen as the target",

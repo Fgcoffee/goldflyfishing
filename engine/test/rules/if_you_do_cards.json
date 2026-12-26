@@ -2572,6 +2572,10 @@
           "kind": 25,
           "targets": {
            "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
            "owner": 1,
            "subtypes_all": [
             "Dinosaur"

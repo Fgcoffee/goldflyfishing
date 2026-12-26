@@ -281,6 +281,9 @@ _OBJECT_VERBS = {
     EffectKind.PHASE_OUT: "phase out",
     EffectKind.REGENERATE: "regenerate",
     EffectKind.GOAD: "goad",
+    EffectKind.SUSPECT: "suspect",
+    EffectKind.END_DESIGNATION: "end the designation of",
+    EffectKind.ENDURE: "endure with",
     EffectKind.BECOME_SADDLED: "saddle (until end of turn)",
     EffectKind.ATTACH: "attach to",
     EffectKind.UNATTACH: "unattach",
@@ -564,6 +567,9 @@ def _one_shot(effect: Effect, who: str, amount: str, objects: str) -> str | None
             f"{who} {verb} the top {amount} card(s) of {whose} library "
             "(setting them aside to choose from; nothing moves)"
         )
+    if kind is EffectKind.TOP_CARDS_UNTIL:
+        verb = "exiles" if "exile" in effect.keywords else "reveals"
+        return f"{who} {verb} cards from the top of their library until {objects}, or all of it"
     if kind is EffectKind.ADD_COUNTERS:
         split = " divided among" if effect.divided else " on"
         return f"put {amount} {_counter(effect)} counter(s){split} {objects}"

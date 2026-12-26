@@ -1840,77 +1840,41 @@
         "children": [
          {
           "$": "Effect",
-          "children": [
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "duration": 1,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "gets +1/+0"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
            {
-            "$": "Effect",
-            "children": [
-             {
-              "$": "Effect",
-              "amount": {
-               "$": "Value",
-               "constant": 1
-              },
-              "duration": 1,
-              "kind": 140,
-              "targets": {
-               "$": "ObjectFilter",
-               "controller": 1,
-               "types_all": 4
-              },
-              "text": "gets +1/+0"
-             },
-             {
-              "$": "Effect",
-              "duration": 1,
-              "granted_abilities": [
-               {
-                "$": "Ability",
-                "keyword": "indestructible",
-                "kind": 3,
-                "text": "indestructible"
-               }
-              ],
-              "kind": 143,
-              "targets": {
-               "$": "ObjectFilter",
-               "controller": 1,
-               "types_all": 4
-              },
-              "text": "and has indestructible"
-             }
-            ],
-            "kind": 0,
-            "text": "gets P/T and gains abilities"
+            "$": "Ability",
+            "keyword": "indestructible",
+            "kind": 3,
+            "text": "indestructible"
            }
           ],
-          "condition": {
-           "$": "Condition",
-           "constraint": {
-            "$": "NumericConstraint",
-            "comparison": 5,
-            "value": {
-             "$": "Value",
-             "constant": 4
-            }
-           },
-           "kind": 2003,
-           "text": "you have a full party",
-           "value": {
-            "$": "Value",
-            "kind": 60
-           }
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
           },
-          "kind": 1,
-          "text": "if"
+          "text": "and has indestructible"
          }
         ],
-        "condition": {
-         "$": "Condition",
-         "kind": 6,
-         "text": "during your turn"
-        },
-        "kind": 1,
-        "text": "during your turn"
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
        }
       ],
       "kind": 2,
@@ -1921,6 +1885,23 @@
         "$set": [
          121
         ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 4
+         }
+        },
+        "kind": 2003,
+        "text": "you have a full party",
+        "value": {
+         "$": "Value",
+         "kind": 60
+        }
        },
        "phases": {
         "$set": [

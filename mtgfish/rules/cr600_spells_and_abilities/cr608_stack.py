@@ -105,6 +105,8 @@ def _resolve_ability(game: Game, obj: GameObject) -> None:
 
     # CR 107.3a: while an activated ability is on the stack, an X in its
     # activation cost is the value announced for it.
+    times = ("times resolved", obj.source)
+    game.turn_history[times] = game.turn_history.get(times, 0) + 1
     with announced_x(game, obj.source, ability, obj.x_value), _triggered_x(game, obj, ability):
         execute(resolution, ability.effects)
     game.emit(

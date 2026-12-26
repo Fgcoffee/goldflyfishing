@@ -21,10 +21,12 @@ read here.
 
 from __future__ import annotations
 
+import re
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import replace
 
+from ..rules.cr100_game_concepts.cr118_costs import AlternativeCost, Cost, CostComponent, CostKind
 from ..rules.cr500_turn_structure.restrictions import Act, Restriction
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.kernel.enums import CardType, Duration, Zone
@@ -34,6 +36,8 @@ from ..rules.kernel.query import (
     ConditionKind,
     ControllerRelation,
     ObjectFilter,
+    Value,
+    ValueKind,
 )
 from .nouns import parse_object_filter
 from .tokens import Stream
@@ -43,6 +47,9 @@ from .tokens import Stream
 _STATIC: ContextVar[bool] = ContextVar("_STATIC", default=False)
 
 REMEMBERED = ObjectFilter(remembered=True)
+#: "You may cast it *from your graveyard* this turn": the card spoken of, or
+#: this card itself where the ability works from the graveyard (``compile``).
+IN_YOUR_GRAVEYARD = ObjectFilter(remembered=True, zones=frozenset({Zone.GRAVEYARD}))
 
 #: CR 205.3i. "Forests" in "you may play Forests from your graveyard" are lands
 #: without the word being there.
@@ -57,6 +64,20 @@ _THOSE = (
     "that card", "those cards", "it", "them", "the exiled card", "the exiled cards",
     "cards exiled this way", "the card exiled this way", "those exiled cards",
 )  # fmt: skip
+
+#: After "from among": the cards just exiled or revealed.
+AMONG_THOSE = (
+    "those cards",
+    "them",
+    "those exiled cards",
+    "the exiled cards",
+    "those nonland cards",
+    "cards exiled this way",
+    "the cards exiled this way",
+    "the nonland cards exiled this way",
+    "cards revealed this way",
+    "the revealed cards",
+)
 
 _DURATIONS = (
     ("until end of turn", Duration.END_OF_TURN),
@@ -88,6 +109,10 @@ def standing(is_static: bool):
         _STATIC.reset(token)
 
 
+def in_static_text() -> bool:
+    return _STATIC.get()
+
+
 def play_permission(stream: Stream) -> Effect | None:
     """One sentence of the kinds above, or None with the cursor untouched."""
     mark = stream.mark()
@@ -102,23 +127,41 @@ def _read(stream: Stream) -> Effect | None:
     if duration is not None and not stream.accept(","):
         return None
     window, uses = _window(stream) if duration is None else (None, 0)
+    looked = _may_look_at_them(stream)
     if not stream.accept_phrase("you may") or not stream.at("play", "cast"):
         return None
 
+    one = stream.peek(1).lower in ("a", "an", "one")
     allowed = _allowed(stream)
     if allowed is None:
         return None
     named, entries = allowed
+    theirs = REMEMBERED
+    if stream.pos >= 3 and [stream.tokens[stream.pos - i].lower for i in (3, 2, 1)] == ["from", "your", "graveyard"]:
+        theirs = IN_YOUR_GRAVEYARD
+    if looked is not None:
+        # "You may look at cards exiled with this, and you may play lands
+        # and cast spells from among those cards."
+        if not named or any(spec is None for _, spec in entries):
+            return None
+        named, entries = False, [(act, _from(spec, looked)) for act, spec in entries]
+    if named and uses == 0 and one and all(spec is not None for _, spec in entries):
+        uses = 1  # "you may cast *a* spell from among those cards"
 
     free = _free(stream)
+    price = None if free else cast_by_paying(stream)
     if duration is None:
         duration = _duration(stream)
     free = free or _free(stream)
     any_mana = _any_mana(stream)
     if not _ends(stream):
         return None
-    said_mana, exiled = _riders(stream)
-    any_mana = any_mana or said_mana
+    riders = _riders(stream)
+    any_mana = any_mana or riders.pop("any_mana", False)
+    if price is None:
+        price = riders.pop("cost", None)
+    if "cost" in riders or (free and price is not None):
+        return None
 
     if duration is None:
         if not _STATIC.get() or named:
@@ -129,7 +172,7 @@ def _read(stream: Stream) -> Effect | None:
         # hold; the sentence isn't one of these.
         return None
 
-    if any(spec is not None and Zone.HAND in spec.zones for _, spec in entries) and not free:
+    if any(spec is not None and Zone.HAND in spec.zones for _, spec in entries) and not free and price is None:
         # Playing from the hand needs no permission: the sentence says
         # something else that isn't read here.
         return None
@@ -143,14 +186,14 @@ def _read(stream: Stream) -> Effect | None:
             per_turn=uses,
             without_paying=free and act is Act.CAST_SPELL,
             any_mana=any_mana and act is Act.CAST_SPELL,
-            exile_after=exiled and act is Act.CAST_SPELL,
             text=text,
+            **({"cost": price, **riders} if act is Act.CAST_SPELL else {}),
         )
         for act, spec in entries
     )
     effect = Effect(
         EffectKind.PERMISSION,
-        targets=REMEMBERED if named else None,
+        targets=theirs if named else None,
         players=YOU,
         duration=duration,
         restrictions=restrictions,
@@ -194,6 +237,19 @@ def _window(stream: Stream) -> tuple[Condition | None, int]:
     return window, uses
 
 
+def _may_look_at_them(stream: Stream) -> ObjectFilter | None:
+    """"You may look at (the) cards exiled with this creature, and": which
+    cards they are; looking at them is nothing the rules need (CR 406.3a)."""
+    mark = stream.mark()
+    if stream.accept_phrase("you may look at"):
+        kept = exiled_with_this(stream)
+        stream.skip_punct(",")
+        if kept is not None and stream.accept("and"):
+            return kept
+    stream.reset(mark)
+    return None
+
+
 def _free(stream: Stream) -> bool:
     return stream.accept_phrase("without paying its mana cost") or stream.accept_phrase(
         "without paying their mana costs"
@@ -215,6 +271,9 @@ def _any_mana(stream: Stream) -> bool:
 
 
 _MANA_RIDERS = (
+    "mana of any type can be spent to cast those spells",
+    "mana of any type can be spent to cast that spell",
+    "if you cast a spell this way , mana of any type can be spent to cast it",
     "mana of any type can be spent to cast spells this way",
     "mana of any type can be spent to cast a spell this way",
     "if you cast a spell this way , you may spend mana as though it were mana of any color to cast it",
@@ -229,21 +288,133 @@ _EXILE_RIDERS = (
 )
 
 
-def _riders(stream: Stream) -> tuple[bool, bool]:
-    """The sentences after it that say more about "a spell cast this way"."""
-    any_mana = exiled = False
+#: "If you cast a spell this way, that creature enters with a finality counter
+#: on it": the nouns are the ones the permission's own spells become.
+_BECOMES = ("that creature", "that artifact", "that artifact creature", "that permanent", "that enchantment")
+
+
+def _riders(stream: Stream) -> dict:
+    """The sentences after it that say more about "a spell cast this way", as
+    the ``Restriction`` fields they set."""
+    said: dict = {}
     while True:
         mark = stream.mark()
         if not stream.accept("."):
             break
-        if any(stream.accept_phrase(words) for words in _MANA_RIDERS):
-            any_mana = True
-        elif any(stream.accept_phrase(words) for words in _EXILE_RIDERS):
-            exiled = True
-        else:
+        found = _rider(stream)
+        if not found or found.keys() & said.keys():
             stream.reset(mark)
             break
-    return any_mana, exiled
+        said |= found
+    return said
+
+
+def _rider(stream: Stream) -> dict | None:
+    if any(stream.accept_phrase(words) for words in _MANA_RIDERS):
+        return {"any_mana": True}
+    if any(stream.accept_phrase(words) for words in _EXILE_RIDERS):
+        return {"exile_after": True}
+    if any(stream.accept_phrase(words) for words in ("spells you cast this way cost", "a spell cast this way costs", "each spell cast this way costs")):
+        cost = stream.peek().text
+        more = _COST_CHANGE.fullmatch(cost)
+        if more is not None:
+            stream.next()
+            if stream.at("more", "less") and stream.peek(1).lower == "to" and stream.peek(2).lower == "cast":
+                sign = 1 if stream.next().lower == "more" else -1
+                stream.next()
+                stream.next()
+                return {"cost_change": sign * int(more.group(1))}
+        return None
+    if not stream.accept_phrase("if you cast a spell this way ,"):
+        return None
+    if stream.accept_phrase("you may cast it as though it had flash"):
+        return {"as_flash": True}
+    if any(stream.accept_phrase(words) for words in _BECOMES):
+        if stream.accept_phrase("enters tapped"):
+            return {"enters_tapped": True}
+        if stream.accept_phrase("enters with a finality counter on it"):
+            return {"enters_with": "finality"}
+        return None
+    stream.accept("you")
+    if stream.accept("pay"):
+        amount = _its_mana_value(stream)
+        if amount and stream.accept("rather") and stream.accept("than") and stream.accept("pay", "paying"):
+            if stream.accept_phrase("its mana cost"):
+                return {"cost": AlternativeCost(cost=Cost((_life_equal_to_it(),)), text="pay life rather than its mana cost")}
+    return None
+
+
+_COST_CHANGE = re.compile(r"\{(\d+)\}")
+_ITS_MANA_VALUE = ("its mana value", "that spell's mana value", "the spell's mana value", "that card's mana value")
+
+
+def _its_mana_value(stream: Stream) -> bool:
+    """"(pay) life equal to its mana value"."""
+    return stream.accept_phrase("life equal to") and any(stream.accept_phrase(words) for words in _ITS_MANA_VALUE)
+
+
+def _life_equal_to_it() -> CostComponent:
+    return CostComponent(CostKind.PAY_LIFE, amount=Value(kind=ValueKind.MANA_VALUE), text="pay life")
+
+
+#: "By *sacrificing* a land": the cost's own verb.
+_COST_VERBS = {
+    "paying": "pay", "sacrificing": "sacrifice", "discarding": "discard", "exiling": "exile",
+    "removing": "remove", "tapping": "tap", "foraging": "forage", "returning": "return", "revealing": "reveal",
+}
+
+
+def cast_by_paying(stream: Stream) -> AlternativeCost | None:
+    """"(You may cast this card from your graveyard) by paying 3 life and
+    discarding a card in addition to paying its other costs", "... by paying
+    {3} rather than paying its mana cost" (CR 118.8, 118.9)."""
+    mark = stream.mark()
+    stream.skip_punct(",")
+    if not stream.accept("by"):
+        stream.reset(mark)
+        return None
+    found = _cost_so_said(stream)
+    if found is not None:
+        for words, on_top in (
+            ("rather than paying its mana cost", False),
+            ("rather than paying their mana costs", False),
+            ("rather than paying the spell's mana cost", False),
+            ("in addition to paying its other costs", True),
+            ("in addition to paying their other costs", True),
+        ):
+            if stream.accept_phrase(words):
+                return AlternativeCost(cost=found, pays_mana_cost=on_top, text=f"cast it this way {words}")
+    stream.reset(mark)
+    return None
+
+
+def _cost_so_said(stream: Stream) -> Cost | None:
+    from .costs import parse_cost
+
+    if stream.accept("paying"):
+        if _its_mana_value(stream):
+            return Cost((_life_equal_to_it(),))
+        if stream.accept_phrase("an amount of {e} equal to"):
+            if any(stream.accept_phrase(words) for words in _ITS_MANA_VALUE):
+                return Cost(
+                    (CostComponent(CostKind.PAY_ENERGY, amount=Value(kind=ValueKind.MANA_VALUE), text="pay energy"),)
+                )
+            return None
+        stream.pos -= 1
+    words: list[str] = []
+    while not (stream.done or stream.at(".") or stream.at_phrase("rather than") or stream.at_phrase("in addition to")):
+        token = stream.next()
+        after = words[-1] if words else ","
+        if token.lower in _COST_VERBS and after in (",", "and"):
+            if after == "and":
+                words[-1] = ","
+            words.append(_COST_VERBS[token.lower])
+        else:
+            words.append(token.text)
+    if not words or words[0] not in _COST_VERBS.values():
+        return None
+    cost, _ = parse_cost(" ".join(words))
+    return cost
 
 
 def _ends(stream: Stream) -> bool:
@@ -268,9 +439,10 @@ def _allowed(stream: Stream):
 
     for words in _THOSE:
         if stream.accept_phrase(words):
+            stream.accept_phrase("from exile") or stream.accept_phrase("from your graveyard")
             return True, [(act, None) for act in acts]
 
-    if stream.accept_phrase("this card"):
+    if stream.accept_phrase("this card") or stream.accept_phrase("this creature"):
         zones = _own_zones(stream)
         if zones is None:
             return None
@@ -284,7 +456,7 @@ def _allowed(stream: Stream):
     if wanted is None:
         return None
     mark = stream.mark()
-    if verb == "play" and stream.accept("and") and stream.accept("cast"):
+    if verb == "play" and stream.accept("and", "or") and stream.accept("cast"):
         more = _wanted(stream, "cast")
         if more is None:
             return None
@@ -292,19 +464,32 @@ def _allowed(stream: Stream):
     else:
         stream.reset(mark)
 
+    if wanted[-1][1].from_pile:
+        # "spells from among them", read whole by the noun phrase
+        return True, [(act, replace(spec, zones=frozenset(), from_pile=False)) for act, spec in wanted]
+    if stream.at("exiled"):
+        # "You may play cards exiled with this", "cast a card exiled with it"
+        stream.pos -= 1
+        kept = exiled_with_this(stream)
+        return None if kept is None else (False, [(act, _from(spec, kept)) for act, spec in wanted])
+    if wanted[-1][1].has_counter and wanted[-1][1].zones == {Zone.EXILE}:
+        return False, wanted  # "cards you don't own with stash counters on them from exile"
     said = _said_with_the_noun(wanted[-1][1])
     if said is not None:
         places = [said, *_or_place(stream)]
         return False, [(act, _from(spec, place)) for act, spec in wanted for place in places]
+    if stream.at("by", "without") and verb == "cast":
+        # "You may cast an enchantment spell by paying life ...", "you may cast
+        # Dragon spells without paying their mana costs": a cost, or none, for
+        # a spell cast from where it could be anyway (CR 118.9).
+        return False, [(act, _from(spec, _ANYWAY)) for act, spec in wanted]
     if not stream.accept("from"):
         return None
     if stream.accept("among"):
-        if any(
-            stream.accept_phrase(words)
-            for words in ("those cards", "them", "those exiled cards", "the exiled cards")
-        ):
+        if any(stream.accept_phrase(words) for words in AMONG_THOSE):
             return True, [(act, replace(spec, zones=frozenset())) for act, spec in wanted]
-        return None
+        kept = exiled_with_this(stream)
+        return None if kept is None else (False, [(act, _from(spec, kept)) for act, spec in wanted])
     place = _place(stream)
     if place is None:
         return None
@@ -313,7 +498,23 @@ def _allowed(stream: Stream):
 
 
 def _from(spec: ObjectFilter, place: ObjectFilter) -> ObjectFilter:
-    return replace(spec, zones=place.zones, from_top=place.from_top, owner=place.owner)
+    return replace(
+        spec, zones=place.zones, from_top=place.from_top, owner=place.owner, linked_to_source=place.linked_to_source
+    )
+
+
+def exiled_with_this(stream: Stream) -> ObjectFilter | None:
+    """"(The) cards (you own) exiled with this artifact" (CR 607.2a)."""
+    mark = stream.mark()
+    stream.accept("the")
+    if stream.at("cards", "card"):
+        kept = parse_object_filter(stream)
+        if kept is not None and kept.linked_to_source and kept == ObjectFilter(
+            zones=kept.zones, linked_to_source=True, owner=kept.owner
+        ):
+            return kept
+    stream.reset(mark)
+    return None
 
 
 def _or_place(stream: Stream) -> list[ObjectFilter]:
@@ -340,6 +541,7 @@ _TOP = ObjectFilter(
     zones=frozenset({Zone.LIBRARY}), from_top=1, owner=ControllerRelation.YOU
 )
 _GRAVEYARD = ObjectFilter(zones=frozenset({Zone.GRAVEYARD}), owner=ControllerRelation.YOU)
+_ANYWAY = ObjectFilter(zones=frozenset({Zone.HAND, Zone.COMMAND}), owner=ControllerRelation.YOU)
 _HAND = ObjectFilter(zones=frozenset({Zone.HAND}), owner=ControllerRelation.YOU)
 
 
@@ -372,7 +574,13 @@ def _wanted(stream: Stream, verb: str):
     """"Lands", "cards", "Desert lands"; "spells", "a permanent spell with mana
     value 2 or less". The count in "a creature spell" is the use the window
     already counts, so it isn't kept."""
-    if verb == "play" and stream.accept_phrase("cards"):
+    if verb == "play" and stream.at("cards"):
+        mark = stream.mark()
+        cards = parse_object_filter(stream)
+        if cards is not None and cards.has_counter and cards.zones == {Zone.EXILE}:
+            return [(Act.PLAY_LAND, cards), (Act.CAST_SPELL, cards)]
+        stream.reset(mark)
+        stream.next()
         return [(Act.PLAY_LAND, ObjectFilter()), (Act.CAST_SPELL, ObjectFilter())]
     spec = parse_object_filter(stream)
     if spec is None or spec.controller is not ControllerRelation.ANY:

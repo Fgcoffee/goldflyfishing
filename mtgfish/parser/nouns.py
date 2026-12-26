@@ -276,7 +276,9 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
     # set aside, and only those not yet dealt with. It was read as the plain
     # pronoun, which the engine answers with *everything* remembered and no
     # filter at all, so "a creature card from among them" took every card.
-    if pile_phrase(stream):
+    # "... the number of lands you control *from among them*" is about the
+    # card the number describes: nobody controls cards in a pile (CR 109.4).
+    if spec.controller is ControllerRelation.ANY and pile_phrase(stream):
         spec = replace(spec, from_pile=True)
 
     # "Creatures you control *of the chosen type*", "permanents of that
@@ -317,13 +319,18 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
     # "cards *they* exiled this way", "cards *you* exiled this way" - the
     # relative clause names its own subject, which sits between the noun and
     # the participle.
+    theirs = stream.at("they")
     stream.accept("they", "you", "it", "he", "she")
     participle = stream.peek()
     if participle.kind is TokenKind.WORD and participle.lower.endswith("ed"):
         stream.next()
         # "each card exiled *from their hand* this way" (Test of Talents)
         hand = participle.lower == "exiled" and stream.accept_phrase("from their hand")
-        if hand and stream.accept_phrase("this way"):
+        if participle.lower == "exiled" and participle is stream.tokens[look] and _with_the_source(stream):
+            spec = _linked(spec)
+            if spec is None:
+                return None
+        elif hand and stream.accept_phrase("this way"):
             spec = replace(spec, remembered=True, this_way="exiled from hand")
         elif hand:
             stream.reset(look)
@@ -332,10 +339,14 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
             # set aside - a set to choose from with a filter, not a pronoun.
             if participle.lower == "revealed":
                 spec = replace(spec, from_pile=True, this_way="revealed")
+                if theirs:  # "for each card *they* revealed this way" (Kamahl's Summons)
+                    spec = replace(spec, owner=ControllerRelation.SPECIFIC)
             else:
                 spec = replace(spec, remembered=True, this_way=participle.lower)
         else:
             stream.reset(look)
+    else:
+        stream.reset(look)
     # Constraints and zones interleave: "creature *on the battlefield* with
     # mana value 3 or less" writes the zone in the middle. Running each once
     # left the trailing constraint stranded - the same shape as the noun and
@@ -344,11 +355,21 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
         before = stream.mark()
         spec = _constraints(stream, spec)
         spec = _zone(stream, spec)
+        if stream.at("exiled") and stream.mark() != look:
+            # "creature card with mana value X exiled with this"
+            at = stream.mark()
+            stream.next()
+            if _with_the_source(stream):
+                spec = _linked(spec)
+                if spec is None:
+                    return None
+            else:
+                stream.reset(at)
         if stream.mark() == before:
             break
     # "a creature card with power 3 or less *from among them*" - the pile
     # phrase follows the constraints as often as it precedes them.
-    if not spec.from_pile and pile_phrase(stream):
+    if not spec.from_pile and spec.controller is ControllerRelation.ANY and pile_phrase(stream):
         spec = replace(spec, from_pile=True)
 
     if count is not None:
@@ -356,7 +377,79 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
     elif up_to:
         # "any number of" - see ``_quantifier``.
         spec = replace(spec, up_to=True)
+    if spec.together == ONE_GRAVEYARD and spec.count in (None, Value.of(1)) and spec.owner is ControllerRelation.OPPONENT:
+        spec = replace(spec, together="")  # one card is in one graveyard
     return spec
+
+
+#: Whom an attacker attacks (``ObjectFilter.attacks``), longest first.
+_ATTACKED = (
+    ("you or a planeswalker you control", "you or yours"),
+    ("you or planeswalkers you control", "you or yours"),
+    ("you and/or planeswalkers you control", "you or yours"),
+    ("you", "you"),
+    ("a planeswalker you control", "yours"),
+    ("your opponents and/or planeswalkers they control", "opponents or theirs"),
+    ("your opponents", "opponents"),
+    ("one of your opponents", "opponents"),
+    ("an opponent", "opponents"),
+    ("that player or a planeswalker they control", "that player or theirs"),
+    ("that player", "that player"),
+)
+#: Which creature a blocker blocks (``ObjectFilter.blocks``).
+_BLOCKED = (
+    ("this creature", "this"),
+    ("this", "this"),
+    ("it", "it"),
+    ("that creature", "it"),
+    ("equipped creature", "host"),
+    ("enchanted creature", "host"),
+)
+
+
+def _in_combat_with(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
+    """"(creatures) attacking you", "(target creature) blocking it" (CR 508.6,
+    509.1h). Not "attacking creatures you control", which says nothing of it."""
+    mark = stream.mark()
+    if stream.accept("attacking"):
+        for words, whom in _ATTACKED:
+            if stream.accept_phrase(words):
+                return replace(spec, attacking=True, attacks=whom)
+    elif stream.accept("blocking"):
+        for words, whom in _BLOCKED:
+            if stream.accept_phrase(words):
+                return replace(spec, blocking=True, blocks=whom)
+    stream.reset(mark)
+    return None
+
+
+#: ``ObjectFilter.together`` of "from a single graveyard": all of them from one
+#: player's (CR 601.2c). Kept only where targets are chosen.
+ONE_GRAVEYARD = "one graveyard"
+
+
+def _linked(spec: ObjectFilter) -> ObjectFilter | None:
+    """What this object's linked ability exiled (CR 607.2a). "Each *other*
+    card exiled with this" (Mimic Vat) is other than the card just exiled,
+    which isn't this, and is left unread."""
+    if spec.other_than_source:
+        return None
+    return replace(spec, linked_to_source=True, zones=frozenset({Zone.EXILE}))
+
+
+def _with_the_source(stream: Stream) -> bool:
+    """"(cards exiled) with this artifact", "with it"."""
+    mark = stream.mark()
+    if stream.accept("with"):
+        if stream.accept("this"):
+            stream.accept(*_SELF_NOUNS)
+        elif not stream.accept("it"):
+            stream.reset(mark)
+            return False
+        if not stream.at_phrase("this turn"):
+            return True
+    stream.reset(mark)
+    return False
 
 
 def chosen_count(spec: ObjectFilter) -> bool:
@@ -930,6 +1023,11 @@ def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             spec = replace(spec, has_counter="*")
             continue
 
+        if base in ("suspected", "goaded", "renowned") and not negated and not spec.designated:
+            stream.next()  # "suspected creatures you control" (CR 701.60b, 701.15b, 702.112b)
+            spec = replace(spec, designated=base)
+            continue
+
         if base in ("token", "tokens"):
             stream.next()
             spec = replace(spec, is_token=not negated)
@@ -938,6 +1036,10 @@ def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             stream.next()
             spec = replace(spec, tapped=not negated)
             continue
+        if base in ("attacking", "blocking") and not negated:
+            fighting = _in_combat_with(stream, spec)
+            if fighting is not None:
+                return fighting
         if base == "attacking":
             stream.next()
             if not negated and not spec.any_of and stream.at_phrase("or blocking"):
@@ -1416,6 +1518,12 @@ def _zone(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
     where, and only together do they mean anything.
     """
     mark = stream.mark()
+    if stream.at("from") and spec.controller is not ControllerRelation.ANY and spec.zones != {Zone.STACK}:
+        # "a permanent card with mana value less than or equal to the number
+        # of lands you control *from your hand*": the card's place, since
+        # only permanents are controlled (CR 109.4). A spell "you cast from
+        # your hand" is another matter: that says where it was cast from.
+        return spec
     if not stream.accept("in", "from", "on"):
         return spec
 
@@ -1425,8 +1533,26 @@ def _zone(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         owner = ControllerRelation.YOU
         stream.reset(look)
     elif stream.accept_phrase("an opponent's"):
+        # One opponent's: "exile two target cards from an opponent's graveyard"
         owner = ControllerRelation.OPPONENT
-        stream.reset(look)
+        if stream.at("graveyard"):
+            spec = replace(spec, together=ONE_GRAVEYARD)
+    elif stream.at_phrase("a single graveyard"):
+        stream.next()
+        stream.next()
+        spec = replace(spec, together=ONE_GRAVEYARD)
+    elif stream.accept_phrase("opponents'"):
+        owner = ControllerRelation.OPPONENT
+    elif any(stream.accept_phrase(words) for words in ("each opponent's", "all opponents'", "your opponents'")):
+        # "all cards from each opponent's graveyard"; "a card from each
+        # opponent's graveyard" is one from each, which one filter can't say.
+        if spec.count is not None or spec.up_to:
+            stream.reset(mark)
+            return spec
+        owner = ControllerRelation.OPPONENT
+    elif stream.accept_phrase("that player's"):
+        # The player the sentence before names (``referents`` checks one does).
+        owner = ControllerRelation.SPECIFIC
     elif stream.accept("all") or stream.accept_phrase("each player's"):
         # "cards in all graveyards" - every player's, which is the absence of
         # an owner constraint rather than a special kind of one.
@@ -1628,18 +1754,17 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             spec = replace(spec, must_be_colorless=False, must_be_coloured=True)
             continue
 
+        look = stream.mark()
+        stream.accept("that's") or stream.accept_phrase("that are") or stream.accept_phrase("that is")
+        fighting = _in_combat_with(stream, spec)
+        if fighting is not None:
+            spec = fighting
+            continue
+        stream.reset(look)
         if stream.accept_phrase("that's attacking") or stream.accept_phrase(
             "that are attacking"
         ):
             spec = replace(spec, attacking=True)
-            # "that's attacking *you*" - who is being attacked. Consumed
-            # rather than modelled: the attacking flag already narrows to
-            # creatures in combat, and the defending player is not a
-            # characteristic the matcher holds. Leaving the word unread
-            # failed the whole noun phrase, and with it Propaganda.
-            look = stream.mark()
-            if parse_player_filter(stream)[0] is None:
-                stream.reset(look)
             continue
         if stream.accept_phrase("that's blocking") or stream.accept_phrase(
             "that are blocking"
@@ -3032,19 +3157,16 @@ def _counted_noun(stream: Stream) -> Value | None:
     """What is counted without being an object: "opponents you have", "card
     types among cards in your graveyard" (CR 205.2a), "creatures in your
     party" (CR 700.8), "cards you've drawn this turn"."""
-    from ..rules.kernel.events import EventKind
+    from .turn_tallies import turn_tally
 
+    this_turn = turn_tally(stream)
+    if this_turn is not None:
+        return this_turn
     mark = stream.mark()
     if stream.accept_phrase("opponents you have") or stream.accept_phrase("opponent you have"):
         return Value(kind=ValueKind.PLAYER_COUNT, players=PlayerFilter(PlayerScope.EACH_OPPONENT))
     if stream.accept_phrase("creatures in your party") or stream.accept_phrase("creature in your party"):
         return Value(kind=ValueKind.PARTY_SIZE)
-    if stream.accept_phrase("cards you've drawn this turn") or stream.accept_phrase("card you've drawn this turn"):
-        return Value(
-            kind=ValueKind.EVENT_COUNT_THIS_TURN,
-            players=PlayerFilter(PlayerScope.YOU),
-            event_kinds=(int(EventKind.DREW_CARD),),
-        )
     if stream.accept_phrase("card types among") or stream.accept_phrase("card type among"):
         spec = parse_object_filter(stream)
         # "... among cards in your graveyard and cards you own in exile": two sets.
@@ -3189,6 +3311,8 @@ def _events_this_turn(stream: Stream) -> Value | None:
 
 def parse_value(stream: Stream) -> Value | None:
     """A number, X, or a counted quantity like "the number of creatures"."""
+    from .turn_tallies import turn_tally
+
     mark = stream.mark()
 
     if stream.accept("X"):
@@ -3211,6 +3335,13 @@ def parse_value(stream: Stream) -> Value | None:
     this_way = _amount_this_way(stream)
     if this_way is not None:
         return this_way
+
+    if stream.accept_phrase("the amount of") or stream.accept_phrase("the total amount of") or stream.accept("the"):
+        # "the amount of life you gained this turn", "the life that player lost this turn"
+        life = turn_tally(stream) if stream.at("life") else None
+        if life is not None:
+            return _arithmetic_tail(stream, life)
+        stream.reset(mark)
 
     remembered = _remembered_characteristic(stream)
     if remembered is not None:
@@ -3285,7 +3416,8 @@ def parse_value(stream: Stream) -> Value | None:
             if among is not None:
                 return _arithmetic_tail(stream, Value(kind=ValueKind.COLOURS_AMONG, filter=among))
         stream.reset(look)
-        counter = _counter_type(stream)
+        # "The number of counters on this creature": of every kind.
+        counter = "*" if stream.at_phrase("counters on") and stream.accept("counters") else _counter_type(stream)
         if counter:
             # "the number of +1/+1 counters on it" counts counters, not
             # objects - a different question with the same wording. Whose
@@ -3410,7 +3542,7 @@ def parse_zone(stream: Stream) -> Zone | None:
     """"your graveyard", "the battlefield", "their libraries"."""
     mark = stream.mark()
     stream.accept("the", "your", "their", "its", "a", "an")
-    stream.accept("owner's", "owners", "controller's")
+    stream.accept("owner's", "owners", "owners'", "controller's")
     token = stream.peek()
     if token.lower in ZONE_WORDS:
         stream.next()

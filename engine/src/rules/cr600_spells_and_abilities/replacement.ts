@@ -23,7 +23,7 @@ import { damageUnpreventable } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, PlayerFilter, TokenSpec } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
 import { event, EventKind, REDIRECTED, replaced, withAmount, type EventKind as EventKindT, type GameEvent } from "../../kernel/events";
-import { agentFor, invalidateAllCharacteristics, logRecord, player, type Game } from "../../kernel/game";
+import { agentFor, invalidateAllCharacteristics, livingPlayers, logRecord, player, type Game } from "../../kernel/game";
 import { addCounters as putCountersRaw, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
@@ -172,6 +172,8 @@ const EK = {
   PREVENT_DAMAGE: ir("EffectKind.PREVENT_DAMAGE"),
   SEQUENCE: ir("EffectKind.SEQUENCE"),
   CONDITIONAL: ir("EffectKind.CONDITIONAL"),
+  OPTIONAL: ir("EffectKind.OPTIONAL"),
+  CHOOSE_MODE: ir("EffectKind.CHOOSE_MODE"),
   UNPARSED: ir("EffectKind.UNPARSED"),
   ENTERS_AS_CHOICE: ir("EffectKind.ENTERS_AS_CHOICE"),
   BECOME_PREPARED: ir("EffectKind.BECOME_PREPARED"),
@@ -646,6 +648,10 @@ export function applySelfEntryReplacements(game: Game, obj: GameObject, fromZone
           asItEnters(game, obj, children(node));
           continue;
         }
+        if (kind === EK.CHOOSE_MODE) {
+          counterOrAbility(game, obj, node);
+          continue;
+        }
         if (kind === EK.COPY_PERMANENT && isEntryCopy(node)) {
           enterAsCopy(game, obj, node);
           continue;
@@ -703,6 +709,8 @@ const VALUE_CONSTANT = ir("ValueKind.CONSTANT");
 interface EntryChooser {
   chooseAmplifyReveals?(game: Game, playerId: PlayerId, obj: GameObject, eligible: readonly ObjectId[]): readonly ObjectId[] | null;
   chooseReadAhead?(game: Game, playerId: PlayerId, obj: GameObject, final: number): number;
+  chooseTributePayer?(game: Game, playerId: PlayerId, obj: GameObject, opponents: readonly PlayerId[]): PlayerId;
+  chooseOptional?(game: Game, playerId: PlayerId, effect: Effect): boolean;
   chooseEntryOption?(game: Game, playerId: PlayerId, obj: GameObject, options: readonly Effect[]): number;
   chooseCopyTarget?(game: Game, playerId: PlayerId, candidates: readonly GameObject[]): GameObject | null;
 }
@@ -741,9 +749,42 @@ function* walkTaken(game: Game, obj: GameObject, effect: Effect): Generator<Effe
     for (const child of holds ? children(effect) : otherwise(effect)) yield* walkTaken(game, obj, child);
     return;
   }
+  if (num(effect.kind) === EK.OPTIONAL && children(effect).some(isSelfEntry) && !entersThatWay(game, obj, effect)) return;
   yield effect;
-  if (isAsThisEnters(effect)) return;
+  if (isAsThisEnters(effect) || num(effect.kind) === EK.CHOOSE_MODE) return;
   for (const child of [...children(effect), ...otherwise(effect)]) yield* walkTaken(game, obj, child);
+}
+
+/**
+ * "You may have this permanent enter with an additional +1/+1 counter on it"
+ * (unleash, CR 702.98a): its controller's choice - or, for tribute (CR
+ * 702.104a), that of an opponent its controller chooses, and noted for "if
+ * tribute wasn't paid" (CR 702.104b).
+ */
+function entersThatWay(game: Game, obj: GameObject, effect: Effect): boolean {
+  let decides = obj.controller;
+  const tribute = num(effect.players?.scope) === OPPONENT;
+  if (tribute) {
+    const opponents = livingPlayers(game).map((p) => p.id).filter((p) => p !== obj.controller);
+    if (opponents.length === 0) return false;
+    const picked = entryAgent(game, obj.controller).chooseTributePayer?.(game, obj.controller, obj, opponents);
+    decides = picked !== undefined && opponents.includes(picked) ? picked : opponents[0]!;
+  }
+  const agent = entryAgent(game, decides);
+  const yes = agent.chooseOptional === undefined || agent.chooseOptional(game, decides, effect);
+  if (tribute) obj.tributePaid = yes;
+  return yes;
+}
+const OPPONENT = ir("PlayerScope.OPPONENT");
+
+/** Riot (CR 702.136a): a +1/+1 counter as it enters, or haste - the agent's `chooseEntryOption`; the counter without one. */
+function counterOrAbility(game: Game, obj: GameObject, effect: Effect): void {
+  const options = children(effect);
+  const picked = entryAgent(game, obj.controller).chooseEntryOption?.(game, obj.controller, obj, options);
+  const chosen = options[picked !== undefined && Number.isInteger(picked) && picked >= 0 && picked < options.length ? picked : 0];
+  if (chosen === undefined) return;
+  execute(newResolution(game, obj.id, obj.controller), [chosen]);
+  invalidateAllCharacteristics(game);
 }
 
 /**

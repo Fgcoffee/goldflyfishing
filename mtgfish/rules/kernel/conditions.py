@@ -496,6 +496,9 @@ def holds(
         obj = game.objects.get(source)
         return bool(obj is not None and obj.renowned and obj.zone is Zone.BATTLEFIELD)
 
+    if kind is ConditionKind.WON_THE_CLASH:
+        return controller != NO_PLAYER and game.clash_winner == controller
+
     if kind is ConditionKind.HAS_CITYS_BLESSING:
         return controller != NO_PLAYER and game.player(controller).has_city_blessing
     if kind is ConditionKind.IS_MONARCH:

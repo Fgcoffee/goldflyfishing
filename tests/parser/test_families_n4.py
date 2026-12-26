@@ -88,13 +88,10 @@ MATCHES = [
     ("keyword-action-as-described", "each opponent blights 1."),
     ("goad-described", "goad up to X target creatures your opponents control"),
     ("goad-described", "goad all creatures with a name chosen for this"),
-    ("group-is-goaded", "Enchanted creature is goaded."),
     (
         "group-is-goaded",
         "the tokens are goaded for as long as this saga remains on the battlefield",
     ),
-    ("no-longer-suspected-or-goaded", "this is no longer suspected"),
-    ("no-longer-suspected-or-goaded", "each creature you control is no longer goaded"),
     (
         "activated-abilities-cant-be-activated",
         "Activated abilities of creatures your opponents control can't be activated.",
@@ -540,7 +537,6 @@ MATCHES = [
         "airbend any number of other target nonland permanents you control.",
     ),
     ("keyword-action-as-described", "airbend up to one other target creature or spell"),
-    ("clash-with-named-player", "clash with defending player"),
     (
         "manifest-counted",
         "manifest a number of cards from the top of your library equal to the number of counters on it.",

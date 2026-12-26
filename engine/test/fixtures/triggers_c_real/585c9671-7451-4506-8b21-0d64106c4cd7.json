@@ -101,9 +101,22 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "return-exiled-with-this-to-hand",
-       "text": "put a card exiled with this creature into its owner's hand."
+       "kind": 28,
+       "targets": {
+        "$": "ObjectFilter",
+        "linked_to_source": true,
+        "zones": {
+         "$set": [
+          5
+         ]
+        },
+        "count": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "zone": 1,
+       "text": "put into a zone"
       }
      ],
      "text": "At the beginning of your end step, if you control three or more creatures with different powers, put a card exiled with this creature into its owner's hand.",

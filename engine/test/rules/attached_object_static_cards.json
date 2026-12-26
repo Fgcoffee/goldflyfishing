@@ -1642,9 +1642,36 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets +2/+2 and is goaded."
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/+2"
+       },
+       {
+        "$": "Effect",
+        "kind": 85,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "are goaded"
        }
       ],
       "kind": 3,
@@ -1758,9 +1785,32 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Equipped creature gets +2/+0 and is goaded."
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/+0"
+       },
+       {
+        "$": "Effect",
+        "kind": 85,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "are goaded"
        }
       ],
       "kind": 3,
@@ -9480,12 +9530,38 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand."
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/+0"
        }
       ],
       "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value"
+        }
+       },
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "cards in hand"
+      },
       "text": "Enchanted creature gets an additional +2/+0 as long as you have no cards in hand."
      }
     ],
@@ -9606,12 +9682,49 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard."
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/-2"
        }
       ],
       "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 7
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "owner": 1,
+        "zones": {
+         "$set": [
+          3
+         ]
+        }
+       },
+       "kind": 2,
+       "text": "there are ..."
+      },
       "text": "Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard."
      }
     ],
@@ -9726,12 +9839,53 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard."
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/+2"
        }
       ],
       "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 4
+        }
+       },
+       "kind": 2003,
+       "text": "a count among ...",
+       "value": {
+        "$": "Value",
+        "filter": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "kind": 22001
+       }
+      },
       "text": "Enchanted creature gets an additional +2/+2 as long as there are four or more card types among cards in your graveyard."
      }
     ],

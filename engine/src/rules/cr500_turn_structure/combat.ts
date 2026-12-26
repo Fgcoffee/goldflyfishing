@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { attackConditionHolds, attacksThisTurnIfAble, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers, staticGoaders } from "../dummies";
+import { attackConditionHolds, attacksThisTurnIfAble, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -35,6 +35,7 @@ import { hasKeyword, hasType, isCreature, type Characteristics } from "../cr200_
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { pendingTrigger, type PendingTrigger } from "../cr600_spells_and_abilities/triggers";
 import { combatDamageToInitiativeHolder, combatDamageToMonarch } from "../cr700_additional_rules/designations";
+import { goadersOf } from "../cr700_additional_rules/goad";
 import { isARingBearer } from "../cr700_additional_rules/ring";
 import { emit } from "../emit";
 import { ir, num } from "../ir_read";
@@ -69,6 +70,8 @@ export interface Combat {
   controllers: Map<ObjectId, PlayerId>;
   /** CR 702.49c: what each attacker that left combat was attacking: [player, permanent]. */
   leftAttacking: Map<ObjectId, [PlayerId, ObjectId]>;
+  /** What was blocking each attacker that left combat, as it left (CR 608.2h). */
+  leftBlockers: Map<ObjectId, ObjectId[]>;
 }
 
 export function newCombat(): Combat {
@@ -81,6 +84,7 @@ export function newCombat(): Combat {
     blockersDeclared: false,
     controllers: new Map(),
     leftAttacking: new Map(),
+    leftBlockers: new Map(),
   };
 }
 
@@ -99,6 +103,7 @@ export function combatRemove(combat: Combat, id: ObjectId): void {
 export function stopAttackingOrBlocking(combat: Combat, id: ObjectId): void {
   if (combat.attacking.has(id)) {
     combat.leftAttacking.set(id, [combat.attacking.get(id)!, combat.attackingPermanent.get(id) ?? NO_OBJECT]);
+    combat.leftBlockers.set(id, [...(combat.blockers.get(id) ?? [])]);
   }
   combat.attacking.delete(id);
   combat.attackingPermanent.delete(id);
@@ -120,6 +125,7 @@ function clearCombat(combat: Combat): void {
   combat.attacking.clear();
   combat.attackingPermanent.clear();
   combat.leftAttacking.clear();
+  combat.leftBlockers.clear();
   combat.blockers.clear();
   combat.blocking.clear();
   combat.wasBlocked.clear();
@@ -517,16 +523,6 @@ function obeyAloneRestrictions(
 function costsToAttack(game: Game, obj: GameObject, defender: Defender): boolean {
   const [player, permanent] = resolveDefender(game, defender);
   return !isEmpty(attackCost(game, obj, player, permanent));
-}
-
-/**
- * CR 701.15b: the players goading it: goad effects (`goadedBy`), and the
- * controller of an Aura or Equipment attached to it whose static ability
- * says it "is goaded" (Shiny Impetus, Bloodthirsty Blade).
- */
-function goadersOf(game: Game, obj: GameObject): ReadonlySet<PlayerId> {
-  const statics = staticGoaders(game, obj);
-  return statics.length === 0 ? obj.goadedBy : new Set([...obj.goadedBy, ...statics]);
 }
 
 /** CR 508.1e: goad (CR 701.38) and "attacks each combat if able". */

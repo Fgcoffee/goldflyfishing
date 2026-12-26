@@ -236,6 +236,10 @@ class GameObject:
     #: CR 701.64b: the harnessed designation. It lasts until the permanent
     #: leaves the battlefield, which CR 400.7 gives by making a new object.
     harnessed: bool = False
+    #: CR 701.60a: suspected until it leaves the battlefield or stops being.
+    suspected: bool = False
+    #: "Goaded for the rest of the game": the players goading it that way.
+    goaded_for_good: set = field(default_factory=set)
     #: CR 702.171b: the turn this permanent became saddled (0: never). It is
     #: saddled until that turn ends or it leaves the battlefield, which CR
     #: 400.7 gives by making a new object. CR 702.171c: what saddled it.

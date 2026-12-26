@@ -51,6 +51,7 @@ export interface MatchHooks {
       xValue?: number;
       eventAmount?: number;
       dieResults?: readonly number[];
+      timesResolved?: number;
       remembered?: readonly ObjectId[];
       thisWay?: ReadonlyMap<number, number>;
     },

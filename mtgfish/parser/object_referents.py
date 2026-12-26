@@ -97,6 +97,7 @@ REMEMBERS = frozenset(
         EffectKind.DESIGNATE,
         # These record what they found or looked at themselves.
         EffectKind.LOOK_AT_TOP,
+        EffectKind.TOP_CARDS_UNTIL,
         EffectKind.SEEK,
         EffectKind.CONJURE,
     }
@@ -117,6 +118,7 @@ _RECORDS_ITSELF = frozenset(
         EffectKind.CREATE_TOKEN,
         EffectKind.SEARCH_LIBRARY,
         EffectKind.LOOK_AT_TOP,
+        EffectKind.TOP_CARDS_UNTIL,
         EffectKind.SEEK,
         EffectKind.CONJURE,
     }

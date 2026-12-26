@@ -118,6 +118,7 @@ export const EventKind = {
   BECAME_RENOWNED: 18002,
   COIN_FLIP_WON: 705001,
   COIN_FLIP_LOST: 705002,
+  CLASHED: 701030,
   CARD_MILLED: 701017,
   /** CR 701.50a: a permanent connived (`objectId`), its controller `player`. */
   CONNIVED: 701050,

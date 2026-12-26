@@ -416,25 +416,36 @@ def _discover(instance: ActionInstance) -> tuple[Effect, ...]:
 # own opcode now (EffectKind.SEEK, clauses._seek); a spellbook's contents are
 # not in the card's text, so drafting from one is left unread.
 @register("Learn")
-def _search(instance: ActionInstance) -> tuple[Effect, ...]:
+def _learn(instance: ActionInstance) -> tuple[Effect, ...]:
+    """CR 701.48a: "You may discard a card. If you do, draw a card. If you
+    didn't discard a card, you may reveal a Lesson card you own from outside
+    the game and put it into your hand." It was a library search for any card.
+
+    A Commander game has no cards outside it to bring in (CR 903.11), so the
+    last sentence does nothing.
+    """
     return (
         Effect(
-            EffectKind.SEARCH_LIBRARY,
-            targets=instance.filter
-            or ObjectFilter(zones=frozenset({Zone.LIBRARY})),
+            EffectKind.OPTIONAL,
             players=YOU,
-            amount=_amount(instance),
-            text=instance.text or instance.name,
+            children=(Effect(EffectKind.DISCARD, players=YOU, amount=Value.of(1), text="discard a card"),),
+            text="learn",
+        ),
+        Effect(
+            EffectKind.IF_YOU_DO,
+            children=(Effect(EffectKind.DRAW, players=YOU, amount=Value.of(1), text="draw a card"),),
+            text="if you do",
         ),
     )
 
 
 @register("Fateseal")
 def _fateseal(instance: ActionInstance) -> tuple[Effect, ...]:
-    """CR 701.29: scry, but done to an opponent's library."""
+    """CR 701.29a: you look at the top N cards of an opponent's library and
+    decide. It was a scry each opponent did for themselves."""
     return (
         Effect(
-            EffectKind.SCRY,
+            EffectKind.FATESEAL,
             players=instance.players or EACH_OPPONENT,
             amount=_amount(instance),
             text=instance.text or instance.name,
@@ -461,7 +472,32 @@ def _connive(instance: ActionInstance) -> tuple[Effect, ...]:
 # ---------------------------------------------------------------------------
 
 
-@register("Detain", "Suspect", "Exert")
+@register("Suspect")
+def _suspect(instance: ActionInstance) -> tuple[Effect, ...]:
+    """CR 701.60a, 701.60c: it becomes suspected, and has menace and "This
+    creature can't block" for as long as it is."""
+    from ..cr500_turn_structure.restrictions import Act, Restriction
+
+    cant_block = Effect(
+        EffectKind.RESTRICTION,
+        targets=SELF,
+        restrictions=(Restriction(act=Act.BLOCK, subject=SELF, text="can't block"),),
+        text="this creature can't block",
+    )
+    return (
+        Effect(
+            EffectKind.SUSPECT,
+            targets=instance.filter,
+            granted_abilities=(
+                Ability(AbilityKind.STATIC, keyword="Menace", text="menace"),
+                Ability(AbilityKind.STATIC, effects=(cant_block,), text="This creature can't block."),
+            ),
+            text=instance.text or instance.name,
+        ),
+    )
+
+
+@register("Detain", "Exert")
 def _status_action(instance: ActionInstance) -> tuple[Effect, ...]:
     """Actions that impose an ongoing restriction on a permanent (CR 701.35)."""
     from ..cr500_turn_structure.restrictions import Act, Restriction
@@ -472,7 +508,6 @@ def _status_action(instance: ActionInstance) -> tuple[Effect, ...]:
         "detain": (
             Act.ATTACK, Act.BLOCK, Act.ACTIVATE_ABILITY, Act.ACTIVATE_MANA_ABILITY,
         ),
-        "suspect": (Act.BLOCK,),
         "exert": (Act.UNTAP,),
     }[instance.key]
     # CR 701.35a: detain lasts until the detaining player's next turn.
@@ -571,24 +606,9 @@ def _activate(instance: ActionInstance) -> tuple[Effect, ...]:
 
 @register("Clash")
 def _clash(instance: ActionInstance) -> tuple[Effect, ...]:
-    """CR 701.30a: "each clashing player reveals the top card of their library,
-    then puts it on the top or bottom. A player wins if their card had a higher
-    mana value."
-    """
-    return (
-        Effect(
-            EffectKind.REVEAL,
-            players=EACH_PLAYER,
-            from_zone=Zone.LIBRARY,
-            amount=Value.of(1),
-            text="each player reveals the top card of their library",
-        ),
-        Effect(
-            EffectKind.PUT_ON_LIBRARY,
-            players=EACH_PLAYER,
-            text="put it back on top or on the bottom",
-        ),
-    )
+    """CR 701.30b: "clash with an opponent" names whom; ``clauses._clash``
+    reads that."""
+    return (Effect(EffectKind.UNPARSED, text=instance.text or instance.name),)
 
 
 @register("Meld")
@@ -610,34 +630,26 @@ def _meld(instance: ActionInstance) -> tuple[Effect, ...]:
 
 @register("Endure")
 def _endure(instance: ActionInstance) -> tuple[Effect, ...]:
-    """CR 701.63a: "put N +1/+1 counters on this creature, or create an N/N
-    white Spirit creature token."
-    """
-    spirit = TokenSpec(
-        types=CardType.CREATURE,
-        subtypes=("Spirit",),
-        colors=Color.WHITE,
-        power=_amount(instance),
-        toughness=_amount(instance),
-    )
+    """CR 701.63a: the permanent's controller "creates an N/N white Spirit
+    creature token unless they put N +1/+1 counters on that permanent"."""
     return (
         Effect(
-            EffectKind.CHOOSE_MODE,
-            children=(
-                Effect(
-                    EffectKind.ADD_COUNTERS,
-                    targets=SELF,
-                    counter_type="+1/+1",
-                    amount=_amount(instance),
-                    text=f"put {instance.amount} +1/+1 counters on it",
-                ),
-                Effect(
-                    EffectKind.CREATE_TOKEN,
-                    token=spirit,
-                    players=YOU,
-                    text=f"create an {instance.amount}/{instance.amount} Spirit",
-                ),
-            ),
+            EffectKind.ENDURE,
+            targets=instance.filter or SELF,
+            amount=_amount(instance),
+            text=instance.text or instance.name,
+        ),
+    )
+
+
+def _done_as_a_cost(instance: ActionInstance, component: CostComponent) -> tuple[Effect, ...]:
+    """An action whose rules costs already carry out: "you may forage" is a
+    cost paid as the ability resolves (CR 118.12)."""
+    return (
+        Effect(
+            EffectKind.PAY_COST,
+            players=instance.players or YOU,
+            pay_cost=Cost((component,)),
             text=instance.text or instance.name,
         ),
     )
@@ -645,79 +657,30 @@ def _endure(instance: ActionInstance) -> tuple[Effect, ...]:
 
 @register("Forage")
 def _forage(instance: ActionInstance) -> tuple[Effect, ...]:
-    """CR 701.61a: "exile three cards from your graveyard, or sacrifice a Food."
+    """CR 701.61a: "exile three cards from your graveyard or sacrifice a Food."
+
+    Built as a choice of two effects, it exiled the whole graveyard.
     """
-    food = ObjectFilter(
-        types_all=CardType.ARTIFACT,
-        subtypes_any=("Food",),
-        controller=ControllerRelation.YOU,
-    )
-    return (
-        Effect(
-            EffectKind.CHOOSE_MODE,
-            children=(
-                Effect(
-                    EffectKind.EXILE,
-                    targets=YOUR_GRAVEYARD,
-                    amount=Value.of(3),
-                    text="exile three cards from your graveyard",
-                ),
-                Effect(
-                    EffectKind.SACRIFICE, targets=food, text="sacrifice a Food"
-                ),
-            ),
-            text=instance.text or instance.name,
-        ),
-    )
+    return _done_as_a_cost(instance, CostComponent(CostKind.FORAGE, amount=Value.of(1), text="forage"))
 
 
 @register("Collect evidence")
 def _collect_evidence(instance: ActionInstance) -> tuple[Effect, ...]:
-    """CR 701.59a: "exile cards with total mana value N or greater from your
-    graveyard."
+    """CR 701.59a: "exile any number of cards from your graveyard with total
+    mana value N or greater." Not N cards, nor all of them.
     """
-    return (
-        Effect(
-            EffectKind.EXILE,
-            targets=YOUR_GRAVEYARD,
-            amount=_amount(instance),
-            text=instance.text or instance.name,
-        ),
+    return _done_as_a_cost(
+        instance, CostComponent(CostKind.COLLECT_EVIDENCE, amount=_amount(instance), text="collect evidence")
     )
 
 
 @register("Time Travel")
 def _time_travel(instance: ActionInstance) -> tuple[Effect, ...]:
-    """CR 701.56a: "for each suspended card you own and each permanent you
-    control with a time counter, you may add or remove a time counter."
+    """CR 701.56a: "choose any number of permanents you control with one or
+    more time counters on them and/or suspended cards you own in exile ...
+    and, for each of those objects, put a time counter on it or remove" one.
     """
-    timed = ObjectFilter(
-        has_counter="time",
-        counter_constraint=NumericConstraint.at_least(1),
-        controller=ControllerRelation.YOU,
-    )
-    return (
-        Effect(
-            EffectKind.CHOOSE_MODE,
-            children=(
-                Effect(
-                    EffectKind.ADD_COUNTERS,
-                    targets=timed,
-                    counter_type="time",
-                    amount=Value.of(1),
-                    text="add a time counter",
-                ),
-                Effect(
-                    EffectKind.REMOVE_COUNTERS,
-                    targets=timed,
-                    counter_type="time",
-                    amount=Value.of(1),
-                    text="remove a time counter",
-                ),
-            ),
-            text=instance.text or instance.name,
-        ),
-    )
+    return (Effect(EffectKind.TIME_TRAVEL, players=YOU, text=instance.text or instance.name),)
 
 
 @register("Venture into the dungeon")
@@ -817,17 +780,15 @@ def _heal(instance: ActionInstance) -> tuple[Effect, ...]:
 
 @register("Behold")
 def _behold(instance: ActionInstance) -> tuple[Effect, ...]:
-    """CR 701.4a: "reveal a [quality] card from your hand, or choose one you
-    control." No cost is paid and nothing moves; it is a check.
+    """CR 701.4a: "reveal a [quality] card from your hand, or choose a
+    [quality] permanent you control on the battlefield." It was a reveal of
+    any such permanent, whoever controlled it.
     """
-    return (
-        Effect(
-            EffectKind.REVEAL,
-            targets=instance.filter or ANY_OBJECT,
-            players=instance.players or YOU,
-            amount=Value.of(1),
-            text=instance.text or instance.name,
-        ),
+    if instance.filter is None:
+        return (Effect(EffectKind.UNPARSED, text=instance.text or instance.name),)
+    return _done_as_a_cost(
+        instance,
+        CostComponent(CostKind.BEHOLD, filter=replace(instance.filter, count=_amount(instance)), amount=_amount(instance), text="behold"),
     )
 
 

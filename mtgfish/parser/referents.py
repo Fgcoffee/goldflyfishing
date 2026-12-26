@@ -28,9 +28,10 @@ from dataclasses import dataclass, replace
 
 from ..rules.cr600_spells_and_abilities.abilities import Ability, AbilityKind
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
-from ..rules.kernel.enums import CardType
+from ..rules.kernel.enums import CardType, Zone
 from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import Condition, ControllerRelation, ObjectFilter, PlayerFilter, PlayerScope, Value, ValueKind
+from .nouns import ONE_GRAVEYARD
 
 #: The state is unknowable from the text - two candidates, or one that an
 #: optional or conditional instruction may or may not have produced.
@@ -57,17 +58,21 @@ _ANSWERS_PLAYERS = frozenset(
         EffectKind.DAMAGE,
         EffectKind.DISCARD,
         EffectKind.DRAW,
+        EffectKind.EXILE,
         EffectKind.EXTRA_TURN,
         EffectKind.GAIN_CONTROL,
         EffectKind.MANIFEST,
         EffectKind.GAIN_LIFE,
         EffectKind.LOOK_AT_TOP,
+        EffectKind.TOP_CARDS_UNTIL,
         EffectKind.LOSE_LIFE,
         EffectKind.MILL,
+        EffectKind.MOVE_ZONE,
         EffectKind.NOTHING,
         EffectKind.OPTIONAL,
         EffectKind.PAY_COST,
         EffectKind.PLAYER_LOSES,
+        EffectKind.PUT_ONTO_BATTLEFIELD,
         EffectKind.RESTRICTION,
         EffectKind.REVEAL,
         EffectKind.SACRIFICE,
@@ -115,6 +120,7 @@ _CLOBBERS_REMEMBERED = frozenset(
         EffectKind.CONJURE,
         EffectKind.PERPETUALLY,
         EffectKind.LOOK_AT_TOP,
+        EffectKind.TOP_CARDS_UNTIL,
     }
 )
 
@@ -147,6 +153,7 @@ def bind_ability(ability: Ability) -> Ability:
         AbilityKind.ACTIVATED,
     )
     if one_shot:
+        ability = replace(ability, effects=tuple(_of_their_own(e, ability.text) for e in ability.effects))
         state = _initial_state(ability)
         ability = _bind_trigger_conditions(ability, state)
         subject = ability.trigger.subject if ability.trigger is not None else None
@@ -161,6 +168,18 @@ def bind_ability(ability: Ability) -> Ability:
         ability = replace(ability, effects=effects)
     if _mentions_referred(ability):
         raise Unbound("unbound player reference")
+    if ability.trigger is not None:
+        subject = ability.trigger.subject
+        if subject is not None and (subject.attacks or subject.blocks):
+            # "Whenever a creature blocking this creature dies": by then it
+            # has left combat, and the event doesn't say what it blocked.
+            raise Unbound("what an object leaving combat was fighting")
+        if (subject is None or not subject.source_only) and _targets_what_blocks_it(ability.effects):
+            raise Unbound("a target blocking a creature only the event names")
+    if _one_graveyard_but_no_target(ability):
+        # A cost, a count or a choice made as the ability resolves: only a
+        # set of targets is held to one graveyard (``fromOneGraveyard``).
+        raise Unbound("cards from a single graveyard that aren't targets")
     if _asks_about_the_defender(ability) and not (
         ability.trigger is not None and EventKind.ATTACKS in ability.trigger.event_kinds
     ):
@@ -171,6 +190,56 @@ def bind_ability(ability: Ability) -> Ability:
     if ability.kind is AbilityKind.STATIC and _static_prohibits_the_referred(ability):
         raise Unbound("a standing prohibition on whatever was just referred to")
     return ability
+
+
+_THEIRS = {frozenset({Zone.HAND}): ("their hand",), frozenset({Zone.GRAVEYARD}): ("their graveyard",)}
+
+#: Instructions each player carries out on cards of their own choosing.
+_EACH_WITH_THEIR_OWN = frozenset(
+    {EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.MOVE_ZONE, EffectKind.EXILE, EffectKind.RETURN_TO_HAND}
+)
+
+
+def _of_their_own(effect: Effect, text: str, asked: bool = False) -> Effect:
+    """"Each player may put a creature card from *their* hand onto the
+    battlefield": from the hand of the player doing it. The noun phrase says
+    only "hand", so each could put in anybody's card.
+
+    The engine carries out what another player may do, or does with their own
+    cards, as that player, so their hand is "yours" (``owner=YOU``). "You may
+    cast a spell from their hand" is about the player just spoken of.
+    """
+    who = effect.players
+    another = who is not None and who.scope is not PlayerScope.YOU
+    inside = asked or (effect.kind is EffectKind.OPTIONAL and another and "have" not in effect.keywords)
+    if effect.children or effect.otherwise:
+        effect = replace(
+            effect,
+            children=tuple(_of_their_own(child, text, inside) for child in effect.children),
+            otherwise=tuple(_of_their_own(child, text, inside) for child in effect.otherwise),
+        )
+    spec = effect.targets
+    if (
+        spec is None
+        or effect.is_targeted
+        or effect.kind is EffectKind.DUMMY
+        or spec.from_pile
+        or spec.remembered
+        or spec.source_only
+        or spec.owner is not ControllerRelation.ANY
+        or spec.controller is not ControllerRelation.ANY
+        or not any(words in text.lower() for words in _THEIRS.get(spec.zones, ()))
+    ):
+        return effect
+    if asked and not another:
+        return replace(effect, targets=replace(spec, owner=ControllerRelation.YOU))
+    if spec.count is None and not spec.up_to:
+        return effect  # every card there: "each player exiles all creature cards from their graveyard"
+    if another and effect.kind in _EACH_WITH_THEIR_OWN:
+        return replace(effect, targets=replace(spec, owner=ControllerRelation.YOU))
+    if who is not None and not another:
+        return replace(effect, targets=replace(spec, owner=ControllerRelation.SPECIFIC))
+    raise Unbound("whose hand or graveyard")
 
 
 #: Players a condition can be about because the trigger's own event says who
@@ -226,6 +295,28 @@ def _bind_trigger_conditions(ability: Ability, state: _State) -> Ability:
         if bound is not asked:
             changes[name] = bound
     return replace(ability, trigger=replace(trigger, **changes)) if changes else ability
+
+
+def _targets_what_blocks_it(effects) -> bool:
+    return any(
+        effect.is_targeted and effect.targets is not None and effect.targets.blocks == "it"
+        for top in effects
+        for effect in top.walk()
+    )
+
+
+def _one_graveyard_but_no_target(node) -> bool:
+    if isinstance(node, (tuple, list)):
+        return any(map(_one_graveyard_but_no_target, node))
+    if not dataclasses.is_dataclass(node) or isinstance(node, type):
+        return False
+    if isinstance(node, ObjectFilter) and node.together == ONE_GRAVEYARD:
+        return True
+    return any(
+        _one_graveyard_but_no_target(getattr(node, f.name))
+        for f in dataclasses.fields(node)
+        if not (f.name == "targets" and isinstance(node, Effect) and node.is_targeted)
+    )
 
 
 def _asks_about_the_defender(node) -> bool:
@@ -383,9 +474,65 @@ _ASKS_WHETHER_DONE = frozenset(
 _THEM = ObjectFilter(remembered=True)
 
 
+#: Instructions whose amount is read again for each player they act on
+#: (``amountFor`` in resolve.ts).
+_READ_FOR_EACH_PLAYER = frozenset(
+    {
+        EffectKind.DAMAGE,
+        EffectKind.DISCARD,
+        EffectKind.DRAW,
+        EffectKind.GAIN_LIFE,
+        EffectKind.LOSE_LIFE,
+    }
+)
+
+
+def _amount_of_theirs(value: Value) -> Value:
+    """"... damage to each opponent equal to the number of cards *that player*
+    has drawn this turn": the player being acted on, each for themselves."""
+    changes: dict = {}
+    if value.players is not None and value.players.scope is PlayerScope.REFERRED_PLAYER:
+        changes["players"] = PlayerFilter(PlayerScope.THAT_PLAYER)
+    if value.operands:
+        changes["operands"] = tuple(map(_amount_of_theirs, value.operands))
+    return replace(value, **changes) if changes else value
+
+
+#: Players the engine binds "that player's graveyard" to (``boundPlayer``);
+#: as the ability is put on the stack only the event's own (``candidatesFor``).
+#: ``THAT_PLAYER`` is the one being gone through: each has slots of their own
+#: (``eachSeat``).
+_BOUND_FROM_THE_EVENT = frozenset({PlayerScope.TRIGGER_PLAYER, PlayerScope.ATTACKED_PLAYER, PlayerScope.THAT_PLAYER})
+
+
+def _check_whose_zone(effect: Effect, state: _State) -> None:
+    """"Target creature card from that player's graveyard": somebody must have
+    been named, and for a target before the ability resolves (CR 603.3d)."""
+    spec = effect.targets
+    if (
+        spec is None
+        or not effect.is_targeted
+        or spec.owner is not ControllerRelation.SPECIFIC
+        or not spec.zones
+        or not spec.zones <= {Zone.GRAVEYARD, Zone.HAND, Zone.EXILE}
+    ):
+        return
+    if not isinstance(state.player, PlayerFilter) or state.player.scope not in _BOUND_FROM_THE_EVENT:
+        raise Unbound("whose graveyard the target is in")
+
+
 def _bind_node(effect: Effect, state: _State) -> Effect:
     kind = effect.kind
     changes: dict = {}
+    if (
+        kind in _READ_FOR_EACH_PLAYER
+        and effect.players is not None
+        and effect.players.scope is not PlayerScope.YOU
+        and effect.targets is None
+        and effect.amount is not None
+        and _mentions_referred(effect.amount)
+    ):
+        effect = replace(effect, amount=_amount_of_theirs(effect.amount))
 
     if kind is EffectKind.UNLESS_PAYS:
         # The payer is asked before the guarded instruction runs, but "its"
@@ -404,6 +551,7 @@ def _bind_node(effect: Effect, state: _State) -> Effect:
 
     if effect.players is not None and _needs_binding(effect.players):
         changes["players"] = _bind(effect, effect.players, state)
+    _check_whose_zone(effect, state)
     if (
         kind is EffectKind.DAMAGE
         and effect.players is None
@@ -645,6 +793,19 @@ def _advance(effect: Effect, state: _State) -> None:
             # from its child: nothing "that player" could safely copy.
             state.player = AMBIGUOUS
 
+    if kind is EffectKind.CLASH:
+        state.player = PlayerFilter(PlayerScope.CHOSEN_PLAYER)  # the opponent clashed with
+    if (
+        kind is EffectKind.REVEAL
+        and state.player is None
+        and effect.targets is not None
+        and effect.targets.from_top == 1
+        and effect.targets.owner is ControllerRelation.SPECIFIC
+    ):
+        # "The owner of target permanent shuffles it into their library, then
+        # reveals the top card of their library. ... they put it onto the
+        # battlefield" (Chaos Warp): a card in a library is that player's own.
+        state.player = PlayerFilter(PlayerScope.REMEMBERED_OWNER)
     if naming_self:
         pass
     elif "and target" in effect.keywords:

@@ -225,11 +225,12 @@ def _scale_kind(scale: Value, restrictions) -> str | None:
         in_combat = (
             filt.attacking if acts <= ATTACK_ACTS else filt.blocking if acts == {Act.BLOCK} else None
         )
-        if in_combat:
+        if in_combat and (not filt.attacks or _attacked_as_restricted(filt.attacks, acts)):
             stripped = replace(
                 filt,
                 attacking=None,
                 blocking=None,
+                attacks="",
                 controller=ControllerRelation.ANY,
                 controller_specific=None,
             )
@@ -239,6 +240,13 @@ def _scale_kind(scale: Value, restrictions) -> str | None:
     if _mentions_combat(scale):
         return None
     return _INDEPENDENT
+
+
+def _attacked_as_restricted(attacks: str, acts) -> bool:
+    """"Can't attack *you or planeswalkers you control* unless ... for each of
+    those": who is attacked is who the restriction is about."""
+    player, planeswalker = Act.ATTACK_PLAYER in acts, Act.ATTACK_PLANESWALKER in acts
+    return attacks == ("you or yours" if player and planeswalker else "you" if player else "yours" if planeswalker else None)
 
 
 def _mentions_combat(value: Value) -> bool:

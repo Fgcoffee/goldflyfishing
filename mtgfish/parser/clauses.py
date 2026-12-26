@@ -38,6 +38,7 @@ from .nouns import (
     TYPE_WORDS,
     chosen_count,
     parse_comparison,
+    _with_the_source,
     parse_description,
     parse_object_filter,
     parse_player_filter,
@@ -46,7 +47,8 @@ from .nouns import (
     parse_zone,
     singular,
 )
-from .tokens import Stream, TokenKind
+from .permissions import AMONG_THOSE, _any_mana, cast_by_paying, exiled_with_this, in_static_text, standing
+from .tokens import ORDINALS, Stream, TokenKind
 
 Clause = Callable[[Stream], "Effect | None"]
 CLAUSES: list[tuple[str, Clause]] = []
@@ -336,7 +338,7 @@ def parse_effects(stream: Stream) -> list[Effect] | None:
         stream.reset(start)
     effects = _effect_run(stream, allow_or=False)
     if effects is not None:
-        return _that_target_players(stream, start, effects)
+        return _that_target_players(stream, start, _all_that_was_revealed(_into_the_offer(effects)))
 
     # "Sacrifice an artifact *or* discard a card." A sentence whose effects
     # are joined by "or" is a choice between them, not a sequence of them -
@@ -763,7 +765,7 @@ def _to_another_target(stream: Stream, effects: list[Effect]) -> Effect | None:
 #: Instructions whose own object a later "it" names instead.
 _NAMES_ANOTHER = frozenset({
     EffectKind.EXILE, EffectKind.RETURN_TO_HAND, EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.CREATE_TOKEN, EffectKind.MOVE_ZONE,
-    EffectKind.SEARCH_LIBRARY, EffectKind.REVEAL, EffectKind.LOOK_AT_TOP, EffectKind.SACRIFICE, EffectKind.DISCARD, EffectKind.TAP,
+    EffectKind.SEARCH_LIBRARY, EffectKind.REVEAL, EffectKind.LOOK_AT_TOP, EffectKind.TOP_CARDS_UNTIL, EffectKind.SACRIFICE, EffectKind.DISCARD, EffectKind.TAP,
     EffectKind.UNTAP, EffectKind.DESTROY, EffectKind.ADD_COUNTERS, EffectKind.CAST_WITHOUT_PAYING, EffectKind.COPY_PERMANENT,
 })
 
@@ -856,7 +858,7 @@ def _questions_apart(effect: Effect) -> list[Effect]:
         )
         # "Until end of turn, you may cast a spell from among those cards"
         # (Locke) isn't only for when one of them was a land.
-        of_them_all = this_way and any(map(_uses_pile, child.walk())) and not any(e.kind in PILE_MAKERS for e in body[:index])
+        of_them_all = this_way and any(map(_uses_pile, child.walk())) and not any(map(_makes_pile, body[:index]))
         if index and (again or of_them_all or _stands_alone(child)):
             kept, rest = body[:index], body[index:]
             children = (replace(inside, children=kept),) if inside is not None else kept
@@ -904,7 +906,7 @@ def _elided_subject(first, effect: Effect, previous: Effect) -> Effect | None:
     if first.kind is not TokenKind.WORD:
         return effect
     word = first.lower
-    if word not in _THIRD_PERSON_VERBS and word not in _THIRD_PERSON_MOVERS:
+    if word not in _THIRD_PERSON_VERBS and word not in _THIRD_PERSON_MOVERS and word != "returns":
         return effect
     if (
         word == "puts"
@@ -918,9 +920,28 @@ def _elided_subject(first, effect: Effect, previous: Effect) -> Effect | None:
         # battlefield" (Living Death): each card was exiled by its owner, from
         # their own graveyard, so each enters under its owner's control.
         return replace(effect, under_owners_control=True)
+    subject = previous.players
+    if (
+        word in ("exiles", "puts", "returns")
+        and effect.players is None
+        and effect.targets is not None
+        and effect.targets.zones in (frozenset({Zone.HAND}), frozenset({Zone.GRAVEYARD}))
+        and (effect.targets.count is not None or effect.targets.up_to)
+        and not effect.is_targeted
+        and subject is not None
+        and subject.scope is not PlayerScope.YOU
+    ):
+        # "Target player draws a card, then exiles a card from their hand"
+        return replace(effect, players=PlayerFilter(PlayerScope.REFERRED_PLAYER) if previous.is_targeted else subject)
+    if word == "puts" and effect.players is None and effect.kind is EffectKind.PUT_ONTO_BATTLEFIELD:
+        # "Its controller reveals cards from the top of their library until
+        # they reveal a creature card, puts that card onto the battlefield":
+        # under the control of whoever put it there (CR 110.2a).
+        if subject is None or subject.scope is PlayerScope.YOU:
+            return effect
+        return replace(effect, players=PlayerFilter(PlayerScope.REFERRED_PLAYER) if previous.is_targeted else subject)
     if effect.players is None or effect.players.scope is not PlayerScope.YOU:
         return effect
-    subject = previous.players
     if subject is None or subject.scope is PlayerScope.YOU:
         return effect
     if word in _THIRD_PERSON_MOVERS:
@@ -936,12 +957,21 @@ def _elided_subject(first, effect: Effect, previous: Effect) -> Effect | None:
 
 
 #: Instructions that set a pile aside for "from among them" and "the rest".
-PILE_MAKERS = frozenset({EffectKind.LOOK_AT_TOP, EffectKind.MILL})
+PILE_MAKERS = frozenset({EffectKind.LOOK_AT_TOP, EffectKind.TOP_CARDS_UNTIL, EffectKind.MILL})
 
 #: Children that run in a resolution of their own - a reflexive or delayed
 #: trigger goes on the stack later (CR 603.7, 603.12), and the pile does not
 #: go with it.
 _OWN_RESOLUTION = frozenset({EffectKind.REFLEXIVE_TRIGGER, EffectKind.DELAYED_TRIGGER})
+
+
+def _makes_pile(effect: Effect) -> bool:
+    """A look, a reveal, a mill, or "exile the top five cards of your library"."""
+    if effect.kind in PILE_MAKERS:
+        return True
+    return effect.kind is EffectKind.EXILE and (
+        effect.from_zone is Zone.LIBRARY if effect.targets is None else bool(effect.targets.from_top)
+    )
 
 
 def pile_references_ok(effects, have_pile: bool = False, local: bool = False) -> bool:
@@ -980,7 +1010,7 @@ def pile_references_ok(effects, have_pile: bool = False, local: bool = False) ->
             # A sequence is the same level spelled as one node.
             if not pile_references_ok(effect.children, have_pile, local):
                 return False
-            if any(child.kind in PILE_MAKERS for child in effect.children):
+            if any(map(_makes_pile, effect.children)):
                 local = True
         elif effect.kind is EffectKind.CHOOSE_MODE:
             for mode in effect.children:
@@ -991,7 +1021,7 @@ def pile_references_ok(effects, have_pile: bool = False, local: bool = False) ->
             for branch in (effect.children, effect.otherwise):
                 if not _nested_ok(branch, inherited):
                     return False
-        if effect.kind in PILE_MAKERS:
+        if _makes_pile(effect):
             local = True
         previous = effect
     return True
@@ -1003,9 +1033,46 @@ def _nested_ok(effects, have_pile: bool) -> bool:
     if not effects:
         return True
     for effect in effects:
-        if _is_the_rest(effect) and not any(e.kind in PILE_MAKERS for e in effects):
+        if _is_the_rest(effect) and not any(map(_makes_pile, effects)):
             return False
     return pile_references_ok(effects, have_pile)
+
+
+def _into_the_offer(effects: list[Effect]) -> list[Effect]:
+    """"You may reveal cards from the top of your library until you reveal a
+    creature card. Put that card into your hand and the rest on the bottom of
+    your library" (Spinner of Souls): what is done with the cards belongs to
+    the offer, since with nothing revealed there is no "that card"."""
+    for index, effect in enumerate(effects):
+        if effect.kind is not EffectKind.OPTIONAL or not any(map(_makes_pile, effect.children)):
+            continue
+        if not any(child.kind is EffectKind.TOP_CARDS_UNTIL for child in effect.children) and pile_references_ok(effects):
+            continue
+        about = [i for i, e in enumerate(effects) if i > index and any(map(_uses_pile, e.walk()))]
+        between = effects[index + 1 : about[-1] + 1] if about else []
+        asks = (EffectKind.IF_YOU_DO, EffectKind.IF_YOU_DONT, EffectKind.REFLEXIVE_TRIGGER)
+        if not between or between[0].kind in asks:
+            continue
+        offered = replace(effect, children=(*effect.children, *between))
+        return [*effects[:index], offered, *effects[about[-1] + 1 :]]
+    return effects
+
+
+def _all_that_was_revealed(effects: list[Effect]) -> list[Effect]:
+    """"... until they reveal a land card, then puts *those cards* into their
+    graveyard" (Balustrade Spy): with nothing said of the rest, everything
+    revealed, not only the land."""
+    out = list(effects)
+    for i, (before, after) in enumerate(zip(effects, effects[1:]), 1):
+        if (
+            before.kind is EffectKind.TOP_CARDS_UNTIL
+            and after.kind is EffectKind.MOVE_ZONE
+            and after.zone is Zone.GRAVEYARD
+            and after.targets == ObjectFilter(remembered=True)
+            and not any(map(_uses_pile, effects[i + 1 :]))
+        ):
+            out[i] = replace(after, targets=ObjectFilter(from_pile=True))
+    return out
 
 
 def _uses_pile(effect: Effect) -> bool:
@@ -1492,18 +1559,33 @@ def _action_cost(stream: Stream):
         return None
     stream.next()
 
+    every = stream.at("all")
     spec = parse_object_filter(stream)
     if spec is None or chosen_count(spec):
         stream.reset(mark)
         return None
 
     kind = getattr(CostKind, _ACTION_COSTS[word].name)
+    if kind is CostKind.EXILE_FROM_GRAVEYARD and spec.zones != {Zone.GRAVEYARD}:
+        kind = {
+            frozenset({Zone.HAND}): CostKind.EXILE_FROM_HAND,
+            frozenset({Zone.LIBRARY}): CostKind.EXILE_FROM_LIBRARY,
+        }.get(spec.zones)
+        if kind is None:
+            stream.reset(mark)
+            return None
+    amount = spec.count if spec.count is not None else Value.of(1)
+    if every:
+        # "Unless its controller exiles all cards from their graveyard" (Grip
+        # of Amnesia): however many the payer has, none included.
+        spec = replace(spec, owner=ControllerRelation.YOU)
+        amount = Value(kind=ValueKind.COUNT, filter=spec)
     return Cost(
         (
             CostComponent(
                 kind,
                 filter=spec,
-                amount=spec.count if spec.count is not None else Value.of(1),
+                amount=amount,
                 text=f"{word} {spec}",
             ),
         )
@@ -2303,7 +2385,8 @@ def _create_emblem(stream: Stream) -> Effect | None:
     if not stream.accept_phrase("an emblem with"):
         return None
     granted = _quoted_run(stream)
-    if not granted:
+    if not granted or any("exiled with this" in (ability.text or "") for ability in granted):
+        # "Cards exiled with Tibalt": with the permanent, not the emblem.
         return None
     return Effect(
         EffectKind.DUMMY,
@@ -2719,6 +2802,7 @@ def _pump(stream: Stream) -> Effect | None:
         stream.accept("creature", "permanent")
     if not stream.accept("gets", "get"):
         return None
+    stream.accept_phrase("an additional")  # "+2/+2" on top of an earlier one (Fistful of Force)
     token = stream.peek()
     if token.kind is not TokenKind.PT:
         return None
@@ -3173,7 +3257,8 @@ def _read_quotation(stream: Stream):
         return None
 
     said = " ".join(words)
-    inner = parse_inner_ability(said)
+    with standing(False):  # "... you may play that card this turn" in a triggered ability granted
+        inner = parse_inner_ability(said)
     if inner is None:
         stream.reset(mark)
         return None
@@ -3610,6 +3695,8 @@ def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
     if walker is not None:
         return walker
 
+    # "create two tapped 2/2 black Zombie creature tokens"
+    tapped = stream.peek(1).kind is TokenKind.PT and bool(stream.accept("tapped"))
     token = stream.peek()
     power = toughness = None
     if token.kind is TokenKind.PT:
@@ -3620,6 +3707,8 @@ def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
     spec = parse_object_filter(stream)
     if spec is None:
         return None
+    if tapped:
+        spec = replace(spec, tapped=True)
     if not stream.accept("token", "tokens") and not spec.is_token:
         # "create a Treasure token" puts the word before the noun sometimes;
         # if it is absent this was not a token clause at all. The noun reader
@@ -5355,14 +5444,7 @@ def _may_after(stream: Stream, mark: int, players: PlayerFilter) -> Effect | Non
     if inner is None:
         stream.reset(mark)
         return None
-    if players.scope not in (
-        PlayerScope.YOU,
-        # Still decided by the controller in the engine; see
-        # ``resolve._CONTROLLER_CHOOSES``.
-        PlayerScope.EACH_PLAYER,
-        PlayerScope.EACH_OPPONENT,
-        PlayerScope.OPPONENT,
-    ) and any(
+    if players.scope is not PlayerScope.YOU and any(
         token.lower in ("you", "your", "yours", "you've", "you're")
         for token in stream.tokens[body : stream.mark()]
     ):
@@ -6534,7 +6616,7 @@ def _put_onto_battlefield(stream: Stream) -> Effect | None:
     # "*Each player* puts all cards they exiled this way onto the
     # battlefield" - the putter need not be you, and reading it as you turns
     # a symmetrical effect into a one-sided one.
-    parse_player_filter(stream)
+    who, _ = parse_player_filter(stream)
     if not stream.accept("put", "puts"):
         stream.reset(mark)
         return None
@@ -6553,6 +6635,7 @@ def _put_onto_battlefield(stream: Stream) -> Effect | None:
     return Effect(
         EffectKind.PUT_ONTO_BATTLEFIELD,
         targets=targets,
+        players=who if who is not None and who.scope is not PlayerScope.YOU else None,
         from_zone=origin,
         zone=Zone.BATTLEFIELD,
         is_targeted=targeted,
@@ -7274,6 +7357,10 @@ def _optional_cost_paid(stream: Stream):
         if stream.accept_phrase(said):
             asked = Condition(kind=ConditionKind.WAS_KICKED, keyword="gift", text="the gift was promised")  # CR 702.174
             return asked if promised else Condition(kind=ConditionKind.NOT, operands=(asked,), text=said)
+    if stream.accept_phrase("tribute wasn't paid"):
+        # CR 702.104b: the opponent chosen as it entered didn't put the counters on it.
+        asked = Condition(kind=ConditionKind.WAS_KICKED, keyword="tribute", text="tribute was paid")
+        return Condition(kind=ConditionKind.NOT, operands=(asked,), text="tribute wasn't paid")
     if stream.accept_phrase("evidence was collected"):
         return Condition(kind=ConditionKind.WAS_KICKED, keyword="collect evidence", text="evidence was collected")
     if stream.accept("a", "an"):
@@ -7297,6 +7384,43 @@ def _optional_cost_paid(stream: Stream):
             )
     stream.reset(mark)
     return None
+
+
+def _times_resolved(stream: Stream):
+    """"This is the second time this ability has resolved this turn", "this is
+    the first or second time ...", and the sentences after it that say only
+    "it's the third time" (Omnath, Locus of Creation)."""
+    from ..rules.kernel.query import Comparison, Condition, ConditionKind, NumericConstraint
+
+    mark = stream.mark()
+    short = not stream.accept_phrase("this is the")
+    if short and not stream.accept_phrase("it's the"):
+        return None
+    times = []
+    while stream.peek().lower in ORDINALS:
+        times.append(ORDINALS[stream.next().lower])
+        if not stream.accept("or"):
+            break
+    if not times or not stream.accept("time"):
+        stream.reset(mark)
+        return None
+    if not stream.accept_phrase("this ability has resolved this turn") and not (
+        short and any(t.lower == "resolved" for t in stream.tokens[:mark])
+    ):
+        stream.reset(mark)
+        return None
+
+    def on_the(nth: int):
+        return Condition(
+            kind=ConditionKind.VALUE_COMPARE,
+            value=Value(kind=ValueKind.TIMES_RESOLVED_THIS_TURN),
+            constraint=NumericConstraint(Comparison.EQ, Value.of(nth)),
+            text=f"this ability is resolving for the time numbered {nth} this turn",
+        )
+
+    if len(times) == 1:
+        return on_the(times[0])
+    return Condition(kind=ConditionKind.OR, operands=tuple(map(on_the, times)), text="this is one of its first resolutions this turn")
 
 
 def _single_condition(stream: Stream):
@@ -7323,6 +7447,9 @@ def _single_condition(stream: Stream):
     designation = designation_condition(stream)
     if designation is not None:
         return designation
+    resolved = _times_resolved(stream)
+    if resolved is not None:
+        return resolved
     if stream.accept_phrase("you cast this spell during your main phase"):
         # Addendum. The stack empties before a phase ends (CR 500.2), so a
         # spell cast in your main phase resolves in it; a copy isn't cast.
@@ -7483,6 +7610,13 @@ def _condition_quantity(stream: Stream):
             stream.reset(mark)
             return None
         return NumericConstraint.at_least(amount)
+    if stream.accept_phrase("more than"):
+        # "you've drawn more than one card this turn"
+        amount = stream.accept_number()
+        if amount is None:
+            stream.reset(mark)
+            return None
+        return NumericConstraint.at_least(amount + 1)
     amount = stream.accept_number()
     if amount is None:
         return None
@@ -7537,15 +7671,44 @@ def _counted_filter(stream: Stream):
     return constraint, spec
 
 
+def _is_exiled_with_this(stream: Stream):
+    """"a card is exiled with it", "three or more cards have been exiled with
+    this artifact" (CR 607.2a)."""
+    from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint
+
+    mark = stream.mark()
+    if stream.accept_phrase("a card is"):
+        constraint = NumericConstraint.at_least(1)
+    else:
+        number = stream.accept_number()
+        if number is None or not stream.accept_phrase("or more cards have been"):
+            stream.reset(mark)
+            return None
+        constraint = NumericConstraint.at_least(number)
+    if not stream.accept("exiled") or not _with_the_source(stream):
+        stream.reset(mark)
+        return None
+    return Condition(
+        kind=ConditionKind.OBJECT_COUNT,
+        filter=ObjectFilter(linked_to_source=True, zones=frozenset({Zone.EXILE})),
+        constraint=constraint,
+        text="there are cards exiled with this",
+    )
+
+
 def _there_are(stream: Stream):
     """"there are seven or more cards in your graveyard", "there are no
     creatures on the battlefield" - a count with no controller in it."""
-    from ..rules.kernel.query import Condition, ConditionKind
+    from ..rules.kernel.query import Condition, ConditionKind, NumericConstraint
 
     mark = stream.mark()
     if not (stream.accept_phrase("there are") or stream.accept_phrase("there is")):
-        return None
-    constraint, spec = _counted_filter(stream)
+        return _is_exiled_with_this(stream)
+    if stream.at("cards"):
+        # "if there are cards exiled with this enchantment": any at all
+        constraint, spec = NumericConstraint.at_least(1), parse_object_filter(stream)
+    else:
+        constraint, spec = _counted_filter(stream)
     if spec is None:
         stream.reset(mark)
         return None
@@ -8171,10 +8334,15 @@ def _state_condition(stream: Stream):
         stream.reset(mark)
         return None
 
+    negated = (stream.at_phrase("not suspected") or stream.at_phrase("not goaded")) and stream.accept("not")
     if stream.accept("tapped"):
         narrowed = replace(subject, tapped=True)
     elif stream.accept("untapped"):
         narrowed = replace(subject, tapped=False)
+    elif stream.accept("suspected"):  # CR 701.60b
+        narrowed = replace(subject, designated="suspected")
+    elif stream.accept("goaded"):  # CR 701.15b
+        narrowed = replace(subject, designated="goaded")
     elif stream.accept("attacking"):
         narrowed = replace(subject, attacking=True)
     elif stream.accept("blocking"):
@@ -8202,9 +8370,8 @@ def _state_condition(stream: Stream):
         # CR 701.37b: monstrosity marks it with a "monstrous" counter, which
         # both engines read (resolve's MONSTROSITY executor).
         narrowed = replace(subject, has_counter="monstrous")
-    elif subject.source_only and stream.accept("renowned"):
-        # CR 702.112b.
-        return Condition(kind=ConditionKind.IS_RENOWNED, text="it is renowned")
+    elif stream.accept("renowned"):  # CR 702.112b
+        narrowed = replace(subject, designated="renowned")
     elif subject.source_only and stream.accept_phrase("paired with another creature"):
         # CR 702.95b: soulbond.
         return Condition(kind=ConditionKind.IS_PAIRED, text="it is paired")
@@ -8223,6 +8390,8 @@ def _state_condition(stream: Stream):
     condition = _about_one_object(subject, narrowed, "a state condition")
     if condition is None:
         stream.reset(mark)
+    elif negated:  # "if it's not suspected"
+        return Condition(kind=ConditionKind.NOT, operands=(condition,), text="it is not ...")
     return condition
 
 
@@ -9633,6 +9802,8 @@ def _top_cards_pile(
         players, targeted = PlayerFilter(PlayerScope.TARGET_PLAYER), True
     elif stream.accept_phrase("target opponent's library"):
         players, targeted = PlayerFilter(PlayerScope.TARGET_OPPONENT), True
+    elif (subject is None or subject.scope is PlayerScope.YOU) and stream.accept_phrase("that player's library"):
+        players = PlayerFilter(PlayerScope.REFERRED_PLAYER)
     elif stream.accept_phrase("their library") or stream.accept_phrase(
         "his or her library"
     ):
@@ -9663,6 +9834,49 @@ def _top_cards_pile(
     )
 
 
+@clause("top-cards-until")
+def _top_cards_until(stream: Stream) -> Effect | None:
+    """"Reveal cards from the top of your library until you reveal a land
+    card", "that player exiles cards from the top of their library until they
+    exile a nonland card" (``EffectKind.TOP_CARDS_UNTIL``)."""
+    who, targeted = parse_player_filter(stream)
+    verb = "exile" if stream.at("exile", "exiles") else "reveal"
+    if not stream.accept(verb, verb + "s") or not stream.accept_phrase("cards from the top of"):
+        return None
+    if stream.accept_phrase("your library"):
+        if who is not None and who.scope is not PlayerScope.YOU:
+            return None
+        who = YOU
+    elif who is None or not stream.accept_phrase("their library"):
+        return None
+    if not stream.accept("until"):
+        return None
+    if not (stream.accept_phrase("you") if who.scope is PlayerScope.YOU else stream.accept_phrase("they") or stream.accept_phrase("that player")):
+        return None
+    if not stream.accept(verb, verb + "s"):
+        return None
+    wanted, _ = parse_target(stream)
+    if wanted is None or wanted.count is None or wanted.up_to or wanted.is_token or stream.at("with", "of", "for", "that", "or"):
+        return None  # more is said of the card
+    return Effect(
+        EffectKind.TOP_CARDS_UNTIL,
+        players=who,
+        targets=replace(wanted, zones=frozenset()),
+        is_targeted=targeted,
+        keywords=(verb,),
+        text=f"{verb} cards from the top until",
+    )
+
+
+_WHOSE_LIBRARY = (
+    ("each player's", PlayerFilter(PlayerScope.EACH_PLAYER)),
+    ("each opponent's", PlayerFilter(PlayerScope.EACH_OPPONENT)),
+    ("that player's", PlayerFilter(PlayerScope.REFERRED_PLAYER)),
+    ("target opponent's", PlayerFilter(PlayerScope.TARGET_OPPONENT)),
+    ("target player's", PlayerFilter(PlayerScope.TARGET_PLAYER)),
+)
+
+
 @clause("exile-top")
 def _exile_top(stream: Stream) -> Effect | None:
     """"Exile the top card of your library." - impulse draw's first half."""
@@ -9675,17 +9889,23 @@ def _exile_top(stream: Stream) -> Effect | None:
     amount = parse_value(stream) or Value.of(1)
     if not stream.accept("card", "cards"):
         return None
-    if not (
-        stream.accept_phrase("of your library")
-        or stream.accept_phrase("of their library")
-        or stream.accept_phrase("of each player's library")
-    ):
+    if stream.accept_phrase("of your library"):
+        pass
+    elif players is not None and stream.accept_phrase("of their library"):
+        pass
+    elif players is None or players.scope is PlayerScope.YOU:
+        # "Exile the top card of each player's library" (Etali): theirs, not yours
+        players = next((whose for words, whose in _WHOSE_LIBRARY if stream.accept_phrase(f"of {words} library")), None)
+        if players is None:
+            return None
+    else:
         return None
     return Effect(
         EffectKind.EXILE,
         players=players or YOU,
         from_zone=Zone.LIBRARY,
         amount=amount,
+        is_targeted=(players or YOU).scope in (PlayerScope.TARGET_PLAYER, PlayerScope.TARGET_OPPONENT),
         text="exile from the top of a library",
     )
 
@@ -10245,6 +10465,30 @@ def _trigger_rider(stream: Stream) -> Effect | None:
 #: Marks the effect that carries a "triggers only once each turn" rider, so
 #: the compiler can lift it onto the trigger where it belongs.
 ONCE_EACH_TURN_MARK = "once each turn"
+
+
+@clause("exile-cards-of-a-target-player")
+def _exile_cards_of_a_target_player(stream: Stream) -> Effect | None:
+    """"Exile all creature cards from *target player's* graveyard" (Crypt
+    Incursion), "exile all cards from target opponent's hand" (Hypnox)."""
+    mark = stream.mark()
+    if not stream.accept("exile") or not stream.at("all"):
+        stream.reset(mark)
+        return None
+    spec = parse_object_filter(stream)
+    if spec is not None and spec.count is None and not spec.up_to and stream.accept("from"):
+        players, targeted = parse_player_filter(stream)
+        zone = parse_zone(stream)
+        if targeted and players.scope in (PlayerScope.TARGET_PLAYER, PlayerScope.TARGET_OPPONENT) and zone in (Zone.GRAVEYARD, Zone.HAND):
+            return Effect(
+                EffectKind.EXILE,
+                targets=replace(spec, zones=frozenset({zone})),
+                players=players,
+                is_targeted=True,
+                text="exile a player's cards",
+            )
+    stream.reset(mark)
+    return None
 
 
 @clause("exile-graveyard")
@@ -10874,6 +11118,10 @@ def _coin_condition(stream: Stream):
     mark = stream.mark()
     if stream.accept("you"):
         won = stream.accept("win", "won")
+        if won and stream.peek().kind is TokenKind.PUNCT:
+            # "Clash with an opponent. If you win, ..." (CR 701.30d): checked
+            # in compile, as coins are.
+            return Condition(kind=ConditionKind.WON_THE_CLASH, text="you won the clash")
         if won or stream.accept("lose", "lost"):
             kind = ValueKind.COIN_FLIPS_WON if won else ValueKind.COIN_FLIPS_LOST
             other = ValueKind.COIN_FLIPS_LOST if won else ValueKind.COIN_FLIPS_WON
@@ -10923,9 +11171,21 @@ def _for_each_do(stream: Stream) -> Effect | None:
     spec = None
     targeted = None
     coins = None
-    if players is None and stream.accept("each"):
+    if stream.tokens[look].lower == "each":
         from .nouns import coin_tally
+        from .turn_tallies import turn_tally
 
+        after = stream.mark()
+        stream.reset(look)
+        stream.next()
+        # "for each opponent who lost life this turn, ...", "for each spell
+        # you've cast this turn, create a 1/1 ..."
+        coins = turn_tally(stream)
+        if coins is not None:
+            players = None
+        else:
+            stream.reset(after)
+    if players is None and coins is None and stream.accept("each"):
         coins = coin_tally(stream)  # "for each flip you win, draw a card"
         if coins is None:
             stream.reset(look)
@@ -11079,8 +11339,13 @@ def _library_order(stream: Stream) -> Effect | None:
     its own description and count, and "the rest" is what is left.
     """
     mark = stream.mark()
+    who = None
     if not stream.accept("put", "puts"):
-        return None
+        # "That player puts the rest on the bottom of their library"
+        who = _the_one_revealing(stream)
+        if who is None or not stream.accept("puts"):
+            stream.reset(mark)
+            return None
 
     # "put them back in any order" - the whole pile, where it already is.
     look = stream.mark()
@@ -11099,9 +11364,96 @@ def _library_order(stream: Stream) -> Effect | None:
     if not parts:
         stream.reset(mark)
         return None
+    if who is not None:
+        # They control what they put onto the battlefield (CR 110.2a).
+        parts = [
+            replace(part, players=who) if part.kind is EffectKind.PUT_ONTO_BATTLEFIELD and part.players is None else part
+            for part in parts
+        ]
     if len(parts) == 1:
         return parts[0]
     return Effect(EffectKind.SEQUENCE, children=tuple(parts), text="put them")
+
+
+def _the_one_revealing(stream: Stream) -> PlayerFilter | None:
+    """"That player", "the player", "its controller": somebody already spoken of."""
+    mark = stream.mark()
+    if stream.accept_phrase("the player") and stream.at("puts", "shuffles"):
+        return PlayerFilter(PlayerScope.REFERRED_PLAYER)
+    stream.reset(mark)
+    who, targeted = parse_player_filter(stream)
+    if who is None or targeted or who.scope not in (PlayerScope.REFERRED_PLAYER, PlayerScope.CONTROLLER_OF, PlayerScope.OWNER_OF):
+        stream.reset(mark)
+        return None
+    return who
+
+
+@clause("shuffle-the-rest")
+def _shuffle_the_rest(stream: Stream) -> Effect | None:
+    """"... then shuffles the rest into their library", "shuffle all other
+    cards revealed this way into your library": the library they came from is
+    shuffled, whether or not any are left (CR 701.24)."""
+    mark = stream.mark()
+    who = None
+    if not stream.accept("shuffle", "shuffles"):
+        who = _the_one_revealing(stream)
+        if who is None or not stream.accept("shuffles"):
+            stream.reset(mark)
+            return None
+    if not any(stream.accept_phrase(phrase) for phrase in _THE_REST) or not _library_words(stream, "into"):
+        stream.reset(mark)
+        return None
+    return Effect(
+        EffectKind.MOVE_ZONE,
+        targets=ObjectFilter(from_pile=True),
+        zone=Zone.LIBRARY,
+        keywords=("shuffle",),
+        text="shuffle the rest into the library",
+    )
+
+
+@clause("each-returns-their-own")
+def _each_returns_their_own(stream: Stream) -> Effect | None:
+    """"Each player returns to the battlefield all cards they own exiled with
+    it" (Parallax Wave); "... to their hand" (Parallax Nexus)."""
+    mark = stream.mark()
+    if stream.accept_phrase("each player returns to"):
+        to_hand = stream.accept_phrase("their hand")
+        if (to_hand or stream.accept_phrase("the battlefield")) and stream.accept_phrase("all cards they own exiled"):
+            if _with_the_source(stream):
+                theirs = ObjectFilter(linked_to_source=True, zones=frozenset({Zone.EXILE}))
+                if to_hand:
+                    return Effect(EffectKind.MOVE_ZONE, targets=theirs, zone=Zone.HAND, text="return to hand")
+                return Effect(
+                    EffectKind.PUT_ONTO_BATTLEFIELD,
+                    targets=theirs,
+                    zone=Zone.BATTLEFIELD,
+                    under_owners_control=True,
+                    text="return to the battlefield",
+                )
+    stream.reset(mark)
+    return None
+
+
+@clause("put-that-card-as-them")
+def _they_put_it(stream: Stream) -> Effect | None:
+    """"The player puts that card onto the battlefield" (Polymorph): under
+    that player's control (CR 110.2a)."""
+    mark = stream.mark()
+    who = _the_one_revealing(stream)
+    if who is None or not stream.accept("puts"):
+        stream.reset(mark)
+        return None
+    if not (stream.accept("it", "them") or stream.accept_phrase("that card") or stream.accept_phrase("those cards")):
+        stream.reset(mark)
+        return None
+    moved = _pile_destination(stream, ObjectFilter(remembered=True))
+    if moved is None:
+        stream.reset(mark)
+        return None
+    if moved.kind is EffectKind.PUT_ONTO_BATTLEFIELD and moved.players is None:
+        moved = replace(moved, players=who)
+    return moved
 
 
 def _pile_parts(stream: Stream, *, after_first: bool = False) -> list[Effect]:
@@ -11181,6 +11533,19 @@ def _pile_part(stream: Stream, *, continuation: bool) -> Effect | None:
 #: "The rest", however a card spells it: everything in the pile not yet put
 #: somewhere. "The other" is the same thing when two cards were looked at.
 _THE_REST = (
+    "all revealed cards not cast this way",
+    "all exiled cards not cast this way",
+    "the exiled cards not cast this way",
+    "the exiled cards that weren't cast this way",
+    "all exiled cards that weren't cast this way",
+    "all cards exiled this way that weren't cast this way",
+    "all cards exiled this way that weren't cast",
+    "all cards exiled this way that aren't cast this way",
+    "any cards not cast this way",
+    "all other cards exiled this way",
+    "all the other cards exiled this way",
+    "the rest of the exiled cards",
+    "the rest of the cards exiled this way",
     "all other cards revealed this way",
     "all the other cards revealed this way",
     "all cards revealed this way that weren't put onto the battlefield",
@@ -11265,6 +11630,7 @@ def _pile_destination(stream: Stream, spec: ObjectFilter) -> Effect | None:
         or stream.accept_phrase("into its owner's graveyard")
         or stream.accept_phrase("into their owners' graveyards")
         or stream.accept_phrase("into that player's graveyard")
+        or (spec == ObjectFilter(from_pile=True) and stream.accept_phrase("into their graveyard"))
     ):
         return Effect(
             EffectKind.MOVE_ZONE,
@@ -11283,11 +11649,12 @@ def _pile_destination(stream: Stream, spec: ObjectFilter) -> Effect | None:
             keywords = ("tapped",)
         # CR 110.2a: a permanent is controlled by the player who put it onto
         # the battlefield, which is what the executor does - so "under your
-        # control" is that default said aloud.
-        stream.accept_phrase("under your control")
+        # control" is that default said aloud, unless another player puts it.
+        yours = stream.accept_phrase("under your control")
         return Effect(
             EffectKind.PUT_ONTO_BATTLEFIELD,
             targets=spec,
+            players=YOU if yours else None,
             zone=Zone.BATTLEFIELD,
             keywords=keywords,
             text="put onto the battlefield",
@@ -11328,6 +11695,7 @@ def _library_words(stream: Stream, preposition: str) -> bool:
         "their owner's library",
         "their owners' libraries",
         "that player's library",
+        "that library",
     ):
         if stream.accept_phrase(f"{preposition} {owner}"):
             return True
@@ -12927,6 +13295,31 @@ def _timing_qualifier(stream: Stream) -> Effect | None:
 # ---------------------------------------------------------------------------
 
 
+def _if_its_mana_value(stream: Stream, targets: ObjectFilter) -> ObjectFilter | None:
+    """"You may cast that card without paying its mana cost *if that spell's
+    mana value is 8 or less*", "... *if it's a spell with mana value less than
+    4*": which spell it lets you cast (CR 601.3e)."""
+    mark = stream.mark()
+    if not stream.accept("if"):
+        return targets
+    if any(
+        stream.accept_phrase(words)
+        for words in (
+            "that spell's mana value is", "the spell's mana value is", "the resulting spell's mana value is",
+            "that card's mana value is", "its mana value is",
+        )
+    ):
+        limit = parse_comparison(stream)
+        if limit is not None and targets.mana_value is None:
+            return replace(targets, mana_value=limit)
+    elif stream.accept("it's"):
+        described = parse_object_filter(stream)
+        if described is not None and targets == ObjectFilter(remembered=True) and not described.up_to:
+            return replace(described, remembered=True, count=None, zones=frozenset(), is_ability=None)
+    stream.reset(mark)
+    return targets
+
+
 @clause("may-play")
 def _may_play(stream: Stream) -> Effect | None:
     """"You may play that card." / "You may cast this card from your graveyard."
@@ -12936,6 +13329,8 @@ def _may_play(stream: Stream) -> Effect | None:
     free-cast opcode, and confusing the two would make every impulse-draw card
     a Black Lotus.
     """
+    if in_static_text():
+        return None  # nothing resolves: a standing permission (``permissions``) or nothing read
     mark = stream.mark()
     stream.accept("you")
     if not stream.accept("may"):
@@ -12953,7 +13348,23 @@ def _may_play(stream: Stream) -> Effect | None:
         targets, targeted = SELF, False
 
     origin = None
-    if stream.accept("from"):
+    if targets.zones == {Zone.STACK} and not targeted and (targets.from_pile or stream.accept_phrase("from among")):
+        # "any number of spells with mana value X or less from among them"
+        kept = None
+        if not targets.from_pile and not any(stream.accept_phrase(words) for words in AMONG_THOSE):
+            kept = exiled_with_this(stream)
+            if kept is None:
+                return None
+        targets = replace(
+            targets,
+            zones=frozenset() if kept is None else kept.zones,
+            owner=targets.owner if kept is None else kept.owner,
+            linked_to_source=kept is not None,
+            is_ability=None,
+            from_pile=kept is None,
+            types_none=targets.types_none | CardType.LAND,
+        )
+    elif stream.accept("from"):
         origin = parse_zone(stream)
         if origin is None:
             return None
@@ -12962,14 +13373,29 @@ def _may_play(stream: Stream) -> Effect | None:
         stream.accept_phrase("without paying its mana cost")
         or stream.accept_phrase("without paying their mana costs")
     )
+    price = None if free else cast_by_paying(stream)
+    look = stream.mark()
     _duration(stream)
+    if stream.mark() != look:
+        # "... this turn": permission for a time (``permissions``), and not
+        # something done now (CR 608.2g).
+        return None
+    if free:
+        targets = _if_its_mana_value(stream, targets)
+        if targets is None:
+            return None
 
+    if price is not None and price.pays_mana_cost:
+        return None
+    any_mana = not free and price is None and _any_mana(stream)
     return Effect(
-        EffectKind.CAST_WITHOUT_PAYING if free else EffectKind.PLAY_FROM_ZONE,
+        EffectKind.CAST_WITHOUT_PAYING if free or price is not None else EffectKind.PLAY_FROM_ZONE,
         targets=targets,
+        pay_cost=None if price is None else price.cost,
         from_zone=origin,
         players=YOU,
         is_targeted=targeted,
+        keywords=("any mana",) if any_mana else (),
         text="you may play it",
     )
 
@@ -13556,7 +13982,7 @@ def _fight(stream: Stream) -> Effect | None:
 
 #: The keyword actions whose count may be X (``_keyword_action``), and
 #: the count they're built with so the one amount carrying it can be found.
-_X_ACTIONS = frozenset({"monstrosity", "earthbend", "connive"})
+_X_ACTIONS = frozenset({"monstrosity", "earthbend", "connive", "endure"})
 _X_MARKER = 7919
 
 
@@ -13654,6 +14080,68 @@ def _investigate(stream: Stream) -> Effect | None:
     return replace(clue, players=players or YOU, is_targeted=targeted, amount=times or Value.of(1))
 
 
+@clause("clash")
+def _clash(stream: Stream) -> Effect | None:
+    """"Clash with an opponent", "clash with defending player" (CR 701.30b):
+    the opponent is one you choose, not a target, unless it says so."""
+    from ..rules.kernel.query import PlayerScope
+
+    if not stream.accept_phrase("clash with"):
+        return None
+    if stream.accept_phrase("an opponent"):
+        return Effect(EffectKind.CLASH, players=PlayerFilter(PlayerScope.EACH_OPPONENT), text="clash")
+    players, targeted = parse_player_filter(stream)
+    if players is None:
+        return None
+    return Effect(EffectKind.CLASH, players=players, is_targeted=targeted, text="clash")
+
+
+@clause("time-travel-times")
+def _time_travel_times(stream: Stream) -> Effect | None:
+    """"Time travel three times" (CR 701.56a)."""
+    if not stream.accept_phrase("time travel"):
+        return None
+    times = Value.of(2) if stream.accept("twice") else parse_value(stream)
+    if times is None or not (times == Value.of(2) or stream.accept("times")):
+        return None
+    return Effect(
+        EffectKind.REPEAT, amount=times, text="time travel that many times",
+        children=(Effect(EffectKind.TIME_TRAVEL, players=YOU, text="time travel"),),
+    )
+
+
+@clause("goaded-or-suspected-no-longer")
+def _designation(stream: Stream) -> Effect | None:
+    """"The token is goaded for the rest of the game", "it's no longer
+    suspected", and in a static ability "creatures your opponents control
+    with power less than Baeloth's power are goaded" (CR 701.15b, 701.60a)."""
+    from .permissions import in_static_text
+
+    if stream.accept("it's", "they're"):
+        spec, targeted = ObjectFilter(remembered=True), False
+    elif any(stream.at_phrase(f"{tokens} {be}") for tokens, be in (("the token", "is"), ("the tokens", "are"))):
+        stream.accept_phrase("the")
+        stream.accept("token", "tokens")
+        stream.accept("is", "are")
+        spec, targeted = ObjectFilter(remembered=True), False
+    else:
+        spec, targeted = parse_target(stream)
+        if spec is None or targeted or not stream.accept("is", "are"):
+            return None
+    if stream.accept_phrase("no longer"):
+        what = next((w for w in ("suspected", "goaded") if stream.accept(w)), None)
+        if what is None:
+            return None
+        return Effect(EffectKind.END_DESIGNATION, targets=spec, keywords=(what,), text=f"no longer {what}")
+    if not stream.accept("goaded"):
+        return None
+    if stream.accept_phrase("for the rest of the game"):
+        return Effect(EffectKind.GOAD, targets=spec, keywords=("for the rest of the game",), text="goad for the rest of the game")
+    if in_static_text() and (stream.done or stream.at(".")):
+        return Effect(EffectKind.GOAD, targets=spec, text="are goaded")
+    return None
+
+
 @clause("keyword-action")
 def _keyword_action(stream: Stream) -> Effect | None:
     """A bare keyword action: "proliferate", "investigate", "populate".
@@ -13738,6 +14226,15 @@ def _keyword_action(stream: Stream) -> Effect | None:
         # would discard one.
         stream.reset(mark)
         return None
+    if (
+        spec is not None and amount is not None and spec.count is None
+        and matched.lower() in ("reveal", "manifest", "cloak")
+        and not (targeted or spec.up_to or spec.remembered or spec.source_only)
+    ):
+        # "Reveal *a* creature card from among them", "manifest a card from
+        # your hand": one, which its player chooses, and which "it" is after
+        # that. The number was left out, so all of them were revealed.
+        spec = replace(spec, count=amount)
     if spec is None and subject is not None:
         spec, targeted = subject, subject_targeted
     effects = build(

@@ -182,11 +182,12 @@ function scaleKind(scale: Value, restrictions: readonly Pair[]): string | null {
     const allAttack = [...acts].every((a) => ATTACK_ACTS.has(a));
     const onlyBlock = acts.size === 1 && acts.has(Act.BLOCK);
     const inCombat = allAttack ? filt.attacking : onlyBlock ? filt.blocking : null;
-    if (inCombat) {
+    if (inCombat && (!filt.attacks || attackedAsRestricted(filt.attacks, acts))) {
       const stripped: ObjectFilter = {
         ...filt,
         attacking: null,
         blocking: null,
+        attacks: "",
         controller: ANY_CONTROLLER as never,
         controller_specific: null,
       };
@@ -195,6 +196,12 @@ function scaleKind(scale: Value, restrictions: readonly Pair[]): string | null {
   }
   if (mentionsCombat(scale)) return null;
   return INDEPENDENT;
+}
+
+/** "Can't attack *you or planeswalkers you control* unless ... for each of those": who is attacked is who the restriction is about. */
+function attackedAsRestricted(attacks: string, acts: ReadonlySet<number>): boolean {
+  const [player, planeswalker] = [acts.has(Act.ATTACK_PLAYER), acts.has(Act.ATTACK_PLANESWALKER)];
+  return attacks === (player && planeswalker ? "you or yours" : player ? "you" : planeswalker ? "yours" : null);
 }
 
 function mentionsCombat(value: Value): boolean {

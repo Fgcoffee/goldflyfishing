@@ -77,6 +77,13 @@ class EffectKind(IntEnum):
     #: not scry: looking puts nothing anywhere, and a scry that the default
     #: agent used to bottom cards with was how "look at the top card" dug.
     LOOK_AT_TOP = 10001
+    #: "Reveal cards from the top of your library until you reveal a land
+    #: card" (``keywords`` "reveal"), "exile cards ... until they exile a
+    #: nonland card" ("exile"): each player of ``players`` in their own
+    #: library, one card at a time, up to and including the last of as many as
+    #: ``targets`` describes, or all of them. All are the pile; those
+    #: described are what "that card" and "those cards" are.
+    TOP_CARDS_UNTIL = 10011
 
     # -- life and damage ----------------------------------------------------
     DAMAGE = 50
@@ -268,6 +275,22 @@ class EffectKind(IntEnum):
     VILLAINOUS_CHOICE = 223
     #: CR 701.64a: "harness [this permanent]" - it becomes harnessed.
     HARNESS = 224
+    #: CR 701.60a: the creatures in ``targets`` become suspected, which gives
+    #: them ``granted_abilities`` for as long as they are.
+    SUSPECT = 70160
+    #: The permanents in ``targets`` are no longer what ``keywords`` says:
+    #: "suspected", "goaded".
+    END_DESIGNATION = 70161
+    #: CR 701.63a: each permanent in ``targets`` endures ``amount``.
+    ENDURE = 70163
+    #: CR 701.56a: time travel.
+    TIME_TRAVEL = 70156
+    #: CR 701.29a: look at the top ``amount`` cards of an opponent's library
+    #: and put any number of them on the bottom.
+    FATESEAL = 70129
+    #: CR 701.30b: you and one of ``players`` each clash; whether you won is
+    #: ``ConditionKind.WON_THE_CLASH``, and "that player" is the other one.
+    CLASH = 70130
     #: CR 702.112a-b: the permanents in ``targets`` (the source, if none)
     #: become renowned.
     BECOME_RENOWNED = 18001

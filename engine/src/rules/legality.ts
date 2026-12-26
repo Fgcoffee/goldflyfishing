@@ -4,7 +4,7 @@
  * the same list in the same order for the same state.
  */
 
-import { activationForbiddenByChosenName, castForbiddenByChosenName, castForbiddenByExiledName, spellLimitReached, castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
+import { activationForbiddenByChosenName, castForbiddenByChosenName, spellLimitReached, castRestrictionsAllow, hasPlaceholder, miracleOpenFor } from "./dummies";
 import type { Ability, AlternativeCost } from "../ir";
 import { CardType, Phase, Step, Timing, Zone } from "../kernel/enums";
 import { permanents, player, type Game } from "../kernel/game";
@@ -30,6 +30,7 @@ import {
   candidatesFor,
   distinctTargetsAvailable,
   spellEffects,
+  fromOneGraveyard,
   targetBounds,
   targetedNodes,
   targetingEffects,
@@ -38,7 +39,7 @@ import { applyCostChanges, asItWouldBeCast, cheapestModeCost, payableAlternative
 import { castableFaceIndices, playableLandFaceIndices } from "./cr700_additional_rules/faces";
 import { emergeDiscount } from "./cr700_additional_rules/paid_costs";
 import { flag, ir, num, str } from "./ir_read";
-import { cardsNamedByPermissions, FREE_CAST, mayPlayAnotherLand, permissionsToPlay } from "./play_permissions";
+import { cardsNamedByPermissions, FREE_CAST, mayPlayAnotherLand, permissionsToPlay, PRICED_CAST, priceFor, pricedPermissions } from "./play_permissions";
 import { costKey, fromIR, isEmpty, manaValue, ofAnyType, plus, type ManaCost } from "./mana/cost";
 import { findPayment } from "./mana/payment";
 import { commanderIdentity } from "./zones";
@@ -123,25 +124,37 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
       if (hasPlaceholder(game, obj, "cast-only-during-declare-attackers") && game.step !== Step.DECLARE_ATTACKERS) continue;
       if (!castRestrictionsAllow(game, obj, playerId)) continue; // CR 601.3: "cast this spell only ..."
       if (castForbiddenByChosenName(game, obj, playerId, chars.name)) continue; // Meddling Mage (CR 601.3, 601.3e: this face's name)
-      if (castForbiddenByExiledName(game, playerId, chars.name)) continue;
       if (spellLimitReached(game, playerId)) continue; // Arcane Laboratory (CR 101.2, 601.3)
-      if (spellTiming(chars) === Timing.SORCERY && !sorcerySpeed) {
-        if (permitted(game, Act.CAST_AS_THOUGH_FLASH, { obj, player: playerId }) === null) continue; // CR 113.6
-      }
-      if (!targetsAvailable(game, obj, playerId)) continue;
+      // CR 601.3: an effect's permission, for its price or for none (CR 118.9a).
+      let permissions = permissionsToPlay(game, Act.CAST_SPELL, obj, playerId, chars);
       let mayCastFromHere =
         zone === Zone.HAND || zone === Zone.COMMAND || (obj.playableFromHereBy === playerId && game.turn >= obj.playableFromTurn);
-      // CR 601.3: an effect's permission, for its price or for none (CR 118.9a).
-      const permissions = permissionsToPlay(game, Act.CAST_SPELL, obj, playerId, chars);
-      const paying = permissions.filter((p) => !flag(p.without_paying));
+      if (spellTiming(chars) === Timing.SORCERY && !sorcerySpeed) {
+        if (permitted(game, Act.CAST_AS_THOUGH_FLASH, { obj, player: playerId }) === null) {
+          // CR 113.6; or "if you cast a spell this way, you may cast it as though it had flash" (Elsha).
+          permissions = permissions.filter((p) => flag(p.as_flash));
+          if (permissions.length === 0) continue;
+          mayCastFromHere = false;
+        }
+      }
+      if (!targetsAvailable(game, obj, playerId)) continue;
+      const priced = pricedPermissions(permissions);
+      const paying = permissions.filter((p) => !flag(p.without_paying) && p.cost == null);
       if (paying.length > 0) mayCastFromHere = castableAnyway = true;
       const anyMana = zone !== Zone.HAND && zone !== Zone.COMMAND && flag(paying[0]?.any_mana);
       if (hasKeyword(chars, "Aftermath")) mayCastFromHere = zone === Zone.GRAVEYARD; // CR 702.127a
       const offers: { alternativeCost: number; manaIs: ManaIs }[] = [];
       if (mayCastFromHere && chars.hasManaCost) offers.push({ alternativeCost: -1, manaIs: anyMana ? "any type" : "as printed" });
-      if (permissions.length > paying.length) offers.push({ alternativeCost: FREE_CAST, manaIs: "not paid" });
+      if (permissions.some((p) => flag(p.without_paying))) offers.push({ alternativeCost: FREE_CAST, manaIs: "not paid" });
+      priced.forEach((permission, i) => {
+        const price = priceFor(permission.cost!, chars);
+        if (price.pays_mana_cost && !chars.hasManaCost) return; // CR 118.6
+        if (!affordableAlternative(game, playerId, price, obj, zone, chars)) return;
+        out.push(action(ActionKind.CAST_SPELL, { source: id, faceIndex, alternativeCost: PRICED_CAST + i }));
+      });
+      const costsMore = zone !== Zone.HAND && zone !== Zone.COMMAND ? num(paying[0]?.cost_change) : 0;
       for (const { alternativeCost, manaIs } of offers) {
-        if (!affordable(game, playerId, obj, zone, chars, [], manaIs)) continue;
+        if (!withCostChange(obj, manaIs === "not paid" ? 0 : costsMore, () => affordable(game, playerId, obj, zone, chars, [], manaIs))) continue;
         out.push(action(ActionKind.CAST_SPELL, { source: id, faceIndex, alternativeCost }));
         // CR 601.2b, 118.8a: announcing an optional additional cost is another way to cast it.
         for (let announced of optionalCostChoices(chars)) {
@@ -157,7 +170,6 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
     const chars = asItWouldBeCast(game, obj, characteristicsOf(game, obj));
     if (isLand(chars)) continue;
     if (castForbiddenByChosenName(game, obj, playerId, chars.name)) continue; // Meddling Mage, alternative costs too
-    if (castForbiddenByExiledName(game, playerId, chars.name)) continue;
     (alternativeCosts(chars) as AlternativeCost[]).forEach((alternative, index) => {
       const from = alternative.from_zone == null ? null : num(alternative.from_zone);
       if (from !== null && from !== zone) return;
@@ -169,6 +181,18 @@ function castable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Action
     });
   }
   return out;
+}
+
+/** "Spells you cast this way cost {2} less": what `asked` says of the card with that change (CR 601.2f). */
+function withCostChange(obj: GameObject, change: number, asked: () => boolean): boolean {
+  if (change === 0) return asked();
+  const before = obj.costsMore;
+  obj.costsMore = change;
+  try {
+    return asked();
+  } finally {
+    obj.costsMore = before;
+  }
 }
 
 /** CR 601.2c, 702.33g: with these optional costs paid, the spell may need targets it otherwise hasn't got. */
@@ -222,7 +246,14 @@ function alternativeAvailableNow(
 }
 
 /** Whether an alternative cost could plausibly be paid (mana exact, the rest by the dry run). */
-function affordableAlternative(game: Game, playerId: PlayerId, alternative: AlternativeCost, obj: GameObject, zone: Zone): boolean {
+function affordableAlternative(
+  game: Game,
+  playerId: PlayerId,
+  alternative: AlternativeCost,
+  obj: GameObject,
+  zone: Zone,
+  asCast: Characteristics | null = null,
+): boolean {
   if (costIsUnparsed(alternative.cost)) return false;
   for (const component of nonManaComponents(alternative.cost)) {
     try {
@@ -235,7 +266,7 @@ function affordableAlternative(game: Game, playerId: PlayerId, alternative: Alte
   const p = player(game, playerId);
   let cost = manaComponent(alternative.cost);
   if (flag(alternative.pays_mana_cost)) {
-    const chars = characteristicsOf(game, obj); // CR 702.133a
+    const chars = asCast ?? characteristicsOf(game, obj); // CR 702.133a
     if (!chars.hasManaCost) return false;
     cost = plus(fromIR(chars.manaCost), cost);
   }
@@ -346,7 +377,7 @@ function targetsAvailable(game: Game, obj: GameObject, playerId: PlayerId): bool
     if (targetsAPlayer(node) || targetOptional(node) || includesPlayers(node.targets)) continue; // CR 115.4
     const [fewest] = targetBounds(game, node, playerId, 0, obj.id);
     const found = matchHooks().find(game, node.targets!, { source: obj.id, controller: playerId });
-    if (found.length < Math.max(1, fewest)) return false;
+    if (fromOneGraveyard(game, node, found.map((o) => o.id), undefined, 0).length < Math.max(1, fewest)) return false;
   }
   if (nodes.some((n) => flag(n.distinct_from_earlier_targets))) {
     return distinctTargetsAvailable(nodes, nodes.map((n) => candidatesFor(game, obj, n, playerId)));

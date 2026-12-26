@@ -34,6 +34,7 @@ export const TURN_OBJECT_EVENTS: ReadonlySet<number> = new Set([
   EventKind.CAST_SPELL,
   EventKind.ATTACKS,
   EventKind.SACRIFICED,
+  EventKind.TOKEN_CREATED,
 ]);
 
 /** A permanent that left is asked about as it last was there: the event names the card it became and, in `data`, the permanent it was. */

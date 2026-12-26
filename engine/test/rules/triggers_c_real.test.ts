@@ -1053,6 +1053,7 @@ describe('"whenever you create one or more tokens for the first time each turn"'
     settle(b.game);
     expect(triggersFrom(b, akim)).toBe(0);
     b.game.turnHistory.clear(); // a new turn
+    b.game.turnObjects = [];
     createTokens(b.game, treasure, 0, 1);
     settle(b.game);
     expect(triggersFrom(b, akim)).toBe(1);

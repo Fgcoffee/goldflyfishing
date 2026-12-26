@@ -124,6 +124,7 @@ function resolveTheAbility(game: Game, obj: GameObject): void {
     xValue: obj.xValue,
     eventAmount: triggerEvent?.amount || 0,
     remembered: stillWhereExpected(game, ability, triggerEvent), // CR 603.7c
+    timesResolved: countResolution(game, obj.source, ability),
   });
   if (resolution.remembered.length === 0 && list(ability.remembered).length === 0) {
     resolution.remembered = triggerSubject(game, ability, triggerEvent, obj.source, obj.controller);
@@ -132,6 +133,14 @@ function resolveTheAbility(game: Game, obj: GameObject): void {
   withAnnouncedX(game, obj.source, ability, obj.xValue, () => execute(resolution, list(ability.effects)));
   emit(game, event(EventKind.ABILITY_RESOLVED, { objectId: obj.id, player: obj.controller }));
   cease(game, obj);
+}
+
+/** "The second time this ability has resolved this turn": one more for this ability of this object. */
+function countResolution(game: Game, source: ObjectId, ability: Ability): number {
+  const key = `resolved|${source}|${num(ability.link_id)}|${ability.text ?? ""}`;
+  const times = (game.turnHistory.get(key) ?? 0) + 1;
+  game.turnHistory.set(key, times);
+  return times;
 }
 
 /** What "it" means in a triggered ability: the object its event was about (CR 603.2, 608.2h). */
@@ -218,6 +227,8 @@ function resolveSpell(game: Game, obj: GameObject): void {
     // CR 608.3: a permanent spell resolves by becoming a permanent.
     const permanent = moveObject(game, obj, Zone.BATTLEFIELD, {
       toPlayer: obj.controller,
+      tapped: obj.entersTapped,
+      counters: obj.entersWithCounter === "" ? [] : [[obj.entersWithCounter, 1]],
       asItEnters: (entering) => {
         if (obj.bestowed) {
           entering.bestowed = true; // CR 702.103b

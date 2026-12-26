@@ -216,6 +216,8 @@ class EventKind(IntEnum):
     #: flip. One event a coin. A flip that only asks for heads or tails is
     #: neither won nor lost and sends no event.
     COIN_FLIP_WON = 705001
+    #: CR 701.30: ``player`` clashed; ``amount`` is 1 if they won it.
+    CLASHED = 701030
     COIN_FLIP_LOST = 705002
 
     #: CR 701.17a: one card a player milled, after MILLED's cards have all

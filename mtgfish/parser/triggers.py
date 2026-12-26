@@ -1473,7 +1473,10 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
                 players = (
                     YOU if stream.accept_phrase("on your turn") else None
                 )
-                stream.reset(look)
+                if not (stream.at(",") and stream.peek(1).lower == "if"):
+                    # ", if you control your commander, ..." is the trigger's
+                    # own (CR 603.4) and has to come next.
+                    stream.reset(look)
                 if players is None:
                     # "at the beginning of combat on each opponent's turn"
                     # (Avatar of the Resolute-style), "on each player's
@@ -3348,6 +3351,17 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         )
     if stream.accept("cycle", "cycles"):
         return _cycle_event(stream, players)
+    look = stream.mark()
+    won = stream.accept_phrase("win a clash") or stream.accept_phrase("wins a clash")
+    if won or stream.accept("clash", "clashes"):  # CR 701.30
+        won = won or stream.accept_phrase("and win") or stream.accept_phrase("and wins")
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.CLASHED}),
+            players=players,
+            trigger_if=Condition(kind=ConditionKind.WON_THE_CLASH, text="you won it") if won else ALWAYS,
+            text="whenever a player wins a clash" if won else "whenever a player clashes",
+        )
+    stream.reset(look)
     for verbs, kind in ((("win", "wins"), EventKind.COIN_FLIP_WON), (("lose", "loses"), EventKind.COIN_FLIP_LOST)):
         # CR 705.2: only the player who flips the coin wins or loses the flip.
         look = stream.mark()
@@ -3527,7 +3541,9 @@ def _intervening_if(stream: Stream) -> Condition | None:
         condition = _of_the_trigger_object(_condition(stream))
         if (
             condition is None
-            or not stream.at(",")
+            # "a creature named Darkstar," - a name can hold a comma, and its
+            # reader takes the one after it.
+            or not (stream.at(",") or stream.tokens[stream.mark() - 1].text == ",")
             or _refers_back(condition)
         ):
             # "if its power is 6 or greater" names "the object just referred
@@ -3565,6 +3581,11 @@ def _names_was_cast(condition) -> bool:
     return any(_names_was_cast(c) for c in getattr(condition, "operands", ()) or ())
 
 
+_READ_OF_EACH = frozenset(
+    {ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG, ValueKind.TOTAL_AMONG, ValueKind.DISTINCT_AMONG}
+)
+
+
 def _refers_back(value) -> bool:
     """Whether a condition, anywhere inside it, names a remembered object."""
     from dataclasses import fields, is_dataclass
@@ -3573,6 +3594,10 @@ def _refers_back(value) -> bool:
         return any(_refers_back(item) for item in value)
     if not is_dataclass(value):
         return False
+    if isinstance(value, Value) and value.kind in _READ_OF_EACH:
+        # "creatures you control have total power 8 or greater": "its power"
+        # is each creature's in turn.
+        return _refers_back(value.filter)
     if getattr(value, "remembered", False) is True or getattr(value, "of_affected", False) is True:
         return True
     return any(_refers_back(getattr(value, f.name)) for f in fields(value))

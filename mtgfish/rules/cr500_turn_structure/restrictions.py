@@ -153,6 +153,18 @@ class Restriction:
     #: whether the card is exiled if it would be put into a graveyard after
     #: being cast this way (CR 614.1a).
     exile_after: bool = False
+    #: what casting it this way costs: an ``AlternativeCost`` "rather than
+    #: paying its mana cost" (CR 118.9), or one "in addition to paying its
+    #: other costs" (``pays_mana_cost``);
+    cost: object | None = None
+    #: how much more ("cost {2} more", 2) or less (-2) it costs (CR 601.2f);
+    cost_change: int = 0
+    #: whether it may be cast as though it had flash (CR 702.8a);
+    as_flash: bool = False
+    #: and how the permanent it becomes enters: with one of this counter
+    #: ("finality"), tapped (CR 614.1c).
+    enters_with: str = ""
+    enters_tapped: bool = False
 
     def __str__(self) -> str:
         return self.text or f"can't {self.act.name.lower().replace('_', ' ')}"

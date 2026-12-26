@@ -51,6 +51,8 @@ export interface GameObject {
   attachments: ObjectId[];
   regenerationShields: number;
   goadedBy: Set<PlayerId>;
+  /** Of those, the ones goading it "for the rest of the game". */
+  goadedForGood: Set<PlayerId>;
   protector: PlayerId;
   phasingScheduled: boolean;
   attackedThisTurn: boolean;
@@ -96,13 +98,22 @@ export interface GameObject {
   manaOfAnyType: boolean;
   /** "If a spell cast this way would be put into a graveyard, exile it instead" (CR 614.1a). */
   exiledInsteadOfGraveyard: boolean;
+  /** "Spells you cast this way cost {2} less" (CR 601.2f): what the permission it was cast with adds. */
+  costsMore: number;
+  /** "That creature enters with a finality counter on it", "... enters tapped" (CR 614.1c). */
+  entersWithCounter: string;
+  entersTapped: boolean;
   additionalCostsPaid: number[];
   alternativeCostPaid: string;
+  /** CR 702.104b: the opponent chosen for tribute put the counters on it as it entered. */
+  tributePaid: boolean;
   bestowed: boolean;
   castFrom: Zone | null;
   alternativeCostOffered: unknown;
   prepareCopyOf: ObjectId;
   harnessed: boolean;
+  /** CR 701.60a: until it leaves the battlefield or is no longer suspected. */
+  suspected: boolean;
   saddledTurn: number;
   pairedWith: ObjectId;
   haunting: ObjectId;
@@ -150,6 +161,7 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     attachments: [],
     regenerationShields: 0,
     goadedBy: new Set(),
+    goadedForGood: new Set(),
     protector: NO_PLAYER,
     phasingScheduled: false,
     attackedThisTurn: false,
@@ -183,13 +195,18 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     castWithoutPaying: false,
     manaOfAnyType: false,
     exiledInsteadOfGraveyard: false,
+    costsMore: 0,
+    entersWithCounter: "",
+    entersTapped: false,
     additionalCostsPaid: [],
     alternativeCostPaid: "",
+    tributePaid: false,
     bestowed: false,
     castFrom: null,
     alternativeCostOffered: null,
     prepareCopyOf: NO_OBJECT,
     harnessed: false,
+    suspected: false,
     saddledTurn: 0,
     pairedWith: NO_OBJECT,
     haunting: NO_OBJECT,
@@ -224,6 +241,7 @@ export function cloneGameObject(obj: GameObject): GameObject {
     counters: new Map(obj.counters),
     attachments: obj.attachments.slice(),
     goadedBy: new Set(obj.goadedBy),
+    goadedForGood: new Set(obj.goadedForGood),
     activationsThisTurn: new Map(obj.activationsThisTurn),
     activationsEver: new Map(obj.activationsEver),
     targets: obj.targets.map((group) => group.slice()),

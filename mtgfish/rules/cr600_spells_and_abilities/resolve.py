@@ -241,6 +241,7 @@ _REMEMBERING = frozenset(
         EffectKind.REMOVE_ABILITIES,
         # Provoke's "if you do, untap that creature" (CR 702.39a).
         EffectKind.BLOCKS_SOURCE_IF_ABLE,
+        EffectKind.SUSPECT,
         EffectKind.RETURN_TO_HAND,
         EffectKind.PUT_ONTO_BATTLEFIELD,
         EffectKind.CREATE_TOKEN,
@@ -935,7 +936,7 @@ def _do_optional(resolution: Resolution, effect: Effect) -> None:
     Routed through the agent so a bot can decline; with no agent the default is
     to take the option, which is right far more often than not.
     """
-    if effect.players is not None and effect.players.scope not in _CONTROLLER_CHOOSES:
+    if effect.players is not None and effect.players.scope is not PlayerScope.YOU:
         _another_player_may(resolution, effect)
         return
     agent = resolution.game.agent_for(resolution.controller)
@@ -945,18 +946,6 @@ def _do_optional(resolution: Resolution, effect: Effect) -> None:
     else:
         resolution.did_it = False
         _skip_targets(resolution, effect.children)
-
-
-#: "May" scopes still decided by the ability's controller: "you may", and the
-#: plural forms, whose per-player handling is not built yet.
-_CONTROLLER_CHOOSES = frozenset(
-    {
-        PlayerScope.YOU,
-        PlayerScope.EACH_PLAYER,
-        PlayerScope.EACH_OPPONENT,
-        PlayerScope.OPPONENT,
-    }
-)
 
 
 def _another_player_may(resolution: Resolution, effect: Effect) -> None:
@@ -2493,7 +2482,159 @@ def _do_goad(resolution: Resolution, effect: Effect) -> None:
     game = resolution.game
     for obj in _objects(resolution, effect):
         obj.goaded_by.add(resolution.controller)
+        if "for the rest of the game" in effect.keywords:
+            obj.goaded_for_good.add(resolution.controller)
         game.log.record(game, f"{obj} is goaded", kind="effect")
+
+
+def _do_suspect(resolution: Resolution, effect: Effect) -> None:
+    """CR 701.60a, 701.60c-d: suspected once, with menace and "This creature
+    can't block" for as long as it is."""
+    from ..kernel.query import ObjectFilter
+
+    game = resolution.game
+    for obj in _objects(resolution, effect):
+        if obj.zone is not Zone.BATTLEFIELD or obj.suspected:
+            continue
+        obj.suspected = True
+        _register_continuous(
+            resolution,
+            Effect(
+                EffectKind.GRANT_ABILITY,
+                targets=ObjectFilter(specific=(obj.id,)),
+                granted_abilities=effect.granted_abilities,
+                text="is suspected",
+            ),
+        )
+        game.log.record(game, f"{obj} becomes suspected", kind="designation")
+
+
+def _do_end_designation(resolution: Resolution, effect: Effect) -> None:
+    """"It's no longer suspected", "no longer goaded"."""
+    game = resolution.game
+    for obj in _objects(resolution, effect):
+        if "goaded" in effect.keywords:
+            obj.goaded_by.clear()
+            obj.goaded_for_good.clear()
+        if "suspected" in effect.keywords and obj.suspected:
+            obj.suspected = False
+            game.continuous_effects = [
+                ce for ce in game.continuous_effects
+                if not (ce.effect.text == "is suspected" and ce.effect.targets is not None and ce.effect.targets.specific == (obj.id,))
+            ]
+            game.invalidate_characteristics()
+
+
+def _do_endure(resolution: Resolution, effect: Effect) -> None:
+    """CR 701.63a-b: its controller puts N +1/+1 counters on it, or else
+    creates an N/N white Spirit creature token."""
+    from ..kernel.enums import CardType, Color
+    from ..kernel.query import PlayerFilter, Value
+    from .effects import TokenSpec
+
+    game = resolution.game
+    amount = _amount(resolution, effect)
+    if amount <= 0:
+        return
+    for obj in _objects(resolution, effect):
+        there = obj.zone is Zone.BATTLEFIELD and obj.id in game.objects
+        agent = game.agent_for(obj.controller)
+        counters = there and (not hasattr(agent, "choose_optional") or agent.choose_optional(game, obj.controller, effect))
+        if counters:
+            actions.add_counters(game, obj, "+1/+1", amount, source=resolution.source)
+            continue
+        spirit = TokenSpec(
+            types=CardType.CREATURE, subtypes=("Spirit",), colors=Color.WHITE,
+            power=Value.of(amount), toughness=Value.of(amount),
+        )
+        held, resolution.controller = resolution.controller, obj.controller
+        _do_create_token(resolution, Effect(EffectKind.CREATE_TOKEN, players=PlayerFilter(PlayerScope.YOU), token=spirit, amount=Value.of(1)))
+        resolution.controller = held
+
+
+def _do_time_travel(resolution: Resolution, effect: Effect) -> None:
+    """CR 701.56a: each permanent you control and suspended card you own with
+    a time counter gets another, loses one, or neither, as you choose. By
+    default a suspended card loses one and a permanent gains one."""
+    game = resolution.game
+    me = resolution.controller
+    agent = game.agent_for(me)
+    timed = [o for o in game.permanents(me) if o.counter_count("time")]
+    timed += [
+        o for o in (game.objects[i] for i in game.exile)
+        if o.owner == me and o.counter_count("time") and game.characteristics(o).has_keyword("Suspend")
+    ]
+    for obj in timed:
+        change = -1 if obj.zone is Zone.EXILE else 1
+        if hasattr(agent, "choose_time_travel"):
+            change = agent.choose_time_travel(game, me, obj)
+        if change > 0:
+            actions.add_counters(game, obj, "time", 1, source=resolution.source)
+        elif change < 0:
+            actions.remove_counters(game, obj, "time", 1, source=resolution.source)
+
+
+def _the_other(resolution: Resolution, effect: Effect) -> PlayerId | None:
+    """"An opponent": the one player named, or one of them you choose."""
+    me = resolution.controller
+    others = [p for p in _players(resolution, effect) if p != me]
+    if not others:
+        return None
+    agent = resolution.game.agent_for(me)
+    chosen = agent.choose_player(resolution.game, me, others) if len(others) > 1 and hasattr(agent, "choose_player") else others[0]
+    return chosen if chosen in others else others[0]
+
+
+def _do_fateseal(resolution: Resolution, effect: Effect) -> None:
+    """CR 701.29a: you look at the top cards of an opponent's library and put
+    any number of them on the bottom. By default lands stay."""
+    game = resolution.game
+    whose = _the_other(resolution, effect)
+    if whose is None:
+        return
+    looked = [game.objects[i] for i in game.player(whose).library[: max(0, _amount(resolution, effect))]]
+    agent = game.agent_for(resolution.controller)
+    if looked and hasattr(agent, "choose_top_of_library"):
+        keep = agent.choose_top_of_library(game, resolution.controller, looked, False)
+    else:
+        keep = [o for o in looked if game.printed_characteristics(o).is_land]
+    for obj in looked:
+        if obj not in keep:
+            game.move_object(obj, Zone.LIBRARY, to_player=whose)
+
+
+def _do_clash(resolution: Resolution, effect: Effect) -> None:
+    """CR 701.30: you and an opponent reveal your top cards together, then
+    each, in turn order, may put theirs on the bottom; the higher mana value
+    wins."""
+    game = resolution.game
+    me = resolution.controller
+    other = _the_other(resolution, effect)
+    game.clash_winner = NO_PLAYER
+    if other is None:
+        return
+    resolution.chosen_players = [other]
+    shown = {}
+    for pid in [p for p in game.apnap_order() if p in (me, other)]:
+        top = next((game.objects[i] for i in game.player(pid).library[:1]), None)
+        shown[pid] = top
+        if top is not None:
+            game.emit(Event(EventKind.REVEALED, object_id=top.id, player=pid))
+    worth = {pid: -1 if top is None else game.printed_characteristics(top).mana_value for pid, top in shown.items()}
+    if worth[me] != worth[other]:
+        game.clash_winner = max(worth, key=worth.get)
+    for pid, top in shown.items():
+        if top is None:
+            continue
+        agent = game.agent_for(pid)
+        if hasattr(agent, "choose_top_of_library"):
+            keep = top in agent.choose_top_of_library(game, pid, [top], False)
+        else:
+            keep = game.printed_characteristics(top).is_land or worth[pid] <= 3
+        if not keep:
+            game.move_object(top, Zone.LIBRARY, to_player=pid)
+    for pid in shown:
+        game.emit(Event(EventKind.CLASHED, player=pid, amount=int(game.clash_winner == pid)))
 
 
 # ---------------------------------------------------------------------------
@@ -3324,8 +3465,11 @@ def _do_reveal(resolution: Resolution, effect: Effect) -> None:
             for object_id in tuple(game.player(player_id).hand):
                 game.emit(Event(EventKind.REVEALED, object_id=object_id, player=player_id))
         return
-    for obj in _objects(resolution, effect):
+    shown = list(_objects(resolution, effect))
+    for obj in shown:
         game.emit(Event(EventKind.REVEALED, object_id=obj.id, player=obj.owner))
+    if effect.targets is not None and not effect.targets.source_only:
+        resolution.remembered = [obj.id for obj in shown]  # "that card"
 
 
 def _do_scry(resolution: Resolution, effect: Effect) -> None:
@@ -3510,6 +3654,33 @@ def _do_look_at_top(resolution: Resolution, effect: Effect) -> None:
         for object_id in pile:
             obj = game.objects[object_id]
             game.emit(Event(EventKind.REVEALED, object_id=object_id, player=obj.owner))
+
+
+def _do_top_cards_until(resolution: Resolution, effect: Effect) -> None:
+    """"Reveal (exile) cards from the top of your library until you reveal a
+    land card": one at a time, up to and including it, or the whole library."""
+    game = resolution.game
+    exiling = "exile" in effect.keywords
+    wanted = _value_of(resolution, effect.targets.count)
+    spec = replace(effect.targets, count=None, up_to=False)
+    pile: list[ObjectId] = []
+    found: list[ObjectId] = []
+    for player_id in _players(resolution, effect):
+        hits = 0
+        for object_id in list(game.player(player_id).library):
+            if hits >= wanted:
+                break
+            obj = game.objects[object_id]
+            if exiling:
+                obj = actions.exile(game, obj, source=resolution.source)
+            else:
+                game.emit(Event(EventKind.REVEALED, object_id=object_id, player=player_id))
+            pile.append(obj.id)
+            if matches(game, obj, spec, source=resolution.source, controller=resolution.controller):
+                hits += 1
+                found.append(obj.id)
+    resolution.pile = pile
+    resolution.remembered = found
 
 
 def _do_connive(resolution: Resolution, effect: Effect) -> None:
@@ -4599,6 +4770,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.PUT_ONTO_BATTLEFIELD: _do_put_onto_battlefield,
     EffectKind.PUT_ON_LIBRARY: _do_put_on_library,
     EffectKind.LOOK_AT_TOP: _do_look_at_top,
+    EffectKind.TOP_CARDS_UNTIL: _do_top_cards_until,
     EffectKind.EXPLORE: _do_explore,
     EffectKind.CONNIVE: _do_connive,
     EffectKind.COPY_PERMANENT: _do_copy_permanent_effect,
@@ -4623,6 +4795,12 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.DISCOVER: _do_discover,
     EffectKind.VILLAINOUS_CHOICE: _do_villainous_choice,
     EffectKind.HARNESS: _do_harness,
+    EffectKind.SUSPECT: _do_suspect,
+    EffectKind.END_DESIGNATION: _do_end_designation,
+    EffectKind.ENDURE: _do_endure,
+    EffectKind.TIME_TRAVEL: _do_time_travel,
+    EffectKind.FATESEAL: _do_fateseal,
+    EffectKind.CLASH: _do_clash,
     EffectKind.BECOME_RENOWNED: _do_become_renowned,
     EffectKind.BLOCKS_SOURCE_IF_ABLE: _do_blocks_source_if_able,
     EffectKind.HAUNT: _do_haunt,

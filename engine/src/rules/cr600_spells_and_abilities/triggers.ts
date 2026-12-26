@@ -981,6 +981,6 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
       ? candidates.map((group) => (group.length > 0 ? [group[0]!] : []))
       : chooser.call(agent, game, controller, stackObject.source, candidates);
   const bounds = effects.map((effect) => targetBounds(game, effect, controller, stackObject.xValue, stackObject.source, stackObject.triggerEvent as GameEvent | null));
-  return settleTargetChoices(effects, candidates, chosen, { fillRequired: chooser === undefined, bounds });
+  return settleTargetChoices(game, effects, candidates, chosen, { fillRequired: chooser === undefined, bounds });
 }
 

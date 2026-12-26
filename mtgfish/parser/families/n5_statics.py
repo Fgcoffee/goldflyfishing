@@ -274,13 +274,10 @@ DUMMIES = (
     ),
     Dummy(
         "group-is-goaded",
-        "the creatures named are goaded for as long as this static ability applies: they attack each"
-        " combat if able, and a player other than this permanent's controller if able",
+        "the creatures named are goaded for as long as is stated: they attack each combat if able,"
+        " and a player other than you if able",
         "701.15b",
-        whole=(
-            rf"{_WHAT} (?:is|are) goaded\.",
-            r"(?:the|those) tokens? (?:is|are) goaded for [^.\"]+\.",
-        ),
+        whole=(r"[^.,\"]+ (?:is|are) goaded for as long as [^.\"]+\.",),
     ),
     # -- As this enters, turns, transforms or is attached -----------------------------
     Dummy(

@@ -14,13 +14,13 @@ import { EventKind, event, playerNamedBy, type GameEvent } from "../../kernel/ev
 import { agentFor, livingPlayers, player, type Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
-import { isPlayerTarget, NO_PLAYER, playerTarget, targetPlayer, type PlayerId } from "../../kernel/ids";
+import { isPlayerTarget, NO_PLAYER, playerTarget, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
 import type { Agent } from "../cr100_game_concepts/priority";
 import { playerShieldedFrom, protectedFrom } from "../cr100_game_concepts/protection";
 import { targetableDespiteHexproof } from "../cr500_turn_structure/restrictions";
 import { abilityKeyword, hasKeyword, hasSubtype, keywordAbilities, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { emit } from "../emit";
-import { flag, ir, list, num } from "../ir_read";
+import { flag, ir, list, num, str } from "../ir_read";
 import { CastError } from "./cast_error";
 import { constantOf, dividesAmongTargets, includesPlayers, isTargeted, playerFilter, targetOptional, targetsAPlayer, targetsItsPlayer } from "./effect_props";
 import { characteristicsOf } from "./layers";
@@ -257,7 +257,24 @@ export function chooseTargets(game: Game, source: GameObject, effects: readonly 
       ? candidates.map((group) => (group.length > 0 ? [group[0]!] : []))
       : agent.chooseTargets(game, playerId, source.id, candidates);
   const bounds = effects.map((e) => targetBounds(game, e, playerId, source.xValue, source.id));
-  return settleTargetChoices(effects, candidates, picked, { fillRequired: true, bounds });
+  return settleTargetChoices(game, effects, candidates, picked, { fillRequired: true, bounds });
+}
+
+/**
+ * "Up to two target cards *from a single graveyard*", "five target cards from
+ * an opponent's graveyard" (CR 601.2c): those of these cards in the graveyard
+ * of the first one picked, if it has enough; otherwise in the fullest one.
+ */
+export function fromOneGraveyard(game: Game, effect: Effect, ids: readonly number[], first: number | undefined, fewest: number): number[] {
+  if (str(effect.targets?.together) !== "one graveyard") return [...ids];
+  const byOwner = new Map<PlayerId, number[]>();
+  for (const id of ids) {
+    const owner = game.objects.get(id as ObjectId)?.owner;
+    if (owner !== undefined) byOwner.set(owner, [...(byOwner.get(owner) ?? []), id]);
+  }
+  const wanted = first === undefined ? [] : [...byOwner.values()].find((group) => group.includes(first)) ?? [];
+  if (wanted.length > 0 && wanted.length >= fewest) return wanted;
+  return [...byOwner.values()].reduce((most, group) => (group.length > most.length ? group : most), []);
 }
 
 /** One target for each required slot, obeying "another target", or null (CR 601.2c). */
@@ -372,6 +389,7 @@ function countBounds(game: Game, effect: Effect, controller: PlayerId, xValue: n
  * `fillRequired`, empty required slots filled deterministically (CR 601.2c).
  */
 export function settleTargetChoices(
+  game: Game,
   effects: readonly Effect[],
   candidates: Targets,
   picked: Targets,
@@ -381,8 +399,10 @@ export function settleTargetChoices(
   let cleaned: number[][] = [];
   const earlier = new Set<number>();
   effects.forEach((effect, index) => {
-    const legal = new Set(index < candidates.length ? candidates[index] : []);
     const offered = index < picked.length ? picked[index]! : [];
+    const open = index < candidates.length ? candidates[index]! : [];
+    const pool = fromOneGraveyard(game, effect, open, offered.find((id) => open.includes(id)), bounds?.[index]?.[0] ?? 0);
+    const legal = new Set(pool);
     const distinct = flag(effect.distinct_from_earlier_targets);
     let kept = [...new Set(offered.filter((id) => legal.has(id) && !(distinct && earlier.has(id))))];
     const [fewest, most] = bounds !== undefined && index < bounds.length ? bounds[index]! : [0, null];
@@ -390,7 +410,7 @@ export function settleTargetChoices(
     // CR 601.2c: never more than the text's number of targets, which may be 0 ("X targets", X = 0).
     const wanted = Math.min(Math.max(fewest, fillRequired && required(effect) ? 1 : 0), most ?? Infinity);
     if (kept.length < wanted && legal.size > 0) {
-      const free = candidates[index]!.filter((id) => !kept.includes(id) && !(distinct && earlier.has(id)));
+      const free = pool.filter((id) => !kept.includes(id) && !(distinct && earlier.has(id)));
       kept = [...kept, ...free.slice(0, wanted - kept.length)];
     }
     cleaned.push(kept);
@@ -420,6 +440,14 @@ export function checkDistinctTargets(effects: readonly Effect[], targets: Target
   });
 }
 
+/** CR 601.2c: as many targets as the text says, which may be none ("X targets" with X = 0). */
+function checkNumberOfTargets(game: Game, effect: Effect, chosen: readonly number[], [fewest, most]: Bounds): void {
+  if (chosen.length === 0 && !targetOptional(effect) && most !== 0) throw new CastError("a required target was not chosen");
+  if (chosen.length < fewest) throw new CastError(`${fewest} targets are required, ${chosen.length} chosen`);
+  if (most !== null && chosen.length > most) throw new CastError(`at most ${most} targets may be chosen`);
+  if (fromOneGraveyard(game, effect, chosen, chosen[0], 0).length !== chosen.length) throw new CastError("those cards aren't all in a single graveyard");
+}
+
 /** CR 601.2c: a spell can't be cast without legal targets for every target it requires. */
 export function validateTargets(game: Game, spell: GameObject, targets: Targets): void {
   const effects = targetedNodes(spellEffects(game, spell), chosenOrNull(spell.chosenModes), { game, controller: spell.controller, source: spell });
@@ -427,11 +455,7 @@ export function validateTargets(game: Game, spell: GameObject, targets: Targets)
   checkDistinctTargets(effects, targets);
   effects.forEach((effect, index) => {
     const chosen = index < targets.length ? targets[index]! : [];
-    const [fewest, most] = targetBounds(game, effect, spell.controller, spell.xValue, spell.id);
-    // CR 601.2c: as many as the text says, which may be none ("X targets" with X = 0).
-    if (chosen.length === 0 && !targetOptional(effect) && most !== 0) throw new CastError("a required target was not chosen");
-    if (chosen.length < fewest) throw new CastError(`${fewest} targets are required, ${chosen.length} chosen`);
-    if (most !== null && chosen.length > most) throw new CastError(`at most ${most} targets may be chosen`);
+    checkNumberOfTargets(game, effect, chosen, targetBounds(game, effect, spell.controller, spell.xValue, spell.id));
     for (const id of chosen) {
       if (isPlayerTarget(id)) {
         const pid = targetPlayer(id);
@@ -534,12 +558,15 @@ export function validateAbilityTargets(
   ability: Ability,
   targets: Targets,
   chosenModes: readonly number[] = [],
+  xValue = 0,
 ): void {
   const effects = targetedNodes(list(ability.effects), chosenOrNull(chosenModes), { game, controller: source.controller, source });
   if (targets.length < effects.length) throw new CastError("not every required target was chosen");
   checkDistinctTargets(effects, targets);
   effects.forEach((effect, index) => {
-    for (const id of index < targets.length ? targets[index]! : []) {
+    const chosen = index < targets.length ? targets[index]! : [];
+    checkNumberOfTargets(game, effect, chosen, targetBounds(game, effect, source.controller, xValue, source.id));
+    for (const id of chosen) {
       if (isPlayerTarget(id)) {
         if (player(game, targetPlayer(id)).hasLost) throw new CastError("that player has left the game");
         checkPlayerTarget(game, effect, id, source.controller);

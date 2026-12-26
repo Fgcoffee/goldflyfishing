@@ -66,6 +66,8 @@ export interface CombatView {
   /** What each attacker that left combat was attacking (CR 508.5): [player, permanent]. */
   readonly leftAttacking?: ReadonlyMap<ObjectId, readonly [PlayerId, ObjectId]>;
   readonly attackingPermanent?: ReadonlyMap<ObjectId, ObjectId>;
+  /** What was blocking each attacker that left combat, as it left. */
+  readonly leftBlockers?: ReadonlyMap<ObjectId, readonly ObjectId[]>;
   readonly blockers?: ReadonlyMap<ObjectId, readonly ObjectId[]>;
   readonly blocking: ReadonlyMap<ObjectId, readonly ObjectId[]>;
   readonly wasBlocked: ReadonlySet<ObjectId>;
@@ -220,6 +222,8 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     return false;
   }
 
+  if (spec.designated && !isDesignated(game, obj, spec.designated)) return false;
+
   if (spec.ring_bearer !== undefined && spec.ring_bearer !== null) {
     // Read-only: matching runs inside the layer system.
     const asker = controller !== NO_PLAYER ? playerOf(game, controller) : null;
@@ -247,6 +251,8 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
       if (combat.wasBlocked.has(obj.id) !== spec.blocked) return false;
     }
   }
+  if (spec.attacks && !attacks(game, obj, spec.attacks, controller, options.thatPlayer ?? NO_PLAYER)) return false;
+  if (spec.blocks && !blocks(game, obj, spec.blocks, source, options.remembered ?? [])) return false;
 
   const numeric: [NumericConstraint | null | undefined, number | null][] = [
     [spec.power, chars.power],
@@ -408,6 +414,45 @@ function controllerMatches(
     return enchanted !== NO_PLAYER && obj.controller === enchanted;
   }
   return true;
+}
+
+/** Who goads it (cr700_additional_rules/goad.ts, which reads static abilities too). */
+let goadersOf = (_game: Game, obj: GameObject): ReadonlySet<PlayerId> => obj.goadedBy;
+export function setGoadersOf(read: typeof goadersOf): void {
+  goadersOf = read;
+}
+
+/** A designation permanents have (CR 701.15b, 701.60b, 702.112b): `ObjectFilter.designated`. */
+function isDesignated(game: Game, obj: GameObject, what: string): boolean {
+  // One that left still says what it was (CR 608.2h); the card it became is a new object without it.
+  if (what === "suspected") return obj.suspected;
+  return what === "goaded" ? goadersOf(game, obj).size > 0 : what === "renowned" && obj.renowned;
+}
+
+/** Whether it attacks this player, or also a planeswalker of theirs (CR 508.6): `ObjectFilter.attacks`. */
+function attacks(game: Game, obj: GameObject, whom: string, controller: PlayerId, thatPlayer: PlayerId): boolean {
+  const combat = combatOf(game);
+  const attacked = combat?.attacking.get(obj.id);
+  if (combat === null || attacked === undefined) return false;
+  const [who, theirs] = whom.split(" or "); // "you or yours", "opponents or theirs"
+  const permanent = combat.attackingPermanent?.get(obj.id);
+  if (whom === "yours" && permanent === undefined) return false;
+  if (who === "you" || who === "yours" ? attacked !== controller : who === "opponents" ? attacked === controller : attacked !== thatPlayer) return false;
+  if (permanent === undefined) return true;
+  const chars = theirs !== undefined || whom === "yours" ? game.objects.get(permanent) : undefined;
+  return chars !== undefined && hasType(characteristicsOf(game, chars), CardType.PLANESWALKER);
+}
+
+/**
+ * Whether it blocks this attacking creature (CR 509.1h): `ObjectFilter.blocks`.
+ * One that has left combat is asked about as it last was there (CR 608.2h).
+ */
+function blocks(game: Game, obj: GameObject, whom: string, source: ObjectId, remembered: readonly ObjectId[]): boolean {
+  const combat = combatOf(game);
+  if (combat === null) return false;
+  const attackers = whom === "host" ? [game.objects.get(source)?.attachedTo ?? NO_OBJECT] : whom === "it" && remembered.length > 0 ? remembered : [source];
+  const blocked = combat.blocking.get(obj.id) ?? [];
+  return attackers.some((id) => blocked.includes(id) || (!combat.attacking.has(id) && (combat.leftBlockers?.get(id) ?? []).includes(obj.id)));
 }
 
 /** "Defending player" (CR 506.2): who the source attacks, or the one defender there is. */

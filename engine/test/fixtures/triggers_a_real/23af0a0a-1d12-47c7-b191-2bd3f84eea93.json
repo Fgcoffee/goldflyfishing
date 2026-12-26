@@ -79,8 +79,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-triggered-from-the-top",
-       "text": "from the top of your library until you exile a nonland card . Put three time counters on it . If it doesn't have suspend , it gains suspend ."
+       "rule": "unread-triggered-if-it-doesnt",
+       "text": "If it doesn't have suspend , it gains suspend ."
       }
      ],
      "text": "Whenever you attack, exile cards from the top of your library until you exile a nonland card. Put three time counters on it. If it doesn't have suspend, it gains suspend.",
@@ -103,9 +103,26 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-activated-times-activate-only",
-       "text": "times . Activate only as a sorcery ."
+       "kind": 2,
+       "amount": {
+        "$": "Value",
+        "constant": 3
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 70156,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "time travel"
+        }
+       ],
+       "text": "time travel that many times"
+      },
+      {
+       "$": "Effect",
+       "text": "activate only ..."
       }
      ],
      "text": "{7}: Time travel three times. Activate only as a sorcery.",
@@ -137,28 +154,8 @@
      "$": "ParseFailure",
      "text": "Whenever you attack, exile cards from the top of your library until you exile a nonland card. Put three time counters on it. If it doesn't have suspend, it gains suspend.",
      "reason": "not fully consumed",
-     "consumed": 6,
+     "consumed": 26,
      "remaining": [
-      "from",
-      "the",
-      "top",
-      "of",
-      "your",
-      "library",
-      "until",
-      "you",
-      "exile",
-      "a",
-      "nonland",
-      "card",
-      ".",
-      "Put",
-      "three",
-      "time",
-      "counters",
-      "on",
-      "it",
-      ".",
       "If",
       "it",
       "doesn't",
@@ -171,23 +168,6 @@
       "."
      ],
      "rule": "triggered"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "{7}: Time travel three times. Activate only as a sorcery.",
-     "reason": "not fully consumed",
-     "consumed": 3,
-     "remaining": [
-      "times",
-      ".",
-      "Activate",
-      "only",
-      "as",
-      "a",
-      "sorcery",
-      "."
-     ],
-     "rule": "activated"
     }
    ]
   }

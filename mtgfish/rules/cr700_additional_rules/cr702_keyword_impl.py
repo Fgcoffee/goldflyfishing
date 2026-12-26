@@ -4077,7 +4077,7 @@ def _tribute(instance: KeywordInstance) -> tuple[Ability, ...]:
                         EffectKind.ADD_COUNTERS,
                         counter_type="+1/+1",
                         amount=_amount(instance),
-                        text=f"place {instance.amount} +1/+1 counters on it",
+                        text=f"enters with an additional {instance.amount} +1/+1 counters",
                     ),
                 ),
                 text="an opponent may pay tribute",

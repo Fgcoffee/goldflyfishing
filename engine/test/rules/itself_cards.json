@@ -1371,10 +1371,17 @@
          "event_kinds": [
           20
          ],
-         "kind": 26,
+         "filter": {
+          "$": "ObjectFilter",
+          "is_ability": false,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 22004,
          "players": {
           "$": "PlayerFilter",
-          "scope": 4
+          "scope": 12
          }
         },
         "kind": 52,

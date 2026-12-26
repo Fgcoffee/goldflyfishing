@@ -1,0 +1,1308 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Chaos Warp",
+     "oracle_text": "The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Chaos Warp",
+   "oracle_id": "07a0cba9-8768-4fd9-a3d5-b0f83b4bf8e8",
+   "scryfall_uri": "https://scryfall.com/card/mbc/72/chaos-warp?utm_source=api"
+  },
+  "card_hash": "ff4801b6525f80926e798e52e1ef6ea1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "keywords": [
+         "shuffle"
+        ],
+        "kind": 28,
+        "targets": {
+         "$": "ObjectFilter"
+        },
+        "text": "shuffle it into its owner's library",
+        "zone": 0
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 25,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "from_top": 1,
+         "owner": 4,
+         "zones": {
+          "$set": [
+           0
+          ]
+         }
+        },
+        "text": "reveals"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 33,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13004
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put onto the battlefield",
+          "zone": 2
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_any": 63,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield."
+     }
+    ],
+    "card_hash": "ff4801b6525f80926e798e52e1ef6ea1",
+    "face": 0,
+    "face_name": "Chaos Warp",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Chaos Warp",
+    "oracle_id": "07a0cba9-8768-4fd9-a3d5-b0f83b4bf8e8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Chaos Warp",
+  "oracle_id": "07a0cba9-8768-4fd9-a3d5-b0f83b4bf8e8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1236,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Arachnogenesis",
+     "oracle_text": "Create X 1/2 green Spider creature tokens with reach, where X is the number of creatures attacking you. Prevent all combat damage that would be dealt this turn by non-Spider creatures.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Arachnogenesis",
+   "oracle_id": "b655bee5-52d3-467e-b16c-cfc2edf2b1a1",
+   "scryfall_uri": "https://scryfall.com/card/dsc/169/arachnogenesis?utm_source=api"
+  },
+  "card_hash": "ee5f248bb52a18ce4547925ffc73b4a8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "attacking": true,
+          "attacks": "you",
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 16,
+         "keywords": [
+          "reach"
+         ],
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Spider"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 2
+         }
+        }
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "damage_source": {
+         "$": "ObjectFilter",
+         "subtypes_none": [
+          "Spider"
+         ],
+         "types_all": 4
+        },
+        "duration": 1,
+        "keywords": [
+         "combat"
+        ],
+        "kind": 55,
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 0,
+      "text": "Create X 1/2 green Spider creature tokens with reach, where X is the number of creatures attacking you. Prevent all combat damage that would be dealt this turn by non-Spider creatures."
+     }
+    ],
+    "card_hash": "ee5f248bb52a18ce4547925ffc73b4a8",
+    "face": 0,
+    "face_name": "Arachnogenesis",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Arachnogenesis",
+    "oracle_id": "b655bee5-52d3-467e-b16c-cfc2edf2b1a1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Arachnogenesis",
+  "oracle_id": "b655bee5-52d3-467e-b16c-cfc2edf2b1a1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 24156,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Elvish Berserker",
+     "oracle_text": "Whenever this creature becomes blocked, it gets +1/+1 until end of turn for each creature blocking it.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Berserker"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Elvish Berserker",
+   "oracle_id": "c9046281-dedb-4246-8e5d-7786fe0c41c7",
+   "scryfall_uri": "https://scryfall.com/card/10e/260/elvish-berserker?utm_source=api"
+  },
+  "card_hash": "40435d1671dacc7cec4666870b110e06",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "blocking": true,
+          "blocks": "it",
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "blocking": true,
+          "blocks": "it",
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature becomes blocked, it gets +1/+1 until end of turn for each creature blocking it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         104
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this becomes blocked"
+      }
+     }
+    ],
+    "card_hash": "40435d1671dacc7cec4666870b110e06",
+    "face": 0,
+    "face_name": "Elvish Berserker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elvish Berserker",
+    "oracle_id": "c9046281-dedb-4246-8e5d-7786fe0c41c7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elvish Berserker",
+  "oracle_id": "c9046281-dedb-4246-8e5d-7786fe0c41c7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 13048,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Ib Halfheart, Goblin Tactician",
+     "oracle_text": "Whenever another Goblin you control becomes blocked, sacrifice it. If you do, it deals 4 damage to each creature blocking it.\nSacrifice two Mountains: Create two 1/1 red Goblin creature tokens.",
+     "power": "3",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Advisor"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Ib Halfheart, Goblin Tactician",
+   "oracle_id": "6742c4b9-8fa6-439f-844d-04a09fa20c45",
+   "scryfall_uri": "https://scryfall.com/card/evg/43/ib-halfheart-goblin-tactician?utm_source=api"
+  },
+  "card_hash": "c486f2f02b0867b5d9639e00a0540b23",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "sacrifice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 4
+          },
+          "damage_source": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "kind": 50,
+          "targets": {
+           "$": "ObjectFilter",
+           "blocking": true,
+           "blocks": "it",
+           "types_all": 4
+          },
+          "text": "deal damage"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever another Goblin you control becomes blocked, sacrifice it. If you do, it deals 4 damage to each creature blocking it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         104
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "other_than_source": true,
+        "subtypes_all": [
+         "Goblin"
+        ]
+       },
+       "text": "whenever something happens to it"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 2
+          },
+          "subtypes_all": [
+           "Mountain"
+          ]
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 8,
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Goblin"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 1,
+      "text": "Sacrifice two Mountains: Create two 1/1 red Goblin creature tokens."
+     }
+    ],
+    "card_hash": "c486f2f02b0867b5d9639e00a0540b23",
+    "face": 0,
+    "face_name": "Ib Halfheart, Goblin Tactician",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ib Halfheart, Goblin Tactician",
+    "oracle_id": "6742c4b9-8fa6-439f-844d-04a09fa20c45"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ib Halfheart, Goblin Tactician",
+  "oracle_id": "6742c4b9-8fa6-439f-844d-04a09fa20c45"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 6749,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Soul Snare",
+     "oracle_text": "{W}, Sacrifice this enchantment: Exile target creature that's attacking you or a planeswalker you control.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Soul Snare",
+   "oracle_id": "52bd4331-67b6-4eb8-9566-e00359889fc6",
+   "scryfall_uri": "https://scryfall.com/card/mkc/85/soul-snare?utm_source=api"
+  },
+  "card_hash": "b945c129191c607277c4e83f0eae47b3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "attacks": "you or yours",
+         "types_all": 4
+        },
+        "text": "exile"
+       }
+      ],
+      "kind": 1,
+      "text": "{W}, Sacrifice this enchantment: Exile target creature that's attacking you or a planeswalker you control."
+     }
+    ],
+    "card_hash": "b945c129191c607277c4e83f0eae47b3",
+    "face": 0,
+    "face_name": "Soul Snare",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Soul Snare",
+    "oracle_id": "52bd4331-67b6-4eb8-9566-e00359889fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Soul Snare",
+  "oracle_id": "52bd4331-67b6-4eb8-9566-e00359889fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 2192,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Intimidate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Sepulchral Primordial",
+     "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nWhen this creature enters, for each opponent, you may put up to one target creature card from that player's graveyard onto the battlefield under your control.",
+     "power": "5",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Avatar"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Sepulchral Primordial",
+   "oracle_id": "480454a0-fb10-432b-a963-8b0c0ffc6680",
+   "scryfall_uri": "https://scryfall.com/card/znc/54/sepulchral-primordial?utm_source=api"
+  },
+  "card_hash": "09f26a609312f7cd5668c1dd12b97908",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Intimidate",
+      "kind": 3,
+      "text": "Intimidate"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 2,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         }
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "is_targeted": true,
+            "kind": 33,
+            "targets": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "owner": 4,
+             "types_all": 4,
+             "up_to": true,
+             "zones": {
+              "$set": [
+               3
+              ]
+             }
+            },
+            "text": "put onto the battlefield",
+            "zone": 2
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         }
+        ],
+        "kind": 2,
+        "text": "for each ..."
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, for each opponent, you may put up to one target creature card from that player's graveyard onto the battlefield under your control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "09f26a609312f7cd5668c1dd12b97908",
+    "face": 0,
+    "face_name": "Sepulchral Primordial",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sepulchral Primordial",
+    "oracle_id": "480454a0-fb10-432b-a963-8b0c0ffc6680"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sepulchral Primordial",
+  "oracle_id": "480454a0-fb10-432b-a963-8b0c0ffc6680"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 14688,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Kicker",
+      "Landfall"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Skyclave Shade",
+     "oracle_text": "Kicker {2}{B}\nThis creature can't block.\nIf this creature was kicked, it enters with two +1/+1 counters on it.\nLandfall — Whenever a land you control enters, if this card is in your graveyard and it's your turn, you may cast it from your graveyard this turn.",
+     "power": "3",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Shade"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Skyclave Shade",
+   "oracle_id": "2345b243-ed0d-4556-8017-d533db1fbc74",
+   "scryfall_uri": "https://scryfall.com/card/ncc/260/skyclave-shade?utm_source=api"
+  },
+  "card_hash": "709b20742452b6a85f33f5c4353e95a4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 2,
+             "kind": 0,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 4,
+             "kind": 2,
+             "text": "{B}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Kicker",
+       "optional": true,
+       "text": "Kicker {2}{B}"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "keyword": "Kicker",
+      "kind": 3,
+      "text": "Kicker {2}{B}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 23,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't block"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature can't block."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "text": "enters with counters"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 14,
+         "text": "it was kicked"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 3,
+      "text": "If this creature was kicked, it enters with two +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a land you control enters, if this card is in your graveyard and it's your turn, you may cast it from your graveyard this turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         3
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 20,
+        "operands": [
+         {
+          "$": "Condition",
+          "constraint": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "source_only": true,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "kind": 2,
+          "text": "this card is in your graveyard"
+         },
+         {
+          "$": "Condition",
+          "kind": 6,
+          "text": "it's your turn"
+         }
+        ],
+        "text": "there are at least 1 object (this permanent itself) in graveyard and it is your turn"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 16
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "709b20742452b6a85f33f5c4353e95a4",
+    "face": 0,
+    "face_name": "Skyclave Shade",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Skyclave Shade",
+    "oracle_id": "2345b243-ed0d-4556-8017-d533db1fbc74"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Skyclave Shade",
+  "oracle_id": "2345b243-ed0d-4556-8017-d533db1fbc74"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 18467,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Blessed Reversal",
+     "oracle_text": "You gain 3 life for each creature attacking you.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Blessed Reversal",
+   "oracle_id": "70e0b676-61a2-4dcf-8f61-d9281467ed43",
+   "scryfall_uri": "https://scryfall.com/card/8ed/7/blessed-reversal?utm_source=api"
+  },
+  "card_hash": "04bec864ae5668021a531ff8fc85d2d6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 3
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attacking": true,
+            "attacks": "you",
+            "types_all": 4
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 0,
+      "text": "You gain 3 life for each creature attacking you."
+     }
+    ],
+    "card_hash": "04bec864ae5668021a531ff8fc85d2d6",
+    "face": 0,
+    "face_name": "Blessed Reversal",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Blessed Reversal",
+    "oracle_id": "70e0b676-61a2-4dcf-8f61-d9281467ed43"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Blessed Reversal",
+  "oracle_id": "70e0b676-61a2-4dcf-8f61-d9281467ed43"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 24896,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Knight of Dusk",
+     "oracle_text": "{B}{B}: Destroy target creature blocking this creature.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Knight"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Knight of Dusk",
+   "oracle_id": "cd1ca3c8-1f03-4c03-a93a-0419ac205c18",
+   "scryfall_uri": "https://scryfall.com/card/10e/152/knight-of-dusk?utm_source=api"
+  },
+  "card_hash": "f988503bbb794d71816174783cbb6a67",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "blocking": true,
+         "blocks": "this",
+         "types_all": 4
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 1,
+      "text": "{B}{B}: Destroy target creature blocking this creature."
+     }
+    ],
+    "card_hash": "f988503bbb794d71816174783cbb6a67",
+    "face": 0,
+    "face_name": "Knight of Dusk",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Knight of Dusk",
+    "oracle_id": "cd1ca3c8-1f03-4c03-a93a-0419ac205c18"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Knight of Dusk",
+  "oracle_id": "cd1ca3c8-1f03-4c03-a93a-0419ac205c18"
+ }
+]

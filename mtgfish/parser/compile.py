@@ -3537,6 +3537,9 @@ _KINDS_A_STATIC_HOLDS = frozenset(
         EffectKind.TAP,
         EffectKind.ADD_COUNTERS,
         EffectKind.COPY_PERMANENT,
+        # "Creatures ... are goaded" (CR 701.15b): a designation they have
+        # while the ability is there (engine goad.ts).
+        EffectKind.GOAD,
     }
 )
 
@@ -3831,6 +3834,52 @@ def _actor_behind_a_condition(effects) -> bool:
     return visit(effects)
 
 
+def _about_linked_cards(condition: Condition | None) -> bool:
+    return condition is not None and (
+        (condition.filter is not None and condition.filter.linked_to_source)
+        or any(_about_linked_cards(operand) for operand in condition.operands)
+    )
+
+
+def _the_cards_exiled_with_this(ability: Ability) -> Ability:
+    """After "if there are cards exiled with this enchantment", "them" and
+    "those cards" are those cards (Valakut Exploration, Colfenor's Urn); the
+    "it" that is sacrificed or transformed is the permanent they are exiled
+    with (Profane Procession), whatever was exiled just before."""
+    from dataclasses import replace
+
+    def said(effect: Effect) -> Effect:
+        targets = effect.targets
+        if targets is not None and targets.remembered and not targets.this_way:
+            if effect.kind in (EffectKind.SACRIFICE, EffectKind.TRANSFORM):
+                effect = replace(effect, targets=ObjectFilter(source_only=True))
+            elif effect.kind in (
+                EffectKind.MOVE_ZONE, EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.RETURN_TO_HAND,
+                EffectKind.CAST_WITHOUT_PAYING,
+            ):
+                effect = replace(
+                    effect, targets=ObjectFilter(linked_to_source=True, zones=frozenset({Zone.EXILE}))
+                )
+        if effect.children or effect.otherwise:
+            effect = replace(
+                effect,
+                children=tuple(said(child) for child in effect.children),
+                otherwise=tuple(said(child) for child in effect.otherwise),
+            )
+        return effect
+
+    def visit(effect: Effect) -> Effect:
+        if effect.kind is EffectKind.CONDITIONAL and _about_linked_cards(effect.condition):
+            return replace(effect, children=tuple(said(child) for child in effect.children))
+        if effect.children:
+            return replace(effect, children=tuple(visit(child) for child in effect.children))
+        return effect
+
+    whole = ability.trigger is not None and _about_linked_cards(ability.trigger.intervening_if)
+    effects = tuple((said if whole else visit)(effect) for effect in ability.effects)
+    return ability if effects == ability.effects else replace(ability, effects=effects)
+
+
 def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Ability:
     """The ability with its references settled: "its power" and "that
     card's mana value" to the object they mean (``object_referents``), "that
@@ -3859,6 +3908,7 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
             ParseFailure(text, "'other target' after another target", rule=rule)
         )
         return Ability.unreadable(text)
+    ability = _the_cards_exiled_with_this(ability)
     settled = settle_referents(ability, spell_paid=result.pays_with_objects)
     if settled is None:
         # "Its power" with no object the engine can read it off - the target
@@ -3871,6 +3921,9 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
         return Ability.unreadable(text)
     if not _coins_are_flipped_first(settled.effects):
         result.failures.append(ParseFailure(text, "a coin flip's result with no flip before it", rule=rule))
+        return Ability.unreadable(text)
+    if _YOU_WIN.search(text) and "clash" not in text.lower():
+        result.failures.append(ParseFailure(text, "a clash's result with no clash", rule=rule))
         return Ability.unreadable(text)
     if not _dice_are_rolled_first(settled.effects, text):
         result.failures.append(ParseFailure(text, "a die roll's result with no one roll before it", rule=rule))
@@ -3932,6 +3985,10 @@ _COIN_VALUES = frozenset(
 #: What is done later, or once for each of several things: a flip made there
 #: isn't "the flip" the next instruction asks about.
 _OWN_FLIPS = frozenset({EffectKind.REPEAT, EffectKind.DELAYED_TRIGGER, EffectKind.REFLEXIVE_TRIGGER})
+
+
+#: "If you win, ..." - a clash (CR 701.30d): "you win the flip" names its flip.
+_YOU_WIN = re.compile(r"\bif you w[io]n,", re.I)
 
 
 def _coins_are_flipped_first(effects) -> bool:

@@ -5,7 +5,8 @@
 
 import type { ObjectFilter, Value } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
-import { BoardRead, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
+import { BoardRead, noteBoardRead, player as playerOf, playerDamagedKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
+import { EventKind } from "../../kernel/events";
 import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { basePower, charsManaValue, hasKeyword, hasSubtype, hasType, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
@@ -25,6 +26,8 @@ export interface EvaluateOptions {
   readonly xValue?: number;
   readonly eventAmount?: number;
   readonly dieResults?: readonly number[];
+  /** How often the resolving ability has resolved this turn, this time included. */
+  readonly timesResolved?: number;
   /** What came of the resolution's last coin flips (CR 705). */
   readonly coins?: Coins;
   /** What the resolution last acted on ("each creature destroyed this way"). */
@@ -33,10 +36,14 @@ export interface EvaluateOptions {
   readonly thisWay?: ReadonlyMap<number, number>;
   /** Who "that player" / "they" is in an object filter (matching.ts `MatchOptions.thatPlayer`). */
   readonly thatPlayer?: PlayerId;
+  /** What the resolution has revealed ("for each card revealed this way"). */
+  readonly shown?: readonly ObjectId[];
 }
 
 /** The bound "that player" of the evaluation in progress, read by `among`. */
 let boundThatPlayer: PlayerId | undefined;
+/** What the resolution in progress has revealed, read by `among`. */
+let boundShown: readonly ObjectId[] = [];
 
 /**
  * CR 107.2, 903.4f: a number that could not be determined is worth zero, but
@@ -61,11 +68,14 @@ function popcount(value: number): number {
 export function evaluate(game: Game, value: Value | number, options: EvaluateOptions = {}): number {
   lastUndeterminable = false;
   const outer = boundThatPlayer;
+  const outerShown = boundShown;
   boundThatPlayer = options.thatPlayer;
+  boundShown = options.shown ?? [];
   try {
     return evaluateInner(game, value, options);
   } finally {
     boundThatPlayer = outer;
+    boundShown = outerShown;
   }
 }
 
@@ -80,6 +90,7 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   if (kind === ValueKind.CONSTANT) return value.constant ?? 0;
   if (kind === ValueKind.EVENT_AMOUNT) return options.eventAmount ?? 0;
   // CR 706.4: several dice total.
+  if (kind === ValueKind.TIMES_RESOLVED_THIS_TURN) return options.timesResolved ?? 0;
   if (kind === ValueKind.DIE_ROLL_RESULT) return (options.dieResults ?? []).reduce((a, b) => a + b, 0);
   // CR 705.2: of the coins this resolution flipped.
   if (kind === ValueKind.COIN_FLIPS_WON) return options.coins?.won ?? 0;
@@ -101,7 +112,11 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   // CR 702.125b: players who have left the game are not counted.
   if (kind === ValueKind.PLAYER_COUNT) {
     if (!value.players) return 0;
-    return resolvePlayers(game, value.players, { controller }).filter((p) => !playerOf(game, p).hasLost).length;
+    const living = resolvePlayers(game, value.players, { controller }).filter((p) => !playerOf(game, p).hasLost);
+    const deeds = list(value.event_kinds).map(num);
+    if (deeds.length === 0) return living.length;
+    noteBoardRead(game, BoardRead.ANYTHING);
+    return living.filter((p) => timesThisTurn(game, deeds, p) >= Math.max(1, value.constant ?? 1)).length;
   }
   if (kind === ValueKind.X) {
     const obj = game.objects.get(source);
@@ -293,11 +308,13 @@ export function among(
     }
     return out;
   }
-  if (!spec.remembered) return find(game, spec, { source, controller, thatPlayer: boundThatPlayer, remembered });
-  const described: ObjectFilter = { ...spec, remembered: false, zones: { $set: [] }, count: null, up_to: false };
+  // "Each card revealed this way": as it was shown, wherever it is now.
+  const revealed = spec.this_way === "revealed";
+  if (!spec.remembered && !revealed) return find(game, spec, { source, controller, thatPlayer: boundThatPlayer, remembered });
+  const described: ObjectFilter = { ...spec, remembered: false, from_pile: false, zones: { $set: [] }, count: null, up_to: false };
   const found: GameObject[] = [];
   const fromHand = spec.this_way === "exiled from hand"; // each asked of the card as it was then
-  for (const id of remembered) {
+  for (const id of revealed ? boundShown : remembered) {
     const obj = game.objects.get(id);
     if (obj === undefined || found.includes(obj) || (fromHand && obj.zone !== Zone.HAND)) continue;
     if (matches(game, obj, described, { source, controller, allowStale: true, thatPlayer: boundThatPlayer })) found.push(obj);
@@ -306,6 +323,14 @@ export function among(
 }
 
 /** How many times (or, with `amounts`, how much) an event happened this turn, for the named players. */
+/** How often this turn any of these happened to one player; damage, only what was dealt to them. */
+function timesThisTurn(game: Game, kinds: readonly number[], p: PlayerId): number {
+  return kinds.reduce((total, kind) => {
+    const damage = kind === EventKind.DAMAGE_DEALT || kind === EventKind.COMBAT_DAMAGE_DEALT;
+    return total + (game.turnHistory.get(damage ? playerDamagedKey(kind, p) : turnHistoryCountKey(kind, p)) ?? 0);
+  }, 0);
+}
+
 function thisTurn(game: Game, value: Value, controller: PlayerId, amounts: boolean): number {
   noteBoardRead(game, BoardRead.ANYTHING);
   const players = resolvePlayers(game, value.players ?? YOU, { controller });

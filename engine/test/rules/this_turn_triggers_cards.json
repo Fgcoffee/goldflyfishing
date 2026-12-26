@@ -118,9 +118,7 @@
   "oracle_id": "5fae52ed-1b84-406e-951d-b0d329dc48a7"
  },
  {
-  "bracket": [
-   "tutor"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 8,
@@ -248,22 +246,50 @@
       "effects": [
        {
         "$": "Effect",
-        "amount": {
-         "$": "Value",
-         "constant": 1
-        },
-        "kind": 23,
-        "players": {
-         "$": "PlayerFilter"
-        },
-        "targets": {
-         "$": "ObjectFilter",
-         "zones": {
-          "$set": [
-           0
-          ]
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 21,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "discard a card"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "learn"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 20,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "draw a card"
+           }
+          ],
+          "kind": 204,
+          "text": "if you do"
          }
-        },
+        ],
+        "kind": 0,
         "text": "Learn"
        }
       ],

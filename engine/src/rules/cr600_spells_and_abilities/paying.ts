@@ -199,7 +199,7 @@ function payWithHelpers(game: Game, playerId: PlayerId, cost: ManaCost, context:
     for (const source of sources) {
       if (shortfall <= 0) return paid;
       if (resource === "graveyard") {
-        moveObject(game, source, Zone.EXILE);
+        exile(game, source, { source: context.id }); // CR 607.2a: "each card exiled with it" (Murktide Regent)
         addMana(p.manaPool, manaKind(Color.NONE), 1);
       } else {
         source.tapped = true;
@@ -491,8 +491,19 @@ function scaledMana(game: Game, playerId: PlayerId, cost: Cost): ManaCost {
  */
 export const PLAYER_PAYABLE_KINDS: ReadonlySet<number> = new Set([
   CostKind.MANA, CostKind.PAY_LIFE, CostKind.DISCARD, CostKind.DISCARD_AT_RANDOM, CostKind.SACRIFICE, CostKind.RETURN_TO_HAND,
-  CostKind.PUT_COUNTERS,
+  CostKind.PUT_COUNTERS, CostKind.MILL, CostKind.EXILE_FROM_GRAVEYARD, CostKind.EXILE_FROM_HAND, CostKind.EXILE_FROM_LIBRARY,
+  CostKind.TAP_OTHER, CostKind.REVEAL, CostKind.BEHOLD, CostKind.COLLECT_EVIDENCE, CostKind.FORAGE,
 ]);
+/** Those paid just as the cost of a spell or ability is ("sacrifice it unless you mill two cards", "you may forage"). */
+const PAID_AS_EVER: ReadonlySet<number> = new Set([
+  CostKind.MILL, CostKind.EXILE_FROM_GRAVEYARD, CostKind.EXILE_FROM_HAND, CostKind.EXILE_FROM_LIBRARY,
+  CostKind.TAP_OTHER, CostKind.REVEAL, CostKind.BEHOLD, CostKind.COLLECT_EVIDENCE, CostKind.FORAGE,
+]);
+
+/** "Exiles all cards from their graveyard" with none there: paid by exiling none (as a {0} cost is, CR 118.5). */
+function allOfNone(game: Game, playerId: PlayerId, component: CostComponent, source: ObjectId): boolean {
+  return Number(component.amount?.kind) === (ir("ValueKind.COUNT") as number) && matchHooks().evaluate(game, component.amount!, { source, controller: playerId }) === 0;
+}
 
 /** The permanent a "put a -1/-1 counter on this creature" payment is made on (Aboroth's cumulative upkeep). */
 function counterBearer(game: Game, component: CostComponent, source: ObjectId): GameObject | null {
@@ -517,6 +528,13 @@ export function canPayCost(game: Game, playerId: PlayerId, cost: Cost, options: 
     if (!PLAYER_PAYABLE_KINDS.has(kind)) return false;
     let amount: number;
     try {
+      if (PAID_AS_EVER.has(kind)) {
+        const context = game.objects.get(source);
+        if (context === undefined) return false;
+        if (allOfNone(game, playerId, component, source)) continue;
+        checkPayable(game, playerId, component, context);
+        continue;
+      }
       amount = playerAmount(game, playerId, component, source);
     } catch (e) {
       if (e instanceof CastError) return false; // CR 903.4f
@@ -576,8 +594,12 @@ export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { s
     if (payment.life) payLife(game, playerId, payment.life, source);
   }
   for (const component of nonManaComponents(cost)) {
-    const amount = playerAmount(game, playerId, component, source);
     const kind = componentKind(component);
+    if (PAID_AS_EVER.has(kind)) {
+      if (!allOfNone(game, playerId, component, source)) payComponent(game, playerId, component, game.objects.get(source)!);
+      continue;
+    }
+    const amount = playerAmount(game, playerId, component, source);
     if (kind === CostKind.PAY_LIFE) {
       payLife(game, playerId, amount, source);
     } else if (kind === CostKind.PUT_COUNTERS) {

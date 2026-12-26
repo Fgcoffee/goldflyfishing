@@ -232,6 +232,12 @@ def matches(
         ):
             return False
 
+    if spec.designated:
+        # One that left still says what it was (CR 608.2h); the card it
+        # became is a new object without it (CR 400.7).
+        if not {"suspected": obj.suspected, "goaded": obj.goaded_by, "renowned": obj.renowned}[spec.designated]:
+            return False
+
     if spec.ring_bearer is not None:
         # Read-only: matching runs inside the layer system, where a transient
         # controller must not end the designation.
@@ -262,6 +268,10 @@ def matches(
                 return False
             if combat.is_blocked(obj.id) != spec.blocked:
                 return False
+    if spec.attacks and not _attacks(game, obj, spec.attacks, controller, spec.controller_specific):
+        return False
+    if spec.blocks and not _blocks(game, obj, spec.blocks, source, remembered):
+        return False
 
     if spec.power is not None and not _numeric(
         game, chars.power, spec.power, obj, source, controller
@@ -897,6 +907,39 @@ def _creature_types(chars) -> frozenset[str] | None:
     if chars.has_keyword("Changeling"):
         return None
     return frozenset(chars.type_line.creature_types())
+
+
+def _attacks(game, obj, whom: str, controller, that_player) -> bool:
+    """Whether it attacks this player, or also a planeswalker of theirs
+    (CR 508.6): ``ObjectFilter.attacks``."""
+    combat = getattr(game, "combat", None)
+    if combat is None or obj.id not in combat.attacking:
+        return False
+    attacked = combat.attacking[obj.id]
+    who, _, theirs = whom.partition(" or ")
+    if who in ("you", "yours") and attacked != controller:
+        return False
+    if who == "opponents" and attacked == controller:
+        return False
+    if who == "that player" and attacked != that_player:
+        return False
+    if obj.id not in combat.attacking_permanent:
+        return who != "yours"
+    planeswalker = game.objects.get(combat.attacking_permanent[obj.id])
+    return bool(theirs or who == "yours") and planeswalker is not None and characteristics_of(game, planeswalker).is_type(CardType.PLANESWALKER)
+
+
+def _blocks(game, obj, whom: str, source, remembered) -> bool:
+    """Whether it blocks this attacking creature (CR 509.1h): ``ObjectFilter.blocks``."""
+    combat = getattr(game, "combat", None)
+    if combat is None:
+        return False
+    if whom == "host":
+        attachment = game.objects.get(source)
+        attackers = (attachment.attached_to,) if attachment is not None else ()
+    else:
+        attackers = remembered if whom == "it" and remembered else (source,)
+    return any(attacker in combat.blocking.get(obj.id, ()) for attacker in attackers)
 
 
 def _in_common(game, obj, chars, spec, source, controller, remembered) -> bool:

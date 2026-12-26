@@ -1,0 +1,1745 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 227,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Rhythm of the Wild",
+     "oracle_text": "Creature spells you control can't be countered.\nNontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Rhythm of the Wild",
+   "oracle_id": "acfa77fd-3610-4f12-9c3c-bd860ce91700",
+   "scryfall_uri": "https://scryfall.com/card/rvr/217/rhythm-of-the-wild?utm_source=api"
+  },
+  "card_hash": "d136c8ad71ce2e8b3e4ac67e34f438b5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "is_ability": false,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 3,
+      "text": "Creature spells you control can't be countered."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "counter_type": "+1/+1",
+              "kind": 72,
+              "text": "a +1/+1 counter"
+             },
+             {
+              "$": "Effect",
+              "duration": 0,
+              "granted_abilities": [
+               {
+                "$": "Ability",
+                "keyword": "Haste",
+                "kind": 3,
+                "text": "Haste"
+               }
+              ],
+              "kind": 143,
+              "targets": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "haste"
+             }
+            ],
+            "kind": 3,
+            "text": "a +1/+1 counter or haste"
+           }
+          ],
+          "keyword": "riot",
+          "kind": 3,
+          "text": "riot"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_token": false,
+         "types_all": 4
+        },
+        "text": "gains riot"
+       }
+      ],
+      "kind": 3,
+      "text": "Nontoken creatures you control have riot."
+     }
+    ],
+    "card_hash": "d136c8ad71ce2e8b3e4ac67e34f438b5",
+    "face": 0,
+    "face_name": "Rhythm of the Wild",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rhythm of the Wild",
+    "oracle_id": "acfa77fd-3610-4f12-9c3c-bd860ce91700"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rhythm of the Wild",
+  "oracle_id": "acfa77fd-3610-4f12-9c3c-bd860ce91700"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 25178,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "keywords": [
+      "Riot"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Zhur-Taa Goblin",
+     "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Berserker"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Zhur-Taa Goblin",
+   "oracle_id": "1003304f-af01-4235-af82-6ef901bd00bf",
+   "scryfall_uri": "https://scryfall.com/card/rna/215/zhur-taa-goblin?utm_source=api"
+  },
+  "card_hash": "4d4a1b43c154b5ed81142dc0643ec1ac",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "text": "a +1/+1 counter"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "Haste",
+            "kind": 3,
+            "text": "Haste"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "haste"
+         }
+        ],
+        "kind": 3,
+        "text": "a +1/+1 counter or haste"
+       }
+      ],
+      "keyword": "Riot",
+      "kind": 3,
+      "text": "Riot"
+     }
+    ],
+    "card_hash": "4d4a1b43c154b5ed81142dc0643ec1ac",
+    "face": 0,
+    "face_name": "Zhur-Taa Goblin",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Zhur-Taa Goblin",
+    "oracle_id": "1003304f-af01-4235-af82-6ef901bd00bf"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Zhur-Taa Goblin",
+  "oracle_id": "1003304f-af01-4235-af82-6ef901bd00bf"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 12,
+   "commander_legal": true,
+   "edhrec_rank": 19960,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 12,
+     "has_mana_cost": true,
+     "keywords": [
+      "Unleash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 12,
+        "kind": 5,
+        "text": "{B/R}"
+       }
+      ]
+     },
+     "name": "Rakdos Cackler",
+     "oracle_text": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Devil"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Rakdos Cackler",
+   "oracle_id": "763a2d27-52a8-43d9-b649-0f6c0cf87a07",
+   "scryfall_uri": "https://scryfall.com/card/rtr/220/rakdos-cackler?utm_source=api"
+  },
+  "card_hash": "98baf4d1c5d3774a90167b01835c239e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "text": "enters with a +1/+1 counter"
+         }
+        ],
+        "kind": 4,
+        "text": "you may have it enter with a +1/+1 counter"
+       }
+      ],
+      "keyword": "Unleash",
+      "kind": 3,
+      "text": "Unleash"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 23,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "unleash: can't block with a +1/+1 counter on it"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't block"
+       }
+      ],
+      "keyword": "Unleash",
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "counter_type": "+1/+1",
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "kind": 11,
+       "text": "it has a +1/+1 counter on it"
+      },
+      "text": "It can't block as long as it has a +1/+1 counter on it."
+     }
+    ],
+    "card_hash": "98baf4d1c5d3774a90167b01835c239e",
+    "face": 0,
+    "face_name": "Rakdos Cackler",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rakdos Cackler",
+    "oracle_id": "763a2d27-52a8-43d9-b649-0f6c0cf87a07"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rakdos Cackler",
+  "oracle_id": "763a2d27-52a8-43d9-b649-0f6c0cf87a07"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 26748,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample",
+      "Tribute"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Fanatic of Xenagos",
+     "oracle_text": "Trample\nTribute 1 (As this creature enters, an opponent of your choice may put a +1/+1 counter on it.)\nWhen this creature enters, if tribute wasn't paid, it gets +1/+1 and gains haste until end of turn.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Centaur",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Fanatic of Xenagos",
+   "oracle_id": "f1072af9-9e6f-45ce-8c4b-8e678e7da8ce",
+   "scryfall_uri": "https://scryfall.com/card/bng/147/fanatic-of-xenagos?utm_source=api"
+  },
+  "card_hash": "05b2e29bca5bd53067913cdf1d60fde9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "text": "enters with an additional 1 +1/+1 counters"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 1
+        },
+        "text": "an opponent may pay tribute"
+       }
+      ],
+      "keyword": "Tribute",
+      "kind": 3,
+      "text": "Tribute 1"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 1
+          },
+          "duration": 1,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "gets +1/+1"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "haste",
+            "kind": 3,
+            "text": "haste"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "and has haste"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, if tribute wasn't paid, it gets +1/+1 and gains haste until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 22,
+        "operands": [
+         {
+          "$": "Condition",
+          "keyword": "tribute",
+          "kind": 14,
+          "text": "tribute was paid"
+         }
+        ],
+        "text": "tribute wasn't paid"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "05b2e29bca5bd53067913cdf1d60fde9",
+    "face": 0,
+    "face_name": "Fanatic of Xenagos",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fanatic of Xenagos",
+    "oracle_id": "f1072af9-9e6f-45ce-8c4b-8e678e7da8ce"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fanatic of Xenagos",
+  "oracle_id": "f1072af9-9e6f-45ce-8c4b-8e678e7da8ce"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 28786,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Tribute"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Ornitharch",
+     "oracle_text": "Flying\nTribute 2 (As this creature enters, an opponent of your choice may put two +1/+1 counters on it.)\nWhen this creature enters, if tribute wasn't paid, create two 1/1 white Bird creature tokens with flying.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Archon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Ornitharch",
+   "oracle_id": "19639595-c59b-4233-a167-f5cffcb0e38b",
+   "scryfall_uri": "https://scryfall.com/card/bng/23/ornitharch?utm_source=api"
+  },
+  "card_hash": "c32697dd4a98d9ce6f1520bc40fb93a2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "text": "enters with an additional 2 +1/+1 counters"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 1
+        },
+        "text": "an opponent may pay tribute"
+       }
+      ],
+      "keyword": "Tribute",
+      "kind": 3,
+      "text": "Tribute 2"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 1,
+         "keywords": [
+          "flying"
+         ],
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Bird"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, if tribute wasn't paid, create two 1/1 white Bird creature tokens with flying.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 22,
+        "operands": [
+         {
+          "$": "Condition",
+          "keyword": "tribute",
+          "kind": 14,
+          "text": "tribute was paid"
+         }
+        ],
+        "text": "tribute wasn't paid"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "c32697dd4a98d9ce6f1520bc40fb93a2",
+    "face": 0,
+    "face_name": "Ornitharch",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ornitharch",
+    "oracle_id": "19639595-c59b-4233-a167-f5cffcb0e38b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ornitharch",
+  "oracle_id": "19639595-c59b-4233-a167-f5cffcb0e38b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 25091,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Tribute"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Snake of the Golden Grove",
+     "oracle_text": "Tribute 3 (As this creature enters, an opponent of your choice may put three +1/+1 counters on it.)\nWhen this creature enters, if tribute wasn't paid, you gain 4 life.",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Snake"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Snake of the Golden Grove",
+   "oracle_id": "ef0c8193-8cbe-409e-9c2e-96b46ffcc420",
+   "scryfall_uri": "https://scryfall.com/card/bng/141/snake-of-the-golden-grove?utm_source=api"
+  },
+  "card_hash": "34dbd375de6f8f917669c09aff5243c5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "text": "enters with an additional 3 +1/+1 counters"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 1
+        },
+        "text": "an opponent may pay tribute"
+       }
+      ],
+      "keyword": "Tribute",
+      "kind": 3,
+      "text": "Tribute 3"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, if tribute wasn't paid, you gain 4 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 22,
+        "operands": [
+         {
+          "$": "Condition",
+          "keyword": "tribute",
+          "kind": 14,
+          "text": "tribute was paid"
+         }
+        ],
+        "text": "tribute wasn't paid"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "34dbd375de6f8f917669c09aff5243c5",
+    "face": 0,
+    "face_name": "Snake of the Golden Grove",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Snake of the Golden Grove",
+    "oracle_id": "ef0c8193-8cbe-409e-9c2e-96b46ffcc420"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Snake of the Golden Grove",
+  "oracle_id": "ef0c8193-8cbe-409e-9c2e-96b46ffcc420"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 6226,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Veteran Explorer",
+     "oracle_text": "When this creature dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Soldier",
+       "Scout"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Veteran Explorer",
+   "oracle_id": "fa9677d2-1535-4c57-baa8-c0408e15da47",
+   "scryfall_uri": "https://scryfall.com/card/2xm/186/veteran-explorer?utm_source=api"
+  },
+  "card_hash": "6847f5ff0c652ebbf849f233446e2fd1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "kind": 23,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 2
+           },
+           "supertypes_all": 1,
+           "types_all": 16,
+           "up_to": true,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "search library",
+          "zone": 2
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "6847f5ff0c652ebbf849f233446e2fd1",
+    "face": 0,
+    "face_name": "Veteran Explorer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Veteran Explorer",
+    "oracle_id": "fa9677d2-1535-4c57-baa8-c0408e15da47"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Veteran Explorer",
+  "oracle_id": "fa9677d2-1535-4c57-baa8-c0408e15da47"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 16411,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Weird Harvest",
+     "oracle_text": "Each player may search their library for up to X creature cards, reveal those cards, put them into their hand, then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Weird Harvest",
+   "oracle_id": "76587fa5-29eb-480f-a865-480cd39b1da7",
+   "scryfall_uri": "https://scryfall.com/card/9ed/282/weird-harvest?utm_source=api"
+  },
+  "card_hash": "6c049c6b2a219cdb679ebcd77ad2a9b7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 1
+          },
+          "kind": 23,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "kind": 1
+           },
+           "types_all": 4,
+           "up_to": true,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "search library",
+          "zone": 1
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 0,
+      "text": "Each player may search their library for up to X creature cards, reveal those cards, put them into their hand, then shuffle."
+     }
+    ],
+    "card_hash": "6c049c6b2a219cdb679ebcd77ad2a9b7",
+    "face": 0,
+    "face_name": "Weird Harvest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Weird Harvest",
+    "oracle_id": "76587fa5-29eb-480f-a865-480cd39b1da7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Weird Harvest",
+  "oracle_id": "76587fa5-29eb-480f-a865-480cd39b1da7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11211,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Sneak"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Raphael's Technique",
+     "oracle_text": "Sneak {2}{R} (You may cast this spell for {2}{R} if you also return an unblocked attacker you control to hand during the declare blockers step.)\nEach player may discard their hand and draw seven cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Raphael's Technique",
+   "oracle_id": "f58a5f8b-254c-4206-bdbe-55a23798ed2d",
+   "scryfall_uri": "https://scryfall.com/card/tmt/105/raphaels-technique?utm_source=api"
+  },
+  "card_hash": "7898f2b305e4caa2d0b5957cb6982de1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "condition": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value",
+          "constant": 6
+         }
+        },
+        "kind": 13,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "during your declare blockers step"
+       },
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 2,
+             "kind": 0,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 8,
+             "kind": 2,
+             "text": "{R}"
+            }
+           ]
+          }
+         },
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "attacking": true,
+           "blocked": false,
+           "controller": 1,
+           "types_all": 4
+          },
+          "kind": 15,
+          "text": "return an unblocked creature you control to its owner's hand"
+         }
+        ]
+       },
+       "enters_tapped_and_attacking": true,
+       "instant_speed": true,
+       "keyword": "Sneak",
+       "text": "Sneak {2}{R}"
+      },
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Sneak",
+      "kind": 3,
+      "text": "Sneak {2}{R}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 7,
+           "players": {
+            "$": "PlayerFilter"
+           }
+          },
+          "kind": 21,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "discard your hand"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 7
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 0,
+      "text": "Each player may discard their hand and draw seven cards."
+     }
+    ],
+    "card_hash": "7898f2b305e4caa2d0b5957cb6982de1",
+    "face": 0,
+    "face_name": "Raphael's Technique",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Raphael's Technique",
+    "oracle_id": "f58a5f8b-254c-4206-bdbe-55a23798ed2d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Raphael's Technique",
+  "oracle_id": "f58a5f8b-254c-4206-bdbe-55a23798ed2d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 26238,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Goblin Piker",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Goblin Piker",
+   "oracle_id": "50608184-90d3-43d2-a221-deb186c78323",
+   "scryfall_uri": "https://scryfall.com/card/m12/141/goblin-piker?utm_source=api"
+  },
+  "card_hash": "53c06da8b1c056d6651bd548e09278d9",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "53c06da8b1c056d6651bd548e09278d9",
+    "face": 0,
+    "face_name": "Goblin Piker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Goblin Piker",
+    "oracle_id": "50608184-90d3-43d2-a221-deb186c78323"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Goblin Piker",
+  "oracle_id": "50608184-90d3-43d2-a221-deb186c78323"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 12651,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Unleash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Tesak, Judith's Hellhound",
+     "oracle_text": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\nOther Dogs you control have unleash.\nCreatures you control with counters on them have haste.\nWhenever Tesak attacks, add {R} for each attacking creature.",
+     "power": "3",
+     "produced_mana": [
+      "R"
+     ],
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental",
+       "Dog"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Tesak, Judith's Hellhound",
+   "oracle_id": "4117e428-0c78-4dea-9019-dd1836fbb03e",
+   "scryfall_uri": "https://scryfall.com/card/mkc/36/tesak-judiths-hellhound?utm_source=api"
+  },
+  "card_hash": "b1e336b0e47e173c97a1da8f5df94149",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "text": "enters with a +1/+1 counter"
+         }
+        ],
+        "kind": 4,
+        "text": "you may have it enter with a +1/+1 counter"
+       }
+      ],
+      "keyword": "Unleash",
+      "kind": 3,
+      "text": "Unleash"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 23,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "unleash: can't block with a +1/+1 counter on it"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't block"
+       }
+      ],
+      "keyword": "Unleash",
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "counter_type": "+1/+1",
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "kind": 11,
+       "text": "it has a +1/+1 counter on it"
+      },
+      "text": "It can't block as long as it has a +1/+1 counter on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "counter_type": "+1/+1",
+              "kind": 72,
+              "text": "enters with a +1/+1 counter"
+             }
+            ],
+            "kind": 4,
+            "text": "you may have it enter with a +1/+1 counter"
+           }
+          ],
+          "keyword": "unleash",
+          "kind": 3,
+          "text": "unleash"
+         },
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 150,
+            "restrictions": [
+             {
+              "$": "Restriction",
+              "act": 23,
+              "subject": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "unleash: can't block with a +1/+1 counter on it"
+             }
+            ],
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "can't block"
+           }
+          ],
+          "keyword": "unleash",
+          "kind": 3,
+          "static_condition": {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "counter_type": "+1/+1",
+           "filter": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "kind": 11,
+           "text": "it has a +1/+1 counter on it"
+          },
+          "text": "It can't block as long as it has a +1/+1 counter on it."
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "other_than_source": true,
+         "subtypes_all": [
+          "Dog"
+         ]
+        },
+        "text": "gains unleash, unleash"
+       }
+      ],
+      "kind": 3,
+      "text": "Other Dogs you control have unleash."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "haste",
+          "kind": 3,
+          "text": "haste"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "counter_constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "has_counter": "*",
+         "types_all": 4
+        },
+        "text": "gains haste"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control with counters on them have haste."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "attacking": true,
+          "types_all": 4
+         },
+         "kind": 2
+        },
+        "colors": 8,
+        "kind": 120,
+        "mana_produced": [
+         "{R}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {R}"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, add {R} for each attacking creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "b1e336b0e47e173c97a1da8f5df94149",
+    "face": 0,
+    "face_name": "Tesak, Judith's Hellhound",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tesak, Judith's Hellhound",
+    "oracle_id": "4117e428-0c78-4dea-9019-dd1836fbb03e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tesak, Judith's Hellhound",
+  "oracle_id": "4117e428-0c78-4dea-9019-dd1836fbb03e"
+ }
+]

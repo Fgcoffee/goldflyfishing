@@ -532,7 +532,7 @@ def _untap_step(game: Game) -> None:
     # this one, if it is theirs.
     for object_id in game.battlefield:
         obj = game.objects.get(object_id)
-        if obj is not None and active in obj.goaded_by:
+        if obj is not None and active in obj.goaded_by and active not in obj.goaded_for_good:
             obj.goaded_by.discard(active)
 
     # CR 502.1: phasing happens first, before untapping. A permanent with

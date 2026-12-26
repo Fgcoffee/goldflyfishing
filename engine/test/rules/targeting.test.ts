@@ -35,19 +35,19 @@ describe("targeted nodes (CR 700.2c, 115.3)", () => {
 describe("settling target choices (CR 601.2c)", () => {
   it("drops what was not offered and repeats; fills a required empty slot", () => {
     const effects = [targeted(), targeted()];
-    expect(settleTargetChoices(effects, [[1, 2], [3]], [[9, 2, 2], []], { fillRequired: true })).toEqual([[2], [3]]);
+    expect(settleTargetChoices(new Board().game, effects, [[1, 2], [3]], [[9, 2, 2], []], { fillRequired: true })).toEqual([[2], [3]]);
   });
 
   it("'another target' avoids the earlier choice, solving jointly when boxed in", () => {
     const effects = [targeted(), targeted({ distinct_from_earlier_targets: true })];
     expect(distinctAssignment(effects, [[5, 6], [5]])).toEqual([6, 5]);
-    expect(settleTargetChoices(effects, [[5, 6], [5]], [[5], []], { fillRequired: true })).toEqual([[6], [5]]);
+    expect(settleTargetChoices(new Board().game, effects, [[5, 6], [5]], [[5], []], { fillRequired: true })).toEqual([[6], [5]]);
     expect(distinctAssignment(effects, [[5], [5]])).toBeNull();
   });
 
   it("an up-to slot may stay empty", () => {
     const upTo = targeted({ targets: filter({ ...ALL_CREATURES, up_to: true }) });
-    expect(settleTargetChoices([upTo], [[1]], [[]], { fillRequired: true })).toEqual([[]]);
+    expect(settleTargetChoices(new Board().game, [upTo], [[1]], [[]], { fillRequired: true })).toEqual([[]]);
   });
 
   it("bounds: 'two target creatures' is exactly two, 'up to two' none to two", () => {
@@ -57,7 +57,7 @@ describe("settling target choices (CR 601.2c)", () => {
     expect(targetBounds(board.game, two)).toEqual([2, 2]);
     expect(targetBounds(board.game, upToTwo)).toEqual([0, 2]);
     expect(targetBounds(board.game, targeted())).toEqual([1, 1]);
-    expect(settleTargetChoices([two], [[1, 2, 3]], [[3]], { fillRequired: true, bounds: [[2, 2]] })).toEqual([[3, 1]]);
+    expect(settleTargetChoices(new Board().game, [two], [[1, 2, 3]], [[3]], { fillRequired: true, bounds: [[2, 2]] })).toEqual([[3, 1]]);
   });
 });
 

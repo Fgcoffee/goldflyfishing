@@ -339,6 +339,8 @@ function costChanges(game: Game, card: GameObject, playerId: PlayerId): CostChan
 
 /** CR 601.2f, 118.7: the cost changes that apply to this spell, on top of what `total` holds. */
 export function applyCostChanges(game: Game, spell: GameObject, playerId: PlayerId, total: TotalCost): void {
+  if (spell.costsMore > 0) total.increase += spell.costsMore;
+  else total.reduction -= spell.costsMore;
   for (const { times, mana, coloredOnly } of costChanges(game, spell, playerId)) {
     if (mana === null) {
       if (times > 0) total.increase += times;

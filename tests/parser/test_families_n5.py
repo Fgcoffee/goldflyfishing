@@ -155,11 +155,6 @@ MATCHES = [
         "tapped-creatures-can-block",
         "Tapped creatures you control can block as though they were untapped.",
     ),
-    (
-        "group-is-goaded",
-        "Creatures your opponents control with power less than its power are goaded.",
-    ),
-    ("group-is-goaded", "Enchanted creature is goaded."),
     ("as-enters-do", "As this enchantment enters, note your life total."),
     ("as-enters-do", "As this creature enters, turn all other nontoken creatures face down."),
     ("as-enters-do", "As this creature enters, each player chooses war or peace."),
