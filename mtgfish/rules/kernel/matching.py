@@ -345,6 +345,10 @@ def matches(
 
         if (obj.kind is ObjectKind.ABILITY) is not spec.is_ability:
             return False
+    if (
+        spec.ability_kind or spec.ability_keyword or spec.mana_ability is not None or spec.from_source is not None
+    ) and not _is_that_ability(game, obj, spec, source=source, controller=controller):
+        return False
 
     if spec.has_counter:
         count = obj.counter_count(spec.has_counter)
@@ -377,6 +381,8 @@ def matches(
             return False
 
     if spec.mana_cost_has_x is not None and _has_x(chars) != spec.mana_cost_has_x:
+        # "an ability with {X} in its activation cost" isn't asked of a mana
+        # cost: an ability has none (CR 202.1b), so none matches here.
         return False
 
     if spec.cast_from and not _cast_from(obj, spec.cast_from):
@@ -433,6 +439,32 @@ def matches(
             return False
 
     return True
+
+
+def _is_that_ability(game: Game, obj: GameObject, spec: ObjectFilter, *, source: ObjectId, controller: PlayerId) -> bool:
+    """What an ability on the stack is (CR 113.3b-c, 605.1, 606.2) and what
+    its source is, as it last existed if it has left (CR 113.7a)."""
+    from ..cr600_spells_and_abilities.abilities import AbilityKind
+
+    ability = obj.ability
+    if ability is None:
+        return False
+    if spec.ability_kind:
+        wanted = AbilityKind.TRIGGERED if spec.ability_kind == "triggered" else AbilityKind.ACTIVATED
+        if ability.kind is not wanted or (spec.ability_kind == "loyalty" and not ability.is_loyalty_ability):
+            return False
+    if spec.mana_ability is not None and bool(ability.is_mana_ability) is not spec.mana_ability:
+        return False
+    if spec.ability_keyword:
+        word = spec.ability_keyword.lower()
+        if (ability.keyword or "").lower() != word and not (ability.text or "").lower().startswith(word):
+            return False
+    if spec.from_source is None:
+        return True
+    origin = game.objects.get(obj.source)
+    return origin is not None and matches(
+        game, origin, spec.from_source, source=source, controller=controller, allow_stale=True
+    )
 
 
 def _is_same_object(game: Game, object_id: ObjectId, source: ObjectId) -> bool:

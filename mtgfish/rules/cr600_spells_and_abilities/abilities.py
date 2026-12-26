@@ -366,3 +366,7 @@ class DelayedTrigger:
     #: Objects the effect referred to when it was created, remembered because
     #: the trigger fires later and the references must survive.
     remembered: tuple[int, ...] = field(default_factory=tuple)
+    #: A whole ability of its own ("when you next cast a creature spell this
+    #: turn, that creature ..."): its condition is asked as any triggered
+    #: ability's is, and "it" is what that names.
+    own: "Ability | None" = None

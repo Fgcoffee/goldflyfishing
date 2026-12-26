@@ -43,7 +43,7 @@ import {
   newResolution,
   resolveManaAbility,
 } from "./resolve";
-import { resolveManaTriggers } from "./triggers";
+import { resolveManaTriggers, noteManaAbility } from "./triggers";
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import { constantOf } from "./effect_props";
 import { withColourLimit } from "../dummies";
@@ -106,6 +106,7 @@ export const MANA_HOST: ManaPlanHost<Game> = {
       { tapped: requiresTapping(ability.cost) },
     );
     resolveManaTriggers(game);
+    noteManaAbility(game, obj, ability, playerId);
   },
 };
 

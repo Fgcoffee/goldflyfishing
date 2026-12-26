@@ -1,0 +1,2538 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 769,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Imprint"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Isochron Scepter",
+     "oracle_text": "Imprint — When this artifact enters, you may exile an instant card with mana value 2 or less from your hand.\n{2}, {T}: You may copy the exiled card. If you do, you may cast the copy without paying its mana cost.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Isochron Scepter",
+   "oracle_id": "ddd649f4-dbaf-48ec-8ff7-95581257772d",
+   "scryfall_uri": "https://scryfall.com/card/2xm/264/isochron-scepter?utm_source=api"
+  },
+  "card_hash": "568e07683037e60242a1568c0b6155cd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "mana_value": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "constant": 2
+            }
+           },
+           "owner": 1,
+           "types_all": 64,
+           "zones": {
+            "$set": [
+             1
+            ]
+           }
+          },
+          "text": "exile"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When this artifact enters, you may exile an instant card with mana value 2 or less from your hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 101,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": [
+             5
+            ]
+           }
+          },
+          "text": "copy"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 103,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "you may play it"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}, {T}: You may copy the exiled card. If you do, you may cast the copy without paying its mana cost."
+     }
+    ],
+    "card_hash": "568e07683037e60242a1568c0b6155cd",
+    "face": 0,
+    "face_name": "Isochron Scepter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Isochron Scepter",
+    "oracle_id": "ddd649f4-dbaf-48ec-8ff7-95581257772d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Isochron Scepter",
+  "oracle_id": "ddd649f4-dbaf-48ec-8ff7-95581257772d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 709,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Narset's Reversal",
+     "oracle_text": "Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets for the copy.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Narset's Reversal",
+   "oracle_id": "d55f6c70-321f-4fb4-bd33-0850ae1a7c36",
+   "scryfall_uri": "https://scryfall.com/card/tdc/92/narsets-reversal?utm_source=api"
+  },
+  "card_hash": "2abbd87a02c7ce5e8bc5101dd97542c1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "keywords": [
+         "may choose new targets"
+        ],
+        "kind": 101,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "types_any": 192,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "copy"
+       },
+       {
+        "$": "Effect",
+        "keywords": [
+         "the copied spell"
+        ],
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 0,
+      "text": "Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets for the copy."
+     }
+    ],
+    "card_hash": "2abbd87a02c7ce5e8bc5101dd97542c1",
+    "face": 0,
+    "face_name": "Narset's Reversal",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Narset's Reversal",
+    "oracle_id": "d55f6c70-321f-4fb4-bd33-0850ae1a7c36"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Narset's Reversal",
+  "oracle_id": "d55f6c70-321f-4fb4-bd33-0850ae1a7c36"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 610,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Strionic Resonator",
+     "oracle_text": "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy. (A triggered ability uses the words \"when,\" \"whenever,\" or \"at.\")",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Strionic Resonator",
+   "oracle_id": "cf751552-156f-4f81-ac94-9814dce099f9",
+   "scryfall_uri": "https://scryfall.com/card/moc/384/strionic-resonator?utm_source=api"
+  },
+  "card_hash": "801b1ddd8d7ac95f8fd653dc0cf5e804",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "keywords": [
+         "may choose new targets"
+        ],
+        "kind": 101,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "ability_kind": "triggered",
+         "controller": 1,
+         "is_ability": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "copy"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy."
+     }
+    ],
+    "card_hash": "801b1ddd8d7ac95f8fd653dc0cf5e804",
+    "face": 0,
+    "face_name": "Strionic Resonator",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Strionic Resonator",
+    "oracle_id": "cf751552-156f-4f81-ac94-9814dce099f9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Strionic Resonator",
+  "oracle_id": "cf751552-156f-4f81-ac94-9814dce099f9"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1420,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Rings of Brighthearth",
+     "oracle_text": "Whenever you activate an ability, if it isn't a mana ability, you may pay {2}. If you do, copy that ability. You may choose new targets for the copy.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Rings of Brighthearth",
+   "oracle_id": "bbf9494c-c4bb-4d36-98fe-8387846b342e",
+   "scryfall_uri": "https://scryfall.com/card/cmr/335/rings-of-brighthearth?utm_source=api"
+  },
+  "card_hash": "957ef778725a415f8f42151ef7298ff8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 200,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 0,
+             "mana": {
+              "$": "ManaCost",
+              "symbols": [
+               {
+                "$": "ManaSymbol",
+                "generic": 2,
+                "kind": 0,
+                "text": "{2}"
+               }
+              ]
+             }
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "pay {2}"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "may choose new targets"
+          ],
+          "kind": 101,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "is_ability": true,
+           "remembered": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "copy"
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you activate an ability, if it isn't a mana ability, you may pay {2}. If you do, copy that ability. You may choose new targets for the copy.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         22
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "is_ability": true,
+        "mana_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever an ability is activated"
+      }
+     }
+    ],
+    "card_hash": "957ef778725a415f8f42151ef7298ff8",
+    "face": 0,
+    "face_name": "Rings of Brighthearth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rings of Brighthearth",
+    "oracle_id": "bbf9494c-c4bb-4d36-98fe-8387846b342e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rings of Brighthearth",
+  "oracle_id": "bbf9494c-c4bb-4d36-98fe-8387846b342e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1658,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Illusionist's Bracers",
+     "oracle_text": "Whenever an ability of equipped creature is activated, if it isn't a mana ability, copy that ability. You may choose new targets for the copy.\nEquip {3}",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Illusionist's Bracers",
+   "oracle_id": "1d1d78af-7982-419d-b9be-2bf4c149d97d",
+   "scryfall_uri": "https://scryfall.com/card/rvr/260/illusionists-bracers?utm_source=api"
+  },
+  "card_hash": "82036413fc182c00928fa26e7d7d6a11",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "may choose new targets"
+        ],
+        "kind": 101,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": true,
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "copy"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever an ability of equipped creature is activated, if it isn't a mana ability, copy that ability. You may choose new targets for the copy.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         22
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "from_source": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "is_ability": true,
+        "mana_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever an ability is activated"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {3}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "82036413fc182c00928fa26e7d7d6a11",
+    "face": 0,
+    "face_name": "Illusionist's Bracers",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Illusionist's Bracers",
+    "oracle_id": "1d1d78af-7982-419d-b9be-2bf4c149d97d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Illusionist's Bracers",
+  "oracle_id": "1d1d78af-7982-419d-b9be-2bf4c149d97d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 1401,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 10,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Thousand-Year Storm",
+     "oracle_text": "Whenever you cast an instant or sorcery spell, copy it for each other instant and sorcery spell you've cast before it this turn. You may choose new targets for the copies.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Thousand-Year Storm",
+   "oracle_id": "dd4cf149-2fae-40e5-b50b-639f6bcec65e",
+   "scryfall_uri": "https://scryfall.com/card/fdn/248/thousand-year-storm?utm_source=api"
+  },
+  "card_hash": "89057842e1d1e928a4ecd387b7c6a25f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "event_kinds": [
+          20
+         ],
+         "filter": {
+          "$": "ObjectFilter",
+          "is_ability": false,
+          "types_any": 192,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 22004,
+         "of_affected": true,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        },
+        "keywords": [
+         "may choose new targets"
+        ],
+        "kind": 101,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "copy"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast an instant or sorcery spell, copy it for each other instant and sorcery spell you've cast before it this turn. You may choose new targets for the copies.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "89057842e1d1e928a4ecd387b7c6a25f",
+    "face": 0,
+    "face_name": "Thousand-Year Storm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thousand-Year Storm",
+    "oracle_id": "dd4cf149-2fae-40e5-b50b-639f6bcec65e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Thousand-Year Storm",
+  "oracle_id": "dd4cf149-2fae-40e5-b50b-639f6bcec65e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 7502,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Fury Storm",
+     "oracle_text": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.\nCopy target instant or sorcery spell. You may choose new targets for the copy.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Fury Storm",
+   "oracle_id": "371fa9e3-5432-4f2f-89d4-55061b0b4e57",
+   "scryfall_uri": "https://scryfall.com/card/c18/22/fury-storm?utm_source=api"
+  },
+  "card_hash": "936fdfe82f547e3fa884856e2159bff5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 22080,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        },
+        "keywords": [
+         "may choose new targets"
+        ],
+        "kind": 101,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "copy"
+       }
+      ],
+      "kind": 2,
+      "text": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever a player casts a spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "keywords": [
+         "may choose new targets"
+        ],
+        "kind": 101,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "types_any": 192,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "copy"
+       }
+      ],
+      "kind": 0,
+      "text": "Copy target instant or sorcery spell. You may choose new targets for the copy."
+     }
+    ],
+    "card_hash": "936fdfe82f547e3fa884856e2159bff5",
+    "face": 0,
+    "face_name": "Fury Storm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fury Storm",
+    "oracle_id": "371fa9e3-5432-4f2f-89d4-55061b0b4e57"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fury Storm",
+  "oracle_id": "371fa9e3-5432-4f2f-89d4-55061b0b4e57"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 1805,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Disallow",
+     "oracle_text": "Counter target spell, activated ability, or triggered ability. (Mana abilities can't be targeted.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Disallow",
+   "oracle_id": "88b51e15-6630-4e14-a6b8-db0aa12e34ef",
+   "scryfall_uri": "https://scryfall.com/card/trc/436/disallow?utm_source=api"
+  },
+  "card_hash": "df7848cc2400331e7a229b976e8e127a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 100,
+        "targets": {
+         "$": "ObjectFilter",
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "is_ability": false,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          {
+           "$": "ObjectFilter",
+           "ability_kind": "activated",
+           "is_ability": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          {
+           "$": "ObjectFilter",
+           "ability_kind": "triggered",
+           "is_ability": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          }
+         ],
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "counter"
+       }
+      ],
+      "kind": 0,
+      "text": "Counter target spell, activated ability, or triggered ability."
+     }
+    ],
+    "card_hash": "df7848cc2400331e7a229b976e8e127a",
+    "face": 0,
+    "face_name": "Disallow",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Disallow",
+    "oracle_id": "88b51e15-6630-4e14-a6b8-db0aa12e34ef"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Disallow",
+  "oracle_id": "88b51e15-6630-4e14-a6b8-db0aa12e34ef"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3766,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 6,
+        "kind": 0,
+        "text": "{6}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Mnemonic Deluge",
+     "oracle_text": "Exile target instant or sorcery card from a graveyard. Copy that card three times. You may cast the copies without paying their mana costs. Exile Mnemonic Deluge.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 9,
+   "name": "Mnemonic Deluge",
+   "oracle_id": "56de4cdc-4db0-48ec-8a16-f66086507233",
+   "scryfall_uri": "https://scryfall.com/card/cmr/82/mnemonic-deluge?utm_source=api"
+  },
+  "card_hash": "cc1f0d558331bff6b7e868796d438f6e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 192,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 101,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "copy"
+       },
+       {
+        "$": "Effect",
+        "kind": 103,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "you may play it"
+       },
+       {
+        "$": "Effect",
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "exile"
+       }
+      ],
+      "kind": 0,
+      "text": "Exile target instant or sorcery card from a graveyard. Copy that card three times. You may cast the copies without paying their mana costs. Exile this."
+     }
+    ],
+    "card_hash": "cc1f0d558331bff6b7e868796d438f6e",
+    "face": 0,
+    "face_name": "Mnemonic Deluge",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mnemonic Deluge",
+    "oracle_id": "56de4cdc-4db0-48ec-8a16-f66086507233"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mnemonic Deluge",
+  "oracle_id": "56de4cdc-4db0-48ec-8a16-f66086507233"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 2499,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Runic Armasaur",
+     "oracle_text": "Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a card.",
+     "power": "2",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dinosaur"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Runic Armasaur",
+   "oracle_id": "48e8ae59-a234-498e-9dae-bac8d1424ea5",
+   "scryfall_uri": "https://scryfall.com/card/lcc/256/runic-armasaur?utm_source=api"
+  },
+  "card_hash": "ec698d9d8ff2f7def70cdfe8119ad2e0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         22
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "from_source": {
+         "$": "ObjectFilter",
+         "types_any": 20
+        },
+        "is_ability": true,
+        "mana_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever an ability is activated"
+      }
+     }
+    ],
+    "card_hash": "ec698d9d8ff2f7def70cdfe8119ad2e0",
+    "face": 0,
+    "face_name": "Runic Armasaur",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Runic Armasaur",
+    "oracle_id": "48e8ae59-a234-498e-9dae-bac8d1424ea5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Runic Armasaur",
+  "oracle_id": "48e8ae59-a234-498e-9dae-bac8d1424ea5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2555,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Harsh Mentor",
+     "oracle_text": "Whenever an opponent activates an ability of an artifact, creature, or land on the battlefield, if it isn't a mana ability, this creature deals 2 damage to that player.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Cleric"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Harsh Mentor",
+   "oracle_id": "168336e2-d795-4b75-bf21-ce128b0dd7b0",
+   "scryfall_uri": "https://scryfall.com/card/dsc/165/harsh-mentor?utm_source=api"
+  },
+  "card_hash": "41cadbf9aafd203d5a064073a3040b68",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever an opponent activates an ability of an artifact, creature, or land on the battlefield, if it isn't a mana ability, this creature deals 2 damage to that player.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         22
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "from_source": {
+         "$": "ObjectFilter",
+         "types_any": 21
+        },
+        "is_ability": true,
+        "mana_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever an ability is activated"
+      }
+     }
+    ],
+    "card_hash": "41cadbf9aafd203d5a064073a3040b68",
+    "face": 0,
+    "face_name": "Harsh Mentor",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Harsh Mentor",
+    "oracle_id": "168336e2-d795-4b75-bf21-ce128b0dd7b0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Harsh Mentor",
+  "oracle_id": "168336e2-d795-4b75-bf21-ce128b0dd7b0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3733,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Ward"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Storm of Saruman",
+     "oracle_text": "Ward {3}\nWhenever you cast your second spell each turn, copy it, except the copy isn't legendary. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Storm of Saruman",
+   "oracle_id": "cf5f4860-e805-46a3-9352-a2c583e33403",
+   "scryfall_uri": "https://scryfall.com/card/ltr/72/storm-of-saruman?utm_source=api"
+  },
+  "card_hash": "4e5a747a7acaf54e534a980da894c621",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 100,
+          "targets": {
+           "$": "ObjectFilter",
+           "trigger_source": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "counter that spell or ability"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "generic": 3,
+              "kind": 0,
+              "text": "{3}"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4001
+        },
+        "text": "unless that player pays the ward cost"
+       }
+      ],
+      "keyword": "Ward",
+      "kind": 2,
+      "text": "Ward {3}",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         27
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "controller": 2,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever this becomes the target of a spell or ability an opponent controls"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "copy_except": {
+         "$": "CopyExceptions",
+         "nonlegendary": true
+        },
+        "keywords": [
+         "may choose new targets"
+        ],
+        "kind": 101,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "copy"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast your second spell each turn, copy it, except the copy isn't legendary. You may choose new targets for the copy.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "ordinal": 2,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "4e5a747a7acaf54e534a980da894c621",
+    "face": 0,
+    "face_name": "Storm of Saruman",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Storm of Saruman",
+    "oracle_id": "cf5f4860-e805-46a3-9352-a2c583e33403"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Storm of Saruman",
+  "oracle_id": "cf5f4860-e805-46a3-9352-a2c583e33403"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 4865,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Tale's End",
+     "oracle_text": "Counter target activated ability, triggered ability, or legendary spell.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Tale's End",
+   "oracle_id": "8ebb6fe0-3ed1-4cc9-bcb1-5317de199efc",
+   "scryfall_uri": "https://scryfall.com/card/m20/77/tales-end?utm_source=api"
+  },
+  "card_hash": "c50db88d463151d6ea299f05b5e67e1d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 100,
+        "targets": {
+         "$": "ObjectFilter",
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "ability_kind": "activated",
+           "is_ability": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          {
+           "$": "ObjectFilter",
+           "ability_kind": "triggered",
+           "is_ability": true,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          {
+           "$": "ObjectFilter",
+           "is_ability": false,
+           "supertypes_all": 2,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          }
+         ],
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "counter"
+       }
+      ],
+      "kind": 0,
+      "text": "Counter target activated ability, triggered ability, or legendary spell."
+     }
+    ],
+    "card_hash": "c50db88d463151d6ea299f05b5e67e1d",
+    "face": 0,
+    "face_name": "Tale's End",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tale's End",
+    "oracle_id": "8ebb6fe0-3ed1-4cc9-bcb1-5317de199efc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tale's End",
+  "oracle_id": "8ebb6fe0-3ed1-4cc9-bcb1-5317de199efc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 8496,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Commander's Insignia",
+     "oracle_text": "Creatures you control get +1/+1 for each time you've cast your commander from the command zone this game.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Commander's Insignia",
+   "oracle_id": "979a5d92-1c67-4fa4-b932-638b0cc1adcd",
+   "scryfall_uri": "https://scryfall.com/card/tdc/111/commanders-insignia?utm_source=api"
+  },
+  "card_hash": "e2434fb72dcf493481d549fbbbd5c13d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 22080,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 22080,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control get +1/+1 for each time you've cast your commander from the command zone this game."
+     }
+    ],
+    "card_hash": "e2434fb72dcf493481d549fbbbd5c13d",
+    "face": 0,
+    "face_name": "Commander's Insignia",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Commander's Insignia",
+    "oracle_id": "979a5d92-1c67-4fa4-b932-638b0cc1adcd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Commander's Insignia",
+  "oracle_id": "979a5d92-1c67-4fa4-b932-638b0cc1adcd"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6330,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Divination",
+     "oracle_text": "Draw two cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Divination",
+   "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+   "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+  },
+  "card_hash": "447c59487dc6c2e341d38d58da914c11",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw two cards."
+     }
+    ],
+    "card_hash": "447c59487dc6c2e341d38d58da914c11",
+    "face": 0,
+    "face_name": "Divination",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Divination",
+    "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Divination",
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11838,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Prodigal Pyromancer",
+     "oracle_text": "{T}: This creature deals 1 damage to any target.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Prodigal Pyromancer",
+   "oracle_id": "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd",
+   "scryfall_uri": "https://scryfall.com/card/tsr/180/prodigal-pyromancer?utm_source=api"
+  },
+  "card_hash": "432ecbcd9691878b9a2a786978a32d31",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: This creature deals 1 damage to any target."
+     }
+    ],
+    "card_hash": "432ecbcd9691878b9a2a786978a32d31",
+    "face": 0,
+    "face_name": "Prodigal Pyromancer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Prodigal Pyromancer",
+    "oracle_id": "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Prodigal Pyromancer",
+  "oracle_id": "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 54,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Llanowar Elves",
+     "oracle_text": "{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Llanowar Elves",
+   "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+   "scryfall_uri": "https://scryfall.com/card/fdn/227/llanowar-elves?utm_source=api"
+  },
+  "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+    "face": 0,
+    "face_name": "Llanowar Elves",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Llanowar Elves",
+    "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Llanowar Elves",
+  "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 2346,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Elvish Visionary",
+     "oracle_text": "When this creature enters, draw a card.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Shaman"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Elvish Visionary",
+   "oracle_id": "c6a3a882-a127-4590-93d7-679ef4313efe",
+   "scryfall_uri": "https://scryfall.com/card/hoc/206/elvish-visionary?utm_source=api"
+  },
+  "card_hash": "0f4d587e5d60afb7c788883b6664371e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "0f4d587e5d60afb7c788883b6664371e",
+    "face": 0,
+    "face_name": "Elvish Visionary",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elvish Visionary",
+    "oracle_id": "c6a3a882-a127-4590-93d7-679ef4313efe"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elvish Visionary",
+  "oracle_id": "c6a3a882-a127-4590-93d7-679ef4313efe"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1113,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Wall of Omens",
+     "oracle_text": "Defender\nWhen this creature enters, draw a card.",
+     "power": "0",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wall"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Wall of Omens",
+   "oracle_id": "5f601f48-d24b-4883-9fde-b3f620e7c9ea",
+   "scryfall_uri": "https://scryfall.com/card/tdc/138/wall-of-omens?utm_source=api"
+  },
+  "card_hash": "8ace92b57bec5724cca0d0d53e94e56d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "8ace92b57bec5724cca0d0d53e94e56d",
+    "face": 0,
+    "face_name": "Wall of Omens",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wall of Omens",
+    "oracle_id": "5f601f48-d24b-4883-9fde-b3f620e7c9ea"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wall of Omens",
+  "oracle_id": "5f601f48-d24b-4883-9fde-b3f620e7c9ea"
+ }
+]

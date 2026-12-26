@@ -216,6 +216,9 @@ class ValueKind(IntEnum):
     #: CR 122.1: "the number of experience counters you have" (Mizzix of the
     #: Izmagnus): a player's experience counters, like POISON_COUNTERS.
     EXPERIENCE = 22071
+    #: CR 903.8: "for each time you've cast your commander from the command
+    #: zone this game" - every commander the player has, all counted together.
+    COMMANDER_CASTS = 22080
 
 
 @dataclass(frozen=True, slots=True)
@@ -243,6 +246,10 @@ class Value:
     #: applying to rather than the ability's source. Opalescence's "has base
     #: power and toughness each equal to its mana value" means the enchantment
     #: being animated, not Opalescence.
+    #:
+    #: Of OBJECT_EVENTS_THIS_TURN: only what happened before the event about
+    #: the object spoken of - "each other instant and sorcery spell you've
+    #: cast *before it* this turn" (Thousand-Year Storm).
     of_affected: bool = False
     #: For EVENT_COUNT_THIS_TURN: which events to total, as plain ints so
     #: this module need not import the event enum.
@@ -354,6 +361,7 @@ class Value:
             ValueKind.POISON_COUNTERS: f"{player} poison counters",
             ValueKind.ENERGY: f"{player} energy",
             ValueKind.EXPERIENCE: f"{player} experience counters",
+            ValueKind.COMMANDER_CASTS: f"the times {player} cast their commander from the command zone",
         }.get(self.kind)
         if player_value is not None:
             return player_value
@@ -736,6 +744,17 @@ class ObjectFilter:
     #: Not expressible any other way: an ability has no card type, so every
     #: type-based constraint is silent about it.
     is_ability: bool | None = None
+    #: "Target *triggered* ability", "a *loyalty* ability": what kind of
+    #: ability it is - "activated" (CR 113.3b, a loyalty ability among them,
+    #: CR 606.2), "triggered" (CR 113.3c) or "loyalty". Empty for any.
+    ability_kind: str = ""
+    #: "An *exhaust* ability", "a boast ability": the keyword it is of.
+    ability_keyword: str = ""
+    #: "an ability that isn't a mana ability" (CR 605.1).
+    mana_ability: bool | None = None
+    #: "from an enchantment source", "an ability of equipped creature": what
+    #: its source (CR 113.7) is, as it last existed if it is gone (CR 113.7a).
+    from_source: "ObjectFilter | None" = None
     is_commander: bool | None = None
     phased_out: bool | None = None
     #: "a creature that entered the battlefield this turn", etc.
@@ -1021,6 +1040,12 @@ class ObjectFilter:
                 parts.append(yes)
             elif value is False:
                 parts.append(no)
+        if self.ability_kind or self.ability_keyword:
+            parts.append(f"that is a {self.ability_keyword.lower() or self.ability_kind} ability")
+        if self.mana_ability is not None:
+            parts.append("that is a mana ability" if self.mana_ability else "that isn't a mana ability")
+        if self.from_source is not None:
+            parts.append(f"from a source that is {self.from_source.describe()}")
         if self.has_keyword:
             parts.append("with " + " and ".join(self.has_keyword))
         if self.has_inset:

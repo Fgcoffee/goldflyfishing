@@ -435,7 +435,8 @@ def _collect_delayed(
             delayed.expired = True
         if delayed.expired:
             continue
-        if event.kind not in delayed.trigger.event_kinds:
+        kinds = delayed.trigger.event_kinds if delayed.own is None else _kinds_watched(delayed.trigger)
+        if event.kind not in kinds:
             continue
         if not _right_phase(delayed.trigger, event):
             continue
@@ -453,6 +454,15 @@ def _collect_delayed(
                 zone=Zone.COMMAND,
             )
             game.objects[source.id] = source
+
+        if delayed.own is not None:
+            # Its condition is asked as any triggered ability's is.
+            if not condition_met(game, source, delayed.trigger, event):
+                continue
+            found.append((source, delayed.own))
+            if not delayed.repeating:
+                delayed.expired = True
+            continue
 
         remembered = delayed.remembered
         if delayed.trigger.subject is not None:
@@ -517,6 +527,18 @@ def _collect_delayed(
             delayed.expired = True
 
     game.delayed_triggers = [d for d in game.delayed_triggers if not d.expired]
+
+
+def about_these(trigger, remembered: tuple[int, ...]):
+    """The condition with "that creature" as these objects (CR 603.7c)."""
+    from dataclasses import replace
+
+    return replace(
+        trigger,
+        subject=trigger.subject and _bind_remembered(trigger.subject, remembered),
+        source=trigger.source and _bind_remembered(trigger.source, remembered),
+        alternatives=tuple(about_these(part, remembered) for part in trigger.alternatives),
+    )
 
 
 def _bind_remembered(spec, remembered: tuple[int, ...]):

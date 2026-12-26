@@ -30,7 +30,7 @@ import { openAttraction, rollToVisit } from "../cr700_additional_rules/attractio
 import { flipCoins, NO_COINS, type CoinChooser, type Coins } from "../cr700_additional_rules/coins";
 import { action, ActionKind } from "../cr100_game_concepts/priority";
 import { timesPaid, WARPED } from "../cr700_additional_rules/paid_costs";
-import { type DelayedTrigger, delayedTrigger, pendingTrigger } from "./triggers";
+import { aboutThese, type DelayedTrigger, delayedTrigger, pendingTrigger } from "./triggers";
 import { CastError } from "./cast_error";
 import { castSpell, playLand } from "./casting";
 import { aboutPlayer, candidatesFor, eachSeat, howItWasCast, targetedNodes, type Announcer } from "./targeting";
@@ -145,6 +145,8 @@ export interface Resolution {
   eventAmount: number;
   /** What the resolution last acted on: "it", "that creature" (CR 608.2c). */
   remembered: ObjectId[];
+  /** The spells the last "copy it" copied: "return it", "exile the spell you cast" after it. */
+  copied: ObjectId[];
   /** Of the pile, those revealed ("all land cards revealed this way"), or null when all were. */
   revealed: ObjectId[] | null;
   /** Every card revealed by this resolution so far, wherever from ("for each card revealed this way"). */
@@ -199,6 +201,7 @@ export function newResolution(
     xValue: 0,
     eventAmount: 0,
     remembered: [],
+    copied: [],
     revealed: null,
     shown: [],
     targetIndex: 0,
@@ -615,7 +618,7 @@ export function objectsOf(resolution: Resolution, effect: Effect, chosen: readon
   if (spec != null && flag(spec.remembered) && str(spec.this_way) !== "") return amongThoseThisWay(resolution, effect);
   if (spec != null && flag(spec.remembered)) {
     const found: GameObject[] = [];
-    for (const id of resolution.remembered) {
+    for (const id of list(effect.keywords).includes(THE_COPIED_SPELL) ? resolution.copied : resolution.remembered) {
       // CR 400.7: follow the object to what it became.
       const obj = latestObject(game.objects, id);
       if (obj !== undefined) found.push(obj);
@@ -1655,6 +1658,15 @@ function withPlayersSettled(resolution: Resolution, effects: readonly Effect[]):
 
 /** CR 603.7: "at the beginning of the next end step, sacrifice it". */
 registerExecutor(ir("EffectKind.DELAYED_TRIGGER"), (resolution, effect) => {
+  for (const own of list(effect.granted_abilities) as Ability[]) {
+    // "When you next cast a creature spell this turn, that creature ...": a whole
+    // triggered ability of its own, whose "it" is what its condition names (CR 603.7c).
+    const ability = { ...own, effects: withX(list(own.effects), xOf(resolution)) } as Ability;
+    const delayed = delayedTrigger(aboutThese(own.trigger!, currentIncarnations(resolution)), list(ability.effects), resolution.controller, resolution.source, { repeating: flag(effect.repeats) });
+    delayed.own = ability;
+    if (num(effect.duration) === ir("Duration.END_OF_TURN")) delayed.lastTurn = resolution.game.turn;
+    resolution.game.delayedTriggers.push(delayed);
+  }
   if (effect.trigger == null) return;
   // CR 603.7c: "destroy that creature at end of combat" from a block trigger
   // is about the other creature in the block (the trigger event's source),
@@ -2419,9 +2431,16 @@ registerExecutor(ir("EffectKind.UNTAP"), (resolution, effect) => {
 
 // -- counters, attaching, control, copies ------------------------------------------------------
 
+/** The `Effect.keywords` entry for "that creature enters with ...", said of the creature spell just cast (CR 614.1c). */
+const AS_IT_ENTERS = "as it enters";
+
 registerExecutor(ir("EffectKind.ADD_COUNTERS"), (resolution, effect) => {
   const amount = amountOf(resolution, effect);
   const type = effect.counter_type ?? "";
+  if (list(effect.keywords).includes(AS_IT_ENTERS)) {
+    for (const spell of objectsOf(resolution, effect)) if (spell.zone === Zone.STACK && amount > 0) spell.entersWithMore.push([type, amount]);
+    return;
+  }
   if (dividesAmongTargets(effect)) {
     // CR 601.2d: each target's share was announced; an illegal one's is lost (CR 608.2b).
     const slot = resolution.targetIndex;
@@ -2672,6 +2691,9 @@ export const COPY_LAST_KNOWN = "copy-from-last-known-information";
 
 registerExecutor(ir("EffectKind.COPY_SPELL"), (resolution, effect) => copySpells(resolution, effect));
 
+/** The `Effect.keywords` entry for "return *it*" after "copy target spell": the spell, not the copy (Narset's Reversal). */
+const THE_COPIED_SPELL = "the copied spell";
+
 function copySpells(resolution: Resolution, effect: Effect): void {
   const count = countOf(resolution, effect);
   const made: ObjectId[] = [];
@@ -2683,16 +2705,29 @@ function copySpells(resolution: Resolution, effect: Effect): void {
       return obj !== undefined && obj.zone === Zone.STACK ? [obj] : [];
     });
   }
+  resolution.copied = originals.map((obj) => obj.id);
   for (const original of originals) {
     let copier: PlayerId | null = resolution.controller;
-    if (effect.players != null && num(effect.players.scope) === PS.OPPONENT) {
+    if (effect.players != null && num(effect.players.scope) === PS.TRIGGER_PLAYER) {
+      copier = playersOf(resolution, effect)[0] ?? null; // "that player copies it" (Bonus Round)
+      if (copier === null) continue;
+    } else if (effect.players != null && num(effect.players.scope) === PS.OPPONENT) {
       copier = chooseCopyingOpponent(resolution, original); // CR 702.144a
       if (copier === null) continue;
+    }
+    if (original.zone === Zone.EXILE || original.zone === Zone.GRAVEYARD) {
+      // CR 707.12: "copy the exiled card ... you may cast the copy": the copy is
+      // made where the card is. What isn't cast ceases to exist (CR 704.5e).
+      for (let i = 0; i < count; i += 1) {
+        made.push(createObject(resolution.game, original.card, copier, original.zone, { kind: ObjectKind.COPY, faceIndex: original.faceIndex }).id);
+      }
+      continue;
     }
     for (let i = 0; i < count; i += 1) {
       const copy = copySpell(resolution.game, original, {
         controller: copier,
         mayChooseNewTargets: list(effect.keywords).includes(MAY_CHOOSE_NEW_TARGETS),
+        except: effect.copy_except ?? null,
       });
       if (copy !== null) made.push(copy.id);
     }

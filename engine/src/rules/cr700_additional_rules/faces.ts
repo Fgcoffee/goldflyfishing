@@ -13,7 +13,8 @@
  * from layers 2-7 (CR 613.2). A copy of a pumped creature isn't pumped.
  */
 
-import type { Ability, CopyExceptions, Effect } from "../../ir";
+import type { Ability, CopyExceptions, Effect, TokenSpec } from "../../ir";
+import { copyTokenCard } from "../cr100_game_concepts/tokens";
 import type { CardDef, FaceDef } from "../../kernel/card";
 import { CardType, Layout, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -181,7 +182,7 @@ export const MAY_CHOOSE_NEW_TARGETS = "may choose new targets";
 export function copySpell(
   game: Game,
   original: GameObject,
-  options: { controller?: PlayerId | null; mayChooseNewTargets?: boolean } = {},
+  options: { controller?: PlayerId | null; mayChooseNewTargets?: boolean; except?: CopyExceptions | null } = {},
 ): GameObject | null {
   if (original.zone !== Zone.STACK) return null;
   // CR 707.10, 112.2: owned as well as controlled by whoever puts it on the stack.
@@ -192,8 +193,9 @@ export function copySpell(
     controller: owner,
     baseController: owner,
     zone: Zone.STACK,
-    card: original.card,
-    faceIndex: original.faceIndex,
+    // CR 707.9b, 707.10: "except the copy isn't legendary" is part of what the copy is.
+    card: options.except != null && original.ability === null ? copyTokenCard(game, original, { $: "TokenSpec" } as TokenSpec, options.except) : original.card,
+    faceIndex: options.except != null && original.ability === null ? 0 : original.faceIndex,
     timestamp: allocateTimestamp(game.ids),
     ability: original.ability,
     source: original.source,
@@ -210,7 +212,7 @@ export function copySpell(
   invalidateAllCharacteristics(game);
   if (options.mayChooseNewTargets) chooseNewTargets(game, copy, owner);
   logRecord(game, `A copy of ${characteristicsOf(game, original).name || "a spell"} is put onto the stack`, { kind: "copy", player: owner });
-  emit(game, event(EventKind.COPIED, { objectId: copy.id, source: original.id }));
+  emit(game, event(EventKind.COPIED, { objectId: copy.id, source: original.id, player: owner }));
   return copy;
 }
 

@@ -10,7 +10,7 @@
  * read with its default (`num`, `numSet`, `str`, `list` from ../ir_read).
  */
 
-import type { NumericConstraint, ObjectFilter, PlayerFilter, Value } from "../../ir";
+import type { Ability, NumericConstraint, ObjectFilter, PlayerFilter, Value } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { apnapOrder, BoardRead, noteBoardRead, player as playerOf, zoneList, type Game } from "../../kernel/game";
 import { counterCount, enteredThisTurn, isLive, isToken, ObjectKind, type GameObject } from "../../kernel/gameobject";
@@ -26,7 +26,8 @@ import {
 } from "../cr200_parts_of_a_card/characteristics";
 import { creatureTypesOf, landTypesOf } from "../cr200_parts_of_a_card/typeline";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
-import { list, num, numSet, str, strs } from "../ir_read";
+import { flag, ir, list, num, numSet, str, strs } from "../ir_read";
+import { asksForX } from "../cr100_game_concepts/costs";
 import { ControllerRelation, PlayerScope, ValueKind } from "./enums";
 import type { ExcludingFilter } from "./excluding";
 import { evaluate } from "./values";
@@ -283,6 +284,9 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   if (spec.is_ability !== undefined && spec.is_ability !== null) {
     if ((obj.kind === ObjectKind.ABILITY) !== spec.is_ability) return false;
   }
+  if (spec.ability_kind || spec.ability_keyword || spec.mana_ability != null || spec.from_source) {
+    if (!isThatAbility(game, obj, spec, options)) return false;
+  }
 
   const counter = str(spec.has_counter);
   if (counter) {
@@ -315,7 +319,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   }
 
   // CR 107.3: "a spell with {X} in its mana cost".
-  if (spec.mana_cost_has_x != null && (chars.manaCost.symbols ?? []).some((sym) => (sym.text ?? "").toUpperCase() === "{X}") !== spec.mana_cost_has_x) return false;
+  if (spec.mana_cost_has_x != null && obj.kind === ObjectKind.ABILITY) {
+    // "an ability with {X} in its activation cost" (CR 602.1a).
+    if (asksForX((obj.ability as Ability | null)?.cost) !== spec.mana_cost_has_x) return false;
+  } else if (spec.mana_cost_has_x != null && (chars.manaCost.symbols ?? []).some((sym) => (sym.text ?? "").toUpperCase() === "{X}") !== spec.mana_cost_has_x) return false;
 
   // CR 601.2a: where the spell was cast from; a hand, graveyard or library its caster's own.
   const castFrom = numSet(spec.cast_from);
@@ -360,6 +367,31 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     if (!any) return false;
   }
 
+  return true;
+}
+
+/**
+ * "A triggered ability", "a loyalty ability" (CR 113.3b-c, 606.2), "an exhaust ability", "an ability that isn't a mana
+ * ability" (CR 605.1), "an ability of an artifact": what an ability is, and what its source is - as it last existed if
+ * it has left (CR 113.7a). "Another" source is other than the object asking.
+ */
+function isThatAbility(game: Game, obj: GameObject, spec: ObjectFilter, options: MatchOptions): boolean {
+  const ability = obj.ability as Ability | null;
+  if (ability === null) return false;
+  if (spec.ability_kind) {
+    const wanted = spec.ability_kind === "triggered" ? ir("AbilityKind.TRIGGERED") : ir("AbilityKind.ACTIVATED");
+    if (num(ability.kind) !== wanted) return false;
+    if (spec.ability_kind === "loyalty" && !flag(ability.is_loyalty_ability)) return false;
+  }
+  if (spec.mana_ability != null && flag(ability.is_mana_ability) !== spec.mana_ability) return false;
+  if (spec.ability_keyword) {
+    const word = spec.ability_keyword.toLowerCase();
+    if (str(ability.keyword).toLowerCase() !== word && !str(ability.text).toLowerCase().startsWith(word)) return false;
+  }
+  if (spec.from_source) {
+    const from = game.objects.get(obj.source);
+    if (from === undefined || !matches(game, from, spec.from_source, { ...options, allowStale: true })) return false;
+  }
   return true;
 }
 

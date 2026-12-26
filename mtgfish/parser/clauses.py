@@ -15,6 +15,7 @@ registry against ``EXECUTORS``.
 from __future__ import annotations
 
 import collections
+import re
 from dataclasses import dataclass, replace
 from typing import Callable
 
@@ -98,6 +99,17 @@ def _play_permission(stream: Stream) -> Effect | None:
     return play_permission(stream)
 
 
+@clause("delayed-ability")
+def _delayed_ability(stream: Stream) -> Effect | None:
+    """"When you next cast a creature spell this turn, ...", "until end of
+    turn, whenever ...": a triggered ability of its own (CR 603.7)."""
+    if not stream.at("when", "whenever", "until"):
+        return None
+    from .delayed_abilities import delayed_ability
+
+    return delayed_ability(stream)
+
+
 def parse_effect(stream: Stream) -> Effect | None:
     """One effect, or ``None`` with the cursor untouched.
 
@@ -168,6 +180,8 @@ def targets_said(tokens) -> list[int]:
 def _targets_nothing(effects) -> bool:
     """No step targets, and none is a placeholder, whose words the engine reads."""
     nodes = [node for effect in effects for node in effect.walk()]
+    # A delayed trigger's own ability chooses its targets as it triggers.
+    nodes += [n for node in nodes if node.kind is EffectKind.DELAYED_TRIGGER for a in node.granted_abilities for e in a.effects for n in e.walk()]
     return not any(node.is_targeted or node.kind in (EffectKind.DUMMY, EffectKind.UNPARSED) for node in nodes)
 
 
@@ -338,6 +352,7 @@ def parse_effects(stream: Stream) -> list[Effect] | None:
         stream.reset(start)
     effects = _effect_run(stream, allow_or=False)
     if effects is not None:
+        effects = _the_spell_copied(_as_they_are_copied(effects), stream.tokens[start : stream.pos])
         return _that_target_players(stream, start, _all_that_was_revealed(_into_the_offer(effects)))
 
     # "Sacrifice an artifact *or* discard a card." A sentence whose effects
@@ -1290,6 +1305,10 @@ def _during_tail(stream: Stream, effect: Effect) -> Effect | None:
     )
 
 
+#: An instruction that says no number: it is done once.
+_UNCOUNTED = Value()
+
+
 def _for_each_tail(stream: Stream, effect: Effect) -> Effect | None:
     """A trailing "for each <filter>" multiplying whatever the effect counted.
 
@@ -1323,6 +1342,9 @@ def _for_each_tail(stream: Stream, effect: Effect) -> Effect | None:
         # multiplied the words "of their choice" and sacrificed one.
         stream.reset(mark)
         return None
+
+    if effect.kind is EffectKind.COPY_SPELL and effect.amount == _UNCOUNTED:
+        return _replace(effect, amount=multiplier)  # "copy it": once for each
 
     scaled = _multiply(effect.amount, multiplier)
     if scaled is None:
@@ -4688,6 +4710,35 @@ def _enters_tapped(stream: Stream) -> Effect | None:
             text="enters tapped with counters",
         )
     return tapped
+
+
+#: What is said of the spell just cast: "that creature *enters with* two
+#: additional +1/+1 counters on it" (Yuna, Grand Summoner).
+AS_IT_ENTERS = "as it enters"
+
+
+@clause("spell-enters-with-counters")
+def _spell_enters_with_counters(stream: Stream) -> Effect | None:
+    """"(Whenever you cast a creature spell,) that creature enters with an
+    additional +1/+1 counter on it" (CR 614.1c). Only a trigger on casting it
+    has a spell still to enter (``compile`` refuses the rest)."""
+    mark = stream.mark()
+    said = any(stream.accept_phrase(words) for words in ("that creature", "that spell", "that permanent", "it"))
+    if not said or not stream.accept("enters") or getattr(stream, "it_is_source", False):
+        stream.reset(mark)
+        return None
+    put = _with_counters_on_it(stream)
+    if put is None:
+        stream.reset(mark)
+        return None
+    return Effect(
+        EffectKind.ADD_COUNTERS,
+        targets=ObjectFilter(remembered=True),
+        counter_type=put[1],
+        amount=put[0],
+        keywords=(AS_IT_ENTERS,),
+        text="it enters with counters",
+    )
 
 
 @clause("enters-with-counters")
@@ -10222,6 +10273,9 @@ def _copy(stream: Stream) -> Effect | None:
     put a copy of a spell onto the battlefield.
     """
     mark = stream.mark()
+    who = YOU
+    if stream.accept_phrase("that player"):
+        who = PlayerFilter(PlayerScope.REFERRED_PLAYER)  # "that player copies it" (Bonus Round)
     if not stream.accept("copy", "copies"):
         stream.reset(mark)
         return None
@@ -10230,6 +10284,22 @@ def _copy(stream: Stream) -> Effect | None:
     if targets is None:
         stream.reset(mark)
         return None
+    if targets.remembered and not targeted:
+        stream.accept_phrase("or ability")  # "copy that spell or ability": whichever it was
+
+    # "twice", "X times" (CR 107.3): how many copies. "For each ..." is read
+    # by the tail every instruction shares.
+    amount = _UNCOUNTED
+    if stream.accept("twice"):
+        amount = Value.of(2)
+    else:
+        look = stream.mark()
+        times = parse_value(stream)
+        if times is not None and stream.accept("times"):
+            amount = times
+        else:
+            stream.reset(look)
+    exceptions = _copy_exceptions(stream)  # CR 707.9, 707.10
 
     # "You may choose new targets for the copy" is a rider on the copy (CR
     # 707.10c): the choice is made as the copy is created, and a copy keeps
@@ -10246,7 +10316,7 @@ def _copy(stream: Stream) -> Effect | None:
         stream.accept("and")
     # "You may copy this spell *and may choose a new target for the copy*."
     if (
-        (stream.accept("you") or stream.at("may"))
+        (stream.accept("you") or who is not YOU and stream.accept("they") or stream.at("may"))
         and stream.accept("may")
         and (stream.accept_phrase("choose new targets for") or stream.accept_phrase("choose a new target for"))
         and stream.accept("the", "that")
@@ -10266,8 +10336,10 @@ def _copy(stream: Stream) -> Effect | None:
         EffectKind.COPY_SPELL if on_stack else EffectKind.COPY_PERMANENT,
         targets=targets,
         is_targeted=targeted,
-        players=YOU,
+        players=who,
+        amount=amount,
         keywords=(MAY_CHOOSE_NEW_TARGETS,) if may_retarget and on_stack else (),
+        copy_except=exceptions,
         text="copy",
     )
 
@@ -10385,6 +10457,67 @@ def _enter_as_copy(stream: Stream) -> Effect | None:
     )
 
 
+#: "You may choose new targets for the copy": about the copies just made.
+_THE_COPIES = "new targets for the copies"
+
+
+def _as_they_are_copied(effects: list[Effect]) -> list[Effect]:
+    """"Copy target instant or sorcery spell, then return it to its owner's
+    hand. You may choose new targets for the copy." (Narset's Reversal): the
+    new targets are chosen as the copy is put on the stack (CR 707.10c), so
+    the sentence belongs to the copies made before it - every one of them,
+    when the instruction before it is a copy or a different number of copies
+    "instead"."""
+    from ..rules.cr700_additional_rules.cr707_faces import MAY_CHOOSE_NEW_TARGETS
+
+    def chosen(effect: Effect) -> Effect:
+        said = effect.kind is EffectKind.COPY_SPELL and MAY_CHOOSE_NEW_TARGETS not in effect.keywords
+        return replace(
+            effect,
+            keywords=(*effect.keywords, MAY_CHOOSE_NEW_TARGETS) if said else effect.keywords,
+            children=tuple(chosen(c) for c in effect.children),
+            otherwise=tuple(chosen(c) for c in effect.otherwise),
+        )
+
+    out: list[Effect] = []
+    for effect in effects:
+        said = effect.children[0] if effect.kind is EffectKind.OPTIONAL and len(effect.children) == 1 else effect
+        if said.kind is EffectKind.CHANGE_TARGETS and said.text == _THE_COPIES:
+            copied = [i for i, e in enumerate(out) if any(n.kind is EffectKind.COPY_SPELL for n in e.walk())]
+            if copied:
+                out[copied[-1]] = chosen(out[copied[-1]])
+                continue
+        out.append(effect)
+    return out
+
+
+#: "Copy target spell, then return *it* to its owner's hand": the spell, while
+#: "the copy" is what was made of it.
+THE_COPIED_SPELL = "the copied spell"
+_DONE_TO_IT = {
+    EffectKind.RETURN_TO_HAND: "return", EffectKind.EXILE: "exile", EffectKind.MOVE_ZONE: "put",
+    EffectKind.PUT_ON_LIBRARY: "put",
+}  # fmt: skip
+
+
+def _the_spell_copied(effects: list[Effect], tokens) -> list[Effect]:
+    """Say of what is done to "it", "that spell" or "the spell you cast" after
+    a spell was copied that it isn't done to the copy."""
+    if not any(e.kind is EffectKind.COPY_SPELL for e in effects):
+        return effects
+    said = " ".join(token.lower for token in tokens)
+    copied, out = False, []
+    for effect in effects:
+        verb = _DONE_TO_IT.get(effect.kind)
+        if copied and verb and effect.targets is not None and effect.targets.remembered and re.search(
+            rf"\bcopy\b.*\b{verb} (it|that spell|the spell)\b", said
+        ):
+            effect = replace(effect, keywords=(*effect.keywords, THE_COPIED_SPELL))
+        copied = copied or effect.kind is EffectKind.COPY_SPELL
+        out.append(effect)
+    return out
+
+
 @clause("retarget")
 def _retarget(stream: Stream) -> Effect | None:
     """"Change the target of target spell or ability with a single target."
@@ -10405,7 +10538,11 @@ def _retarget(stream: Stream) -> Effect | None:
     ):
         pass
     elif stream.accept_phrase("choose new targets for"):
-        pass
+        look = stream.mark()
+        if stream.accept("the") and stream.accept("copy", "copies"):
+            # CR 707.10c: chosen as the copies are made (``_as_they_are_copied``).
+            return Effect(EffectKind.CHANGE_TARGETS, targets=ObjectFilter(remembered=True), players=YOU, text=_THE_COPIES)
+        stream.reset(look)
     else:
         stream.reset(mark)
         return None

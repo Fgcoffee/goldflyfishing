@@ -247,6 +247,7 @@ def evaluate(
         ValueKind.POISON_COUNTERS,
         ValueKind.ENERGY,
         ValueKind.EXPERIENCE,
+        ValueKind.COMMANDER_CASTS,
     ):
         return _player_value(game, value, kind, controller)
 
@@ -528,6 +529,8 @@ def _player_value(game: Game, value: Value, kind: ValueKind, controller: PlayerI
             amounts.append(player.hand_size)
         elif kind is ValueKind.POISON_COUNTERS:
             amounts.append(player.poison)
+        elif kind is ValueKind.COMMANDER_CASTS:
+            total += sum(player.commander_casts.values())
         elif kind is ValueKind.EXPERIENCE:
             amounts.append(player.experience)
         else:

@@ -33,6 +33,7 @@ from ..rules.kernel.query import (
     Value,
     ValueKind,
 )
+from .activation_triggers import cast_or_activate
 from .nouns import parse_object_filter, parse_player_filter
 from .tokens import Stream, TokenKind
 
@@ -3137,6 +3138,10 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         # "a kicked spell" (CR 702.33d): a spell, and the kicker is asked about below.
         kicked = not ordinal and stream.accept_phrase("a kicked spell")
         extra_if = _KICKED if kicked else None
+        if not ordinal and not kicked and kinds == {EventKind.CAST_SPELL}:
+            both = cast_or_activate(stream, players)
+            if both is not None:
+                return both
         spec = (kicked and parse_object_filter(Stream.of("a spell ,"))) or parse_object_filter(stream) or _spell_disjunction(stream) or ObjectFilter(
             zones=frozenset({Zone.STACK})
         )

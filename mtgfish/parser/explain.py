@@ -350,6 +350,8 @@ def _effect_body(effect: Effect) -> str:
         # and the two read identically without this - "draw a card at the
         # beginning of the next upkeep" and "at the beginning of each upkeep".
         how_often = "each time" if effect.repeats else "once"
+        if effect.granted_abilities:
+            return f"later, this turn ({how_often}) - " + "; ".join(explain_ability(a) for a in effect.granted_abilities)
         return (
             f"later ({how_often}) - {_trigger(effect.trigger)}, "
             f"{_effects(effect.children)}"

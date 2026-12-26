@@ -79,6 +79,8 @@ export interface DelayedTrigger {
   remembered: readonly ObjectId[];
   /** "Until end of turn, whenever ..." (High Tide): it stops after this turn. */
   lastTurn?: number;
+  /** A whole ability of its own: its condition is asked as any triggered ability's is, and "it" is what that names. */
+  own?: Ability;
 }
 
 export function delayedTrigger(
@@ -408,7 +410,7 @@ function collectDelayed(game: Game, e: GameEvent, found: Found): void {
     if (delayed.lastTurn !== undefined && game.turn > delayed.lastTurn) delayed.expired = true;
     if (delayed.expired) continue;
     const trigger = delayed.trigger;
-    if (!eventKinds(trigger).has(e.kind)) continue;
+    if (delayed.own === undefined ? !eventKinds(trigger).has(e.kind) : !kindsWatched(trigger).has(e.kind)) continue;
     if (!rightPhase(trigger, e)) continue;
 
     let source = game.objects.get(delayed.source);
@@ -423,6 +425,15 @@ function collectDelayed(game: Game, e: GameEvent, found: Found): void {
         zone: Zone.COMMAND,
       });
       game.objects.set(source.id, source);
+    }
+
+    if (delayed.own !== undefined) {
+      // CR 603.7d-e: "you" is who controlled the spell or ability that set it up.
+      const watcher = source.controller === delayed.controller ? source : { ...source, controller: delayed.controller };
+      if (!conditionMet(game, watcher, trigger, e)) continue;
+      found.push([watcher, delayed.own]);
+      if (!delayed.repeating) delayed.expired = true;
+      continue;
     }
 
     let remembered: readonly ObjectId[] = delayed.remembered;
@@ -474,6 +485,16 @@ function collectDelayed(game: Game, e: GameEvent, found: Found): void {
 function bindRemembered(spec: ObjectFilter, remembered: readonly ObjectId[]): ObjectFilter {
   if (!flag(spec.remembered)) return spec;
   return { ...spec, remembered: false, specific: remembered.length > 0 ? remembered.slice() : [NO_OBJECT] };
+}
+
+/** "Whenever *that creature* deals combat damage to a player or planeswalker this turn" (CR 603.7c): the condition, about these objects. */
+export function aboutThese(trigger: TriggerCondition, ids: readonly ObjectId[]): TriggerCondition {
+  return {
+    ...trigger,
+    subject: trigger.subject == null ? trigger.subject : bindRemembered(trigger.subject, ids),
+    source: trigger.source == null ? trigger.source : bindRemembered(trigger.source, ids),
+    alternatives: list(trigger.alternatives).map((part) => aboutThese(part, ids)),
+  };
 }
 
 /** "As long as [condition], it has [ability]": carried as the ability's static condition. */
@@ -561,6 +582,20 @@ function watchers(game: Game): Index {
   game.triggerIndex = index;
   game.triggerIndexKey = key;
   return index;
+}
+
+/**
+ * "Whenever you activate an ability of an artifact" sees a mana ability too, though it is never on the stack (CR
+ * 602.2, 605.3b): the event is about a stand-in the trigger can ask about, made only when something watches for one.
+ */
+export function noteManaAbility(game: Game, source: GameObject, ability: Ability, playerId: PlayerId, xValue = 0): void {
+  const kind = EventKind.ABILITY_ACTIVATED;
+  if (!watchers(game).has(kind) && !delayedOf(game).some((d) => kindsWatched(d.trigger).has(kind))) return;
+  const used = newGameObject(allocateObjectId(game.ids), {
+    kind: ObjectKind.ABILITY, owner: playerId, controller: playerId, zone: Zone.STACK, timestamp: allocateTimestamp(game.ids), ability, source: source.id, xValue,
+  });
+  game.objects.set(used.id, used);
+  emit(game, event(kind, { objectId: used.id, player: playerId, source: source.id }));
 }
 
 /**

@@ -55,7 +55,7 @@ import {
 } from "./targeting";
 import { chosenAlternativeCost, computeTotalCost, recordAlternativeCost, recordedPayments } from "./total_cost";
 import { targetOptional } from "./effect_props";
-import { pendingTrigger, resolveManaTriggers } from "./triggers";
+import { noteManaAbility, pendingTrigger, resolveManaTriggers } from "./triggers";
 import { putStormTriggers, spliceOnto, takeSpellRiders } from "../dummies";
 import { FREE_CAST, mayPlayAnotherLand, permissionsFollow, permissionsToPlay, PRICED_CAST, priceFor, pricedPermissions, recordUse } from "../play_permissions";
 import type { StandingPermission } from "../cr500_turn_structure/restrictions";
@@ -325,12 +325,14 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
     // CR 605.3b: at once; the modes travel on the resolution.
     resolveManaAbility(newResolution(game, source.id, playerId, { chosenModes }), effects, { tapped: requiresTapping(ability.cost) });
     resolveManaTriggers(game); // CR 605.4
+    noteManaAbility(game, source, ability, playerId, xValue);
     return null;
   }
-  emit(game, event(EventKind.ABILITY_ACTIVATED, { objectId: source.id, player: playerId }));
   const stackObject = pushAbility(game, source, ability, { targets, xValue, chosenModes });
   stackObject.dividedAmounts = division;
   announceTargets(game, stackObject, playerId); // CR 602.2b, 702.21a
   stackObject.costPaidObjects = source.costPaidObjects.slice();
+  // CR 602.2b, 601.2i: activated once its costs are paid. The event is about the ability; its source is the event's.
+  emit(game, event(EventKind.ABILITY_ACTIVATED, { objectId: stackObject.id, player: playerId, source: source.id }));
   return stackObject;
 }

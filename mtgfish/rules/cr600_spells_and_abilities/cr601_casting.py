@@ -2395,9 +2395,6 @@ def _activate(game, player_id, action, source, ability, x_value) -> GameObject |
         resolve_mana_triggers(game)
         return None
 
-    game.emit(
-        Event(EventKind.ABILITY_ACTIVATED, object_id=source.id, player=player_id)
-    )
     stack_object = push_ability(
         game,
         source,
@@ -2414,6 +2411,12 @@ def _activate(game, player_id, action, source, ability, x_value) -> GameObject |
     # source's own record belongs to its latest activation, and a Ninja still
     # in hand can activate ninjutsu again while the first is on the stack.
     stack_object.cost_paid_objects = list(source.cost_paid_objects)
+    # CR 602.2b, 601.2i: activated once its costs are paid. The event is about
+    # the ability; its source is the event's. (A mana ability's activation
+    # emits none here; the engine in TypeScript has it.)
+    game.emit(
+        Event(EventKind.ABILITY_ACTIVATED, object_id=stack_object.id, player=player_id, source=source.id)
+    )
     return stack_object
 
 

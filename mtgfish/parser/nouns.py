@@ -201,9 +201,12 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
     # noun, a disjunction, and then the *head* noun. Running each once left
     # "spell" and "card" stranded on two of the commonest templates in the
     # language, which failed the whole ability every time.
+    several = _spells_and_abilities(stream, spec)
+    if several is not None:
+        return _ownership(stream, several)
     ability = _ability_noun(stream, spec)
     if ability is not None:
-        return _ownership(stream, ability)
+        return _from_a_source(stream, _ownership(stream, ability))
 
     saw_noun = False
     first = True
@@ -720,23 +723,21 @@ def _peek_targeted(stream: Stream) -> bool:
 
 
 def _ability_noun(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
-    """"target triggered ability you control", "target activated ability".
+    """"target triggered ability you control", "target activated ability from
+    an artifact source".
 
     An ability on the stack is an object and can be copied or countered, but
     it has no card type, so the type-driven noun reader could never see one.
+    "Activated or triggered ability" is any ability; a lone "activated" (CR
+    113.3b), "triggered" (CR 113.3c) or "loyalty" (CR 606.2) is that kind
+    only. "Mana ability" isn't read: one is never on the stack (CR 605.3b).
     """
     mark = stream.mark()
     stream.accept("a", "an", "the")
     targeted = bool(stream.accept("target"))
-    # "activated or triggered ability" is any ability. A lone "activated",
-    # "triggered", "loyalty" or "mana" narrows it to a kind of ability the
-    # filter has no field for: dropped, Stifle-style "counter target
-    # activated ability" also countered triggered ones (audit note, 12 Dec),
-    # so the phrase is not read.
+    kind = ""
     if not (stream.accept_phrase("activated or triggered") or stream.accept_phrase("triggered or activated")):
-        if stream.at("triggered", "activated", "loyalty", "mana"):
-            stream.reset(mark)
-            return None
+        kind = next((k for k in ("activated", "triggered", "loyalty") if stream.accept(k)), "")
     if stream.peek().lower not in _ABILITY_NOUNS:
         stream.reset(mark)
         return None
@@ -745,8 +746,78 @@ def _ability_noun(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
         spec,
         zones=frozenset({Zone.STACK}),
         is_ability=True,
+        ability_kind=kind,
         count=Value.of(1) if targeted else None,
     )
+
+
+def _spells_and_abilities(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
+    """"target *spell, activated ability, or triggered ability*" (Disallow),
+    "*triggered ability or colorless spell*" (Consign to Memory): a list of
+    things on the stack, an ability among them, as alternatives. Each item is
+    a few words and its noun, and is read on its own."""
+    mark = stream.mark()
+    items: list[list[str]] = [[]]
+    joined = False
+    while not stream.done and len(items[-1]) < 4:
+        word = stream.peek().lower
+        if word not in (",", "or"):
+            stream.next()
+            items[-1].append(word)
+            if word not in ("spell", "ability"):
+                continue
+            if not stream.at(",", "or"):
+                break
+        elif not items[-1] or items[-1][-1] not in ("spell", "ability") or joined:
+            break
+        look = stream.mark()
+        stream.accept(",")
+        joined = bool(stream.accept("or"))
+        if joined or stream.peek().lower in ("activated", "triggered", "loyalty", "instant", "sorcery"):
+            items.append([])
+            continue
+        stream.reset(look)
+        break
+    heads = [item[-1] if item else "" for item in items]
+    if not joined or len(items) < 2 or any(h not in ("spell", "ability") for h in heads) or "ability" not in heads:
+        stream.reset(mark)
+        return None
+    if items == [["spell"], ["ability"]]:  # "spell or ability" is anything there, and has its own reader
+        stream.reset(mark)
+        return None
+    choices = []
+    for item in items:
+        alone = Stream.of("a " + " ".join(item) + " .")
+        read = parse_object_filter(alone)
+        if read is None or not alone.at(".") or read.zones != frozenset({Zone.STACK}):
+            stream.reset(mark)
+            return None
+        choices.append(replace(read, count=None))
+    return replace(spec, zones=frozenset({Zone.STACK}), is_ability=None, any_of=tuple(choices))
+
+
+def _from_a_source(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
+    """"... ability you control *from an enchantment source*", "*from another
+    legendary source that's not a commander*", "*from an artifact, creature,
+    enchantment, or land*": what its source is (CR 113.7) - a source of any
+    kind, wherever it is, or one that is such a permanent. Left where it
+    stands when it isn't read whole."""
+    mark = stream.mark()
+    if not stream.accept("from"):
+        return spec
+    words = []
+    while not stream.done and not stream.at(".", "source", "unless", "and", "that") and len(words) < 12:
+        words.append(stream.next().text)
+    anywhere = bool(stream.accept("source"))
+    phrase = Stream.of(" ".join(words) + (" permanent ." if anywhere else " ."))
+    origin = parse_object_filter(phrase) if words else None
+    if origin is None or not phrase.at(".") or origin.includes_players or origin.remembered or origin.up_to:
+        stream.reset(mark)
+        return spec
+    if stream.accept_phrase("that's not a commander"):
+        origin = replace(origin, is_commander=False)
+    origin = replace(origin, count=None, **({"zones": frozenset()} if anywhere else {}))
+    return replace(spec, from_source=origin)
 
 
 def _quantifier(
@@ -1728,6 +1799,10 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             spec = replace(spec, shares="name", shares_with=(said,))
             continue
 
+        if not spec.other_than_source and not spec.source_only and _other_than_this(stream):
+            spec = replace(spec, other_than_source=True)
+            continue
+
         left_out = _other_than(stream)
         if left_out is not None:
             spec = replace(spec, not_matching=(*spec.not_matching, left_out))
@@ -1784,6 +1859,16 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
 
         stream.reset(mark)
         return spec
+
+
+def _other_than_this(stream: Stream) -> bool:
+    """"Each creature *other than this creature*" (Massacre Girl)."""
+    mark = stream.mark()
+    if stream.accept_phrase("other than this"):
+        stream.accept("creature", "permanent", "artifact", "enchantment", "land", "card", "spell")
+        return True
+    stream.reset(mark)
+    return False
 
 
 def _other_than(stream: Stream) -> ObjectFilter | None:
@@ -3163,6 +3248,14 @@ def _counted_noun(stream: Stream) -> Value | None:
     if this_turn is not None:
         return this_turn
     mark = stream.mark()
+    if (
+        (stream.accept_phrase("time you've cast") or stream.accept_phrase("times you've cast"))
+        and (stream.accept_phrase("your commander") or stream.accept_phrase("a commander"))
+        and stream.accept_phrase("from the command zone this game")
+    ):
+        # CR 903.8; "your commander" is each of them, their casts together.
+        return Value(kind=ValueKind.COMMANDER_CASTS, players=PlayerFilter(PlayerScope.YOU))
+    stream.reset(mark)
     if stream.accept_phrase("opponents you have") or stream.accept_phrase("opponent you have"):
         return Value(kind=ValueKind.PLAYER_COUNT, players=PlayerFilter(PlayerScope.EACH_OPPONENT))
     if stream.accept_phrase("creatures in your party") or stream.accept_phrase("creature in your party"):

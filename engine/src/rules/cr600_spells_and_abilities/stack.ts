@@ -228,7 +228,7 @@ function resolveSpell(game: Game, obj: GameObject): void {
     const permanent = moveObject(game, obj, Zone.BATTLEFIELD, {
       toPlayer: obj.controller,
       tapped: obj.entersTapped,
-      counters: obj.entersWithCounter === "" ? [] : [[obj.entersWithCounter, 1]],
+      counters: [...(obj.entersWithCounter === "" ? [] : [[obj.entersWithCounter, 1] as [string, number]]), ...obj.entersWithMore],
       asItEnters: (entering) => {
         if (obj.bestowed) {
           entering.bestowed = true; // CR 702.103b

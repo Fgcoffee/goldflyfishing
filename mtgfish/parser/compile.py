@@ -18,7 +18,7 @@ from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.cr700_additional_rules.keywords import lookup as keyword_lookup
 from ..rules.kernel.enums import Timing, Zone
 from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter, PlayerFilter, PlayerScope, Value, ValueKind
-from .clauses import parse_effects, pile_references_ok
+from .clauses import AS_IT_ENTERS, _THE_COPIES, parse_effects, pile_references_ok
 from .errors import ParseFailure
 from .normalize import normalize
 from .permissions import standing
@@ -3957,7 +3957,13 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
     if refusal is not None:
         result.failures.append(ParseFailure(text, refusal, rule=rule))
         return Ability.unreadable(text)
-    if _copy_retarget_not_carried(bound):
+    from ..rules.kernel.events import EventKind
+
+    if any(node.kind is EffectKind.ADD_COUNTERS and AS_IT_ENTERS in node.keywords for e in bound.effects for node in e.walk()) and not (
+        bound.trigger is not None and bound.trigger.event_kinds == {EventKind.CAST_SPELL} and not bound.trigger.alternatives
+    ):
+        result.failures.append(ParseFailure(text, "what enters with counters is no spell just cast", rule=rule))
+        return Ability.unreadable(text)
         result.failures.append(
             ParseFailure(text, "a copy's 'choose new targets' is not carried onto the copy", rule=rule)
         )
@@ -4070,6 +4076,8 @@ def _copy_retarget_not_carried(ability: Ability) -> bool:
     copies = changes = False
     for effect in ability.effects:
         for node in effect.walk():
+            if node.kind is EffectKind.CHANGE_TARGETS and node.text == _THE_COPIES:
+                return True  # the copies it is about weren't found
             if node.kind is EffectKind.COPY_SPELL and "may choose new targets" not in node.keywords:
                 copies = True
             if node.kind is EffectKind.CHANGE_TARGETS and node.targets is not None and (

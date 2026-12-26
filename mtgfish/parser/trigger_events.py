@@ -24,6 +24,7 @@ from ..rules.kernel.query import (
     PlayerScope,
     ValueKind,
 )
+from .activation_triggers import activated
 from .nouns import parse_object_filter, parse_player_filter
 from .tokens import Stream, TokenKind
 
@@ -437,6 +438,7 @@ def _unattached(stream: Stream) -> TriggerCondition | None:
 
 
 _READERS = (
+    activated,
     _attack_together,
     _attack_with_several,
     _attack_a_player,

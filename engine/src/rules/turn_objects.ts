@@ -58,7 +58,7 @@ export function turnObjectCount(
   kinds: readonly number[],
   filter: ObjectFilter | null | undefined,
   players: readonly PlayerId[],
-  options: { source: ObjectId; controller: PlayerId },
+  options: { source: ObjectId; controller: PlayerId; before?: ObjectId | undefined },
 ): number {
   noteBoardRead(game, BoardRead.ANYTHING);
   // Wherever it is now, and whoever has it: `players` says whose it was.
@@ -67,6 +67,7 @@ export function turnObjectCount(
     : null;
   let found = 0;
   for (const past of game.turnObjects) {
+    if (options.before !== undefined && past.objectId === options.before && kinds.includes(past.kind)) break;
     if (!kinds.includes(past.kind) || !players.includes(past.player)) continue;
     const obj = game.objects.get(past.objectId);
     if (obj === undefined) continue;

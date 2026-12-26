@@ -187,6 +187,11 @@ def _described(stream: Stream) -> Value | None:
         spec = _cast_from_where(stream, spec)
         if spec is None:
             return None
+    # "each other instant and sorcery spell you've cast *before it* this turn"
+    # (Thousand-Year Storm): other than "it", the spell copied, not this.
+    before = kind is EventKind.CAST_SPELL and spec.other_than_source and bool(stream.accept_phrase("before it"))
+    if before:
+        spec = replace(spec, other_than_source=False)
     if not stream.accept_phrase("this turn"):
         return None
     if kind is EventKind.CAST_SPELL and stream.at("from"):
@@ -206,6 +211,7 @@ def _described(stream: Stream) -> Value | None:
         filter=replace(spec, zones=frozenset()),
         players=players,
         event_kinds=(int(kind),),
+        of_affected=before,
     )
 
 

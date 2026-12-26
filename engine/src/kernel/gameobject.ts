@@ -102,6 +102,8 @@ export interface GameObject {
   costsMore: number;
   /** "That creature enters with a finality counter on it", "... enters tapped" (CR 614.1c). */
   entersWithCounter: string;
+  /** "When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it" (CR 614.1c). */
+  entersWithMore: Array<[string, number]>;
   entersTapped: boolean;
   additionalCostsPaid: number[];
   alternativeCostPaid: string;
@@ -197,6 +199,7 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     exiledInsteadOfGraveyard: false,
     costsMore: 0,
     entersWithCounter: "",
+    entersWithMore: [],
     entersTapped: false,
     additionalCostsPaid: [],
     alternativeCostPaid: "",

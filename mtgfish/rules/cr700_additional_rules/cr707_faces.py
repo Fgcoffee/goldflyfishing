@@ -298,7 +298,7 @@ def copy_spell(
     game.log.record(
         game, f"A copy of {original} is put onto the stack", kind="copy", player=owner
     )
-    game.emit(Event(EventKind.COPIED, object_id=copy.id, source=original.id))
+    game.emit(Event(EventKind.COPIED, object_id=copy.id, source=original.id, player=owner))
     return copy
 
 

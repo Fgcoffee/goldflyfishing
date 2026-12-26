@@ -1767,6 +1767,14 @@ def _do_delayed_trigger(resolution: Resolution, effect: Effect) -> None:
     belongs to the effect that made it, and it fires once even if that effect's
     source is long gone.
     """
+    for own in effect.granted_abilities:
+        from .cr603_triggers import about_these
+
+        trigger = about_these(own.trigger, resolution.remembered)
+        create_delayed_trigger(resolution, trigger, own.effects, repeating=effect.repeats)
+        delayed = resolution.game.delayed_triggers[-1]
+        delayed.own = own
+        delayed.last_turn = resolution.game.turn
     if effect.trigger is None:
         return
     # CR 603.7c: "destroy that creature at end of combat" from a block

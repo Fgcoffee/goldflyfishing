@@ -54,6 +54,7 @@ _ANSWERS_PLAYERS = frozenset(
         EffectKind.ADD_PLAYER_COUNTERS,
         EffectKind.ADD_MANA,
         EffectKind.ADD_POISON,
+        EffectKind.COPY_SPELL,
         EffectKind.CREATE_TOKEN,
         EffectKind.DAMAGE,
         EffectKind.DISCARD,
@@ -419,6 +420,15 @@ def _initial_state(ability: Ability) -> _State:
         # the opponent named is the one controlling the object the event is
         # about, as it last existed (CR 603.10a).
         state.player = PlayerFilter(PlayerScope.TRIGGER_OBJECT_CONTROLLER)
+    elif (
+        players is None
+        and trigger.subject is not None
+        and trigger.subject.owner is ControllerRelation.OPPONENT
+        and trigger.subject.controller is ControllerRelation.ANY
+    ):
+        # "Whenever a card is put into an opponent's graveyard from anywhere,
+        # that player ...": whose graveyard is whose card (CR 404.2).
+        state.player = PlayerFilter(PlayerScope.TRIGGER_OBJECT_OWNER)
     elif (
         trigger.subject is None
         and trigger.source is not None

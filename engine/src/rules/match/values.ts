@@ -14,7 +14,7 @@ import { creatureTypesOf } from "../cr200_parts_of_a_card/typeline";
 import { COMMANDER_STARTING_LIFE } from "../cr100_game_concepts/player";
 import type { Coins } from "../cr700_additional_rules/coins";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
-import { list, num, numSet } from "../ir_read";
+import { flag, list, num, numSet } from "../ir_read";
 import { fromIR } from "../mana/cost";
 import { turnObjectCount } from "../turn_objects";
 import { ValueKind, PlayerScope } from "./enums";
@@ -164,7 +164,9 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   if (kind === ValueKind.STARTING_LIFE) return COMMANDER_STARTING_LIFE;
   if (kind === ValueKind.OBJECT_EVENTS_THIS_TURN) {
     const players = resolvePlayers(game, value.players ?? YOU, { controller });
-    return turnObjectCount(game, list(value.event_kinds).map(num), value.filter, players, { source, controller });
+    // "before it": what happened before the event about the object spoken of.
+    const before = flag(value.of_affected) ? options.remembered?.[0] ?? source : undefined;
+    return turnObjectCount(game, list(value.event_kinds).map(num), value.filter, players, { source, controller, before });
   }
   // CR 903.4: fixed before the game; CR 903.4f: undefined with no commander.
   if (kind === ValueKind.COMMANDER_COLOUR_IDENTITY) {
@@ -229,7 +231,8 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     kind === ValueKind.CARDS_IN_HAND ||
     kind === ValueKind.POISON_COUNTERS ||
     kind === ValueKind.ENERGY ||
-    kind === ValueKind.EXPERIENCE
+    kind === ValueKind.EXPERIENCE ||
+    kind === ValueKind.COMMANDER_CASTS
   ) {
     return playerValue(game, value, kind, controller);
   }
@@ -411,6 +414,8 @@ function playerValue(game: Game, value: Value, kind: number, controller: PlayerI
     if (kind === ValueKind.CARDS_IN_HAND) return p.hand.length;
     if (kind === ValueKind.POISON_COUNTERS) return p.poison;
     if (kind === ValueKind.EXPERIENCE) return p.experience;
+    // CR 903.8: cast from the command zone; two commanders' casts count together.
+    if (kind === ValueKind.COMMANDER_CASTS) return [...p.commanderCasts.values()].reduce((a, b) => a + b, 0);
     return p.energy;
   });
   return Math.max(...amounts);
