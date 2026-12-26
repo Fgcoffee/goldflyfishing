@@ -85,7 +85,7 @@ const SETTLED_AS_CAST: ReadonlySet<number> = new Set([ir("ConditionKind.WAS_KICK
  * land" has that target only if it was kicked. The answer for an "if" about
  * the costs chosen, or null for anything else.
  */
-function howItWasCast(whose: Announcer, node: Effect): boolean | null {
+export function howItWasCast(whose: Announcer, node: Effect): boolean | null {
   if (num(node.kind) !== CONDITIONAL || whose.source === undefined || node.condition == null) return null;
   if (!SETTLED_AS_CAST.has(num(node.condition.kind))) return null;
   return matchHooks().holds(whose.game, node.condition, { source: whose.source.id, controller: whose.controller });

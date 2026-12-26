@@ -207,7 +207,6 @@ def test_among_near_misses():
     assert _if_unread("When this enters, if you control a land with different names, draw a card.")
     # Words after the tail before the comma aren't dropped.
     assert _if_unread("When this enters, if you control three or more creatures with different powers and toughnesses, draw a card.")
-    assert _if_unread("When this enters, if you control two or more creatures that share a creature type with it, draw a card.")
     # "base toughness" isn't read as power.
     assert _if_unread("When this enters, if you control a creature with toughness greater than its base toughness, draw a card.")
 
@@ -476,5 +475,8 @@ def test_token_tapped_and_attacking_that_player(card_db):
     assert create.token.attacking_player.scope is PlayerScope.THAT_PLAYER
     sword = _ability(card_db, "Seraphic Greatsword", "Whenever")
     assert sword.effects[0].token.attacking_player.scope is PlayerScope.ATTACKED_PLAYER
-    # "that player or a planeswalker they control" is a choice: unread.
-    assert _dummies(_ability(card_db, "Adeline, Resplendent Cathar", "Whenever"))
+    assert not create.token.or_their_planeswalker
+    # "that player or a planeswalker they control": its controller's choice (CR 508.4).
+    adeline = _ability(card_db, "Adeline, Resplendent Cathar", "Whenever")
+    (human,) = adeline.effects[0].children
+    assert human.token.attacking_player.scope is PlayerScope.THAT_PLAYER and human.token.or_their_planeswalker

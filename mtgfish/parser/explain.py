@@ -290,6 +290,8 @@ _OBJECT_VERBS = {
     EffectKind.FIGHT: "fight",
     EffectKind.DESIGNATE: "choose",
     EffectKind.EXPLORE: "explore with",
+    EffectKind.REMOVE_FROM_COMBAT: "remove from combat",
+    EffectKind.AMASS: "amass",
     EffectKind.REVEAL: "reveal",
 }
 

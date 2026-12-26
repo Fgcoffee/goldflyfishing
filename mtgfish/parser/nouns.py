@@ -321,7 +321,13 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
     participle = stream.peek()
     if participle.kind is TokenKind.WORD and participle.lower.endswith("ed"):
         stream.next()
-        if stream.accept_phrase("this way"):
+        # "each card exiled *from their hand* this way" (Test of Talents)
+        hand = participle.lower == "exiled" and stream.accept_phrase("from their hand")
+        if hand and stream.accept_phrase("this way"):
+            spec = replace(spec, remembered=True, this_way="exiled from hand")
+        elif hand:
+            stream.reset(look)
+        elif stream.accept_phrase("this way"):
             # "All creature cards *revealed* this way" are the pile a reveal
             # set aside - a set to choose from with a filter, not a pronoun.
             if participle.lower == "revealed":
@@ -347,7 +353,7 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
 
     if count is not None:
         spec = replace(spec, count=Value.of(count), up_to=up_to)
-    elif up_to and spec.count is None:
+    elif up_to:
         # "any number of" - see ``_quantifier``.
         spec = replace(spec, up_to=True)
     return spec
@@ -409,6 +415,8 @@ def _self_or_attached(stream: Stream) -> ObjectFilter | None:
         return ObjectFilter(trigger_source=True)
     if stream.accept_phrase("that creature") or stream.accept_phrase("that permanent"):
         return ObjectFilter(remembered=True)
+    if stream.accept_phrase("the amassed army") or stream.accept_phrase("the army you amassed"):
+        return ObjectFilter(remembered=True)  # CR 701.47c
     if stream.accept_phrase("that card") or stream.accept_phrase("those cards"):
         return ObjectFilter(remembered=True)
     if getattr(stream, "spell_is_trigger_source", False) and (
@@ -499,9 +507,16 @@ def parse_target(stream: Stream) -> tuple[ObjectFilter | None, bool]:
     resolution (CR 608.2b), and one that does not is checked once.
     """
     mark = stream.mark()
+    if stream.chosen is not None and stream.accept_phrase("the chosen"):
+        # "Choose two target creature cards ... return *the chosen cards*".
+        if stream.accept("card", "cards", "creature", "creatures", "permanent", "permanents", "artifacts", "lands"):
+            return stream.chosen, True
+        stream.reset(mark)
     targeted = _peek_targeted(stream)
     spec = parse_object_filter(stream)
     if spec is not None:
+        if targeted:
+            spec = _and_all_others(stream, spec)
         # "Up to two target creatures *each* get +1/+1": what all of them do.
         if spec.count is not None and stream.at("each") and stream.peek(1).lower in _PLURAL_VERBS:
             stream.next()
@@ -514,6 +529,26 @@ def parse_target(stream: Stream) -> tuple[ObjectFilter | None, bool]:
 
     stream.reset(mark)
     return None, False
+
+
+def _and_all_others(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
+    """"target creature *and all other creatures with the same name as that
+    creature*": found with the target as the effect happens, and one event
+    with it. Only what is described by the target; "target creature and each
+    other creature" and the like are other readers'."""
+    mark = stream.mark()
+    if not (stream.accept("and") and stream.accept("all", "each")):
+        stream.reset(mark)
+        return spec
+    stream.beside_a_target = True  # "all other creatures its controller controls": the target's
+    try:
+        others = parse_object_filter(stream)
+    finally:
+        stream.beside_a_target = False
+    if others is None or others.shares_none or not any(o.remembered for o in others.shares_with):
+        stream.reset(mark)
+        return spec
+    return replace(spec, and_all=replace(others, other_than_source=False, count=None, up_to=False))
 
 
 def _player_or_object(stream: Stream) -> ObjectFilter | None:
@@ -651,10 +686,15 @@ def _quantifier(
 
     if stream.accept("each", "all", "every"):
         pass  # No count constraint: the filter matches everything it can.
+    elif stream.at("the") and _an_extreme_ahead(stream):
+        stream.next()  # "the creature with the least power": one of them
+        count = 1
     elif stream.accept_phrase("up to"):
         up_to = True
         count = stream.accept_number()
-        if count is None:
+        if count is None and stream.accept("X"):
+            spec = replace(spec, count=Value(kind=ValueKind.X))  # "up to X basic land cards"
+        elif count is None:
             count = 1
     elif stream.accept_phrase("any number of"):
         # A count the player picks, zero or more (CR 107.1c). It is "up to"
@@ -1065,6 +1105,8 @@ def _alternatives(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             # Scryfall's "and/or" before a second determiner: "a creature
             # card and/or a land card" is two noun phrases too.
             or (stream.peek(1).lower == "or" and stream.peek(2).lower in ("a", "an"))
+            # "target creature *and all other* creatures with the same name"
+            or (stream.peek(1).lower in ("all", "each") and stream.peek(2).lower == "other")
         ):
             # "Sacrifices an artifact *and a* land": two objects, one of each,
             # not one object that may be either. A second determiner after
@@ -1341,6 +1383,10 @@ def _ownership(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         return replace(spec, controller=ControllerRelation.SPECIFIC)
     if stream.accept_phrase("defending player controls"):
         return replace(spec, controller=ControllerRelation.DEFENDING_PLAYER)
+    if stream.accept_phrase("they own"):
+        return replace(spec, owner=ControllerRelation.SPECIFIC)
+    if stream.beside_a_target and stream.accept_phrase("its controller controls"):
+        return replace(spec, controller=ControllerRelation.SPECIFIC)
     if stream.accept_phrase("enchanted player controls"):
         return replace(spec, controller=ControllerRelation.ENCHANTED_PLAYER)
 
@@ -1420,6 +1466,15 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
                 continue
             stream.reset(mark)
             return spec
+
+        if stream.at("with") and stream.peek(1).lower in ("the", "greatest", "highest", "least", "lowest"):
+            # "a creature with the greatest power among creatures they control"
+            stream.next()
+            extreme = _extreme(stream, spec)
+            if extreme is not None and all(getattr(spec, field) is None for field in extreme):
+                spec = replace(spec, **extreme)
+                continue
+            stream.reset(mark)
 
         if stream.accept_phrase("with power") or stream.accept_phrase("with toughness"):
             stream.reset(mark)
@@ -1522,6 +1577,27 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
                 continue
             stream.reset(look)
 
+        if stream.accept_phrase("with the chosen name") or (
+            stream.at_phrase("with that name") and _names_a_card(stream) and stream.accept_phrase("with that name")
+        ):
+            spec = replace(spec, of_chosen_name=True)
+            continue
+        if not spec.shares and stream.accept_phrase("with that name"):
+            # The name of the object spoken of (Legion's End, Eye of Singularity).
+            said = ObjectFilter(remembered=True, zones=frozenset())
+            spec = replace(spec, shares="name", shares_with=(said,))
+            continue
+
+        left_out = _other_than(stream)
+        if left_out is not None:
+            spec = replace(spec, not_matching=(*spec.not_matching, left_out))
+            continue
+
+        shared = _in_common(stream)
+        if shared is not None and not spec.shares:
+            spec = replace(spec, **shared)
+            continue
+
         if stream.accept_phrase("that entered this turn") or stream.accept_phrase(
             "that entered the battlefield this turn"
         ):
@@ -1569,6 +1645,101 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
 
         stream.reset(mark)
         return spec
+
+
+def _other_than(stream: Stream) -> ObjectFilter | None:
+    """"other than a basic land card", "except for basic lands"."""
+    mark = stream.mark()
+    if stream.accept_phrase("other than") or stream.accept_phrase("except for"):
+        stream.accept("a", "an")
+        if stream.accept_phrase("basic land") or stream.accept_phrase("basic lands"):
+            stream.accept("card", "cards")
+            return ObjectFilter(types_all=CardType.LAND, supertypes_all=Supertype.BASIC, zones=frozenset())
+    stream.reset(mark)
+    return None
+
+
+def _names_a_card(stream: Stream) -> bool:
+    """Whether a card name was chosen earlier in this ability, which is what
+    "that name" then is: "Choose a nonland card name. ..." (CR 201.4)."""
+    said = [t.lower for t in stream.tokens[: stream.mark()]]
+    return any(a == "card" and b == "name" for a, b in zip(said, said[1:]))
+
+
+#: What two objects can have in common (CR 201.2a, 205.2a, 205.3i, 205.3m, 105.2).
+_IN_COMMON = {
+    "creature type": "creature type", "creature types": "creature type",
+    "card type": "card type", "permanent type": "card type",
+    "color": "color", "colour": "color", "land type": "land type",
+}
+
+
+def _in_common(stream: Stream) -> dict | None:
+    """"[that has] the same name as that creature", "that shares a creature
+    type with it", "that doesn't share a color with this creature": the
+    fields of a filter that say it, or ``None`` with the stream where it was.
+
+    ``said_of_it`` below reads the same words after "if it"."""
+    mark = stream.mark()
+    if stream.accept_phrase("with the same name as"):
+        found = _shared_with(stream, "name", False)
+    elif stream.accept("that", "which"):
+        found = said_of_it(stream)
+    else:
+        return None
+    if found is None:
+        stream.reset(mark)
+    return found
+
+
+def said_of_it(stream: Stream) -> dict | None:
+    """"has the same name as ...", "doesn't share a creature type with ..."."""
+    mark = stream.mark()
+    none = bool(stream.accept("doesn't", "don't"))
+    if stream.accept("have" if none else "has") or (not none and stream.accept("have")):
+        if stream.accept_phrase("the same name as"):
+            return _shared_with(stream, "name", none)
+    elif stream.accept("share") or (not none and stream.accept("shares")):
+        if stream.accept("a", "an") or stream.accept_phrase("at least one"):
+            for words, quality in _IN_COMMON.items():
+                if stream.accept_phrase(words):
+                    if stream.accept("with"):
+                        return _shared_with(stream, quality, none)
+                    break
+    stream.reset(mark)
+    return None
+
+
+#: "that creature", "those cards": what was spoken of before.
+_SPOKEN_OF = (
+    "card", "creature", "permanent", "spell", "artifact", "enchantment", "land", "token", "planeswalker",
+)
+
+
+def _shared_with(stream: Stream, quality: str, none: bool) -> dict | None:
+    """What it is had in common with: "it", "that creature", "this creature",
+    "the exiled card", or "a creature you control or a creature card in your
+    graveyard" - any of them. "One another" and a new target aren't read."""
+    said = ObjectFilter(remembered=True, zones=frozenset())
+    if stream.accept("it") or (stream.at("that") and stream.peek(1).lower in _SPOKEN_OF and stream.next() and stream.next()):
+        others = [said]
+    elif stream.accept_phrase("the exiled card"):
+        others = [ObjectFilter(linked_to_source=True, zones=frozenset({Zone.EXILE}))]
+    elif stream.at("this", "a", "an", "another", "enchanted", "equipped"):
+        others = []
+        while True:
+            start = stream.mark()
+            other = parse_object_filter(stream)
+            if other is None or "their" in {t.lower for t in stream.tokens[start : stream.mark()]}:
+                return None  # "a card in their graveyard" is the caster's (``same_name_in_graveyard``)
+            others.append(replace(other, count=None, up_to=False))
+            look = stream.mark()
+            if not (stream.accept("or") and stream.at("a", "an", "another")):
+                stream.reset(look)
+                break
+    else:
+        return None
+    return {"shares": quality, "shares_with": tuple(others), "shares_none": none}
 
 
 def _keyword_names(stream: Stream) -> tuple[str, ...]:
@@ -1685,6 +1856,10 @@ def _comparison(stream: Stream) -> NumericConstraint | None:
             stream.reset(mark)
             return None
         return NumericConstraint(Comparison.LE, value)
+    if stream.accept_phrase("greater than each other creature's power"):
+        among = ObjectFilter(types_all=CardType.CREATURE, other_than_source=True)
+        greatest = Value(kind=ValueKind.GREATEST_AMONG, filter=among, operands=(Value(kind=ValueKind.POWER, of_affected=True),))
+        return NumericConstraint(Comparison.GT, greatest)
     if stream.accept_phrase("greater than"):
         value = parse_value(stream)
         if value is None:
@@ -2285,6 +2460,42 @@ def _devotion_value(stream: Stream) -> Value | None:
     return Value(kind=ValueKind.DEVOTION, colors=colours)
 
 
+def _an_extreme_ahead(stream: Stream) -> bool:
+    words = [stream.peek(i).lower for i in range(1, 8)]
+    at = words.index("with") if "with" in words else -1
+    return 0 < at < 6 and words[at + 1] == "the" and stream.peek(at + 3).lower in ("greatest", "least", "highest", "lowest")
+
+
+def _extreme(stream: Stream, spec: ObjectFilter) -> dict | None:
+    """"... with the greatest power among creatures they control", "the
+    artifact with the greatest mana value or tied for the greatest mana
+    value" (of all artifacts there are): one whose number is that one."""
+    mark = stream.mark()
+    value = _superlative_value(stream)
+    if value is None:
+        stream.reset(mark)
+        stream.accept("the")
+        kind = ValueKind.GREATEST_AMONG if stream.accept("greatest", "highest") else ValueKind.LEAST_AMONG if stream.accept("least", "lowest") else None
+        if kind is None:
+            return None
+        said = ("mana", "value") if stream.at_phrase("mana value") else (stream.peek().lower,)
+        inner = ValueKind.MANA_VALUE if len(said) == 2 else _CHARACTERISTIC_WORDS.get(said[0])
+        if inner is None or not stream.accept_phrase(" ".join(said)):
+            return None
+        word = "greatest" if kind is ValueKind.GREATEST_AMONG else "least"
+        stream.accept_phrase(f"or tied for the {word} {' '.join(said)}")
+        # With no "among", of all that the words before it describe: "the
+        # creature with the least power", "target creature you control with ...".
+        among = replace(spec, count=None, up_to=False)
+        if among != ObjectFilter(types_any=spec.types_any, types_all=spec.types_all, controller=spec.controller):
+            return None
+        value = Value(kind=kind, filter=among, operands=(Value(kind=inner, of_affected=True),))
+    field = {ValueKind.POWER: "power", ValueKind.TOUGHNESS: "toughness", ValueKind.MANA_VALUE: "mana_value"}.get(value.operands[0].kind)
+    if field is None or value.filter.controller is ControllerRelation.YOU and spec.controller not in (ControllerRelation.YOU, ControllerRelation.ANY):
+        return None
+    return {field: NumericConstraint(Comparison.EQ, value)}
+
+
 def _superlative_value(stream: Stream) -> Value | None:
     """"the greatest mana value among permanents you control".
 
@@ -2313,6 +2524,16 @@ def _superlative_value(stream: Stream) -> Value | None:
         stream.next()
         inner = _CHARACTERISTIC_WORDS[word]
 
+    if inner is ValueKind.MANA_VALUE and stream.accept_phrase(
+        "of a commander you own on the battlefield or in the command zone"
+    ):
+        return Value(
+            kind=kind,
+            filter=ObjectFilter(
+                is_commander=True, owner=ControllerRelation.YOU, zones=frozenset({Zone.BATTLEFIELD, Zone.COMMAND})
+            ),
+            operands=(Value(kind=inner, of_affected=True),),
+        )
     if not stream.accept("among"):
         stream.reset(mark)
         return None
@@ -2427,6 +2648,8 @@ def _whole_phrase_disjunction(stream: Stream, spec: ObjectFilter) -> ObjectFilte
         return spec
     if stream.at("and") and _another_target_ahead(stream):
         return spec  # "target creature and target land": two targets (CR 115.3)
+    if stream.at("and") and stream.peek(1).lower in ("all", "each") and stream.peek(2).lower == "other":
+        return spec  # "... and all other creatures with the same name": ``_and_all_others``
     if not stream.accept("or", "and"):
         return spec
     if stream.at("or", "and"):
@@ -2479,8 +2702,15 @@ def _whole_phrase_disjunction(stream: Stream, spec: ObjectFilter) -> ObjectFilte
             return spec
         return merged
 
+    # What only the second half says ("... with the same name as it") must not
+    # be lost: after one determiner it is said of both, as a trailing "you
+    # control" is; of a second object, it can't be pooled.
+    more = _said_only_of(other, spec)
+    if more is None or (more and second_object):
+        stream.reset(mark)
+        return spec
     return replace(
-        spec,
+        replace(spec, **more),
         types_any=(spec.types_any | spec.types_all)
         | (other.types_any | other.types_all),
         types_all=CardType.NONE,
@@ -2495,6 +2725,29 @@ def _whole_phrase_disjunction(stream: Stream, spec: ObjectFilter) -> ObjectFilte
             else spec.controller
         ),
     )
+
+
+#: The fields the pooled reading of two noun phrases puts together.
+_POOLED = frozenset({
+    "types_any", "types_all", "types_none", "colors_any", "must_be_colorless", "subtypes_any", "subtypes_all",
+    "zones", "controller", "count", "up_to",
+})
+
+
+def _said_only_of(other: ObjectFilter, spec: ObjectFilter) -> dict | None:
+    """What the second noun phrase asks beyond what is pooled; ``None`` where
+    the first asks the same thing differently."""
+    from dataclasses import fields
+
+    more = {}
+    for f in fields(ObjectFilter):
+        said, plain, first = getattr(other, f.name), getattr(_PLAIN, f.name), getattr(spec, f.name)
+        if f.name in _POOLED or said == plain or said == first:
+            continue
+        if first != plain:
+            return None
+        more[f.name] = said
+    return more
 
 
 def _in_a_players_zone(stream: Stream, spec: ObjectFilter) -> ObjectFilter:

@@ -1832,6 +1832,9 @@
            129
           ]
          },
+         "players": {
+          "$": "PlayerFilter"
+         },
          "text": "at the next end step"
         }
        }

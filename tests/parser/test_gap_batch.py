@@ -384,8 +384,6 @@ def test_if_instead_replaces_the_effect_before_it():
 @pytest.mark.parametrize("text", [
     # ("that creature" as the first effect's target reads now: the
     # conditional holds the target, test_choose_the_target_then_the_branch.)
-    # A different target in the replacement.
-    "Exile target artifact or enchantment. If this spell was kicked, exile target nonland permanent instead.",
     # Different kinds of effect after more than one instruction: what
     # "instead" replaces isn't plain. (After a single instruction it is that
     # one: Withering Curse, tests/parser/test_instead_conditionals.py.)
@@ -620,12 +618,17 @@ def test_choose_the_target_then_the_branch(card_db, name):
     assert all(child.same_target for child in (*branch.children, *branch.otherwise))
 
 
-def test_a_replacement_with_its_own_target_stays_unread(card_db):
-    """Tear Asunder's kicked half exiles "target nonland permanent": a second
-    target chosen on cast only if kicked, not this shape."""
+def test_a_replacement_with_its_own_target(card_db):
+    """Tear Asunder's kicked half exiles "target nonland permanent": which of
+    the two is chosen is settled by how it was cast (CR 601.2b-c)."""
     from mtgfish.parser.compile import parse_card
 
-    assert not parse_card(card_db.lookup("Tear Asunder")).fully_parsed
+    card = parse_card(card_db.lookup("Tear Asunder"))
+    assert card.fully_parsed
+    (choice,) = card.faces[0].abilities[-1].effects
+    assert choice.condition.kind.name == "WAS_KICKED"
+    assert choice.children[0].is_targeted and choice.otherwise[0].is_targeted
+    assert choice.children[0].targets is not choice.otherwise[0].targets
 
 
 @pytest.mark.parametrize("name", ["Fertile Ground", "Utopia Sprawl", "Dawn's Reflection"])

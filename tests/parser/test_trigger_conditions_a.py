@@ -523,13 +523,19 @@ def test_and_when_you_discard_this_refused():
 )
 def test_same_name_as_a_card_in_the_casters_graveyard(text):
     t, whole = _read(text)
-    assert whole and t.subject.same_name_in_graveyard
+    if "in their" in text:
+        assert whole and t.subject.same_name_in_graveyard  # the caster's
+        return
+    (graveyard,) = t.subject.shares_with
+    assert whole and t.subject.shares == "name"
+    assert graveyard.owner is ControllerRelation.YOU and graveyard.zones == frozenset({Zone.GRAVEYARD})
 
 
-def test_same_name_in_someone_elses_graveyard_refused():
-    # "your" graveyard after an opponent's cast: not the caster's.
-    _, whole = _read("Whenever an opponent casts a spell with the same name as a card in your graveyard, draw a card.")
-    assert not whole
+def test_same_name_in_your_graveyard_after_an_opponents_cast():
+    # "Your" graveyard is yours, whoever cast the spell.
+    t, whole = _read("Whenever an opponent casts a spell with the same name as a card in your graveyard, draw a card.")
+    (graveyard,) = t.subject.shares_with
+    assert whole and graveyard.owner is ControllerRelation.YOU and not t.subject.same_name_in_graveyard
 
 
 # -- "targets you or a creature you control", "an Equipment spell or a spell that targets" --
@@ -617,7 +623,8 @@ def test_spell_that_doesnt_share_a_creature_type():
         "Whenever you cast a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard, copy that spell."
     )
     assert whole
-    yours, graveyard = t.subject.shares_no_creature_type_with
+    assert t.subject.shares == "creature type" and t.subject.shares_none
+    yours, graveyard = t.subject.shares_with
     assert yours.zones == frozenset({Zone.BATTLEFIELD}) or not yours.zones
     assert graveyard.zones == frozenset({Zone.GRAVEYARD})
     assert yours.count is None and graveyard.count is None
@@ -625,7 +632,7 @@ def test_spell_that_doesnt_share_a_creature_type():
 
 def test_spell_that_doesnt_share_a_creature_type_unreadable_noun():
     t, whole = _read("Whenever you cast a creature spell that doesn't share a creature type with each blorp you control, draw a card.")
-    assert not (whole and t.subject.shares_no_creature_type_with)
+    assert not (whole and t.subject.shares)
 
 
 # -- event state ANDed onto trigger_if (CR 603.2) ----------------------------

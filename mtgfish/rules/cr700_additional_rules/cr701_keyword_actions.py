@@ -246,33 +246,8 @@ def _support(instance: ActionInstance) -> tuple[Effect, ...]:
 
 @register("Amass")
 def _amass(instance: ActionInstance) -> tuple[Effect, ...]:
-    """CR 701.47: put N +1/+1 counters on an Army you control, creating a 0/0
-    Army token first if you have none."""
-    army = TokenSpec(
-        name="Army",
-        types=CardType.CREATURE,
-        subtypes=("Army",),
-        power=Value.of(0),
-        toughness=Value.of(0),
-    )
-    armies = ObjectFilter(
-        types_all=CardType.CREATURE,
-        subtypes_any=("Army",),
-        controller=ControllerRelation.YOU,
-    )
-    return (
-        Effect(
-            EffectKind.CONDITIONAL,
-            condition=_no_such(armies),
-            children=(Effect(EffectKind.CREATE_TOKEN, token=army, players=YOU),),
-        ),
-        Effect(
-            EffectKind.ADD_COUNTERS,
-            targets=armies,
-            counter_type="+1/+1",
-            amount=_amount(instance),
-        ),
-    )
+    """CR 701.47b: "amass N" alone is "amass Zombies N"."""
+    return (Effect(EffectKind.AMASS, players=YOU, amount=_amount(instance), keywords=("Zombie",), text="amass"),)
 
 
 #: CR 111.10i: the Incubator token's back face, a 0/0 colourless Phyrexian

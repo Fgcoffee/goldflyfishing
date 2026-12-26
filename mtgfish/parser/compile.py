@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from dataclasses import replace as _dc_replace
 
 from ..rules.cr300_card_types.cr300_card_types import chapter_ability
 from ..rules.cr600_spells_and_abilities.abilities import BATTLEFIELD_ONLY, STACK_ONLY, Ability, AbilityKind
@@ -162,6 +163,12 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
             abilities.extend(anchored)
             continue
         ability = _parse_line(line, result, is_permanent=is_permanent)
+        if line.lost_table:
+            # Its rows are named beside it; until they are read with it, the
+            # roll is named too and isn't run (Lae'zel's Acrobatics would
+            # exile your creatures for good).
+            row = Effect(EffectKind.DUMMY, rule="die-result-row", text="the results table")
+            ability = [_dc_replace(a, effects=(*a.effects, row)) for a in ability]
         if line.chapters and any(a.unparsed or has_unread_placeholder(a) for a in ability):
             named = _named_chapters(line, is_permanent=is_permanent)
             if named is not None:
@@ -286,6 +293,9 @@ def _spell_instead(spell_line: tuple[Line, int] | None, line: Line, *, is_perman
 
 #: "10 - 19 | Create two Treasure tokens.", "15+ | ...", "20 | ...".
 _RESULTS_ROW = re.compile(r"\d+(?: ?- ?\d+|\+| or less)? \| .")
+#: "1 or 2 - Draw a card.", "3 - Destroy it." (Comet; Six-Sided Die): the
+#: same rows as the ones with a bar, under a roll of a six-sided die.
+_DASHED_ROW = re.compile(r"(\d+)(?: or (\d+))? - (?=[A-Z\[])")
 _LAST_ACTIVATE_ONLY = re.compile(r"(.*[.\"])( Activate only [^.]*\.)$", re.S)
 
 
@@ -298,9 +308,10 @@ def _with_results_tables(lines: list[Line], is_permanent: bool) -> list[Line]:
     while index < len(lines):
         line = lines[index]
         rows = index + 1
-        while rows < len(lines) and _RESULTS_ROW.match(lines[rows].text):
+        rolls = re.search(r"\broll\b", line.text, re.I) is not None
+        while rows < len(lines) and (_RESULTS_ROW.match(lines[rows].text) or rolls and _DASHED_ROW.match(lines[rows].text)):
             rows += 1
-        table = [row.text for row in lines[index + 1 : rows]]
+        table = _table_rows([row.text for row in lines[index + 1 : rows]])
         index = rows
         if not table:
             out.append(line)
@@ -312,7 +323,28 @@ def _with_results_tables(lines: list[Line], is_permanent: bool) -> list[Line]:
         if len(read) == 1 and not read[0].unparsed and not has_unread_placeholder(read[0]):
             out.append(whole)
         else:
-            out.extend(lines[rows - len(table) - 1 : rows])
+            out.append(_dc_replace(line, lost_table=rolls))
+            out.extend(lines[rows - len(table) : rows])
+    return out
+
+
+def _table_rows(rows: list[str]) -> list[str]:
+    """The rows in one form, "low - high | effect". "Create two of those
+    tokens" is said of the token the first row describes (Swarming Goblins);
+    "Trapped! - You lose 3 life" has a name before it that means nothing."""
+    out, token = [], None
+    for row in rows:
+        dashed = _DASHED_ROW.match(row)
+        if dashed:
+            low, high = dashed.groups()
+            row = f"{low}{f' - {high}' if high else ''} | {row[dashed.end():]}"
+        row = re.sub(r"\| [A-Z][a-z]+! - ", "| ", row)
+        first = re.search(r"\bCreate an? ([^.\"]*?\btoken)(?=\.)", row)
+        if first and token is None:
+            token = first.group(1)
+        if token is not None:
+            row = re.sub(r"\b(two|three|four|five) of those tokens\b", rf"\1 {token}s", row)
+        out.append(row)
     return out
 
 
@@ -1824,6 +1856,14 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
         # delayed trigger the spell creates (CR 603.7), not an ability of the
         # card: no outline, unread as before.
         if not is_permanent or re.search(r"\bnext\b", line.text.partition(",")[0], re.I):
+            if not is_permanent:
+                # "At the beginning of your next upkeep, pay {3}{U}{U}. If you
+                # don't, you lose the game." (the Pacts)
+                delayed = Stream.of(line.text)
+                effects = parse_effects(delayed)
+                if effects and delayed.done and len(effects) == 1 and effects[0].kind is EffectKind.DELAYED_TRIGGER:
+                    result.failures.pop()
+                    return [Ability(kind=AbilityKind.SPELL, effects=tuple(effects), text=line.text)]
             return [Ability.unreadable(line.text)]
         return [_unread_trigger_outline(line)]
 

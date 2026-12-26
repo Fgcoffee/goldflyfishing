@@ -18,8 +18,9 @@ import { atMaxSpeed } from "../cr100_game_concepts/player";
 import { flag, list, num, str } from "../ir_read";
 import { combatDamageBySharedType, combatDamageDealtBy } from "../cr700_additional_rules/combat_damage_record";
 import { paidAdditionalKeywords } from "../cr700_additional_rules/paid_costs";
-import { ConditionKind, ControllerRelation, PlayerScope } from "./enums";
+import { ConditionKind, ControllerRelation, PlayerScope, ValueKind } from "./enums";
 import { combatOf, compare, find, matches, partnerOf, resolvePlayers } from "./matching";
+import { turnObjectCount } from "../turn_objects";
 import { evaluate, type EvaluateOptions } from "./values";
 
 export interface HoldsOptions {
@@ -214,6 +215,12 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       return triggerObjectMatches(game, condition, event, source, controller);
     case ConditionKind.VALUE_COMPARE: {
       if (!condition.value || !constraint) return false;
+      if (num(condition.value.kind) === ValueKind.OBJECT_EVENTS_THIS_TURN) {
+        // "If that player didn't cast a creature spell this turn" (Predatory Advantage).
+        const players = playersAsked(game, condition.value.players ?? YOU, options);
+        if (players.length === 0) return false;
+        return compare(constraint.comparison, turnObjectCount(game, list(condition.value.event_kinds).map(num), condition.value.filter, players, { source, controller }), expectedValue());
+      }
       return compare(constraint.comparison, evaluate(game, condition.value, { ...options.numbers, source, controller }), expectedValue());
     }
     case ConditionKind.ALWAYS:

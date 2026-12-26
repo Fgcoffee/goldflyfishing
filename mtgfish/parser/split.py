@@ -73,6 +73,9 @@ class Line:
     #: functions only while the permanent has that many charge counters on it
     #: (its station threshold). Zero: no threshold.
     station: int = 0
+    #: A die roll whose results table couldn't be read with it (CR 706.3b):
+    #: the roll isn't run without its table.
+    lost_table: bool = False
     #: For modal abilities, the individual modes.
     modes: tuple[str, ...] = ()
     #: Spree and tiered (CR 702.172a, 702.183a): what choosing each mode costs.

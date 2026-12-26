@@ -43,6 +43,7 @@ def more_conditions(stream: Stream) -> Condition | None:
     """One condition of the kinds above, or ``None`` with the stream where it
     was."""
     for reader in (
+        _the_greatest,
         _designations,
         _day_or_night,
         _spells_last_turn,
@@ -241,6 +242,8 @@ _STILL_KNOWN = frozenset(
         "is_ability", "mana_value", "power", "toughness", "zones", "any_of",
         # "with {X} in its mana cost" (CR 107.3): the mana cost, a characteristic.
         "mana_cost_has_x",
+        # where a spell was cast from stays known of it (CR 601.2a)
+        "cast_from", "not_cast_from",
     }
 )  # fmt: skip
 
@@ -273,8 +276,14 @@ def _objects_this_turn(stream: Stream) -> Condition | None:
         verb = EventKind.ENTERS_BATTLEFIELD
     elif stream.accept_phrase("you've cast") or stream.accept_phrase("you cast"):
         verb = EventKind.CAST_SPELL
-    elif stream.accept_phrase("you haven't cast"):
+    elif stream.accept_phrase("you haven't cast") or stream.accept_phrase("you didn't cast"):
         verb, negated = EventKind.CAST_SPELL, True
+    elif stream.accept_phrase("an opponent has cast") or stream.accept_phrase("an opponent cast"):
+        # one of them did (Veil of Summer): asked of all of them together
+        # below only for "at least one"
+        verb, players = EventKind.CAST_SPELL, PlayerFilter(PlayerScope.EACH_OPPONENT)
+    elif stream.accept_phrase("that player didn't cast"):
+        verb, negated, players = EventKind.CAST_SPELL, True, PlayerFilter(PlayerScope.REFERRED_PLAYER)
     elif stream.accept_phrase("you attacked with") or stream.accept_phrase("you've attacked with"):
         verb = EventKind.ATTACKS
     elif stream.accept_phrase("you've sacrificed") or stream.accept_phrase("you sacrificed"):
@@ -308,8 +317,14 @@ def _objects_this_turn(stream: Stream) -> Condition | None:
             players = YOU if controlled else EACH_PLAYER
         else:
             return None
+    if verb is EventKind.CAST_SPELL:
+        spec = _cast_from_where(stream, spec)
+        if spec is None:
+            return None
     if not stream.accept_phrase("this turn"):
         return None
+    if players.scope is PlayerScope.EACH_OPPONENT and constraint != NumericConstraint.at_least(1):
+        return None  # "an opponent cast two or more": one opponent, not all together
     if spec.controller is ControllerRelation.YOU:
         players, spec = YOU, replace(spec, controller=ControllerRelation.ANY)
     if not _known_afterwards(spec):
@@ -329,6 +344,63 @@ def _objects_this_turn(stream: Stream) -> Condition | None:
         constraint,
         "it happened this turn",
     )
+
+
+def _the_greatest(stream: Stream) -> Condition | None:
+    """"You control the creature with the greatest power or tied for the
+    greatest power" (of all creatures); "it has the least power or is tied for
+    least power among creatures on the battlefield"."""
+    if stream.accept_phrase("you control the"):
+        spec = parse_object_filter(stream)
+        if spec is None or not any(
+            bound is not None and bound.value.kind in (ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG)
+            for bound in (spec.power, spec.toughness, spec.mana_value)
+        ):
+            return None
+        return Condition(
+            kind=ConditionKind.CONTROLS_MATCHING,
+            filter=replace(spec, controller=ControllerRelation.YOU),
+            constraint=NumericConstraint.at_least(1),
+            text="you control the one with the greatest ...",
+        )
+    if not stream.accept_phrase("it has the"):
+        return None
+    word = stream.peek().lower
+    if word not in ("greatest", "least"):
+        return None
+    stream.next()
+    field = "power" if stream.accept("power") else "toughness" if stream.accept("toughness") else None
+    if field is None or not stream.accept_phrase(f"or is tied for {word} {field} among"):
+        return None
+    among = parse_object_filter(stream)
+    if among is None:
+        return None
+    value = Value(
+        kind=ValueKind.GREATEST_AMONG if word == "greatest" else ValueKind.LEAST_AMONG,
+        filter=among,
+        operands=(Value(kind=ValueKind.POWER if field == "power" else ValueKind.TOUGHNESS, of_affected=True),),
+    )
+    spec = ObjectFilter(remembered=True, zones=frozenset())
+    return Condition(
+        kind=ConditionKind.REMEMBERED_MATCHES,
+        filter=replace(spec, **{field: NumericConstraint(Comparison.EQ, value)}),
+        text=f"it has the {word} {field}",
+    )
+
+
+def _cast_from_where(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
+    """"You haven't cast a spell *from your hand* this turn", "you've cast a
+    spell *from a graveyard* this turn": where it was cast from (CR 601.2a)."""
+    # The noun reader takes "a spell from your hand" for one *in* a hand.
+    zones = spec.zones - {Zone.STACK}
+    if zones:
+        owner = spec.owner
+        if zones == {Zone.HAND} and owner is ControllerRelation.YOU:
+            owner = ControllerRelation.ANY  # who cast it says whose hand
+        spec = replace(spec, zones=frozenset(), cast_from=frozenset(zones), owner=owner)
+    if stream.accept_phrase("from anywhere other than your hand"):
+        spec = replace(spec, not_cast_from=frozenset({Zone.HAND}))
+    return None if stream.at("from") else spec
 
 
 def _entered_or_attacked(stream: Stream) -> Condition | None:

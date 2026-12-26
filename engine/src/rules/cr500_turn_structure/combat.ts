@@ -144,6 +144,8 @@ export type Recipient = GameObject | PlayerId;
 
 /** The agent's combat choices; each optional, defaulted when absent (Python's hasattr). */
 export interface CombatAgent {
+  /** What a creature entering attacks: one of `walkers`, or null for the player (CR 508.4). */
+  chooseAttacked?(game: Game, player: PlayerId, permanent: GameObject, defender: PlayerId, walkers: readonly GameObject[]): GameObject | null;
   declareAttackers?(game: Game, player: PlayerId, candidates: readonly GameObject[]): ReadonlyMap<ObjectId, Defender> | null;
   declareBlockers?(game: Game, player: PlayerId, combat: Combat, available: readonly GameObject[]): ReadonlyMap<ObjectId, readonly ObjectId[]> | null;
   /** A division keyed by index into `recipients`. */
@@ -606,7 +608,7 @@ export function defendingPlayer(game: Game, attacked: GameObject): PlayerId {
  * noncreature, a creature not the attacking player's, or one headed for
  * something gone, enters but never attacks. Returns whether it attacks.
  */
-export function enterAttacking(game: Game, permanent: GameObject, options: { like?: readonly ObjectId[]; defender?: PlayerId; beside?: ObjectId } = {}): boolean {
+export function enterAttacking(game: Game, permanent: GameObject, options: { like?: readonly ObjectId[]; defender?: PlayerId; orTheirPlaneswalker?: boolean; beside?: ObjectId } = {}): boolean {
   if (game.phase !== Phase.COMBAT || !isPermanent(permanent)) return false;
   if (!isCreature(charsOf(game, permanent))) return false;
   if (permanent.controller !== game.activePlayer) return false;
@@ -627,7 +629,15 @@ export function enterAttacking(game: Game, permanent: GameObject, options: { lik
       break;
     }
   }
-  if (defender === null && options.defender !== undefined) defender = options.defender; // myriad: that player
+  if (defender === null && options.defender !== undefined) {
+    defender = options.defender; // myriad: that player
+    // "... attacking that player or a planeswalker they control" (Adeline; CR 508.4): its controller chooses.
+    const walkers = options.orTheirPlaneswalker ? permanents(game, defender).filter((o) => hasType(charsOf(game, o), CardType.PLANESWALKER)) : [];
+    if (walkers.length > 0) {
+      const chosen = (agentFor(game, permanent.controller) as CombatAgent | null)?.chooseAttacked?.(game, permanent.controller, permanent, defender, walkers) ?? null;
+      if (chosen !== null && walkers.includes(chosen)) attacked = chosen.id;
+    }
+  }
   if (defender === null && options.beside !== undefined) defender = combat.attacking.get(options.beside) ?? null;
   if (defender === null) {
     const others = opponents(game, permanent.controller);

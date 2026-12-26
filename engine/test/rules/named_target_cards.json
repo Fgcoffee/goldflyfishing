@@ -64,6 +64,15 @@
       "effects": [
        {
         "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
         "amount": {
          "$": "Value",
          "constant": 2
@@ -100,7 +109,7 @@
              }
             ],
             "kind": 2,
-            "text": "When this creature dies , return it to the battlefield tapped under its owner's control .",
+            "text": "When this creature dies, return it to the battlefield tapped under its owner's control.",
             "trigger": {
              "$": "TriggerCondition",
              "event_kinds": {
@@ -117,13 +126,12 @@
             }
            }
           ],
-          "is_targeted": true,
           "kind": 143,
           "targets": {
            "$": "ObjectFilter",
-           "types_all": 4
+           "remembered": true
           },
-          "text": "gains When this creature dies , return it to the battlefield tapped under its owner's control ."
+          "text": "gains When this creature dies, return it to the battlefield tapped under its owner's control."
          }
         ],
         "duration": 1,
@@ -135,7 +143,6 @@
       "text": "Choose target creature. You lose 2 life. Until end of turn, that creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
      }
     ],
-    "authored": true,
     "card_hash": "84422069b26f21a7f6196dfb3f7a1878",
     "face": 0,
     "face_name": "Malakir Rebirth",
@@ -199,7 +206,6 @@
       "text": "{T}: Add {B}."
      }
     ],
-    "authored": true,
     "card_hash": "84422069b26f21a7f6196dfb3f7a1878",
     "face": 1,
     "face_name": "Malakir Mire",

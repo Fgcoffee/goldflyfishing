@@ -315,6 +315,10 @@ class EffectKind(IntEnum):
     #: gift was promised to, as "that player" (``PlayerScope.THAT_PLAYER``).
     #: Does nothing when no gift was promised.
     GIVE_GIFT = 301
+    #: "Remove target attacking creature from combat" (CR 506.4).
+    REMOVE_FROM_COMBAT = 302
+    #: "Amass Orcs 2" (CR 701.47a): ``keywords`` holds the subtype.
+    AMASS = 303
 
     # -- digital-only mechanics (MTG Arena) ---------------------------------
     #: These are not in the Comprehensive Rules at all; they exist only on MTG
@@ -402,6 +406,9 @@ class TokenSpec:
     #: "that's tapped and attacking *that player*": whom it attacks, when the
     #: sentence says (CR 508.4); ``None`` leaves it to the default.
     attacking_player: PlayerFilter | None = None
+    #: "... attacking that player *or a planeswalker they control*": its
+    #: controller chooses which (CR 508.4).
+    or_their_planeswalker: bool = False
     #: A token copy of an existing object rather than a fresh definition.
     copy_of: ObjectFilter | None = None
     #: CR 111.10i, 712: a double-faced token's back face. The token is made
@@ -445,11 +452,14 @@ class CopyExceptions:
     toughness: int | None = None
     #: "it's a white ...": the only colours; none said, none changed.
     colors: Color = Color.NONE
+    #: "in addition to its other *colors* and types": ``colors`` are added.
+    add_colors: bool = False
     supertypes: Supertype = Supertype.NONE
     types: CardType = CardType.NONE
     subtypes: tuple[str, ...] = ()
     #: "in addition to its other types"; otherwise the creature types named
-    #: replace those it had (CR 205.1a).
+    #: replace those it had, and so do the card types (CR 205.1a). "It's
+    #: legendary" names a supertype alone, which only ever adds.
     in_addition: bool = False
     no_mana_cost: bool = False
     #: "it has flying", "it has "When this creature dies, ..."".
