@@ -1288,9 +1288,17 @@ def _payment_cost(stream: Stream):
         from .nouns import parse_for_each
 
         scale = parse_for_each(stream)
-        return Cost(
-            (CostComponent(CostKind.MANA, mana=mana, scale=scale),)
-        )
+        flat = CostComponent(CostKind.MANA, mana=mana, scale=scale)
+        plus = stream.mark()
+        if scale is None and stream.accept_phrase("plus an additional") and stream.peek().text in ("{1}", "{2}"):
+            # "pays {2} plus an additional {1} for each Faerie you control"
+            # (Spell Stutter): the one, and the other as often as it says.
+            more = ManaCost.parse(stream.next().text)
+            each = parse_for_each(stream)
+            if each is not None:
+                return Cost((flat, CostComponent(CostKind.MANA, mana=more, scale=each)))
+        stream.reset(plus)
+        return Cost((flat,))
 
     amount = stream.accept_number()
     if amount is not None and stream.accept("life"):
@@ -1456,9 +1464,9 @@ def _bind_combat_tax_x(effect: Effect, value: Value) -> Effect:
     from ..rules.cr100_game_concepts.cr106_mana import ManaCost
     from ..rules.cr100_game_concepts.cr118_costs import Cost, CostKind
 
-    if effect.kind is EffectKind.UNLESS_PAYS and any(
-        child.kind is EffectKind.RESTRICTION for child in effect.children
-    ):
+    if effect.kind in (EffectKind.UNLESS_PAYS, EffectKind.PAY_COST):
+        # Asked as the ability resolves, "unless that player pays {X}, where X
+        # is this creature's power" is that many {1} too (Esper Sentinel).
         cost = effect.pay_cost
         if cost is None or cost.choices or len(cost.components) != 1:
             return effect
@@ -1473,7 +1481,7 @@ def _bind_combat_tax_x(effect: Effect, value: Value) -> Effect:
         )
         component = dataclasses.replace(component, mana=ManaCost.generic(1), scale=scale)
         return dataclasses.replace(effect, pay_cost=Cost((component,)))
-    if effect.kind is EffectKind.CONDITIONAL and effect.children:
+    if effect.kind in (EffectKind.CONDITIONAL, EffectKind.OPTIONAL) and effect.children:
         children = tuple(_bind_combat_tax_x(child, value) for child in effect.children)
         if any(a is not b for a, b in zip(children, effect.children)):
             return dataclasses.replace(effect, children=children)

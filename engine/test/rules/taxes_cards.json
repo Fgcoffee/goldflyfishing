@@ -1,0 +1,1462 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 510,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Terror of the Peaks",
+     "oracle_text": "Flying\nSpells your opponents cast that target this creature cost an additional 3 life to cast.\nWhenever another creature you control enters, this creature deals damage equal to that creature's power to any target.",
+     "power": "5",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dragon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Terror of the Peaks",
+   "oracle_id": "f8e17f4f-080d-4bba-bd05-ca27e94ccecc",
+   "scryfall_uri": "https://scryfall.com/card/otj/149/terror-of-the-peaks?utm_source=api"
+  },
+  "card_hash": "4677359ffc1a778bbbeb8f8725026109",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "Spells your opponents cast that target this creature cost an additional 3 life to cast."
+       }
+      ],
+      "kind": 3,
+      "text": "Spells your opponents cast that target this creature cost an additional 3 life to cast."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "kind": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever another creature you control enters, this creature deals damage equal to that creature's power to any target.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "other_than_source": true,
+        "types_all": 4
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "4677359ffc1a778bbbeb8f8725026109",
+    "face": 0,
+    "face_name": "Terror of the Peaks",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Terror of the Peaks",
+    "oracle_id": "f8e17f4f-080d-4bba-bd05-ca27e94ccecc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Terror of the Peaks",
+  "oracle_id": "f8e17f4f-080d-4bba-bd05-ca27e94ccecc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3474,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Partner"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Esior, Wardwing Familiar",
+     "oracle_text": "Flying\nSpells your opponents cast that target one or more commanders you control cost {3} more to cast.\nPartner (You can have two commanders if both have partner.)",
+     "power": "1",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bird"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Esior, Wardwing Familiar",
+   "oracle_id": "ddf38a32-302a-4658-9eaf-b813ebe275c9",
+   "scryfall_uri": "https://scryfall.com/card/cmr/67/esior-wardwing-familiar?utm_source=api"
+  },
+  "card_hash": "c71abeeaa015264983b9beb2a8bad401",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "Spells your opponents cast that target one or more commanders you control cost {3} more to cast."
+       }
+      ],
+      "kind": 3,
+      "text": "Spells your opponents cast that target one or more commanders you control cost {3} more to cast."
+     },
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "keyword": "Partner",
+      "kind": 3,
+      "text": "Partner"
+     }
+    ],
+    "card_hash": "c71abeeaa015264983b9beb2a8bad401",
+    "face": 0,
+    "face_name": "Esior, Wardwing Familiar",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Esior, Wardwing Familiar",
+    "oracle_id": "ddf38a32-302a-4658-9eaf-b813ebe275c9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Esior, Wardwing Familiar",
+  "oracle_id": "ddf38a32-302a-4658-9eaf-b813ebe275c9"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 11,
+   "commander_legal": true,
+   "edhrec_rank": 10081,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 11,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Hinata, Dawn-Crowned",
+     "oracle_text": "Flying, trample\nSpells you cast cost {1} less to cast for each target.\nSpells your opponents cast cost {1} more to cast for each target.",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Kirin",
+       "Spirit"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hinata, Dawn-Crowned",
+   "oracle_id": "aee473c7-c659-421c-96b5-05f57ca2ed97",
+   "scryfall_uri": "https://scryfall.com/card/neo/222/hinata-dawn-crowned?utm_source=api"
+  },
+  "card_hash": "6c2f256f6df12cb2dcc354e242e5799d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "trample",
+      "kind": 3,
+      "text": "trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-reduction",
+        "text": "Spells you cast cost {1} less to cast for each target."
+       }
+      ],
+      "kind": 3,
+      "text": "Spells you cast cost {1} less to cast for each target."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "Spells your opponents cast cost {1} more to cast for each target."
+       }
+      ],
+      "kind": 3,
+      "text": "Spells your opponents cast cost {1} more to cast for each target."
+     }
+    ],
+    "card_hash": "6c2f256f6df12cb2dcc354e242e5799d",
+    "face": 0,
+    "face_name": "Hinata, Dawn-Crowned",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hinata, Dawn-Crowned",
+    "oracle_id": "aee473c7-c659-421c-96b5-05f57ca2ed97"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hinata, Dawn-Crowned",
+  "oracle_id": "aee473c7-c659-421c-96b5-05f57ca2ed97"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1932,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Defense Grid",
+     "oracle_text": "Each spell costs {3} more to cast except during its controller's turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Defense Grid",
+   "oracle_id": "22ba474e-f6e6-450d-a4cf-0739f0b51079",
+   "scryfall_uri": "https://scryfall.com/card/9ed/293/defense-grid?utm_source=api"
+  },
+  "card_hash": "fe5b34ac9e85131df9f7157847695491",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "Each spell costs {3} more to cast except during its controller's turn."
+       }
+      ],
+      "kind": 3,
+      "text": "Each spell costs {3} more to cast except during its controller's turn."
+     }
+    ],
+    "card_hash": "fe5b34ac9e85131df9f7157847695491",
+    "face": 0,
+    "face_name": "Defense Grid",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Defense Grid",
+    "oracle_id": "22ba474e-f6e6-450d-a4cf-0739f0b51079"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Defense Grid",
+  "oracle_id": "22ba474e-f6e6-450d-a4cf-0739f0b51079"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 4819,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Paladin Class",
+     "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nSpells your opponents cast during your turn cost {1} more to cast.\n{2}{W}: Level 2\nCreatures you control get +1/+1.\n{4}{W}: Level 3\nWhenever you attack, until end of turn, target attacking creature gets +1/+1 for each other attacking creature and gains double strike.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Class"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 7,
+   "mana_value": 1,
+   "name": "Paladin Class",
+   "oracle_id": "ac9d52b2-78a5-4b17-8aaf-1c1cb936a508",
+   "scryfall_uri": "https://scryfall.com/card/afr/29/paladin-class?utm_source=api"
+  },
+  "card_hash": "a8710c336c68bbf703ef0a9ac217951b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "Spells your opponents cast during your turn cost {1} more to cast."
+       }
+      ],
+      "kind": 3,
+      "text": "Spells your opponents cast during your turn cost {1} more to cast."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 210,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "level 2"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{W}: Level 2"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control get +1/+1."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 210,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "level 3"
+       }
+      ],
+      "kind": 1,
+      "text": "{4}{W}: Level 3"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attacking": true,
+            "other_than_source": true,
+            "types_all": 4
+           },
+           "kind": 2
+          },
+          "amount2": {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attacking": true,
+            "other_than_source": true,
+            "types_all": 4
+           },
+           "kind": 2
+          },
+          "duration": 1,
+          "is_targeted": true,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "attacking": true,
+           "types_all": 4
+          },
+          "text": "gets +1/+1"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "double strike",
+            "kind": 3,
+            "text": "double strike"
+           }
+          ],
+          "is_targeted": true,
+          "kind": 143,
+          "same_target": true,
+          "targets": {
+           "$": "ObjectFilter",
+           "attacking": true,
+           "types_all": 4
+          },
+          "text": "gains double strike"
+         }
+        ],
+        "duration": 1,
+        "kind": 0,
+        "text": "for a duration"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you attack, until end of turn, target attacking creature gets +1/+1 for each other attacking creature and gains double strike.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         100
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player attacks"
+      }
+     }
+    ],
+    "card_hash": "a8710c336c68bbf703ef0a9ac217951b",
+    "face": 0,
+    "face_name": "Paladin Class",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Paladin Class",
+    "oracle_id": "ac9d52b2-78a5-4b17-8aaf-1c1cb936a508"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Paladin Class",
+  "oracle_id": "ac9d52b2-78a5-4b17-8aaf-1c1cb936a508"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 4941,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Damping Sphere",
+     "oracle_text": "If a land is tapped for two or more mana, it produces {C} instead of any other type and amount.\nEach spell a player casts costs {1} more to cast for each other spell that player has cast this turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Damping Sphere",
+   "oracle_id": "fd50d76c-7654-47b9-a5b6-d075874e4357",
+   "scryfall_uri": "https://scryfall.com/card/dmr/219/damping-sphere?utm_source=api"
+  },
+  "card_hash": "5fb0eceaa55fe7423ae071e470c7fa90",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "mana-production-replacement",
+        "text": "If a land is tapped for two or more mana, it produces {C} instead of any other type and amount."
+       }
+      ],
+      "kind": 3,
+      "text": "If a land is tapped for two or more mana, it produces {C} instead of any other type and amount."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "Each spell a player casts costs {1} more to cast for each other spell that player has cast this turn."
+       }
+      ],
+      "kind": 3,
+      "text": "Each spell a player casts costs {1} more to cast for each other spell that player has cast this turn."
+     }
+    ],
+    "card_hash": "5fb0eceaa55fe7423ae071e470c7fa90",
+    "face": 0,
+    "face_name": "Damping Sphere",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Damping Sphere",
+    "oracle_id": "fd50d76c-7654-47b9-a5b6-d075874e4357"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Damping Sphere",
+  "oracle_id": "fd50d76c-7654-47b9-a5b6-d075874e4357"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 7234,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Flash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Disruptor Flute",
+     "oracle_text": "Flash\nAs this artifact enters, choose a card name.\nSpells with the chosen name cost {3} more to cast.\nActivated abilities of sources with the chosen name can't be activated unless they're mana abilities.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Disruptor Flute",
+   "oracle_id": "d6c46906-1339-4440-8cd0-2bb9890d4975",
+   "scryfall_uri": "https://scryfall.com/card/mh3/209/disruptor-flute?utm_source=api"
+  },
+  "card_hash": "a1d330fd6f788459539d903311439912",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "card name"
+          ],
+          "kind": 214,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "choose a card name"
+         }
+        ],
+        "kind": 0,
+        "text": "as this enters"
+       }
+      ],
+      "kind": 3,
+      "text": "As this artifact enters, choose a card name."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "of_chosen_name": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "text": "Spells with the chosen name cost {3} more to cast."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "chosen-name-cant-be-activated",
+        "text": "Activated abilities of sources with the chosen name can't be activated unless they're mana abilities."
+       }
+      ],
+      "kind": 3,
+      "text": "Activated abilities of sources with the chosen name can't be activated unless they're mana abilities."
+     }
+    ],
+    "card_hash": "a1d330fd6f788459539d903311439912",
+    "face": 0,
+    "face_name": "Disruptor Flute",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Disruptor Flute",
+    "oracle_id": "d6c46906-1339-4440-8cd0-2bb9890d4975"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Disruptor Flute",
+  "oracle_id": "d6c46906-1339-4440-8cd0-2bb9890d4975"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1947,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Plot",
+      "Flash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Aven Interrupter",
+     "oracle_text": "Flash\nFlying\nWhen this creature enters, exile target spell. It becomes plotted. (Its owner may cast it as a sorcery on a later turn without paying its mana cost.)\nSpells your opponents cast from graveyards or from exile cost {2} more to cast.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bird",
+       "Rogue"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Aven Interrupter",
+   "oracle_id": "d31fd12f-b4dd-4bc3-ace4-703dabd0f607",
+   "scryfall_uri": "https://scryfall.com/card/otj/4/aven-interrupter?utm_source=api"
+  },
+  "card_hash": "41c7606eb11639a4db96b795f5594ef4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-it-becomes-plotted",
+        "text": "It becomes plotted ."
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, exile target spell. It becomes plotted.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "Spells your opponents cast from graveyards or from exile cost {2} more to cast."
+       }
+      ],
+      "kind": 3,
+      "text": "Spells your opponents cast from graveyards or from exile cost {2} more to cast."
+     }
+    ],
+    "card_hash": "41c7606eb11639a4db96b795f5594ef4",
+    "face": 0,
+    "face_name": "Aven Interrupter",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 9,
+      "reason": "not fully consumed",
+      "remaining": [
+       "It",
+       "becomes",
+       "plotted",
+       "."
+      ],
+      "rule": "triggered",
+      "text": "When this creature enters, exile target spell. It becomes plotted."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Aven Interrupter",
+    "oracle_id": "d31fd12f-b4dd-4bc3-ace4-703dabd0f607"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Aven Interrupter",
+  "oracle_id": "d31fd12f-b4dd-4bc3-ace4-703dabd0f607"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 2217,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flashback"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Think Twice",
+     "oracle_text": "Draw a card.\nFlashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Think Twice",
+   "oracle_id": "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4",
+   "scryfall_uri": "https://scryfall.com/card/msc/787/think-twice?utm_source=api"
+  },
+  "card_hash": "ee297bad85cdf1191ad88fc70fb898e5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 2,
+             "kind": 0,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 2,
+             "kind": 2,
+             "text": "{U}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Flashback",
+       "text": "Flashback {2}{U}"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Flashback",
+      "kind": 3,
+      "text": "Flashback {2}{U}"
+     }
+    ],
+    "card_hash": "ee297bad85cdf1191ad88fc70fb898e5",
+    "face": 0,
+    "face_name": "Think Twice",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Think Twice",
+    "oracle_id": "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Think Twice",
+  "oracle_id": "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 15911,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flashback"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Firebolt",
+     "oracle_text": "Firebolt deals 2 damage to any target.\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Firebolt",
+   "oracle_id": "7aa31280-12c3-479d-a6dd-f1c669043083",
+   "scryfall_uri": "https://scryfall.com/card/mh1/122/firebolt?utm_source=api"
+  },
+  "card_hash": "a66ea17bc06a44d6ba26a2e896561df6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 4,
+             "kind": 0,
+             "text": "{4}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 8,
+             "kind": 2,
+             "text": "{R}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Flashback",
+       "text": "Flashback {4}{R}"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Flashback",
+      "kind": 3,
+      "text": "Flashback {4}{R}"
+     }
+    ],
+    "card_hash": "a66ea17bc06a44d6ba26a2e896561df6",
+    "face": 0,
+    "face_name": "Firebolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Firebolt",
+    "oracle_id": "7aa31280-12c3-479d-a6dd-f1c669043083"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Firebolt",
+  "oracle_id": "7aa31280-12c3-479d-a6dd-f1c669043083"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ }
+]

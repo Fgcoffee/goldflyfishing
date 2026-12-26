@@ -1395,7 +1395,7 @@ registerExecutor(ir("EffectKind.UNLESS_PAYS"), (resolution, effect) => {
   const game = resolution.game;
   const payers = playersOf(resolution, effect);
   // "Counter target spell unless its controller pays {X}": this spell's X.
-  const cost = effect.pay_cost == null ? null : withX(effect.pay_cost, xOf(resolution));
+  const cost = effect.pay_cost == null ? null : withX(settledCost(resolution, effect.pay_cost, list(effect.children)[0]), xOf(resolution));
   let paid = payers.length > 0;
   onTheSameTargets(resolution, list(effect.children), (again) => {
     if (payers.length === 0) again();
@@ -3016,7 +3016,35 @@ function nameX(resolution: Resolution, cost: Cost): void {
 /** What a payment instruction charges; CR 702.24a: "its upkeep cost for each age counter" is one payment. */
 function costToPay(resolution: Resolution, effect: Effect): Cost | null {
   if (effect.pay_cost == null) return null;
-  return isDefaultZeroValue(effect.amount) ? effect.pay_cost : costTimes(effect.pay_cost, amountOf(resolution, effect));
+  const cost = settledCost(resolution, effect.pay_cost);
+  return isDefaultZeroValue(effect.amount) ? cost : costTimes(cost, amountOf(resolution, effect));
+}
+
+/**
+ * "Pays {1} for each artifact you control", "pays {X}, where X is this
+ * creature's power": the cost as this resolution counts it (CR 608.2h). "You"
+ * is this ability's controller, whoever pays, and "its" is what `about`, the
+ * instruction the payment prevents, would act on.
+ */
+function settledCost(resolution: Resolution, cost: Cost, about?: Effect): Cost {
+  if (list(cost.components).every((c) => c.scale == null)) return cost;
+  const earlier = resolution.remembered;
+  if (about?.targets != null && !flag(about.targets.remembered)) {
+    const cursor = resolution.targetIndex;
+    const those = objectsOf(resolution, about).map((o) => o.id);
+    resolution.targetIndex = cursor;
+    if (those.length > 0) resolution.remembered = those;
+  }
+  try {
+    const components = list(cost.components).flatMap((component) => {
+      if (component.scale == null) return [component];
+      const times = Math.max(0, valueOf(resolution, component.scale));
+      return list(costTimes({ $: "Cost", components: [{ ...component, scale: null }] }, times).components);
+    });
+    return { ...cost, components };
+  } finally {
+    resolution.remembered = earlier;
+  }
 }
 
 /** A cost charged `times` times over: mana summed, other amounts multiplied, paid whole or not at all. */
