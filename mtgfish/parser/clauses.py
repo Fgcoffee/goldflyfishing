@@ -15,7 +15,7 @@ registry against ``EXECUTORS``.
 from __future__ import annotations
 
 import collections
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from typing import Callable
 
 from ..rules.cr600_spells_and_abilities.effects import CONTINUOUS_KINDS, CopyExceptions, Effect, EffectKind, TokenSpec
@@ -30,6 +30,7 @@ from ..rules.kernel.query import (
     ValueKind,
 )
 from .nouns import (
+    _known_card_name,
     BASIC_LAND_TYPES,
     COLOUR_WORDS,
     SELF_NOUNS,
@@ -139,7 +140,92 @@ def parse_effect(stream: Stream) -> Effect | None:
     stream.reset(best_end if best is not None else start)
     if best is not None:
         best = _player_target_in_filter(best, stream.tokens[start:best_end])
+        best = _keep_the_target(best, stream.tokens[start:best_end])
     return best
+
+
+#: "The target of", "becomes a target", "each target": the word, but not one chosen.
+_NOT_A_CHOICE_BEFORE = frozenset({"the", "a", "single", "each", "every", "new", "another's", "same", "legal"})
+
+
+def targets_said(tokens) -> list[int]:
+    """Where a text says "target" of something it has chosen (CR 115.1),
+    outside quotations: "target creature", not "becomes the target"."""
+    said, quoted = [], False
+    for i, token in enumerate(tokens):
+        if token.text == '"':
+            quoted = not quoted
+        elif token.lower == "target" and not quoted:
+            before = tokens[i - 1].lower if i else ""
+            after = tokens[i + 1].lower if i + 1 < len(tokens) else ""
+            if before not in _NOT_A_CHOICE_BEFORE and after not in ("of", "beyond"):
+                said.append(i)
+    return said
+
+
+def _targets_nothing(effects) -> bool:
+    """No step targets, and none is a placeholder, whose words the engine reads."""
+    nodes = [node for effect in effects for node in effect.walk()]
+    return not any(node.is_targeted or node.kind in (EffectKind.DUMMY, EffectKind.UNPARSED) for node in nodes)
+
+
+_TARGET_SCOPES = (PlayerScope.TARGET_PLAYER, PlayerScope.TARGET_OPPONENT)
+
+
+def _keep_the_target(effect: Effect, tokens) -> Effect:
+    """An instruction whose reader took the noun and dropped its "target"
+    (F206), so nothing was chosen and it applied to all or to the wrong ones:
+    "target opponent creates a token", "prevent all damage that would be dealt
+    by target creature", "you may cast target instant card from your
+    graveyard". The choice comes first (CR 115.1)."""
+    if len(targets_said(tokens)) != 1 or not _targets_nothing([effect]):
+        return effect
+    named = [node for node in effect.walk() if node.players is not None and node.players.scope in _TARGET_SCOPES]
+    if named == [effect] and effect.targets is None and not effect.children:
+        return replace(effect, is_targeted=True)
+    if len(named) == 1:
+        chosen = Effect(EffectKind.NOTHING, players=named[0].players, is_targeted=True, text="choose target")
+
+        def theirs(node: Effect) -> Effect:
+            if node is named[0]:
+                node = replace(node, players=PlayerFilter(PlayerScope.CHOSEN_PLAYER))
+            return replace(node, children=tuple(theirs(child) for child in node.children))
+
+        return Effect(EffectKind.SEQUENCE, children=(chosen, theirs(effect)), text=effect.text)
+    if effect.kind is EffectKind.PREVENT_DAMAGE and effect.damage_source is not None and not effect.damage_source.remembered:
+        chosen = Effect(EffectKind.NOTHING, targets=effect.damage_source, is_targeted=True, text="choose target")
+        of_it = replace(effect, damage_source=ObjectFilter(remembered=True))
+        return Effect(EffectKind.SEQUENCE, children=(chosen, of_it), text=effect.text)
+    asked = effect.restrictions[0].subject if effect.kind is EffectKind.PERMISSION and len(effect.restrictions) == 1 else None
+    if asked is not None and effect.targets is None and asked.zones == frozenset({Zone.GRAVEYARD}):
+        cast_it = replace(effect.restrictions[0], subject=None)
+        return replace(effect, targets=asked, is_targeted=True, restrictions=(cast_it,))
+    return effect
+
+
+def _that_target_players(stream: Stream, start: int, effects: list[Effect]) -> list[Effect]:
+    """"... for each card in *target opponent's* hand", "the top card of
+    *target player's* library", "among creatures *target opponent controls*":
+    the player is chosen first, and the rest is about "that player" (F206)."""
+    tokens = stream.tokens[start : stream.mark()]
+    said = targets_said(tokens)
+    if len(said) != 1 or not _targets_nothing(effects):
+        return effects
+    if len(effects) == 1 and (kept := _keep_the_target(effects[0], tokens)) is not effects[0]:
+        return [kept]  # "... unless target opponent pays 3 life", read around the instruction
+    at = said[0]
+    whose = " ".join(token.lower for token in tokens[at + 1 : at + 3])
+    scope = {"player": PlayerScope.TARGET_PLAYER, "opponent": PlayerScope.TARGET_OPPONENT}.get(whose.split("'")[0].split(" ")[0])
+    if scope is None or not (whose.split(" ")[0].endswith("'s") or whose.endswith(" controls")):
+        return effects
+    word = "player's" if "'s" in whose.split(" ")[0] else "player"
+    words = [replace(tokens[at], text="that"), replace(tokens[at + 1], text=word)]
+    about = replace(stream, tokens=[*tokens[:at], *words, *tokens[at + 2 :]], pos=0)
+    again = _effect_run(about, allow_or=False)
+    if not again or not about.done:
+        return effects
+    chosen = Effect(EffectKind.NOTHING, players=PlayerFilter(scope), is_targeted=True, text="choose target")
+    return [chosen, *again]
 
 
 def _player_target_in_filter(effect: Effect, tokens) -> Effect:
@@ -164,6 +250,21 @@ def _player_target_in_filter(effect: Effect, tokens) -> Effect:
         leaves = [part for leaf in leaves for part in (leaf.children if leaf.kind is EffectKind.SEQUENCE else (leaf,))]
     spec = leaves[0].targets if leaves else None
     them = ObjectFilter(remembered=True)
+    beside = [leaf for leaf in leaves if not leaf.is_targeted]
+    if len(scopes) == 1 and len(beside) == 1 and len(leaves) > 1 and beside[0].players is None:
+        # "2 damage to any target and 1 damage to each nonartifact creature
+        # *target opponent controls*" (Seismic Wave): a target of its own.
+        its = beside[0].targets
+        if its is not None and its.controller in (ControllerRelation.SPECIFIC, ControllerRelation.OPPONENT):
+            aimed_at = replace(
+                beside[0], players=PlayerFilter(scope=scopes[0]), is_targeted=True,
+                targets=replace(its, controller=ControllerRelation.SPECIFIC),
+            )
+
+            def put(part: Effect) -> Effect:
+                return aimed_at if part is beside[0] else replace(part, children=tuple(put(child) for child in part.children))
+
+            return put(effect)
     if (
         len(scopes) != 1
         or spec is None
@@ -235,7 +336,7 @@ def parse_effects(stream: Stream) -> list[Effect] | None:
         stream.reset(start)
     effects = _effect_run(stream, allow_or=False)
     if effects is not None:
-        return effects
+        return _that_target_players(stream, start, effects)
 
     # "Sacrifice an artifact *or* discard a card." A sentence whose effects
     # are joined by "or" is a choice between them, not a sequence of them -
@@ -1288,9 +1389,17 @@ def _payment_cost(stream: Stream):
         from .nouns import parse_for_each
 
         scale = parse_for_each(stream)
-        return Cost(
-            (CostComponent(CostKind.MANA, mana=mana, scale=scale),)
-        )
+        flat = CostComponent(CostKind.MANA, mana=mana, scale=scale)
+        plus = stream.mark()
+        if scale is None and stream.accept_phrase("plus an additional") and stream.peek().text in ("{1}", "{2}"):
+            # "pays {2} plus an additional {1} for each Faerie you control"
+            # (Spell Stutter): the one, and the other as often as it says.
+            more = ManaCost.parse(stream.next().text)
+            each = parse_for_each(stream)
+            if each is not None:
+                return Cost((flat, CostComponent(CostKind.MANA, mana=more, scale=each)))
+        stream.reset(plus)
+        return Cost((flat,))
 
     amount = stream.accept_number()
     if amount is not None and stream.accept("life"):
@@ -1456,9 +1565,9 @@ def _bind_combat_tax_x(effect: Effect, value: Value) -> Effect:
     from ..rules.cr100_game_concepts.cr106_mana import ManaCost
     from ..rules.cr100_game_concepts.cr118_costs import Cost, CostKind
 
-    if effect.kind is EffectKind.UNLESS_PAYS and any(
-        child.kind is EffectKind.RESTRICTION for child in effect.children
-    ):
+    if effect.kind in (EffectKind.UNLESS_PAYS, EffectKind.PAY_COST):
+        # Asked as the ability resolves, "unless that player pays {X}, where X
+        # is this creature's power" is that many {1} too (Esper Sentinel).
         cost = effect.pay_cost
         if cost is None or cost.choices or len(cost.components) != 1:
             return effect
@@ -1473,7 +1582,7 @@ def _bind_combat_tax_x(effect: Effect, value: Value) -> Effect:
         )
         component = dataclasses.replace(component, mana=ManaCost.generic(1), scale=scale)
         return dataclasses.replace(effect, pay_cost=Cost((component,)))
-    if effect.kind is EffectKind.CONDITIONAL and effect.children:
+    if effect.kind in (EffectKind.CONDITIONAL, EffectKind.OPTIONAL) and effect.children:
         children = tuple(_bind_combat_tax_x(child, value) for child in effect.children)
         if any(a is not b for a, b in zip(children, effect.children)):
             return dataclasses.replace(effect, children=children)
@@ -2137,6 +2246,31 @@ def _choose_discard_from_hand(stream: Stream) -> Effect | None:
         targets=replace(spec, count=None, zones=frozenset({Zone.HAND})),
         text="you choose a card from it; that player discards it",
     )
+
+
+@clause("becomes-day-or-night")
+def _becomes_day_or_night(stream: Stream) -> Effect | None:
+    """"It becomes night." (CR 731.1); "If it's neither day nor night, it
+    becomes day as this creature enters", done as it enters (CR 614.1c)."""
+    neither = stream.accept_phrase("if it's neither day nor night")
+    if neither:
+        stream.skip_punct(",")
+    if not stream.accept_phrase("it becomes"):
+        return None
+    now = stream.next().lower
+    if now not in ("day", "night"):
+        return None
+    becomes = Effect(
+        EffectKind.BECOME_DAY_NIGHT,
+        keywords=(now, "if neither") if neither else (now,),
+        text=f"it becomes {now}",
+    )
+    if not stream.accept("as"):
+        return becomes
+    entering = parse_object_filter(stream)
+    if entering is None or not entering.source_only or not stream.accept("enters"):
+        return None
+    return Effect(EffectKind.SEQUENCE, children=(becomes,), duration=Duration.PERMANENT, text="as this enters")
 
 
 @clause("become-monarch")
@@ -5671,6 +5805,20 @@ _SEARCH_STEPS: tuple[tuple[str, "Zone | None"], ...] = (
     ("exile it", Zone.EXILE),
     ("exile them", Zone.EXILE),
     ("exile those cards", Zone.EXILE),
+    ("put it into their graveyard", Zone.GRAVEYARD),
+    ("put them into their graveyard", Zone.GRAVEYARD),
+    ("put that card into their graveyard", Zone.GRAVEYARD),
+    ("put those cards into their graveyard", Zone.GRAVEYARD),
+    ("put it into their hand", Zone.HAND),
+    ("put them into their hand", Zone.HAND),
+    ("put that card into their hand", Zone.HAND),
+    ("put those cards into their hand", Zone.HAND),
+    ("put those cards on top in any order", Zone.LIBRARY),
+    ("put them on top in any order", Zone.LIBRARY),
+    ("put those cards on top of your library in any order", Zone.LIBRARY),
+    ("put them on top of your library in any order", Zone.LIBRARY),
+    ("put them on top", Zone.LIBRARY),
+    ("put those cards on top", Zone.LIBRARY),
     # CR 701.23e: revealing is part of the instruction but changes nothing
     # about where the card goes; the engine emits no reveal for a search.
     ("reveal that card", None),
@@ -5683,10 +5831,32 @@ _SEARCH_STEPS: tuple[tuple[str, "Zone | None"], ...] = (
     ("shuffle", None),
 )
 
-#: Cultivate and Kodama's Reach: of the (up to) two cards found, one goes onto
-#: the battlefield tapped and the other into the hand. Read as its own step,
-#: because it names two destinations, not one.
-_SEARCH_SPLIT = "put one onto the battlefield tapped and the other into your hand"
+#: "Put one onto the battlefield tapped and the other into your hand"
+#: (Cultivate), "put two of them onto the battlefield tapped and the rest into
+#: your hand", "put one into your hand and the other into your graveyard":
+#: where the first of the cards found go, and where the rest do.
+_SPLIT_PLACES: tuple[tuple[str, "Zone"], ...] = (
+    ("onto the battlefield", Zone.BATTLEFIELD),
+    ("into your hand", Zone.HAND),
+    ("into your graveyard", Zone.GRAVEYARD),
+)
+_SPLIT_REST = {Zone.HAND: "other to hand", Zone.GRAVEYARD: "other to graveyard", Zone.BATTLEFIELD: "other to battlefield"}
+
+
+@dataclass
+class _Found:
+    """Where a search puts what it finds (``_search_tail``)."""
+
+    destination: Zone | None = None
+    #: "put it onto the battlefield tapped" (CR 614.1c)
+    tapped: bool = False
+    #: For a split: how many go to the destination, and where the rest go.
+    first: int = 0
+    rest: Zone | None = None
+    #: "... onto the battlefield under your control"
+    yours: bool = False
+    shuffled: bool = False
+    counters: tuple[Value, str] | None = None
 
 
 def _third_person(phrase: str) -> str:
@@ -5700,57 +5870,174 @@ def _third_person(phrase: str) -> str:
     return " ".join("their" if w == "your" else w for w in words)
 
 
-def _search_tail(stream: Stream) -> tuple[Zone, bool, bool, tuple[Value, str] | None] | None:
-    """Where a search puts what it finds, whether it arrives tapped, whether
-    the found cards are split between the battlefield and the hand, and the
-    counters it arrives with.
+def _search_split(stream: Stream) -> tuple[int, Zone, bool, Zone] | None:
+    """"put one (of them) onto the battlefield tapped and the other into your
+    hand": how many go first, where, tapped or not, and where the rest go."""
+    mark = stream.mark()
+    if stream.accept("put", "puts"):
+        number = {"one": 1, "two": 2}.get(stream.next().lower)
+        for words in ("of them", "of those cards"):
+            stream.accept_phrase(words)
+        places = []
+        tapped = False
+        for lead in ("", "and the"):
+            if lead and not (stream.accept_phrase(lead) and stream.accept("other", "rest")):
+                break
+            place = next((zone for words, zone in _SPLIT_PLACES if stream.accept_phrase(words)), None)
+            if place is None:
+                break
+            places.append(place)
+            if place is Zone.BATTLEFIELD and stream.accept("tapped"):
+                if lead:
+                    break
+                tapped = True
+        if number and len(places) == 2 and places[0] is not places[1] and not stream.at("tapped", "attached", "under", "with"):
+            return number, places[0], tapped, places[1]
+    stream.reset(mark)
+    return None
 
-    Defaults to the hand (CR 701.23c: a search with no stated destination
-    reveals nothing and the card stays where the effect says - hand is the
-    overwhelmingly common templating). ``None`` when the steps are in an order
-    the executor would not follow: a card put on top and *then* shuffled is
-    not on top.
+
+def _search_tail(stream: Stream) -> _Found | None:
+    """Where a search puts what it finds, whether it arrives tapped, whether
+    the found cards are split between two places, and the counters it arrives
+    with.
+
+    With no step that says where (``destination`` is None) the cards found stay
+    in the library, and the sentences that follow move them: "Search your
+    library for a card. If ..., put it onto the battlefield. Otherwise, ...".
+    ``None`` when the steps are in an order the executor would not follow: a
+    card put on top and *then* shuffled is not on top.
 
     Only steps whose meaning is carried are read. "Discard a card at random",
     "pay 2 life", "put the rest into your graveyard" were once consumed here
     and dropped, which turned Gamble into a free Demonic Tutor; the tail now
     stops at them and they must be read as effects of their own.
     """
-    destination = Zone.HAND
-    tapped = False
-    split = False
-    shuffled = False
-    counters = None
+    found = _Found()
     while True:
         before = stream.mark()
+        if found.destination is None and stream.accept("."):
+            # "... for up to three basic land cards and reveal them. Put two of
+            # them onto the battlefield tapped and the other into your hand."
+            stream.accept("then")
+            split = _search_split(stream)
+            if split is None:
+                stream.reset(before)
+                return found
+            found.first, found.destination, found.tapped, found.rest = split
+            continue
         stream.skip_punct(",")
         stream.accept("then", "and")
         stream.skip_punct(",")
 
-        if stream.accept_phrase(_SEARCH_SPLIT):
-            destination, tapped, split = Zone.BATTLEFIELD, True, True
+        split = _search_split(stream) if found.destination is None else None
+        if split is not None:
+            found.first, found.destination, found.tapped, found.rest = split
             continue
         for phrase, zone in _SEARCH_STEPS:
             if not (stream.accept_phrase(phrase) or stream.accept_phrase(_third_person(phrase))):
                 continue
             if zone is not None:
-                if zone is Zone.LIBRARY and not shuffled:
+                if zone is Zone.LIBRARY and not found.shuffled:
                     return None
-                destination = zone
+                if zone is Zone.LIBRARY:
+                    stream.accept_phrase("in any order")
+                found.destination = zone
             if phrase.startswith("shuffle"):
-                if destination is Zone.LIBRARY:
+                if found.destination is Zone.LIBRARY:
                     return None
-                shuffled = True
+                found.shuffled = True
             # "put it onto the battlefield tapped" - how it arrives (CR
             # 614.1c), a word after the step rather than a step of its own.
             if zone is Zone.BATTLEFIELD:
                 if stream.accept("tapped"):
-                    tapped = True
-                counters = _with_counters_on_it(stream)
+                    found.tapped = True
+                if stream.accept_phrase("under your control"):
+                    found.yours = True
+                found.counters = _with_counters_on_it(stream)
             break
         else:
             stream.reset(before)
-            return destination, tapped, split, counters
+            return found
+
+
+#: What a group of cards must be together (``ObjectFilter.together``).
+_TOGETHER = (
+    ("with different names", "different names"),
+    ("that have different names", "different names"),
+    ("that each have different names", "different names"),
+    ("with different powers", "different powers"),
+    ("with different mana values", "different mana values"),
+    ("that share a land type", "share a land type"),
+    ("that share a creature type", "share a creature type"),
+)
+
+
+def _cards_sought(stream: Stream) -> ObjectFilter | None:
+    """What a search looks for: "a card", "a Forest card and a Plains card",
+    "an instant card or a card with flash", "up to two basic land cards and/or
+    Gate cards", "up to four land cards with different names"."""
+    spec = parse_object_filter(stream)
+    if spec is None:
+        return None
+    kinds = [spec]
+    joined = ""
+    while True:
+        look = stream.mark()
+        comma = stream.accept(",")
+        word = ("and" if stream.accept("and") else "") + ("or" if stream.accept("or") else "")
+        if not (comma or word):
+            break
+        start = stream.mark()
+        named = _known_card_name(stream) if kinds[-1].named and word else None
+        if named is not None and named[0]:
+            # "a card named Festering Newt or Bubbling Cauldron"
+            stream.reset(named[1])
+            other = replace(kinds[-1], named=(named[0],))
+        else:
+            stream.reset(start)
+            other = parse_object_filter(stream)
+            words = [t.lower for t in stream.tokens[start:stream.mark()]]
+            if other is None or not {"card", "cards"} & set(words) or other.up_to:
+                stream.reset(look)
+                break
+        kinds.append(other)
+        joined = word or joined
+    if len(kinds) > 1:
+        one = Value.of(1)
+        if not joined:
+            return None
+        if joined == "or" and all(kind.count in (None, one) for kind in kinds) and spec.count == one:
+            count, up_to, together = one, False, ""
+        elif all(kind.count == one for kind in kinds) and not spec.up_to:
+            # "a Forest card and a Plains card", "an Aura card and/or an
+            # Equipment card": one card for each.
+            count, up_to, together = Value.of(len(kinds)), joined == "andor", "one of each"
+        elif joined in ("andor", "or") and all(kind.count is None for kind in kinds[1:]):
+            count, up_to, together = spec.count, spec.up_to, ""
+        else:
+            return None
+        spec = ObjectFilter(
+            zones=spec.zones,
+            any_of=tuple(replace(kind, count=None, up_to=False, zones=frozenset()) for kind in kinds),
+            count=count,
+            up_to=up_to,
+            together=together,
+        )
+    for words, together in _TOGETHER:
+        if stream.accept_phrase(words):
+            if spec.together:
+                return None
+            spec = replace(spec, together=together)
+            break
+    look = stream.mark()
+    if stream.accept_phrase("with total mana value"):
+        total = parse_comparison(stream)
+        if total is None:
+            stream.reset(look)
+        else:
+            spec = replace(spec, total_mana_value=total)
+    return spec
 
 
 _SEARCHED_ZONES = {"graveyard": Zone.GRAVEYARD, "hand": Zone.HAND, "library": Zone.LIBRARY, "libraries": Zone.LIBRARY}
@@ -5832,7 +6119,7 @@ def _search(stream: Stream) -> Effect | None:
     if whose is not None and players not in (None, YOU):
         return None
     every = stream.at("all")
-    spec = parse_object_filter(stream)
+    spec = _cards_sought(stream)
     if spec is None:
         return None
     if len(zones) > 1:
@@ -5853,12 +6140,10 @@ def _search(stream: Stream) -> Effect | None:
         else:
             spec = replace(spec, count=defined.amount)
 
-    tail = _search_tail(stream)
-    if tail is None:
+    found = _search_tail(stream)
+    if found is None:
         return None
-    destination, tapped, split, counters = tail
-    if split and not (spec.up_to and spec.count == Value.of(2)):
-        # "one ... and the other" names exactly two cards.
+    if found.rest is not None and spec.count not in (Value.of(2), Value.of(3)):
         return None
 
     keywords: tuple[str, ...] = ()
@@ -5871,12 +6156,19 @@ def _search(stream: Stream) -> Effect | None:
         keywords += ("you search",)
     if optional:
         keywords += ("and/or library",)
-    if tapped and destination is Zone.BATTLEFIELD:
+    if found.tapped and found.destination is Zone.BATTLEFIELD:
         # Carried the same way every other put-onto-the-battlefield carries
         # it, so the executor has one thing to look for (CR 614.1c).
         keywords += ("tapped",)
-    if split:
-        keywords += ("other to hand",)
+    if found.rest is not None:
+        keywords += (_SPLIT_REST[found.rest], *(("first two",) if found.first == 2 else ()))
+    if found.yours:
+        keywords += ("under your control",)
+    if found.destination is None:
+        keywords += ("stays",)
+    if not found.shuffled and whose is None and _shuffles_later(stream):
+        # The text shuffles after the rest of what it does (Gamble).
+        keywords += ("not shuffled yet",)
     return Effect(
         EffectKind.SEARCH_LIBRARY,
         players=players or YOU,
@@ -5884,16 +6176,25 @@ def _search(stream: Stream) -> Effect | None:
         # player is a target (CR 115.1); dropped, nobody was targeted.
         is_targeted=targeted,
         targets=spec,
-        zone=destination,
+        zone=found.destination if found.destination is not None else Zone.LIBRARY,
         # "Up to two basic land cards" finds up to two: the count is the
         # filter's, and "a card" is one. "Any number of" has no count; the
         # executor reads that off the filter (``chosen_count``).
         amount=spec.count if spec.count is not None else Value.of(1),
         # "... onto the battlefield with two +1/+1 counters on it" (CR 122.6)
-        **({"amount2": counters[0], "counter_type": counters[1]} if counters else {}),
+        **({"amount2": found.counters[0], "counter_type": found.counters[1]} if found.counters else {}),
         keywords=keywords,
         text="search library",
     )
+
+
+def _shuffles_later(stream: Stream) -> bool:
+    """Whether a "then shuffle" of the text is still to come."""
+    words = [t.lower for t in stream.tokens[stream.mark():]]
+    if "shuffle" not in words:
+        return False
+    at = words.index("shuffle")
+    return words[max(0, at - 3) : at] != ["this", "way", ","] and words[at + 1 : at + 2] in ([], ["."], [","])
 
 
 # ---------------------------------------------------------------------------
@@ -13255,7 +13556,7 @@ def _fight(stream: Stream) -> Effect | None:
 
 #: The keyword actions whose count may be X (``_keyword_action``), and
 #: the count they're built with so the one amount carrying it can be found.
-_X_ACTIONS = frozenset({"monstrosity", "earthbend"})
+_X_ACTIONS = frozenset({"monstrosity", "earthbend", "connive"})
 _X_MARKER = 7919
 
 
@@ -13471,6 +13772,13 @@ def _keyword_action(stream: Stream) -> Effect | None:
 
     if len(effects) == 1:
         return effects[0] if not targeted else _retarget(effects[0], targeted)
+    if targeted:
+        # "Airbend target creature": the step about it is the one that targets (F206).
+        at = next((i for i, e in enumerate(effects) if e.targets == spec), None)
+        if at is None:
+            stream.reset(mark)
+            return None
+        effects = [*effects[:at], _retarget(effects[at], targeted), *effects[at + 1 :]]
     return Effect(
         EffectKind.SEQUENCE, children=tuple(effects), text=" ".join(words)
     )

@@ -108,13 +108,6 @@ describe("gain-control", () => {
     expect(controllerOf(b, hawk)).toBe(1);
   });
 
-  it("The Akroan War stays inactive: its chapter I has no trigger from the parser", () => {
-    const abilities = faceAbilities(extraDocument("The Akroan War").faces[0]!);
-    const held = abilities.filter((a) => JSON.stringify(a).includes("gain-control"));
-    expect(held.length).toBe(1);
-    expect(isInactive(held[0]!)).toBe(true);
-  });
-
   it("Infernal Denizen takes a creature, which comes back when the Denizen leaves the battlefield", () => {
     const b = board();
     const denizen = b.play("Infernal Denizen", 0);

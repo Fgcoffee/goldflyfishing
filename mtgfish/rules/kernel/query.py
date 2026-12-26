@@ -801,11 +801,22 @@ class ObjectFilter:
     #: mass effects like Wrath of God want.
     count: Value | None = None
     up_to: bool = False
+    #: With ``up_to`` on a target: at least this many ("one or two target
+    #: creatures", "one or more target creatures", CR 601.2c). 0 for "up to".
+    fewest: int = 0
     #: "Creature or Vehicle", "instant, sorcery, or Wizard spell": the object
     #: must match at least one of these as well as every other field here.
     #: Each alternative is a whole filter, matched with the same source and
     #: controller; leave its zones empty to inherit this filter's.
     any_of: tuple = ()
+    #: What the chosen objects must be as a group (CR 701.23, "up to two basic
+    #: land cards that share a land type"): "different names", "different
+    #: powers", "different mana values", "share a land type", "share a
+    #: creature type", or "one of each" of ``any_of`` ("a Forest card and a
+    #: Plains card"). Read only where the chooser enforces it: searches.
+    together: str = ""
+    #: "any number of creature cards with total mana value 6 or less".
+    total_mana_value: NumericConstraint | None = None
 
     def describe(self, *, quantified: bool = True) -> str:
         """Say every constraint this filter carries, in English.
@@ -845,12 +856,14 @@ class ObjectFilter:
     def _quantity(self) -> list[str]:
         if self.count is None:
             if self.up_to:
-                return ["any number of"]
+                return [f"{self.fewest} or more" if self.fewest else "any number of"]
             return (
                 ["all"]
                 if not self.source_only and not self.remembered and not self.trigger_source
                 else []
             )
+        if self.fewest:
+            return [f"{self.fewest} to {self.count}"]
         return [f"up to {self.count}"] if self.up_to else [str(self.count)]
 
     def _colors(self) -> list[str]:
@@ -1001,6 +1014,10 @@ class ObjectFilter:
             parts.append(f"that targets {self.targets_player}")
         if self.same_name_in_graveyard:
             parts.append("with the same name as a card in its controller's graveyard")
+        if self.together:
+            parts.append({"one of each": "(one of each)"}.get(self.together, f"with {self.together}" if self.together.startswith("different") else f"that {self.together}"))
+        if self.total_mana_value is not None:
+            parts.append(f"with total mana value {self.total_mana_value}")
         if self.shares:
             parts.append(
                 ("that shares no " if self.shares_none else "that shares a ")

@@ -434,9 +434,7 @@
   "oracle_id": "e5818ab3-8c37-4063-9e9d-cbe4ae0bba14"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 2,
@@ -538,15 +536,6 @@
       "effects": [
        {
         "$": "Effect",
-        "keywords": [
-         "drawback"
-        ],
-        "kind": 998,
-        "rule": "unread-trigger-this-creature-deals",
-        "text": "Whenever this creature deals combat damage"
-       },
-       {
-        "$": "Effect",
         "children": [
          {
           "$": "Effect",
@@ -596,52 +585,24 @@
       "text": "Whenever this creature deals combat damage, you may sacrifice it. If you do, you may cast the exiled card without paying its mana cost.",
       "trigger": {
        "$": "TriggerCondition",
-       "text": "Whenever this creature deals combat damage"
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever something deals combat damage"
       }
      }
     ],
     "card_hash": "cbbaa327f973fed13a631968b28e4c21",
     "face": 0,
     "face_name": "Living Lore",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "unreadable trigger condition",
-      "remaining": [
-       "Whenever",
-       "this",
-       "creature",
-       "deals",
-       "combat",
-       "damage",
-       ",",
-       "you",
-       "may",
-       "sacrifice",
-       "it",
-       ".",
-       "If",
-       "you",
-       "do",
-       ",",
-       "you",
-       "may",
-       "cast",
-       "the",
-       "exiled",
-       "card",
-       "without",
-       "paying",
-       "its",
-       "mana",
-       "cost",
-       "."
-      ],
-      "rule": "trigger",
-      "text": "Whenever this creature deals combat damage, you may sacrifice it. If you do, you may cast the exiled card without paying its mana cost."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Living Lore",
     "oracle_id": "7c48c341-1d56-4210-9d86-181ebb206098"
@@ -652,9 +613,7 @@
   "oracle_id": "7c48c341-1d56-4210-9d86-181ebb206098"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 4,
@@ -758,15 +717,6 @@
       "effects": [
        {
         "$": "Effect",
-        "keywords": [
-         "drawback"
-        ],
-        "kind": 998,
-        "rule": "unread-trigger-you-control-no",
-        "text": "When you control no permanents with phylactery counters on them"
-       },
-       {
-        "$": "Effect",
         "kind": 31,
         "players": {
          "$": "PlayerFilter"
@@ -782,39 +732,41 @@
       "text": "When you control no permanents with phylactery counters on them, sacrifice this creature.",
       "trigger": {
        "$": "TriggerCondition",
-       "text": "When you control no permanents with phylactery counters on them"
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "counter_constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "has_counter": "phylactery"
+        },
+        "kind": 5,
+        "text": "you control ..."
+       },
+       "is_state_trigger": true,
+       "text": "when you control ..."
       }
      }
     ],
     "card_hash": "82bab953e3ab6b3eecc300d06e8c9626",
     "face": 0,
     "face_name": "Phylactery Lich",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "unreadable trigger condition",
-      "remaining": [
-       "When",
-       "you",
-       "control",
-       "no",
-       "permanents",
-       "with",
-       "phylactery",
-       "counters",
-       "on",
-       "them",
-       ",",
-       "sacrifice",
-       "this",
-       "creature",
-       "."
-      ],
-      "rule": "trigger",
-      "text": "When you control no permanents with phylactery counters on them, sacrifice this creature."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Phylactery Lich",
     "oracle_id": "520c4d88-34b6-4a26-81ca-65eb8b10461c"

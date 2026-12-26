@@ -62,7 +62,7 @@
    "face": 0,
    "face_name": "Death Kiss",
    "card_hash": "138b4189e9ca8977bd708f22f25ff11b",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -157,9 +157,23 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-up-to-x",
-       "text": "up to X target creatures your opponents control ."
+       "kind": 85,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 2,
+        "count": {
+         "$": "Value",
+         "kind": 1
+        },
+        "up_to": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "text": "goad"
       }
      ],
      "text": "When this creature becomes monstrous, goad up to X target creatures your opponents control.",
@@ -178,29 +192,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "When this creature becomes monstrous, goad up to X target creatures your opponents control.",
-     "reason": "not fully consumed",
-     "consumed": 7,
-     "remaining": [
-      "up",
-      "to",
-      "X",
-      "target",
-      "creatures",
-      "your",
-      "opponents",
-      "control",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

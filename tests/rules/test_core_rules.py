@@ -339,8 +339,8 @@ def test_a_state_trigger_fires_when_the_condition_becomes_true(board):
     assert game.pending_triggers
 
 
-def test_a_state_trigger_does_not_re_fire_while_it_stays_true(board):
-    """CR 603.8b, and without it the stack would fill up for ever."""
+def test_a_state_trigger_does_not_re_fire_until_it_has_left_the_stack(board):
+    """CR 603.8, and without it the stack would fill up for ever."""
     game = board.game
     board.scripts.add("Platinum Angel", low_life_state_trigger())
     board.play("Platinum Angel", controller=0)
@@ -348,10 +348,12 @@ def test_a_state_trigger_does_not_re_fire_while_it_stays_true(board):
 
     check_state_triggers(game)
     assert len(game.pending_triggers) == 1
-    game.pending_triggers.clear()
-
     check_state_triggers(game)
-    assert not game.pending_triggers
+    assert len(game.pending_triggers) == 1, "still waiting"
+
+    game.pending_triggers.clear()  # gone, and the state still holds
+    check_state_triggers(game)
+    assert len(game.pending_triggers) == 1
 
 
 def test_a_state_trigger_re_arms_once_the_condition_goes_false(board):

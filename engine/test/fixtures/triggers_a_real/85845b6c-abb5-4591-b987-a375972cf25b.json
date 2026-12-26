@@ -100,7 +100,18 @@
         ]
        },
        "is_ability": false,
-       "same_name_in_graveyard": true,
+       "shares": "name",
+       "shares_with": [
+        {
+         "$": "ObjectFilter",
+         "zones": {
+          "$set": [
+           3
+          ]
+         },
+         "owner": 1
+        }
+       ],
        "count": {
         "$": "Value",
         "constant": 1

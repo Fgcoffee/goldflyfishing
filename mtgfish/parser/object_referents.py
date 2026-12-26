@@ -41,6 +41,7 @@ from ..rules.cr600_spells_and_abilities.effects import (
     Effect,
     EffectKind,
 )
+from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import ConditionKind, ObjectFilter, Value, ValueKind
 
 #: The object the resolution is talking about - what a settled reference reads.
@@ -202,6 +203,10 @@ def settle_referents(ability: Ability, *, spell_paid: bool = False) -> Ability |
     if ability.kind is AbilityKind.TRIGGERED and ability.trigger is not None:
         subject = ability.trigger.subject
         cause = ability.trigger.source
+        if ability.trigger.event_kinds == {EventKind.DISCARDED} and subject is not None and subject.source_only:
+            # "When a spell or ability an opponent controls causes you to
+            # discard this card, it deals 4 damage": this card, not the spell.
+            cause = None
         about = [spec for spec in (subject, cause) if spec is not None and not spec.source_only]
         if subject is not None and cause is not None and about:
             # "Whenever an Archer you control deals damage to a creature,

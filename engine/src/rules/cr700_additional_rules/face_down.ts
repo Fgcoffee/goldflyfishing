@@ -10,10 +10,11 @@
 import { CardType, Layout, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import { agentFor, invalidateAllCharacteristics, logRecord, permanents, player, type Game } from "../../kernel/game";
-import { addCounters, invalidateCharacteristics, isLive, isPermanent, objectText, type GameObject } from "../../kernel/gameobject";
+import { invalidateCharacteristics, isLive, isPermanent, objectText, type GameObject } from "../../kernel/gameobject";
 import { allocateTimestamp, type PlayerId } from "../../kernel/ids";
 import { hasType } from "../cr200_parts_of_a_card/characteristics";
 import { printedCharacteristics, characteristicsOf } from "../cr600_spells_and_abilities/layers";
+import { addCounters } from "../cr100_game_concepts/actions";
 import { emit } from "../emit";
 import type { Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { layoutOf } from "./faces";
@@ -61,9 +62,7 @@ export function turnFaceUp(game: Game, obj: GameObject, options: { megamorph?: b
   // PORT: CR 208.2b "as this enters or is turned face up" choices
   // (_as_it_is_turned_face_up) come with replacement effects.
   if (options.megamorph) {
-    addCounters(obj, "+1/+1", 1);
-    invalidateCharacteristics(obj);
-    invalidateAllCharacteristics(game);
+    addCounters(game, obj, "+1/+1", 1, { source: obj.id });
   }
   logRecord(game, `${objectText(obj, characteristicsOf(game, obj).name)} is turned face up`, { kind: "face-up", player: obj.controller });
   emit(game, event(EventKind.TURNED_FACE_UP, { objectId: obj.id, player: obj.controller }));

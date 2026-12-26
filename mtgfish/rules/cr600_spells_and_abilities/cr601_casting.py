@@ -1173,11 +1173,11 @@ def target_bounds(game: Game, effect, controller=NO_PLAYER, x_value: int = 0) ->
     if spec is None or effect.targets_its_player:
         return 1, 1
     if spec.count is None:
-        return (0, None) if spec.up_to else (1, 1)
+        return (spec.fewest, None) if spec.up_to else (1, 1)
     from ..kernel.values import evaluate
 
     most = max(0, evaluate(game, spec.count, controller=controller, x_value=x_value))
-    return (0 if spec.up_to else most), most
+    return (min(spec.fewest, most) if spec.up_to else most), most
 
 
 def settle_target_choices(

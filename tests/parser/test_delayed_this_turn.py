@@ -2,7 +2,7 @@
 
 import pytest
 
-from mtgfish.parser.compile import parse_card
+from mtgfish.parser.compile import parse_card, working
 from mtgfish.rules.cr600_spells_and_abilities.abilities import AbilityKind
 from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
 from mtgfish.rules.kernel.enums import Duration
@@ -30,4 +30,6 @@ def test_a_sorcerys_is_its_spell_ability(card_db):
 
 
 def test_a_target_in_the_condition_is_not_read(card_db):
-    assert not parse_card(card_db.lookup("Graceful Reprieve")).fully_parsed
+    """A placeholder at most: it never runs."""
+    abilities = [a for face in parse_card(card_db.lookup("Graceful Reprieve")).faces for a in face.abilities]
+    assert not any(working(a) for a in abilities) and delayed(card_db.lookup("Graceful Reprieve")) == []

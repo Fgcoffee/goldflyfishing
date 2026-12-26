@@ -9,13 +9,15 @@
 
 import type { Ability, Effect } from "../../ir";
 import { event, EventKind, type GameEvent } from "../../kernel/events";
-import { apnapOrder, invalidateAllCharacteristics, logRecord, player, type Game } from "../../kernel/game";
+import { apnapOrder, invalidateAllCharacteristics, logRecord, permanents, player, type Game } from "../../kernel/game";
 import { NO_OBJECT, NO_PLAYER, type PlayerId } from "../../kernel/ids";
+import type { GameObject } from "../../kernel/gameobject";
 import { emit } from "../emit";
 import { ir } from "../ir_read";
 import { draw, loseLife, mill } from "../cr100_game_concepts/actions";
-import { isLand } from "../cr200_parts_of_a_card/characteristics";
-import { printedCharacteristics } from "../cr600_spells_and_abilities/layers";
+import { hasKeyword, isLand } from "../cr200_parts_of_a_card/characteristics";
+import { characteristicsOf, printedCharacteristics } from "../cr600_spells_and_abilities/layers";
+import { faceCount, transform } from "./faces";
 import { pendingTrigger, type PendingTrigger } from "../cr600_spells_and_abilities/triggers";
 
 /**
@@ -184,21 +186,38 @@ export function isDay(game: Game): boolean | null {
 }
 
 export function becomeDay(game: Game): void {
-  if (game.dayNight !== true) {
-    game.dayNight = true;
-    invalidateAllCharacteristics(game); // "as long as it's day"
-    logRecord(game, "It becomes day", { kind: "daynight" });
-    emit(game, event(EventKind.DAY_NIGHT_CHANGED, { amount: 1 }));
-  }
+  becomes(game, true);
 }
 
 export function becomeNight(game: Game): void {
-  if (game.dayNight !== false) {
-    game.dayNight = false;
-    invalidateAllCharacteristics(game);
-    logRecord(game, "It becomes night", { kind: "daynight" });
-    emit(game, event(EventKind.DAY_NIGHT_CHANGED, { amount: 0 }));
+  becomes(game, false);
+}
+
+function becomes(game: Game, day: boolean): void {
+  const before = game.dayNight;
+  if (before === day) return;
+  game.dayNight = day;
+  invalidateAllCharacteristics(game); // "as long as it's day"
+  logRecord(game, day ? "It becomes day" : "It becomes night", { kind: "daynight" });
+  settleDayNight(game);
+  // CR 731.1a: from neither, day doesn't "become night", nor night day.
+  if (before !== null) emit(game, event(EventKind.DAY_NIGHT_CHANGED, { amount: day ? 1 : 0 }));
+}
+
+/**
+ * CR 702.145c-d, 702.145f-g: with daybound about it becomes day (else, with
+ * nightbound, night), and such a permanent showing the wrong face for it
+ * transforms. At once, not a state-based action.
+ */
+export function settleDayNight(game: Game): void {
+  const bound = (keyword: string, face: number): GameObject[] =>
+    [...permanents(game)].filter((o) => o.faceIndex === face && !o.faceDown && faceCount(o) > 1 && hasKeyword(characteristicsOf(game, o), keyword));
+  if (game.dayNight === null) {
+    if (bound("Daybound", 0).length > 0) becomeDay(game);
+    else if (bound("Nightbound", 1).length > 0) becomeNight(game);
+    return;
   }
+  for (const obj of game.dayNight ? bound("Nightbound", 1) : bound("Daybound", 0)) transform(game, obj, { bound: true });
 }
 
 /**

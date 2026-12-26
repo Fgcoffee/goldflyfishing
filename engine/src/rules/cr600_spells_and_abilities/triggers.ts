@@ -15,7 +15,7 @@
 import { additionalTriggers, enteringTriggersNothing, putHideawayTriggers } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, TriggerCondition } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
-import { event, EventKind, looksBackInTime, withAmount, type GameEvent } from "../../kernel/events";
+import { event, EventKind, looksBackInTime, playerNamedBy, withAmount, type GameEvent } from "../../kernel/events";
 import { agentFor, apnapOrder, livingPlayers, logRecord, opponents, targetedCountKey, turnHistoryCountKey, zoneList, type Game } from "../../kernel/game";
 import { counterCount, isLive, newGameObject, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
@@ -187,7 +187,7 @@ export function collectTriggers(game: Game, e: GameEvent): void {
   const pending = pendingOf(game);
   for (const [obj, ability] of found) {
     const trigger = ability.trigger ?? null;
-    if (trigger !== null && flag(trigger.batched) && foldIntoBatch(game, obj, ability, e)) continue;
+    if (trigger !== null && (flag(trigger.batched) || damagedAtOnce(trigger, e) || dealtAtOnce(trigger, e)) && foldIntoBatch(game, obj, ability, e)) continue;
     if (trigger !== null && flag(trigger.once_each_turn)) {
       // "This ability triggers only once each turn" (CR 603.2).
       const key = `${obj.id}|${abilityKey(ability)}`;
@@ -200,6 +200,8 @@ export function collectTriggers(game: Game, e: GameEvent): void {
       // "That many" counts the batch (CR 603.2c).
       noted = withAmount(e, Math.max(1, e.amount));
     }
+    // CR 508.3e: "whenever you attack a player, ... that player": the one attacked.
+    if (trigger !== null && e.kind === EventKind.ATTACKS && NAMES_WHO_IS_ATTACKED.has(num(trigger.attacked))) noted = { ...e, thatPlayer: e.amount as PlayerId };
     const entry = pendingTrigger(source, ability, noted, controller, game.eventBatch);
     pending.push(entry);
     // CR 603.2c: three counters placed at once are three occurrences.
@@ -256,6 +258,33 @@ function alternativeFunctionsHere(source: GameObject, trigger: TriggerCondition,
   return source.zone !== Zone.STACK || functionsIn(trigger).has(Zone.STACK);
 }
 
+/** `attacked` values naming someone other than you: a player, one of your opponents. */
+const NAMES_WHO_IS_ATTACKED: ReadonlySet<number> = new Set([3, 6]);
+
+const DAMAGE_KINDS: ReadonlySet<number> = new Set([EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT]);
+
+/**
+ * "Whenever this creature is dealt damage" (CR 603.2c): damage dealt to it at
+ * the same time by several sources - three blockers - is one event, and "that
+ * much" their total. One naming who deals it triggers for each (CR 120.9).
+ */
+function damagedAtOnce(trigger: TriggerCondition, e: GameEvent): boolean {
+  return DAMAGE_KINDS.has(e.kind) && [trigger, ...list(trigger.alternatives)].every((part) => part.source == null);
+}
+
+/**
+ * "Whenever equipped creature deals combat damage" (CR 603.2c, the Umezawa's
+ * Jitte ruling): one event for all it dealt at once - to two blockers, or to
+ * a blocker and a player - and "that much" the total. One naming who was
+ * dealt it triggers for each.
+ */
+function dealtAtOnce(trigger: TriggerCondition, e: GameEvent): boolean {
+  return (
+    DAMAGE_KINDS.has(e.kind) &&
+    [trigger, ...list(trigger.alternatives)].every((part) => part.source != null && part.subject == null && part.players == null && !flag(part.to_player))
+  );
+}
+
 /**
  * CR 603.2c: "whenever one or more creatures die" triggers once for
  * everything that happened at the same time; the pending trigger's amount
@@ -265,14 +294,19 @@ function foldIntoBatch(game: Game, obj: GameObject, ability: Ability, e: GameEve
   let folded = false;
   const pending = pendingOf(game);
   const trigger = ability.trigger!;
+  const each = !flag(trigger.batched); // one for each thing dealt damage, or each dealing it
+  const byDealer = each && dealtAtOnce(trigger, e);
+  const attacked = num(trigger.attacked);
   pending.forEach((p, index) => {
+    if (each && !DAMAGE_KINDS.has(p.event.kind)) return;
+    if (byDealer ? p.event.source !== e.source : each && (p.event.objectId !== e.objectId || p.event.player !== e.player)) return;
     if (
       p.batch === game.eventBatch &&
       p.source === obj.id &&
       irEqual(p.ability, ability) &&
       (p.event.player === e.player || !(flag(trigger.to_player) || trigger.players != null))
     ) {
-      if (e.kind === EventKind.ATTACKS && num(trigger.attacked) === 6) {
+      if (e.kind === EventKind.ATTACKS && NAMES_WHO_IS_ATTACKED.has(attacked)) {
         // "One or more creatures attack a player": one trigger for each player
         // attacked, its amount that player ("that player"). Python `_fold_into_batch`.
         if (p.event.amount === e.amount) folded = true;
@@ -462,14 +496,18 @@ function rightPhase(trigger: TriggerCondition, e: GameEvent): boolean {
   return true;
 }
 
+/** A state no ability changes ("you win", when you can't) would trigger for ever: a draw by CR 104.4b, given up on here. */
+const STATE_TRIGGER_LIMIT = 10;
+
 /**
- * Fire state triggers whose condition has just become true (CR 603.8): once
- * when it becomes true, and not again until it has been false in between.
+ * State triggers (CR 603.8): when the state is true, and again once that
+ * ability has left the stack if the state is still true then ("it was
+ * countered and there's still no ice on it").
  */
 export function checkStateTriggers(game: Game): void {
   const hooks = matchHooks();
-  const armed = game.armedStateTriggers;
-  const stillTrue = new Set<string>();
+  const before = game.armedStateTriggers;
+  const stillTrue = new Map<string, number>();
   for (const obj of triggerSources(game)) {
     triggerAbilities(game, obj).forEach((ability, index) => {
       if (num(ability.kind) !== TRIGGERED || flag(ability.unparsed)) return;
@@ -479,12 +517,23 @@ export function checkStateTriggers(game: Game): void {
       const key = `${obj.id}|${index}`;
       const condition = trigger.intervening_if ?? { $: "Condition" };
       if (!hooks.holds(game, condition, { source: obj.id, controller: obj.controller })) return;
-      stillTrue.add(key);
-      if (armed.has(key)) return; // Already triggered and never went false.
+      const times = before.get(key) ?? 0;
+      stillTrue.set(key, times);
+      if (times >= STATE_TRIGGER_LIMIT || waiting(game, obj.id, ability)) return;
+      stillTrue.set(key, times + 1);
       pendingOf(game).push(pendingTrigger(obj.id, ability, event(EventKind.ABILITY_TRIGGERED, { objectId: obj.id }), obj.controller));
     });
   }
   game.armedStateTriggers = stillTrue;
+}
+
+/** Whether this ability has triggered and not yet left the stack. */
+function waiting(game: Game, source: ObjectId, ability: Ability): boolean {
+  if (pendingOf(game).some((p) => p.source === source && irEqual(p.ability, ability))) return true;
+  return game.stack.some((id) => {
+    const obj = game.objects.get(id);
+    return obj !== undefined && obj.source === source && obj.ability !== null && irEqual(obj.ability, ability);
+  });
 }
 
 type Index = Map<number, [ObjectId, Ability][]>;
@@ -636,7 +685,8 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   if (trigger.source != null) {
     const cause = game.objects.get(e.source);
     if (cause === undefined) return false;
-    if (!hooks.matches(game, cause, trigger.source, { source: source.id, controller: source.controller })) return false;
+    // As it last existed: a creature that died still "deals damage" (CR 608.2h).
+    if (!hooks.matches(game, cause, trigger.source, { source: source.id, controller: source.controller, allowStale: true })) return false;
   }
   if (trigger.players != null) {
     if (e.player === NO_PLAYER) return false;
@@ -706,6 +756,7 @@ function isNthThisTurn(game: Game, trigger: TriggerCondition, e: GameEvent, sour
  */
 export function checkInterveningIf(game: Game, source: GameObject, trigger: TriggerCondition, e: GameEvent | null = null): boolean {
   if (isAlways(trigger.intervening_if)) return true;
+  if (flag(trigger.is_state_trigger)) return true; // CR 603.8: the state isn't an intervening "if"
   return matchHooks().holds(game, trigger.intervening_if!, { source: source.id, controller: source.controller, event: e });
 }
 
@@ -867,7 +918,7 @@ function chooseXWithTargets(game: Game, stackObject: GameObject, controller: Pla
   if (cost == null || source === undefined) return chooseTriggerTargets(game, stackObject, controller);
   const was = source.xValue;
   const nodes = targetedNodes(effects, stackObject.chosenModes.length > 0 ? stackObject.chosenModes : null, { game, controller, source });
-  const thatPlayer = (stackObject.triggerEvent as { player?: PlayerId } | null)?.player ?? NO_PLAYER;
+  const thatPlayer = playerNamedBy(stackObject.triggerEvent as GameEvent | null);
   try {
     const most = greatestPayable(cost, (each) => canPayCost(game, controller, each, { source: source.id }));
     const good: number[] = [];
@@ -911,7 +962,7 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
   const hooks = matchHooks();
 
   // "That player" in a target's filter: the trigger event's player.
-  const thatPlayer = (stackObject.triggerEvent as { player?: PlayerId } | null)?.player ?? NO_PLAYER;
+  const thatPlayer = playerNamedBy(stackObject.triggerEvent as GameEvent | null);
   const candidatesOf = (effect: Effect): number[] => {
     if (source !== undefined) return candidatesFor(game, source, effect, controller, thatPlayer);
     // The source is gone: the filters alone decide.
@@ -929,7 +980,7 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
     chooser === undefined
       ? candidates.map((group) => (group.length > 0 ? [group[0]!] : []))
       : chooser.call(agent, game, controller, stackObject.source, candidates);
-  const bounds = effects.map((effect) => targetBounds(game, effect, controller, stackObject.xValue, stackObject.source));
+  const bounds = effects.map((effect) => targetBounds(game, effect, controller, stackObject.xValue, stackObject.source, stackObject.triggerEvent as GameEvent | null));
   return settleTargetChoices(effects, candidates, chosen, { fillRequired: chooser === undefined, bounds });
 }
 

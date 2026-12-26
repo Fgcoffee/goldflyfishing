@@ -122,7 +122,7 @@
            "text": "gets +1/+0"
           }
          ],
-         "text": "{R} : This creature gets +1/+0 until end of turn .",
+         "text": "{R}: This creature gets +1/+0 until end of turn.",
          "cost": {
           "$": "Cost",
           "components": [
@@ -145,7 +145,7 @@
          }
         }
        ],
-       "text": "gains {R} : This creature gets +1/+0 until end of turn ."
+       "text": "gains {R}: This creature gets +1/+0 until end of turn."
       }
      ],
      "text": "Whenever an Aura becomes attached to this creature, create a 2/2 red Dragon creature token with flying. It has \"{R}: This creature gets +1/+0 until end of turn.\"",

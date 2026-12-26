@@ -1,8 +1,6 @@
 [
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 16,
@@ -130,22 +128,13 @@
       "effects": [
        {
         "$": "Effect",
-        "keywords": [
-         "drawback"
-        ],
-        "kind": 998,
-        "rule": "unread-trigger-this-enchantment-has",
-        "text": "When this enchantment has no +1/+1 counters on it"
-       },
-       {
-        "$": "Effect",
         "kind": 31,
         "players": {
          "$": "PlayerFilter"
         },
         "targets": {
          "$": "ObjectFilter",
-         "remembered": true
+         "source_only": true
         },
         "text": "sacrifice"
        }
@@ -154,37 +143,33 @@
       "text": "When this enchantment has no +1/+1 counters on it, sacrifice it.",
       "trigger": {
        "$": "TriggerCondition",
-       "text": "When this enchantment has no +1/+1 counters on it"
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "counter_type": "+1/+1",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "a counter condition"
+       },
+       "is_state_trigger": true,
+       "text": "when a counter condition"
       }
      }
     ],
     "card_hash": "7f3273cdd405989ce00294b11ec0957f",
     "face": 0,
     "face_name": "Afiya Grove",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "unreadable trigger condition",
-      "remaining": [
-       "When",
-       "this",
-       "enchantment",
-       "has",
-       "no",
-       "+1/+1",
-       "counters",
-       "on",
-       "it",
-       ",",
-       "sacrifice",
-       "it",
-       "."
-      ],
-      "rule": "trigger",
-      "text": "When this enchantment has no +1/+1 counters on it, sacrifice it."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Afiya Grove",
     "oracle_id": "056a98aa-f3f7-4ac9-9755-3e8a60a59abb"

@@ -52,7 +52,7 @@
    "face": 0,
    "face_name": "Esper Sentinel",
    "card_hash": "d5671592f8481cb08a9938eb74d41b5e",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -60,9 +60,50 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-inert-where-x-is",
-       "text": "where X is (unbound X)"
+       "kind": 6,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 13002
+       },
+       "pay_cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "generic": 1,
+             "text": "{1}"
+            }
+           ]
+          },
+          "scale": {
+           "$": "Value",
+           "kind": 3
+          }
+         }
+        ]
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 20,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "text": "draw"
+        }
+       ],
+       "text": "unless that player (unresolved) pays {X}"
       }
      ],
      "text": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",

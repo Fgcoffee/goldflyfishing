@@ -126,16 +126,40 @@
     },
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 2,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "life-total-becomes",
-       "text": "At the beginning of your end step, your life total becomes half your starting life total, rounded up."
+       "kind": 53,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 14,
+        "operands": [
+         {
+          "$": "Value",
+          "kind": 22003
+         }
+        ]
+       },
+       "text": "life total becomes"
       }
      ],
-     "text": "At the beginning of your end step, your life total becomes half your starting life total, rounded up."
+     "text": "At the beginning of your end step, your life total becomes half your starting life total, rounded up.",
+     "trigger": {
+      "$": "TriggerCondition",
+      "event_kinds": {
+       "$set": [
+        129
+       ]
+      },
+      "players": {
+       "$": "PlayerFilter"
+      },
+      "text": "at the beginning of end step"
+     }
     }
    ],
    "failures": []

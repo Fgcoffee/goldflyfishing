@@ -462,10 +462,10 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
   } else if (kind === CostKind.PUT_COUNTERS && component.filter != null && !isThisCard(component)) {
     const obj = chooseCounterBearer(game, playerId, component, amount, context);
     recordPaid(game, context, obj);
-    addCounters(game, obj, component.counter_type ?? "", amount);
+    addCounters(game, obj, component.counter_type ?? "", amount, { source: context.id });
   } else if (kind === CostKind.PUT_COUNTERS) {
     const obj = subject();
-    if (obj !== undefined) addCounters(game, obj, component.counter_type ?? "", amount);
+    if (obj !== undefined) addCounters(game, obj, component.counter_type ?? "", amount, { source: context.id });
   }
   // CHOOSE: nothing is spent; the choice is the cost.
 }
@@ -582,7 +582,7 @@ export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { s
       payLife(game, playerId, amount, source);
     } else if (kind === CostKind.PUT_COUNTERS) {
       const obj = counterBearer(game, component, source);
-      if (obj !== null) addCounters(game, obj, component.counter_type ?? "", amount);
+      if (obj !== null) addCounters(game, obj, component.counter_type ?? "", amount, { source });
     } else if (kind === CostKind.DISCARD || kind === CostKind.DISCARD_AT_RANDOM) {
       const candidates = discardCandidates(game, playerId, component);
       for (let i = 0, n = Math.min(amount, candidates.length); i < n; i += 1) {
@@ -801,9 +801,11 @@ export function payActivation(game: Game, source: GameObject, ability: Ability, 
     if (kind === CostKind.TAP_SELF) continue;
     if (kind === CostKind.LOYALTY) {
       const change = component.amount == null ? 0 : matchHooks().evaluate(game, component.amount, { controller: source.controller, xValue });
+      // A cost, not an effect: nothing doubles it (CR 606.4). Its counters are put on it all the same (CR 122.6).
       if (change >= 0) putObjectCounters(source, "loyalty", change);
       else if (takeObjectCounters(source, "loyalty", -change) < -change) throw new CastError("not enough loyalty counters");
       invalidateAllCharacteristics(game);
+      if (change > 0) emit(game, event(EventKind.COUNTER_ADDED, { objectId: source.id, player: source.controller, source: source.id, amount: change, data: ["loyalty"] }));
       continue;
     }
     const cycler = source.controller;

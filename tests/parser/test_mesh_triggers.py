@@ -52,9 +52,11 @@ def test_the_condition_may_hold_a_list(cards):
     assert ability.trigger.text.endswith("creature, or land on the battlefield")
 
 
-def test_an_instants_own_trigger_is_kept(cards):
-    (ability,) = held(cards["Guerrilla Tactics"])
-    assert ability.trigger.text.endswith("causes you to discard this card")
+def test_an_instants_own_trigger_is_read(cards):
+    # Read now: "it" is the card discarded, not the spell that made you discard it.
+    (ability,) = [a for f in parse_card(cards["Guerrilla Tactics"]).faces for a in f.abilities if a.trigger is not None]
+    (deals,) = ability.effects
+    assert deals.kind is EffectKind.DAMAGE and deals.is_targeted and deals.damage_source is None
 
 
 @pytest.mark.parametrize("name", ["Shocker", "Laquatus's Champion", "Glorious End"])

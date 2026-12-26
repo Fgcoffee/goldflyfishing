@@ -61,7 +61,7 @@
    "face": 0,
    "face_name": "Jeska, Thrice Reborn",
    "card_hash": "2a62e13e9c7925e4c3fce27a63b96ec2",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -71,10 +71,10 @@
        "$": "Effect",
        "kind": 998,
        "rule": "enters-with-counters",
-       "text": "this enters with a loyalty counter on her for each time you've cast a commander from the command zone this game."
+       "text": "this enters with a loyalty counter on it for each time you've cast a commander from the command zone this game."
       }
      ],
-     "text": "this enters with a loyalty counter on her for each time you've cast a commander from the command zone this game."
+     "text": "this enters with a loyalty counter on it for each time you've cast a commander from the command zone this game."
     },
     {
      "$": "Ability",
@@ -82,12 +82,18 @@
      "effects": [
       {
        "$": "Effect",
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "is_targeted": true,
+       "text": "choose target"
+      },
+      {
+       "$": "Effect",
        "kind": 998,
-       "keywords": [
-        "replacement"
-       ],
-       "rule": "unread-activated-choose-target-creature",
-       "text": "Choose target creature . Until your next turn , if that creature would deal combat damage to one of your opponents , it deals triple that damage to that player instead ."
+       "rule": "damage-amount-increase",
+       "text": "Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead."
       }
      ],
      "text": "0: Choose target creature. Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead.",
@@ -175,51 +181,8 @@
      "keyword": "Partner"
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "0: Choose target creature. Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Choose",
-      "target",
-      "creature",
-      ".",
-      "Until",
-      "your",
-      "next",
-      "turn",
-      ",",
-      "if",
-      "that",
-      "creature",
-      "would",
-      "deal",
-      "combat",
-      "damage",
-      "to",
-      "one",
-      "of",
-      "your",
-      "opponents",
-      ",",
-      "it",
-      "deals",
-      "triple",
-      "that",
-      "damage",
-      "to",
-      "that",
-      "player",
-      "instead",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

@@ -218,6 +218,22 @@ class EventKind(IntEnum):
     COIN_FLIP_WON = 705001
     COIN_FLIP_LOST = 705002
 
+    #: CR 701.17a: one card a player milled, after MILLED's cards have all
+    #: moved. ``object_id`` is the card where it now is (CR 701.17c) and
+    #: ``player`` whose library it came from: MILLED says only how many, and
+    #: "whenever a player mills a nonland card" asks what each was.
+    CARD_MILLED = 701017
+    #: CR 701.50a: a permanent connived (``object_id``), its controller ``player``.
+    CONNIVED = 701050
+    #: CR 702.110b: a creature exploited a creature. ``object_id`` is the
+    #: creature with exploit, ``data`` its object as the ability resolved (it
+    #: may have sacrificed itself).
+    EXPLOITED = 702110
+    #: CR 701.34: ``player`` proliferated, whatever got a counter.
+    PROLIFERATED = 701034
+    #: CR 706: ``player`` rolled ``amount`` dice at once.
+    DICE_ROLLED = 706001
+
 
 #: Events that mean a permanent left the battlefield in some form. Abilities
 #: that trigger on these use last-known information (CR 603.6e, 608.2g).
@@ -244,6 +260,8 @@ LOOK_BACK_KINDS = LEAVE_BATTLEFIELD_KINDS | frozenset(
         EventKind.PHASED_OUT,
         EventKind.UNATTACHED,
         EventKind.CONTROL_CHANGED,
+        # Exploiting itself, a creature is gone as this happens (CR 603.10a).
+        EventKind.EXPLOITED,
     }
 )
 

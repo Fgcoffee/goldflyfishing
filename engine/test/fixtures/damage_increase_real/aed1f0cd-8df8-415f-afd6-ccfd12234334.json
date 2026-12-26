@@ -128,12 +128,22 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "keywords": [
-        "unchecked-context"
-       ],
-       "rule": "damage-to-described-recipients",
-       "text": "it deals X damage to each of up to X target creatures."
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "count": {
+         "$": "Value",
+         "kind": 1
+        },
+        "up_to": true
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 1
+       },
+       "is_targeted": true,
+       "text": "deal damage"
       }
      ],
      "text": "When this enters, it deals X damage to each of up to X target creatures.",

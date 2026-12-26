@@ -1,0 +1,1873 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 31,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Myriad Landscape",
+     "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Myriad Landscape",
+   "oracle_id": "2549bc57-9ffb-4053-9f10-f2a5f792b845",
+   "scryfall_uri": "https://scryfall.com/card/eoc/169/myriad-landscape?utm_source=api"
+  },
+  "card_hash": "1df7b8d2301bb8580d606e14fe13aee5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "enters tapped"
+       }
+      ],
+      "kind": 3,
+      "text": "This land enters tapped."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "keywords": [
+         "tapped"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "supertypes_all": 1,
+         "together": "share a land type",
+         "types_all": 16,
+         "up_to": true,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       }
+      ],
+      "kind": 1,
+      "text": "{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle."
+     }
+    ],
+    "card_hash": "1df7b8d2301bb8580d606e14fe13aee5",
+    "face": 0,
+    "face_name": "Myriad Landscape",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Myriad Landscape",
+    "oracle_id": "2549bc57-9ffb-4053-9f10-f2a5f792b845"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Myriad Landscape",
+  "oracle_id": "2549bc57-9ffb-4053-9f10-f2a5f792b845"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1040,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Krosan Verge",
+     "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for a Forest card and a Plains card, put them onto the battlefield tapped, then shuffle.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Krosan Verge",
+   "oracle_id": "d9a10971-f32b-4978-952d-fed0a5bc9e36",
+   "scryfall_uri": "https://scryfall.com/card/otc/304/krosan-verge?utm_source=api"
+  },
+  "card_hash": "3f18773a7d0d707ad5a22059ac265a42",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "enters tapped"
+       }
+      ],
+      "kind": 3,
+      "text": "This land enters tapped."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "keywords": [
+         "tapped"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Forest"
+           ],
+           "zones": {
+            "$set": []
+           }
+          },
+          {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Plains"
+           ],
+           "zones": {
+            "$set": []
+           }
+          }
+         ],
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "together": "one of each",
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       }
+      ],
+      "kind": 1,
+      "text": "{2}, {T}, Sacrifice this land: Search your library for a Forest card and a Plains card, put them onto the battlefield tapped, then shuffle."
+     }
+    ],
+    "card_hash": "3f18773a7d0d707ad5a22059ac265a42",
+    "face": 0,
+    "face_name": "Krosan Verge",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Krosan Verge",
+    "oracle_id": "d9a10971-f32b-4978-952d-fed0a5bc9e36"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Krosan Verge",
+  "oracle_id": "d9a10971-f32b-4978-952d-fed0a5bc9e36"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 2600,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Protean Hulk",
+     "oracle_text": "When this creature dies, search your library for any number of creature cards with total mana value 6 or less, put them onto the battlefield, then shuffle.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Beast"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Protean Hulk",
+   "oracle_id": "10180e2f-90c5-4d41-ba44-16b14948f923",
+   "scryfall_uri": "https://scryfall.com/card/rvr/153/protean-hulk?utm_source=api"
+  },
+  "card_hash": "6cc9cf8ee7b65c7f48ef4c32166a53f0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "total_mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 3,
+          "value": {
+           "$": "Value",
+           "constant": 6
+          }
+         },
+         "types_all": 4,
+         "up_to": true,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, search your library for any number of creature cards with total mana value 6 or less, put them onto the battlefield, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "6cc9cf8ee7b65c7f48ef4c32166a53f0",
+    "face": 0,
+    "face_name": "Protean Hulk",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Protean Hulk",
+    "oracle_id": "10180e2f-90c5-4d41-ba44-16b14948f923"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Protean Hulk",
+  "oracle_id": "10180e2f-90c5-4d41-ba44-16b14948f923"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 4064,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Shared Summons",
+     "oracle_text": "Search your library for up to two creature cards with different names, reveal them, put them into your hand, then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Shared Summons",
+   "oracle_id": "c2c9dbd0-2062-4ee1-b32e-8eeacd95589c",
+   "scryfall_uri": "https://scryfall.com/card/m20/193/shared-summons?utm_source=api"
+  },
+  "card_hash": "b2d1dc84393459f21941c1f107e22fae",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "together": "different names",
+         "types_all": 4,
+         "up_to": true,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 1
+       }
+      ],
+      "kind": 0,
+      "text": "Search your library for up to two creature cards with different names, reveal them, put them into your hand, then shuffle."
+     }
+    ],
+    "card_hash": "b2d1dc84393459f21941c1f107e22fae",
+    "face": 0,
+    "face_name": "Shared Summons",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shared Summons",
+    "oracle_id": "c2c9dbd0-2062-4ee1-b32e-8eeacd95589c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shared Summons",
+  "oracle_id": "c2c9dbd0-2062-4ee1-b32e-8eeacd95589c"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1802,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Circuitous Route",
+     "oracle_text": "Search your library for up to two basic land cards and/or Gate cards, put them onto the battlefield tapped, then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Circuitous Route",
+   "oracle_id": "30afacd9-4680-4aac-8c22-584f9418822d",
+   "scryfall_uri": "https://scryfall.com/card/fdn/635/circuitous-route?utm_source=api"
+  },
+  "card_hash": "b977a05411de710e38fbcc0c68da15f3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "keywords": [
+         "tapped"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "supertypes_all": 1,
+           "types_all": 16,
+           "zones": {
+            "$set": []
+           }
+          },
+          {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Gate"
+           ],
+           "zones": {
+            "$set": []
+           }
+          }
+         ],
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "up_to": true,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       }
+      ],
+      "kind": 0,
+      "text": "Search your library for up to two basic land cards and/or Gate cards, put them onto the battlefield tapped, then shuffle."
+     }
+    ],
+    "card_hash": "b977a05411de710e38fbcc0c68da15f3",
+    "face": 0,
+    "face_name": "Circuitous Route",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Circuitous Route",
+    "oracle_id": "30afacd9-4680-4aac-8c22-584f9418822d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Circuitous Route",
+  "oracle_id": "30afacd9-4680-4aac-8c22-584f9418822d"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 2666,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Final Parting",
+     "oracle_text": "Search your library for two cards. Put one into your hand and the other into your graveyard. Then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Final Parting",
+   "oracle_id": "a5852994-d816-4e62-8a03-254223714544",
+   "scryfall_uri": "https://scryfall.com/card/cmm/160/final-parting?utm_source=api"
+  },
+  "card_hash": "47495b0c365c9d2dd48c009958eaae7f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "keywords": [
+         "other to graveyard",
+         "not shuffled yet"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 1
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "shuffle"
+       }
+      ],
+      "kind": 0,
+      "text": "Search your library for two cards. Put one into your hand and the other into your graveyard. Then shuffle."
+     }
+    ],
+    "card_hash": "47495b0c365c9d2dd48c009958eaae7f",
+    "face": 0,
+    "face_name": "Final Parting",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Final Parting",
+    "oracle_id": "a5852994-d816-4e62-8a03-254223714544"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Final Parting",
+  "oracle_id": "a5852994-d816-4e62-8a03-254223714544"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3053,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Bribery",
+     "oracle_text": "Search target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Bribery",
+   "oracle_id": "6d194882-ca37-49bb-ac9f-a751c53850a8",
+   "scryfall_uri": "https://scryfall.com/card/cmm/77/bribery?utm_source=api"
+  },
+  "card_hash": "551acc875442f8715e5b4028fa80590a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "keywords": [
+         "you search",
+         "under your control"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 5
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "types_all": 4,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13008
+        },
+        "text": "shuffle"
+       }
+      ],
+      "kind": 0,
+      "text": "Search target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles."
+     }
+    ],
+    "card_hash": "551acc875442f8715e5b4028fa80590a",
+    "face": 0,
+    "face_name": "Bribery",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bribery",
+    "oracle_id": "6d194882-ca37-49bb-ac9f-a751c53850a8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bribery",
+  "oracle_id": "6d194882-ca37-49bb-ac9f-a751c53850a8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1680,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Traverse the Outlands",
+     "oracle_text": "Search your library for up to X basic land cards, where X is the greatest power among creatures you control. Put those cards onto the battlefield tapped, then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Traverse the Outlands",
+   "oracle_id": "0d49cf51-af1f-4c17-9cf4-b82bc7c2c72e",
+   "scryfall_uri": "https://scryfall.com/card/clb/258/traverse-the-outlands?utm_source=api"
+  },
+  "card_hash": "c03196f17901947f7288593308b04e8e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 4
+         },
+         "kind": 18,
+         "operands": [
+          {
+           "$": "Value",
+           "kind": 3,
+           "of_affected": true
+          }
+         ]
+        },
+        "keywords": [
+         "stays",
+         "not shuffled yet"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "filter": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "kind": 18,
+          "operands": [
+           {
+            "$": "Value",
+            "kind": 3,
+            "of_affected": true
+           }
+          ]
+         },
+         "supertypes_all": 1,
+         "types_all": 16,
+         "up_to": true,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 0
+       },
+       {
+        "$": "Effect",
+        "keywords": [
+         "tapped"
+        ],
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "put onto the battlefield",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "shuffle"
+       }
+      ],
+      "kind": 0,
+      "text": "Search your library for up to X basic land cards, where X is the greatest power among creatures you control. Put those cards onto the battlefield tapped, then shuffle."
+     }
+    ],
+    "card_hash": "c03196f17901947f7288593308b04e8e",
+    "face": 0,
+    "face_name": "Traverse the Outlands",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Traverse the Outlands",
+    "oracle_id": "0d49cf51-af1f-4c17-9cf4-b82bc7c2c72e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Traverse the Outlands",
+  "oracle_id": "0d49cf51-af1f-4c17-9cf4-b82bc7c2c72e"
+ },
+ {
+  "bracket": [
+   "game_changer",
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 242,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Gamble",
+     "oracle_text": "Search your library for a card, put that card into your hand, discard a card at random, then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Gamble",
+   "oracle_id": "a54f0869-94c8-42af-9080-166efb9486a4",
+   "scryfall_uri": "https://scryfall.com/card/dmr/121/gamble?utm_source=api"
+  },
+  "card_hash": "169fd7ef537bf101d22f27c8a9b1278e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "not shuffled yet"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 1
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "at random"
+        ],
+        "kind": 21,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "discard"
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "shuffle"
+       }
+      ],
+      "kind": 0,
+      "text": "Search your library for a card, put that card into your hand, discard a card at random, then shuffle."
+     }
+    ],
+    "card_hash": "169fd7ef537bf101d22f27c8a9b1278e",
+    "face": 0,
+    "face_name": "Gamble",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Gamble",
+    "oracle_id": "a54f0869-94c8-42af-9080-166efb9486a4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Gamble",
+  "oracle_id": "a54f0869-94c8-42af-9080-166efb9486a4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Plains",
+     "oracle_text": "({T}: Add {W}.)",
+     "produced_mana": [
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Plains"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Plains",
+   "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+   "scryfall_uri": "https://scryfall.com/card/mdd/292/plains?utm_source=api"
+  },
+  "card_hash": "0bbe99ccdb497638347a782f294414f8",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "0bbe99ccdb497638347a782f294414f8",
+    "face": 0,
+    "face_name": "Plains",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Plains",
+    "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Plains",
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 17,
+   "commander_legal": true,
+   "edhrec_rank": 457,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Savannah",
+     "oracle_text": "({T}: Add {G} or {W}.)",
+     "produced_mana": [
+      "G",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest",
+       "Plains"
+      ],
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Savannah",
+   "oracle_id": "703243f0-8cb3-420f-958f-5fd4bde30293",
+   "scryfall_uri": "https://scryfall.com/card/vma/311/savannah?utm_source=api"
+  },
+  "card_hash": "a644f227bb1ff59e0924d7c8ff232f5a",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "a644f227bb1ff59e0924d7c8ff232f5a",
+    "face": 0,
+    "face_name": "Savannah",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Savannah",
+    "oracle_id": "703243f0-8cb3-420f-958f-5fd4bde30293"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Savannah",
+  "oracle_id": "703243f0-8cb3-420f-958f-5fd4bde30293"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 2130,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Azorius Guildgate",
+     "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.",
+     "produced_mana": [
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Gate"
+      ],
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Azorius Guildgate",
+   "oracle_id": "ad1712d8-809f-410c-8b91-ffe6fb8a69a1",
+   "scryfall_uri": "https://scryfall.com/card/fdn/683/azorius-guildgate?utm_source=api"
+  },
+  "card_hash": "57ae69bb8b5931425d675b207d3c44a2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "enters tapped"
+       }
+      ],
+      "kind": 3,
+      "text": "This land enters tapped."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 1,
+          "kind": 120,
+          "mana_produced": [
+           "{W}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {W}"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 2,
+          "kind": 120,
+          "mana_produced": [
+           "{U}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {U}"
+         }
+        ],
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add one of several"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {W} or {U}."
+     }
+    ],
+    "card_hash": "57ae69bb8b5931425d675b207d3c44a2",
+    "face": 0,
+    "face_name": "Azorius Guildgate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Azorius Guildgate",
+    "oracle_id": "ad1712d8-809f-410c-8b91-ffe6fb8a69a1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Azorius Guildgate",
+  "oracle_id": "ad1712d8-809f-410c-8b91-ffe6fb8a69a1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 22702,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Craw Wurm",
+     "oracle_text": "",
+     "power": "6",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wurm"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Craw Wurm",
+   "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+   "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+  },
+  "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+    "face": 0,
+    "face_name": "Craw Wurm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Craw Wurm",
+    "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Craw Wurm",
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 54,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Llanowar Elves",
+     "oracle_text": "{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Llanowar Elves",
+   "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+   "scryfall_uri": "https://scryfall.com/card/fdn/227/llanowar-elves?utm_source=api"
+  },
+  "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+    "face": 0,
+    "face_name": "Llanowar Elves",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Llanowar Elves",
+    "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Llanowar Elves",
+  "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2229,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Shock",
+     "oracle_text": "Shock deals 2 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Shock",
+   "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+   "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+  },
+  "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to any target."
+     }
+    ],
+    "card_hash": "d026ebd4376fa227c686cb6e595d6de6",
+    "face": 0,
+    "face_name": "Shock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shock",
+    "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shock",
+  "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d"
+ }
+]

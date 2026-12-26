@@ -118,6 +118,12 @@ export const EventKind = {
   BECAME_RENOWNED: 18002,
   COIN_FLIP_WON: 705001,
   COIN_FLIP_LOST: 705002,
+  CARD_MILLED: 701017,
+  /** CR 701.50a: a permanent connived (`objectId`), its controller `player`. */
+  CONNIVED: 701050,
+  EXPLOITED: 702110,
+  PROLIFERATED: 701034,
+  DICE_ROLLED: 706001,
 } as const;
 export type EventKind = number;
 
@@ -133,7 +139,7 @@ export function eventKindName(kind: EventKind): string {
 export const LEAVE_BATTLEFIELD_KINDS: ReadonlySet<EventKind> = new Set([EventKind.LEAVES_BATTLEFIELD, EventKind.DIES, EventKind.SACRIFICED, EventKind.DESTROYED]);
 
 /** CR 603.10: events whose triggers look back in time. */
-export const LOOK_BACK_KINDS: ReadonlySet<EventKind> = new Set([...LEAVE_BATTLEFIELD_KINDS, EventKind.UNATTACHED, EventKind.PHASED_OUT, EventKind.CONTROL_CHANGED]);
+export const LOOK_BACK_KINDS: ReadonlySet<EventKind> = new Set([...LEAVE_BATTLEFIELD_KINDS, EventKind.UNATTACHED, EventKind.PHASED_OUT, EventKind.CONTROL_CHANGED, EventKind.EXPLOITED]);
 
 /**
  * One thing that happened, or is about to. Replacement effects see it before
@@ -155,7 +161,12 @@ export interface GameEvent {
   readonly toZone: Zone | null;
   /** Kind-specific extras, e.g. the counter type for COUNTER_ADDED. */
   readonly data: readonly unknown[];
+  /** On an event a trigger noted: who its "that player" is, when not `player` ("whenever you attack a player"). */
+  readonly thatPlayer?: PlayerId;
 }
+
+/** Who "that player" is for something triggered by this event. */
+export const playerNamedBy = (e: GameEvent | null | undefined): PlayerId => e?.thatPlayer ?? e?.player ?? NO_PLAYER;
 
 export function event(kind: EventKind, fields: Partial<Omit<GameEvent, "kind">> = {}): GameEvent {
   return {

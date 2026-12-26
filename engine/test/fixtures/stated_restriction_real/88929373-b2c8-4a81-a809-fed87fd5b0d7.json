@@ -57,7 +57,7 @@
    "face": 0,
    "face_name": "Dandân",
    "card_hash": "d55886099e404223e00c210f0d853c1d",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -84,15 +84,6 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "keywords": [
-        "drawback"
-       ],
-       "rule": "unread-trigger-you-control-no",
-       "text": "When you control no Islands"
-      },
-      {
-       "$": "Effect",
        "kind": 31,
        "targets": {
         "$": "ObjectFilter",
@@ -107,33 +98,32 @@
      "text": "When you control no Islands, sacrifice this creature.",
      "trigger": {
       "$": "TriggerCondition",
-      "text": "When you control no Islands"
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 5,
+       "filter": {
+        "$": "ObjectFilter",
+        "subtypes_all": [
+         "Island"
+        ],
+        "controller": 1
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value"
+        }
+       },
+       "text": "you control ..."
+      },
+      "is_state_trigger": true,
+      "text": "when you control ..."
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "When you control no Islands, sacrifice this creature.",
-     "reason": "unreadable trigger condition",
-     "remaining": [
-      "When",
-      "you",
-      "control",
-      "no",
-      "Islands",
-      ",",
-      "sacrifice",
-      "this",
-      "creature",
-      "."
-     ],
-     "rule": "trigger"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

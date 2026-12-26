@@ -305,7 +305,7 @@ describe("group 3: attacks while ..., attacks the player with the most life (CR 
     const before = hand();
     // Player 1 has less life than player 2: no Vampire; player 0 has the most: a card, 1 life lost.
     expect(attack(b, [[preacher, 1 as PlayerId]])).toBe(1);
-    expect([...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && b.chars(o).name === "Vampire").length).toBe(0);
+    expect([...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && b.chars(o).name === "Vampire Token").length).toBe(0);
     expect(player(b.game, 0).life).toBe(39);
     expect(hand()).toBe(before + 1);
     // Now attack player 2, who doesn't have more life than everyone (player 0 has 39): no Vampire either.
@@ -313,7 +313,7 @@ describe("group 3: attacks while ..., attacks the player with the most life (CR 
     expect(attack(b, [[preacher, 2 as PlayerId]])).toBe(1);
     expect(player(b.game, 0).life).toBe(39);
     expect(hand()).toBe(before + 1);
-    expect([...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && b.chars(o).name === "Vampire").length).toBe(1);
+    expect([...b.game.objects.values()].filter((o) => o.zone === Zone.BATTLEFIELD && b.chars(o).name === "Vampire Token").length).toBe(1);
   });
 });
 

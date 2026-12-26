@@ -1200,6 +1200,19 @@ def _do_sacrifice(resolution: Resolution, effect: Effect) -> None:
         for obj in _sacrifice_choice(resolution, effect, theirs, player_id):
             sacrificed.append(obj.id)
             actions.sacrifice(game, obj, source=resolution.source)
+    if sacrificed and "exploit" in effect.keywords:
+        # CR 702.110b: this creature exploits one its controller sacrificed as
+        # its exploit ability resolved - itself too, seen as it last was.
+        exploiter = game.objects.get(resolution.source)
+        now = exploiter.superseded_by if exploiter is not None else NO_OBJECT
+        game.emit(
+            Event(
+                EventKind.EXPLOITED,
+                object_id=resolution.source if now == NO_OBJECT else now,
+                player=resolution.controller,
+                data=(resolution.source,),
+            )
+        )
     if sacrificed:
         resolution.remembered = sacrificed
 
@@ -2122,6 +2135,8 @@ def _do_damage(resolution: Resolution, effect: Effect) -> None:
         # "... deals 2 damage to target player. That player discards two
         # cards" (``PlayerScope.CHOSEN_PLAYER``).
         resolution.chosen_players = list(recipients)
+    if effect.targets_its_player:
+        return  # "to each creature target opponent controls": not to that opponent
     if not recipients and effect.players is not None and not effect.is_targeted:
         recipients = _players(resolution, effect)
     for player_id in recipients:
@@ -2901,6 +2916,14 @@ def _do_become_monarch(resolution: Resolution, effect: Effect) -> None:
         game.emit(Event(EventKind.BECAME_MONARCH, player=player_id))
 
 
+def _do_become_day_night(resolution: Resolution, effect: Effect) -> None:
+    from ..cr700_additional_rules.cr725_designations import become_day, become_night
+
+    if "if neither" in effect.keywords and resolution.game.day_night is not None:
+        return
+    (become_day if effect.keywords[0] == "day" else become_night)(resolution.game)
+
+
 def _do_if_you_do(resolution: Resolution, effect: Effect) -> None:
     """"You may sacrifice a creature. If you do, ..." - the next instruction
     of this same resolution, followed only if the last was done (CR 608.2c)."""
@@ -3035,6 +3058,22 @@ def _do_extra_turn(resolution: Resolution, effect: Effect) -> None:
 # ---------------------------------------------------------------------------
 
 
+_SPLIT_REST = {"other to hand": Zone.HAND, "other to graveyard": Zone.GRAVEYARD, "other to battlefield": Zone.BATTLEFIELD}
+
+
+def _found_together(game, spec: ObjectFilter | None, cards: list[GameObject]) -> bool:
+    """Whether a search may find these together ("with different names",
+    "with total mana value 6 or less"; "one of each" is the engine's)."""
+    if spec is None or not (spec.together or spec.total_mana_value is not None):
+        return True
+    seen = [game.characteristics(card) for card in cards]
+    most = spec.total_mana_value
+    if most is not None and most.value.kind is ValueKind.CONSTANT and sum(c.mana_value for c in seen) > most.value.constant:
+        return False
+    key = {"different names": "name", "different powers": "power", "different mana values": "mana_value"}.get(spec.together)
+    return key is None or len({getattr(c, key) for c in seen}) == len(seen)
+
+
 def _do_search_library(resolution: Resolution, effect: Effect) -> None:
     """CR 701.23: search a library for cards matching a description.
 
@@ -3085,7 +3124,7 @@ def _do_search_library(resolution: Resolution, effect: Effect) -> None:
                 source=resolution.source,
                 controller=resolution.controller if you_search else player_id,
                 remembered=before,
-            ):
+            ) and _found_together(game, spec, [*found, obj]):
                 found.append(obj)
             if not any_number and len(found) >= wanted:
                 break
@@ -3098,15 +3137,19 @@ def _do_search_library(resolution: Resolution, effect: Effect) -> None:
         # deck does not have.
         tapped = "tapped" in effect.keywords
         on_top: list[GameObject] = []
-        for index, obj in enumerate(found):
+        first = 2 if "first two" in effect.keywords else 1
+        rest = next((zone for word, zone in _SPLIT_REST.items() if word in effect.keywords), None)
+        # "Search ... for a card. If ..., put it ...": it stays till the text moves it.
+        for index, obj in enumerate([] if "stays" in effect.keywords else found):
             where = destination
-            if "other to hand" in effect.keywords and index > 0:
-                where = Zone.HAND
+            if rest is not None and index >= first:
+                where = rest
             if where is Zone.LIBRARY:
                 on_top.append(obj)
                 continue
-            moved = game.move_object(obj, where, to_player=player_id)
-            if tapped and where is Zone.BATTLEFIELD and moved.zone is Zone.BATTLEFIELD:
+            yours = "under your control" in effect.keywords
+            moved = game.move_object(obj, where, to_player=resolution.controller if yours else player_id)
+            if tapped and where is destination and where is Zone.BATTLEFIELD and moved.zone is Zone.BATTLEFIELD:
                 # A replacement effect may have sent it somewhere else.
                 moved.tapped = True
         if not you_search:  # what asks is "searches *their* library"
@@ -3119,7 +3162,7 @@ def _do_search_library(resolution: Resolution, effect: Effect) -> None:
             game.shuffle_library(player_id)
             for obj in reversed(on_top):
                 player.library.insert(0, obj.id)
-        elif not you_search:  # else the instruction that follows says who shuffles
+        elif not you_search and "not shuffled yet" not in effect.keywords:  # else what follows does
             game.shuffle_library(player_id)
         resolution.remembered = [obj.id for obj in found]
 
@@ -3307,12 +3350,11 @@ def _look_at_top(resolution: Resolution, effect: Effect, *, to_graveyard: bool) 
 
     for player_id in _players(resolution, effect):
         player = game.player(player_id)
+        # CR 701.22d, 701.25d: with an empty library the player still scries, or surveils.
         looked = [game.objects[i] for i in player.library[:count] if i in game.objects]
-        if not looked:
-            continue
 
         agent = game.agent_for(player_id)
-        if agent is not None and hasattr(agent, "choose_top_of_library"):
+        if looked and agent is not None and hasattr(agent, "choose_top_of_library"):
             keep = agent.choose_top_of_library(game, player_id, looked, to_graveyard)
         else:
             # A reasonable default that does not need a bot: keep lands and
@@ -3468,6 +3510,30 @@ def _do_look_at_top(resolution: Resolution, effect: Effect) -> None:
         for object_id in pile:
             obj = game.objects[object_id]
             game.emit(Event(EventKind.REVEALED, object_id=object_id, player=obj.owner))
+
+
+def _do_connive(resolution: Resolution, effect: Effect) -> None:
+    """CR 701.50: its controller, now or as it last was, draws N, discards N,
+    and puts a +1/+1 counter on it for each nonland card discarded."""
+    game = resolution.game
+    times = _amount(resolution, effect)
+    if times <= 0:
+        return  # CR 701.50e
+    for obj in _objects(resolution, effect):
+        player = game.player(obj.controller)
+        actions.draw(game, player.id, times)
+        nonland = 0
+        for _ in range(times):
+            if not player.hand:
+                break
+            agent = game.agent_for(player.id)
+            chosen = agent.choose_discard(game, player.id) if hasattr(agent, "choose_discard") else player.hand[-1]
+            card = game.objects.get(chosen) or game.objects[player.hand[-1]]
+            nonland += not game.printed_characteristics(card).is_land
+            actions.discard(game, card, source=resolution.source)
+        if nonland:
+            actions.add_counters(game, obj, "+1/+1", nonland, source=resolution.source)
+        game.emit(Event(EventKind.CONNIVED, object_id=obj.id, player=player.id))
 
 
 def _do_explore(resolution: Resolution, effect: Effect) -> None:
@@ -4514,6 +4580,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.PLAYER_WINS: _do_player_wins,
     EffectKind.PLAYER_LOSES: _do_player_loses,
     EffectKind.BECOME_MONARCH: _do_become_monarch,
+    EffectKind.BECOME_DAY_NIGHT: _do_become_day_night,
     EffectKind.START_ENGINES: _do_start_engines,
     EffectKind.PAY_COST: _do_pay_cost,
     EffectKind.IF_YOU_DO: _do_if_you_do,
@@ -4533,6 +4600,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.PUT_ON_LIBRARY: _do_put_on_library,
     EffectKind.LOOK_AT_TOP: _do_look_at_top,
     EffectKind.EXPLORE: _do_explore,
+    EffectKind.CONNIVE: _do_connive,
     EffectKind.COPY_PERMANENT: _do_copy_permanent_effect,
     EffectKind.TURN_FACE_UP: _do_turn_face_up,
     EffectKind.TURN_FACE_DOWN: _do_turn_face_down,

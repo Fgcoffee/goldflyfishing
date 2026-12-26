@@ -139,7 +139,8 @@ def test_station_taps_another_creature_and_counts_its_power(box):
 
     action = next(a for a in box.legal() if "Station" in a["description"])
     assert not box.perform(action["index"]).get("error")
-    box.resolve_top()
+    while box.game.stack:  # its own "when this enters" waits there too
+        box.resolve_top()
 
     board = {o["name"]: o for o in box.state()["players"][0]["battlefield"]}
     assert board["Serra Angel"]["tapped"] is True, "the cost taps the creature"

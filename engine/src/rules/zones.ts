@@ -99,7 +99,9 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   let toZone = toZoneIn;
   let toPlayer = options.toPlayer;
   let faceDown = options.faceDown;
-  const transformed = options.transformed ?? false;
+  // CR 702.145b: "If it is night and this permanent is represented by a double-faced card, it enters transformed."
+  const enteringAtNight = toZoneIn === Zone.BATTLEFIELD && game.dayNight === false && options.faceDown === undefined && !obj.faceDown;
+  const transformed = options.transformed ?? (enteringAtNight && obj.faceIndex === 0 && canEnterTransformed(obj) && hasKeyword(characteristicsOf(game, obj), "Daybound"));
 
   // CR 614: replacements apply before the move, so nothing is undone.
   let prospective: GameEvent = event(EventKind.ZONE_CHANGE, { objectId: obj.id, player: owner, fromZone, toZone });
@@ -169,7 +171,7 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
     }
     game.departedInBatch.push(obj.id);
   }
-  detachAll(game, obj);
+  const unattached = detachAll(game, obj);
   removeFromZone(game, obj);
 
   // CR 111.7: a token leaving the battlefield ceases to exist. Its events go
@@ -178,6 +180,7 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
     invalidateAllCharacteristics(game);
     emit(game, event(EventKind.ZONE_CHANGE, { objectId: obj.id, player: owner, fromZone, toZone, data: [obj.id] }));
     emitZoneSpecific(game, obj, fromZone, toZone, obj);
+    emitUnattached(game, unattached, obj, obj);
     obj.zone = toZone;
     invalidateAllCharacteristics(game);
     emit(game, event(EventKind.CEASED_TO_EXIST, { objectId: obj.id, player: owner }));
@@ -250,6 +253,7 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   }
   if (redirectCounter !== null) addCounters(game, created, redirectCounter[0], redirectCounter[1], { source: created.id });
   emitZoneSpecific(game, created, fromZone, toZone, obj);
+  emitUnattached(game, unattached, obj, created);
   if (shuffleAfter && toZone === Zone.LIBRARY) {
     emit(game, event(EventKind.REVEALED, { objectId: created.id, player: owner }));
     shuffle(game.rng, player(game, owner).library);
@@ -309,9 +313,19 @@ export function removeFromZone(game: Game, obj: GameObject): void {
   if (at >= 0) contents.splice(at, 1);
 }
 
-/** Unattach everything attached to this object, and detach it from its host. */
-export function detachAll(game: Game, obj: GameObject): void {
+/** CR 701.3d: leaving, it came off what it was attached to, and whatever was attached to it came off; the first looks back (CR 603.10c). */
+function emitUnattached(game: Game, unattached: [ObjectId, ObjectId][], left: GameObject, now: GameObject): void {
+  for (const [id, from] of unattached) {
+    const itself = id === left.id;
+    emit(game, event(EventKind.UNATTACHED, { objectId: itself ? now.id : id, source: from, data: itself && now.id !== left.id ? [left.id] : [] }));
+  }
+}
+
+/** Unattach everything attached to this object, and detach it from its host. Returns what came off what. */
+function detachAll(game: Game, obj: GameObject): [attachment: ObjectId, from: ObjectId][] {
+  const unattached: [ObjectId, ObjectId][] = [];
   if (obj.attachedTo !== NO_OBJECT) {
+    unattached.push([obj.id, obj.attachedTo]);
     const host = game.objects.get(obj.attachedTo);
     if (host !== undefined) {
       const at = host.attachments.indexOf(obj.id);
@@ -322,9 +336,12 @@ export function detachAll(game: Game, obj: GameObject): void {
   obj.attachedPlayer = NO_PLAYER;
   for (const id of obj.attachments) {
     const attachment = game.objects.get(id);
-    if (attachment !== undefined) attachment.attachedTo = NO_OBJECT;
+    if (attachment === undefined || attachment.attachedTo === NO_OBJECT) continue;
+    unattached.push([attachment.id, obj.id]);
+    attachment.attachedTo = NO_OBJECT;
   }
   obj.attachments = [];
+  return unattached;
 }
 
 /**

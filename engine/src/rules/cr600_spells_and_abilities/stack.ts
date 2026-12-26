@@ -146,6 +146,10 @@ function triggerSubject(game: Game, ability: Ability, e: GameEvent | null, sourc
     const cause = e.source ? game.objects.get(e.source) : undefined;
     return cause !== undefined ? [cause.id] : [];
   }
+  if (e.kind === EventKind.UNATTACHED && trigger?.subject?.source_only) {
+    // "Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent."
+    return game.objects.has(e.source) ? [e.source] : [];
+  }
   const subject = subjectOf(game, e);
   return subject !== null ? [subject.id] : [];
 }

@@ -50,7 +50,7 @@ import { chooseProtector, eligibleProtectors, moveObject, removeFromZone } from 
 import { wantsCommandZone } from "../cr600_spells_and_abilities/replacement";
 import { completeDungeon, finishedDungeons } from "../cr300_card_types/dungeons";
 import { checkRemovalFromCombat } from "../cr500_turn_structure/combat";
-import { getCityBlessing } from "./designations";
+import { getCityBlessing, settleDayNight } from "./designations";
 import { keepsItsPrepareCopy } from "./preparation";
 import { endBrokenPairs, isStillPaired } from "./soulbond";
 
@@ -96,6 +96,7 @@ function onePass(game: Game): boolean {
 
   grantEnduringStories(game);
   grantCityBlessings(game);
+  settleDayNight(game);
   // CR 702.95e: a pair ends the moment either creature stops qualifying.
   endBrokenPairs(game);
   checkPlayers(game, losers);

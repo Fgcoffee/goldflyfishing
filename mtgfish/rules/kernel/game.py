@@ -201,7 +201,7 @@ class Game:
     #: State triggers (CR 603.8) whose condition is currently true and which
     #: have already fired for it. They re-arm only once the condition goes
     #: false, or a permanently-true condition would trigger endlessly.
-    armed_state_triggers: set = field(default_factory=set)
+    armed_state_triggers: dict = field(default_factory=dict)
 
     #: Bumped whenever anything could change a derived characteristic, which
     #: invalidates every cached ``Characteristics`` at once.

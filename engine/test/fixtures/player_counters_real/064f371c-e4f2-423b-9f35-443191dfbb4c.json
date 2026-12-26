@@ -140,14 +140,30 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-trigger-an-opponent-mills",
-       "text": "Whenever an opponent mills a nonland card"
+       "rule": "unread-triggered-if-this-creature",
+       "text": "if this creature is in your graveyard , you may return it to your hand ."
       }
      ],
      "text": "Whenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.",
      "trigger": {
       "$": "TriggerCondition",
-      "text": "Whenever an opponent mills a nonland card"
+      "event_kinds": {
+       "$set": [
+        701017
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_none": 16,
+       "zones": {
+        "$set": []
+       }
+      },
+      "players": {
+       "$": "PlayerFilter",
+       "scope": 1
+      },
+      "text": "whenever cards are milled"
      }
     }
    ],
@@ -155,16 +171,9 @@
     {
      "$": "ParseFailure",
      "text": "Whenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.",
-     "reason": "unreadable trigger condition",
+     "reason": "not fully consumed",
+     "consumed": 8,
      "remaining": [
-      "Whenever",
-      "an",
-      "opponent",
-      "mills",
-      "a",
-      "nonland",
-      "card",
-      ",",
       "if",
       "this",
       "creature",
@@ -182,7 +191,7 @@
       "hand",
       "."
      ],
-     "rule": "trigger"
+     "rule": "triggered"
     }
    ]
   }

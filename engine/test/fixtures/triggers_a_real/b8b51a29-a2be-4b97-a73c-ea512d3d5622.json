@@ -86,7 +86,7 @@
          "kind": 33,
          "targets": {
           "$": "ObjectFilter",
-          "remembered": true
+          "source_only": true
          },
          "zone": 2,
          "under_owners_control": true,

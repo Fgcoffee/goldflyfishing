@@ -353,8 +353,8 @@ def test_attack_a_player(card_db):
     t = _ability(card_db, "Meriadoc Brandybuck", "Whenever one or more Halflings").trigger
     assert t.attacked == 6 and t.batched
     assert _dummies(_ability(card_db, "Meriadoc Brandybuck", "Whenever one or more Halflings")) == []
-    # "target creature that player controls" isn't bound to the player attacked: off.
-    assert "approximate-trigger" in _dummies(_ability(card_db, "Gornog, the Red Reaper", "Whenever one or more Warriors"))
+    # "target creature that player controls": the player attacked's.
+    assert [] == _dummies(_ability(card_db, "Gornog, the Red Reaper", "Whenever one or more Warriors"))
 
 
 def test_no_thopters_other_than_this_creature(card_db):

@@ -444,14 +444,12 @@ def _fateseal(instance: ActionInstance) -> tuple[Effect, ...]:
 
 @register("Connive")
 def _connive(instance: ActionInstance) -> tuple[Effect, ...]:
-    """CR 701.50: draw N, discard N, then a +1/+1 counter per nonland discarded."""
+    """CR 701.50a, 701.50d: the permanent's controller draws N, discards N,
+    then puts a +1/+1 counter on it for each nonland card discarded."""
     return (
-        Effect(EffectKind.DRAW, players=YOU, amount=_amount(instance)),
-        Effect(EffectKind.DISCARD, players=YOU, amount=_amount(instance)),
         Effect(
-            EffectKind.ADD_COUNTERS,
-            targets=SELF,
-            counter_type="+1/+1",
+            EffectKind.CONNIVE,
+            targets=instance.filter or SELF,
             amount=_amount(instance),
             text=instance.text or instance.name,
         ),

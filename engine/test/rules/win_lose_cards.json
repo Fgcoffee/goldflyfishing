@@ -116,9 +116,7 @@
   "oracle_id": "b148578c-c0bf-4785-b97c-4b6f83028008"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 4,
@@ -235,12 +233,6 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-trigger-this-deals-combat",
-        "text": "Whenever this deals combat damage to a creature"
-       },
-       {
-        "$": "Effect",
         "kind": 29,
         "targets": {
          "$": "ObjectFilter",
@@ -274,7 +266,20 @@
       "text": "Whenever this deals combat damage to a creature, destroy that creature. It can't be regenerated.",
       "trigger": {
        "$": "TriggerCondition",
-       "text": "Whenever this deals combat damage to a creature"
+       "event_kinds": {
+        "$set": [
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "text": "whenever something deals combat damage to a permanent"
       }
      },
      {
@@ -311,35 +316,8 @@
     "card_hash": "80c1fb333b116c08bcc32f4ad93455d4",
     "face": 0,
     "face_name": "Phage the Untouchable",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "unreadable trigger condition",
-      "remaining": [
-       "Whenever",
-       "this",
-       "deals",
-       "combat",
-       "damage",
-       "to",
-       "a",
-       "creature",
-       ",",
-       "destroy",
-       "that",
-       "creature",
-       ".",
-       "It",
-       "can't",
-       "be",
-       "regenerated",
-       "."
-      ],
-      "rule": "trigger",
-      "text": "Whenever this deals combat damage to a creature, destroy that creature. It can't be regenerated."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Phage the Untouchable",
     "oracle_id": "09d01406-b529-4c3b-900e-d8c889a4c400"
@@ -2533,9 +2511,7 @@
   "oracle_id": "1de1b591-a73f-4974-b507-8c63e07a0868"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 1,
@@ -2614,16 +2590,10 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-trigger-there-are-nine",
-        "text": "When there are nine or more incarnation counters on this enchantment"
-       },
-       {
-        "$": "Effect",
         "kind": 30,
         "targets": {
          "$": "ObjectFilter",
-         "remembered": true
+         "source_only": true
         },
         "text": "exile"
        }
@@ -2632,7 +2602,26 @@
       "text": "When there are nine or more incarnation counters on this enchantment, exile it.",
       "trigger": {
        "$": "TriggerCondition",
-       "text": "When there are nine or more incarnation counters on this enchantment"
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 9
+         }
+        },
+        "counter_type": "incarnation",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "counters on this"
+       },
+       "is_state_trigger": true,
+       "text": "when counters on this"
       }
      },
      {
@@ -2668,32 +2657,8 @@
     "card_hash": "0f341ee03411fa89098350b0756a2075",
     "face": 0,
     "face_name": "Nine Lives",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "unreadable trigger condition",
-      "remaining": [
-       "When",
-       "there",
-       "are",
-       "nine",
-       "or",
-       "more",
-       "incarnation",
-       "counters",
-       "on",
-       "this",
-       "enchantment",
-       ",",
-       "exile",
-       "it",
-       "."
-      ],
-      "rule": "trigger",
-      "text": "When there are nine or more incarnation counters on this enchantment, exile it."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Nine Lives",
     "oracle_id": "236e1f57-7ef5-455a-82a6-8ff6b85d8849"

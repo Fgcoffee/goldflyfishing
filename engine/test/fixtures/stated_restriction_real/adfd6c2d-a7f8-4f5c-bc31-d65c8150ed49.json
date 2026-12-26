@@ -62,7 +62,7 @@
    "face": 0,
    "face_name": "Gornog, the Red Reaper",
    "card_hash": "0b4cb978011afa31688af6d98ff74a2d",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -114,9 +114,26 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "approximate-trigger",
-       "text": "a player , target creature that player controls becomes a Coward ."
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 146,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "controller": 4
+         },
+         "is_targeted": true,
+         "duration": 0,
+         "keywords": [
+          "Coward"
+         ],
+         "rule": "replaces-types",
+         "text": "becomes"
+        }
+       ],
+       "text": "becomes"
       }
      ],
      "text": "Whenever one or more Warriors you control attack a player, target creature that player controls becomes a Coward.",
@@ -135,6 +152,7 @@
        "controller": 1
       },
       "batched": true,
+      "attacked": 6,
       "text": "whenever something attacks"
      }
     },
@@ -171,32 +189,8 @@
      "text": "Attacking Warriors you control get +X/+0, where X is the number of Cowards your opponents control."
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever one or more Warriors you control attack a player, target creature that player controls becomes a Coward.",
-     "reason": "not fully consumed",
-     "consumed": 8,
-     "remaining": [
-      "a",
-      "player",
-      ",",
-      "target",
-      "creature",
-      "that",
-      "player",
-      "controls",
-      "becomes",
-      "a",
-      "Coward",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

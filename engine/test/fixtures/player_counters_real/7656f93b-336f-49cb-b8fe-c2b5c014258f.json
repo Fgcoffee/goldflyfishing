@@ -74,7 +74,7 @@
    "face": 0,
    "face_name": "The Wise Mothman",
    "card_hash": "723ac0f0450af02fa791979972cd8bba",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -123,65 +123,47 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-trigger-one-or-more",
-       "text": "Whenever one or more nonland cards are milled"
+       "kind": 72,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "count": {
+         "$": "Value",
+         "kind": 25
+        },
+        "up_to": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "is_targeted": true,
+       "counter_type": "+1/+1",
+       "text": "add counters"
       }
      ],
      "text": "Whenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way.",
      "trigger": {
       "$": "TriggerCondition",
-      "text": "Whenever one or more nonland cards are milled"
+      "event_kinds": {
+       "$set": [
+        701017
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_none": 16,
+       "zones": {
+        "$set": []
+       }
+      },
+      "batched": true,
+      "text": "whenever cards are milled"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way.",
-     "reason": "unreadable trigger condition",
-     "remaining": [
-      "Whenever",
-      "one",
-      "or",
-      "more",
-      "nonland",
-      "cards",
-      "are",
-      "milled",
-      ",",
-      "put",
-      "a",
-      "+1/+1",
-      "counter",
-      "on",
-      "each",
-      "of",
-      "up",
-      "to",
-      "X",
-      "target",
-      "creatures",
-      ",",
-      "where",
-      "X",
-      "is",
-      "the",
-      "number",
-      "of",
-      "nonland",
-      "cards",
-      "milled",
-      "this",
-      "way",
-      "."
-     ],
-     "rule": "trigger"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

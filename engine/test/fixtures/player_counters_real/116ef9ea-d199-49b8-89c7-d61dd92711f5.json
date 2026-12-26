@@ -61,7 +61,7 @@
    "face": 0,
    "face_name": "Mirelurk Queen",
    "card_hash": "5792d0f54e8062fece562e2661becc1f",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -110,12 +110,6 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-trigger-one-or-more",
-       "text": "Whenever one or more nonland cards are milled"
-      },
-      {
-       "$": "Effect",
        "kind": 20,
        "players": {
         "$": "PlayerFilter"
@@ -148,53 +142,26 @@
      "text": "Whenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.",
      "trigger": {
       "$": "TriggerCondition",
-      "text": "Whenever one or more nonland cards are milled"
+      "event_kinds": {
+       "$set": [
+        701017
+       ]
+      },
+      "subject": {
+       "$": "ObjectFilter",
+       "types_none": 16,
+       "zones": {
+        "$set": []
+       }
+      },
+      "batched": true,
+      "once_each_turn": true,
+      "text": "whenever cards are milled"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.",
-     "reason": "unreadable trigger condition",
-     "remaining": [
-      "Whenever",
-      "one",
-      "or",
-      "more",
-      "nonland",
-      "cards",
-      "are",
-      "milled",
-      ",",
-      "draw",
-      "a",
-      "card",
-      ",",
-      "then",
-      "put",
-      "a",
-      "+1/+1",
-      "counter",
-      "on",
-      "this",
-      "creature",
-      ".",
-      "This",
-      "ability",
-      "triggers",
-      "only",
-      "once",
-      "each",
-      "turn",
-      "."
-     ],
-     "rule": "trigger"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

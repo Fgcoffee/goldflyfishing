@@ -123,7 +123,6 @@ def register(*names: str) -> Callable[[Builder], Builder]:
 MISBUILT_KEYWORDS: dict[str, str] = {
     "annihilator": "CR 702.86a: the defending player sacrifices N permanents;"
     " was every permanent an opponent controls",
-    "exploit": "CR 702.110a: you may sacrifice a creature; was every creature you control",
     "champion": "CR 702.72a: exile another creature until this leaves;"
     " was every creature you control",
     "living weapon": "CR 702.92a: create a 0/0 Germ and attach to it; created no Germ",
@@ -205,7 +204,6 @@ def _names_a_quality_beyond(instance: KeywordInstance, plain: str) -> bool:
 #: engine needs, CR section).
 KEYWORD_DUMMIES: dict[str, tuple[str, str]] = {
     "annihilator": ("whenever this attacks, the defending player sacrifices `amount` permanents", "702.86a"),
-    "exploit": ("when this enters, you may sacrifice a creature (the card's exploit trigger reads 'when this exploits')", "702.110a"),
     "champion": ("when this enters, exile another `targets` you control or sacrifice this; return it when this leaves", "702.72a"),
     "living weapon": ("when this Equipment enters, create a 0/0 black Phyrexian Germ creature token and attach this to it", "702.92a"),
     "for mirrodin!": ("when this Equipment enters, create a 2/2 red Rebel creature token and attach this to it", "702.163a"),
@@ -2236,7 +2234,7 @@ def _cast_copy_trigger(instance: KeywordInstance) -> tuple[Ability, ...]:
     )
 
 
-@register("Exploit", "Soulbond", "Soulshift", "Champion", "Tribute", "Unleash",
+@register("Soulbond", "Soulshift", "Champion", "Tribute", "Unleash",
           "Riot", "Demonstrate", "Ravenous", "Backup", "For Mirrodin!", "Hideaway",
           "Ingest", "Awaken", "Devour", "Fabricate", "Sunburst",
           )
@@ -3060,7 +3058,8 @@ def _exploit(instance: KeywordInstance) -> tuple[Ability, ...]:
 
     The sacrifice is optional and is its own trigger; whatever the card does
     *because* it exploited is a separate "when this exploits a creature"
-    trigger printed on the card, which the parser will read.
+    trigger printed on the card, for the event ``keywords`` "exploit" asks
+    of the sacrifice (EXPLOITED, CR 702.110b).
     """
     return (
         Ability.triggered(
@@ -3074,7 +3073,9 @@ def _exploit(instance: KeywordInstance) -> tuple[Ability, ...]:
                 children=(
                     Effect(
                         EffectKind.SACRIFICE,
-                        targets=CREATURES_YOU_CONTROL,
+                        players=YOU,
+                        targets=replace(CREATURES_YOU_CONTROL, count=Value.of(1)),
+                        keywords=("exploit",),
                         text="sacrifice a creature",
                     ),
                 ),
@@ -4153,31 +4154,10 @@ def _ascend(instance: KeywordInstance) -> tuple[Ability, ...]:
 
 @register("Daybound", "Nightbound")
 def _day_night(instance: KeywordInstance) -> tuple[Ability, ...]:
-    """CR 702.145: the day-night cycle, as transform triggers. Daybound is
-    702.145b-d and nightbound 702.145e-g; both live under the one rule.
-
-    Daybound turns the permanent to its night face when it becomes night;
-    nightbound the reverse. The cycle itself is tracked on the game (CR 726),
-    so these only have to react to it.
-    """
-    return (
-        Ability(
-            AbilityKind.TRIGGERED,
-            effects=(
-                Effect(
-                    EffectKind.TRANSFORM,
-                    targets=SOURCE_ONLY,
-                    text="transform it",
-                ),
-            ),
-            trigger=TriggerCondition(
-                event_kinds=frozenset({EventKind.DAY_NIGHT_CHANGED}),
-                text="when day becomes night, or night becomes day",
-            ),
-            keyword=instance.name,
-            text=instance.text or instance.name,
-        ),
-    )
+    """CR 702.145b, 702.145e: static abilities the engines apply themselves
+    (``cr725_designations.settle_day_night``): it becomes day, or night, as
+    such a permanent is there, and the permanent transforms with it."""
+    return (Ability(AbilityKind.STATIC, keyword=instance.name, text=instance.text or instance.name),)
 
 
 @register("Living metal")

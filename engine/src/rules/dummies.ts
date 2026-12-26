@@ -29,7 +29,7 @@ import type { Characteristics } from "./cr200_parts_of_a_card/characteristics";
 import { printedCharacteristics } from "./cr600_spells_and_abilities/layers";
 import type { GameObject } from "../kernel/gameobject";
 import { matchHooks } from "../kernel/hooks";
-import type { PlayerId } from "../kernel/ids";
+import { playerTarget, type PlayerId } from "../kernel/ids";
 import { Act, BLOCKS_IF_ABLE, prohibited, registerStanding } from "./cr500_turn_structure/restrictions";
 import { characteristicsOf, layerFor } from "./cr600_spells_and_abilities/layers";
 import { allocateTimestamp, NO_OBJECT, type ObjectId } from "../kernel/ids";
@@ -161,7 +161,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "exiled-name-cant-be-cast": (e) => exiledNameOf(String(e.text ?? "")),
   "chosen-name-cant-be-cast": (e) => chosenNameCastOf(String(e.text ?? "")) !== null,
   "chosen-name-cant-be-activated": (e) => chosenNameActivateOf(String(e.text ?? "")) !== null,
-  "spell-cost-increase": (e) => perTargetIncreaseOf(String(e.text ?? "")) !== null || targetTaxOf(String(e.text ?? "")) !== null,
+  "spell-cost-increase": (e) => [perTargetIncreaseOf, targetTaxOf, statedTaxOf].some((read) => read(String(e.text ?? "")) !== null),
   "block-additional-creatures": (e) => blockAdditionalOf(String(e.text ?? "")) !== null,
   "attack-as-though-no-defender": (e) => attackDespiteDefenderOf(String(e.text ?? "")) !== null,
   "attack-block-alone-restriction": (e) => aloneRestrictionOf(String(e.text ?? "")) !== null,
@@ -967,16 +967,39 @@ export function perTargetIncreaseOf(text: string): string | null {
   return /^this spell costs ((?:\{[^}]+\})+) more to cast for each target beyond the first\.?$/i.exec(text.trim())?.[1] ?? null;
 }
 
+/** What a tax on a targeted permanent (or player) adds, and whom it protects. */
+interface TargetTax {
+  readonly mana: string;
+  readonly life: number;
+  readonly self: boolean;
+  /** "you or a permanent you control". */
+  readonly you: boolean;
+  readonly commander: boolean;
+  readonly types: number;
+  readonly subtype: string;
+  /** "for each target": whatever they are. */
+  readonly perTarget: boolean;
+}
+
 /**
  * "Spells your opponents cast that target this [creature] cost {2} more to
- * cast" (Boreal Elemental, Charix), "... that target a [Merfolk / creature
- * or planeswalker] you control ..." (Kopala, Kasmina): the mana and what a
- * target must be. Anything else: null.
+ * cast" (Boreal Elemental, Charix) or "... an additional 3 life" (Terror of
+ * the Peaks), "... that target a [Merfolk / creature or planeswalker] you
+ * control ..." (Kopala, Kasmina), "... one or more commanders you control"
+ * (Esior), "... you or a permanent you control", "... for each target"
+ * (Hinata): what is added and what a target must be. Anything else: null.
  */
-export function targetTaxOf(text: string): { mana: string; self: boolean; types: number; subtype: string } | null {
-  const m = /^spells your opponents cast that target (this(?: creature| permanent)?|an? ([A-Za-z]+(?: or [a-z]+)?) you control) cost ((?:\{[^}]+\})+) more to cast\.?$/i.exec(text.trim());
+export function targetTaxOf(text: string): TargetTax | null {
+  const none = { mana: "", life: 0, self: false, you: false, commander: false, types: 0, subtype: "", perTarget: false };
+  const each = /^spells your opponents cast cost ((?:\{[^}]+\})+) more to cast for each target\.?$/i.exec(text.trim());
+  if (each !== null) return { ...none, mana: each[1]!, perTarget: true };
+  const m = /^spells your opponents cast that target (this(?: creature| permanent)?|one or more commanders you control|you or a permanent you control|an? ([A-Za-z]+(?: or [a-z]+)?) you control) cost (?:((?:\{[^}]+\})+) more|an additional (\d+) life) to cast\.?$/i.exec(text.trim());
   if (m === null) return null;
-  if (m[1]!.toLowerCase().startsWith("this")) return { mana: m[3]!, self: true, types: 0, subtype: "" };
+  const found = { ...none, mana: m[3] ?? "", life: Number(m[4] ?? 0) };
+  const what = m[1]!.toLowerCase();
+  if (what.startsWith("this")) return { ...found, self: true };
+  if (what.startsWith("one or more")) return { ...found, commander: true };
+  if (what.startsWith("you or")) return { ...found, you: true };
   const words = m[2]!.split(" or ");
   let types = 0;
   let subtype = "";
@@ -986,32 +1009,91 @@ export function targetTaxOf(text: string): { mana: string; self: boolean; types:
     else if (/^[A-Z][a-z]+$/.test(w) && words.length === 1) subtype = w;
     else return null;
   }
-  return { mana: m[3]!, self: false, types, subtype };
+  return { ...found, types, subtype };
 }
 
 /**
  * The taxes on a spell from its targets (CR 601.2f): each permanent whose
  * controller is an opponent of the caster and has such a placeholder adds
- * its mana once if the spell targets what it names.
+ * its mana or life once if the spell targets what it names.
  */
-export function targetTaxes(game: Game, spell: GameObject, caster: PlayerId): string[] {
-  const targeted = new Set(spell.targets.flat());
+export function targetTaxes(game: Game, spell: GameObject, caster: PlayerId): { mana: string; life: number }[] {
+  // CR 601.2f counts the targets chosen: the same one twice is two (CR 115.3).
+  const chosen = spell.targets.flat();
+  const targeted = new Set(chosen);
   if (targeted.size === 0) return [];
-  const out: string[] = [];
+  const out: { mana: string; life: number }[] = [];
   for (const giver of permanents(game)) {
     if (giver.controller === caster) continue;
     for (const effect of dummiesOf(game, giver, SPELL_COST_INCREASE)) {
       const tax = targetTaxOf(String(effect.text ?? ""));
       if (tax === null) continue;
+      if (tax.perTarget) {
+        out.push(...chosen.map(() => ({ mana: tax.mana, life: 0 })));
+        continue;
+      }
       const hit = [...targeted].some((id) => {
+        if (tax.you && id === playerTarget(giver.controller)) return true;
         const obj = game.objects.get(id);
         if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return false;
         if (tax.self) return obj.id === giver.id;
         if (obj.controller !== giver.controller) return false;
+        if (tax.commander && !obj.isCommander) return false;
         const c = characteristicsOf(game, obj);
         return (tax.types === 0 || (c.typeLine.types & tax.types) !== 0) && (tax.subtype === "" || hasSubtype(c, tax.subtype));
       });
-      if (hit) out.push(tax.mana);
+      if (hit) out.push({ mana: tax.mana, life: tax.life });
+    }
+  }
+  return out;
+}
+
+/** A tax on spells by when, from where or how often they're cast, or by their name. */
+interface StatedTax {
+  readonly mana: string;
+  readonly applies: (game: Game, giver: GameObject, spell: GameObject, caster: PlayerId, name: string) => boolean;
+  /** How many times it is added (CR 601.2f); once if not said. */
+  readonly times?: (game: Game, caster: PlayerId) => number;
+}
+const theirs = (giver: GameObject, caster: PlayerId): boolean => giver.controller !== caster;
+const COST = "((?:\\{[^}]+\\})+) more to cast";
+const STATED_TAXES: readonly (readonly [RegExp, Omit<StatedTax, "mana">])[] = [
+  // Paladin Class. Defense Grid: "its controller" is whoever is casting it.
+  [new RegExp(`^spells your opponents cast during your turn cost ${COST}$`, "i"), { applies: (game, giver, _s, caster) => theirs(giver, caster) && game.activePlayer === giver.controller }],
+  [new RegExp(`^each spell costs ${COST} except during its controller's turn$`, "i"), { applies: (game, _g, _s, caster) => game.activePlayer !== caster }],
+  // Aven Interrupter. CR 601.2a: once on the stack, from where it was.
+  [new RegExp(`^spells your opponents cast from graveyards or from exile cost ${COST}$`, "i"), {
+    applies: (_g, giver, spell, caster) => theirs(giver, caster) && [Zone.GRAVEYARD, Zone.EXILE].includes((spell.zone === Zone.STACK ? spell.castFrom : spell.zone) as never),
+  }],
+  // Disruptor Flute, Anointed Peacekeeper, Curse of Silence (an Aura on a player).
+  [new RegExp(`^spells with the chosen name cost ${COST}$`, "i"), { applies: (_g, giver, _s, _c, name) => name !== "" && giver.chosenName === name }],
+  [new RegExp(`^spells your opponents cast with the chosen name cost ${COST}$`, "i"), { applies: (_g, giver, _s, caster, name) => name !== "" && giver.chosenName === name && theirs(giver, caster) }],
+  [new RegExp(`^spells with the chosen name enchanted player casts cost ${COST}$`, "i"), { applies: (_g, giver, _s, caster, name) => name !== "" && giver.chosenName === name && giver.attachedPlayer === caster }],
+  // Damping Sphere: spells cast before this one, which isn't cast yet as its cost is worked out (CR 601.2i).
+  [new RegExp(`^each spell a player casts costs ${COST} for each other spell that player has cast this turn$`, "i"), { applies: () => true, times: (game, caster) => game.turnHistory.get(turnHistoryCountKey(EventKind.CAST_SPELL, caster)) ?? 0 }],
+  [new RegExp(`^each artifact spell costs ${COST} for each artifact its controller controls$`, "i"), {
+    applies: (game, _g, spell) => hasType(characteristicsOf(game, spell), CardType.ARTIFACT),
+    times: (game, caster) => permanents(game, caster).filter((o) => hasType(characteristicsOf(game, o), CardType.ARTIFACT)).length,
+  }],
+];
+
+export function statedTaxOf(text: string): StatedTax | null {
+  const t = text.trim().replace(/\.$/, "");
+  for (const [said, tax] of STATED_TAXES) {
+    const m = said.exec(t);
+    if (m !== null) return { ...tax, mana: m[1]! };
+  }
+  return null;
+}
+
+/** CR 601.2f: the taxes that bear on this spell whatever it targets, as mana and how many times (total_cost.ts). */
+export function statedTaxes(game: Game, spell: GameObject, caster: PlayerId): { mana: string; times: number }[] {
+  const out: { mana: string; times: number }[] = [];
+  for (const giver of permanents(game)) {
+    for (const effect of dummiesOf(game, giver, SPELL_COST_INCREASE)) {
+      const tax = statedTaxOf(String(effect.text ?? ""));
+      if (tax === null || !tax.applies(game, giver, spell, caster, characteristicsOf(game, spell).name)) continue;
+      out.push({ mana: tax.mana, times: tax.times === undefined ? 1 : tax.times(game, caster) });
     }
   }
   return out;
@@ -1058,13 +1140,23 @@ export function othersEnteringCountersOf(text: string): OthersEnteringCounters |
 }
 
 /**
+ * CR 614.1c, 122.6a: counters something enters with, whatever gives them, go
+ * on together, by its controller: one placement for Hardened Scales to add
+ * to and for "whenever counters are put on" to see.
+ */
+let arriving: Map<string, number> | null = null;
+function giveAsItEnters(game: Game, obj: GameObject, kind: string, n: number): void {
+  if (arriving === null) addCountersReplaceable(game, obj, kind, n, { source: obj.id });
+  else arriving.set(kind, (arriving.get(kind) ?? 0) + n);
+}
+
+/**
  * CR 614.1c ("enters with" is a replacement): the additional counters each
  * such permanent of its controller gives the one entering (Metallic Mimic,
  * Grumgully). Put on in the enters hook, as enters-with-counters' are.
  */
 function othersEnterWithCounters(game: Game, obj: GameObject): void {
   const c = characteristicsOf(game, obj);
-  let changed = false;
   for (const giver of permanents(game, obj.controller)) {
     for (const effect of dummiesOf(game, giver, OTHERS_ENTER)) {
       const rule = othersEnteringCountersOf(String(effect.text ?? ""));
@@ -1077,11 +1169,9 @@ function othersEnterWithCounters(game: Game, obj: GameObject): void {
       if (rule.notSubtype !== "" && hasSubtype(c, rule.notSubtype)) continue;
       if (rule.nontoken && obj.kind === ObjectKind.TOKEN) continue;
       if (rule.chosenType && (giver.chosenType === "" || !hasSubtype(c, giver.chosenType))) continue;
-      addCounters(obj, rule.kind, rule.count);
-      changed = true;
+      giveAsItEnters(game, obj, rule.kind, rule.count);
     }
   }
-  if (changed) invalidateObjects(game, [obj.id]);
 }
 const OTHERS_ENTER: ReadonlySet<string> = new Set(["others-enter-with-additional-counters"]);
 
@@ -1128,16 +1218,13 @@ export function enteringCountersOf(text: string): EnteringCounters | null {
  * in the enters hook, as sunburst's are).
  */
 function entersWithCounters(game: Game, obj: GameObject): void {
-  let changed = false;
   for (const effect of dummiesOf(game, obj, ENTERS_WITH)) {
     const rule = enteringCountersOf(String(effect.text ?? ""));
     if (rule === null) continue;
     const n = rule.count(obj);
     if (n <= 0) continue;
-    addCounters(obj, rule.kind, n);
-    changed = true;
+    giveAsItEnters(game, obj, rule.kind, n);
   }
-  if (changed) invalidateObjects(game, [obj.id]);
 }
 const ENTERS_WITH: ReadonlySet<string> = new Set(["enters-with-counters"]);
 
@@ -1181,7 +1268,7 @@ function escapesWithCounters(game: Game, obj: GameObject): void {
   if (!escaped(obj)) return;
   for (const effect of dummiesOf(game, obj, ESCAPES_WITH)) {
     const rule = escapeCountersOf(String(effect.text ?? ""));
-    if (rule !== null) addCountersReplaceable(game, obj, rule.kind, rule.count, { source: obj.id });
+    if (rule !== null) giveAsItEnters(game, obj, rule.kind, rule.count);
   }
 }
 const ESCAPES_WITH: ReadonlySet<string> = new Set(["escapes-with-counters"]);
@@ -3886,12 +3973,17 @@ export function putHideawayTriggers(game: Game, e: { kind: number; objectId: Obj
   if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return;
   const obj = game.objects.get(e.objectId);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return;
+  const outer = arriving;
+  arriving = new Map();
   impendingEnters(game, obj);
   devourEnters(game, obj);
   sunburstEnters(game, obj);
   entersWithCounters(game, obj);
   escapesWithCounters(game, obj);
   othersEnterWithCounters(game, obj);
+  const given = arriving;
+  arriving = outer;
+  for (const [kind, n] of given) addCountersReplaceable(game, obj, kind, n, { source: obj.id });
   // CR 722.3a: "This creature enters prepared" (Studious First-Year).
   if (hasPlaceholder(game, obj, "prepared")) becomePrepared(game, obj);
   graftEnters(game, obj);
@@ -3980,8 +4072,7 @@ function evolve(game: Game, source: ObjectId, effect: Effect): boolean {
   const [p, t] = pt(game, newcomer);
   const [sp, st] = pt(game, self);
   if (p <= sp && t <= st) return true;
-  addCounters(self, "+1/+1", 1);
-  invalidateObjects(game, [self.id]);
+  addCountersReplaceable(game, self, "+1/+1", 1, { source: self.id });
   logRecord(game, `${characteristicsOf(game, self).name} evolves`, { kind: "effect", player: self.controller });
   return true;
 }
@@ -3995,8 +4086,7 @@ function fabricate(game: Game, source: ObjectId, controller: PlayerId, effect: E
   if (self === undefined || self.zone !== Zone.BATTLEFIELD) return true;
   const n = effect.amount == null ? 1 : Math.max(0, matchHooks().evaluate(game, effect.amount, { source, controller }));
   if (n <= 0) return true;
-  addCounters(self, "+1/+1", n);
-  invalidateObjects(game, [self.id]);
+  addCountersReplaceable(game, self, "+1/+1", n, { source: self.id });
   logRecord(game, `${characteristicsOf(game, self).name}: fabricate ${n} (counters)`, { kind: "effect", player: controller });
   return true;
 }
@@ -4150,8 +4240,7 @@ function putDethroneTriggers(game: Game, attacker: ObjectId): void {
 function dethrone(game: Game, source: ObjectId): boolean {
   const obj = game.objects.get(source);
   if (obj === undefined || obj.zone !== Zone.BATTLEFIELD) return true;
-  addCounters(obj, "+1/+1", 1);
-  invalidateObjects(game, [obj.id]);
+  addCountersReplaceable(game, obj, "+1/+1", 1, { source: obj.id });
   return true;
 }
 
@@ -4310,8 +4399,7 @@ function impendingEnters(game: Game, obj: GameObject): void {
   if (obj.alternativeCostPaid !== "Impending") return;
   const n = impendingN(game, obj);
   if (n <= 0) return;
-  addCounters(obj, "time", n);
-  invalidateObjects(game, [obj.id]);
+  giveAsItEnters(game, obj, "time", n);
 }
 
 /** "At the beginning of your end step, remove a time counter from it": each such permanent of the active player. */
@@ -4464,8 +4552,7 @@ function devourEnters(game: Game, obj: GameObject): void {
   let eaten = 0;
   for (const token of food) if (sacrifice(game, token, { source: obj.id })) eaten += 1;
   if (eaten > 0 && n > 0) {
-    addCounters(obj, "+1/+1", n * eaten);
-    invalidateObjects(game, [obj.id]);
+    giveAsItEnters(game, obj, "+1/+1", n * eaten);
     logRecord(game, `${characteristicsOf(game, obj).name} devours ${eaten}`, { kind: "effect", player: obj.controller });
   }
 }
@@ -4535,8 +4622,7 @@ function sunburstEnters(game: Game, obj: GameObject): void {
   if (dummiesOf(game, obj, new Set(["keyword-sunburst"])).length === 0 || !obj.wasCast) return;
   const colours = countBits(obj.manaSpentColors & ALL_COLOURS);
   if (colours === 0) return;
-  addCounters(obj, hasType(characteristicsOf(game, obj), CardType.CREATURE) ? "+1/+1" : "charge", colours);
-  invalidateObjects(game, [obj.id]);
+  giveAsItEnters(game, obj, hasType(characteristicsOf(game, obj), CardType.CREATURE) ? "+1/+1" : "charge", colours);
 }
 
 /** CR 702.149a: "Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on it." */
@@ -4590,10 +4676,7 @@ function graftEnters(game: Game, obj: GameObject): void {
   const own = dummiesOf(game, obj, new Set(["keyword-graft"]))[0];
   if (own !== undefined) {
     const n = own.amount == null ? 0 : Math.max(0, matchHooks().evaluate(game, own.amount, { source: obj.id, controller: obj.controller }));
-    if (n > 0) {
-      addCounters(obj, "+1/+1", n);
-      invalidateObjects(game, [obj.id]);
-    }
+    if (n > 0) addCountersReplaceable(game, obj, "+1/+1", n, { source: obj.id });
   }
   if (!hasType(characteristicsOf(game, obj), CardType.CREATURE)) return;
   for (const grafter of permanents(game)) {
@@ -4602,8 +4685,8 @@ function graftEnters(game: Game, obj: GameObject): void {
     const agent = agentFor(game, grafter.controller) as { chooseGraft?(g: Game, p: PlayerId, from: GameObject, to: GameObject): boolean } | null;
     if (agent?.chooseGraft === undefined || !agent.chooseGraft(game, grafter.controller, grafter, obj)) continue;
     removeCounters(grafter, "+1/+1", 1);
-    addCounters(obj, "+1/+1", 1);
-    invalidateObjects(game, [grafter.id, obj.id]);
+    invalidateObjects(game, [grafter.id]);
+    addCountersReplaceable(game, obj, "+1/+1", 1, { source: grafter.id });
   }
 }
 

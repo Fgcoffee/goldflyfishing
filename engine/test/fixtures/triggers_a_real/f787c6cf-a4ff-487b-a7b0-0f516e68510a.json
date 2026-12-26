@@ -73,9 +73,15 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "player-gets-counters",
-       "text": "you get an experience counter."
+       "kind": 195,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "text": "get counters"
       }
      ],
      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.",

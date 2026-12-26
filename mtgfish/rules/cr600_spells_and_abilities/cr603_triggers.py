@@ -104,8 +104,10 @@ def collect_triggers(game: Game, event: Event) -> None:
 
     for obj, ability in found:
         trigger = ability.trigger
-        if trigger is not None and trigger.batched and _fold_into_batch(
-            game, obj, ability, event
+        if (
+            trigger is not None
+            and (trigger.batched or _damaged_at_once(trigger, event))
+            and _fold_into_batch(game, obj, ability, event)
         ):
             continue
         if trigger is not None and trigger.once_each_turn:
@@ -186,6 +188,16 @@ def _cast_trigger_on_the_stack(obj: GameObject, trigger) -> bool:
     )
 
 
+_DAMAGE = frozenset({EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT})
+
+
+def _damaged_at_once(trigger, event: Event) -> bool:
+    """"Whenever this creature is dealt damage" (CR 603.2c): damage dealt to
+    it at the same time by several sources is one event. One naming who deals
+    it triggers for each (CR 120.9)."""
+    return event.kind in _DAMAGE and all(part.source is None for part in (trigger, *trigger.alternatives))
+
+
 def _fold_into_batch(game: Game, obj: GameObject, ability: Ability, event: Event) -> bool:
     """CR 603.2c: "whenever one or more creatures die" triggers once for
     everything that happened at the same time.
@@ -196,9 +208,16 @@ def _fold_into_batch(game: Game, obj: GameObject, ability: Ability, event: Event
     no second trigger is made.
     """
     folded = False
+    each = not ability.trigger.batched  # one for each thing dealt damage
     # Every copy, so an ability that triggers an additional time (CR 603.2d)
     # sees the same batch in each instance.
     for index, pending in enumerate(game.pending_triggers):
+        if each and (
+            pending.event.object_id != event.object_id
+            or pending.event.player != event.player
+            or pending.event.kind not in _DAMAGE
+        ):
+            continue
         if (
             pending.batch == game.event_batch
             and pending.source == obj.id
@@ -211,7 +230,7 @@ def _fold_into_batch(game: Game, obj: GameObject, ability: Ability, event: Event
                 or not (ability.trigger.to_player or ability.trigger.players)
             )
         ):
-            if event.kind is EventKind.ATTACKS and ability.trigger.attacked == 6:
+            if event.kind is EventKind.ATTACKS and ability.trigger.attacked in (3, 6):
                 # "One or more creatures attack a player": one trigger for
                 # each player attacked, its amount that player ("that
                 # player", ATTACKED_PLAYER). Another player's attackers are
@@ -538,21 +557,32 @@ def _right_phase(trigger: TriggerCondition, event: Event) -> bool:
     return True
 
 
+#: A state no ability changes would trigger for ever: a draw by CR 104.4b,
+#: given up on here.
+STATE_TRIGGER_LIMIT = 10
+
+
+def _waiting(game: Game, source: ObjectId, ability: Ability) -> bool:
+    """Whether this ability has triggered and not yet left the stack."""
+    if any(p.source == source and p.ability == ability for p in game.pending_triggers):
+        return True
+    on_stack = (game.objects.get(i) for i in game.stack)
+    return any(o is not None and o.source == source and o.ability == ability for o in on_stack)
+
+
 def check_state_triggers(game: Game) -> None:
-    """Fire state triggers whose condition has just become true (CR 603.8).
+    """Fire state triggers whose condition is true (CR 603.8).
 
     A state trigger watches a *condition*, not an event: "when you control no
-    creatures", "when a player has 0 or less life". CR 603.8 is the subtle
-    part - it triggers once when the condition becomes true and does not
-    trigger again until the condition has been false in between. Without that,
-    a permanently-true condition would put an ability on the stack every single
-    time priority came round.
+    creatures". It doesn't trigger again until the ability has resolved, been
+    countered, or otherwise left the stack; then, if the state still holds, it
+    does.
     """
     from ..kernel.conditions import holds
     from .abilities import AbilityKind
 
-    armed = game.armed_state_triggers
-    still_true: set[tuple[int, int]] = set()
+    before = game.armed_state_triggers
+    still_true: dict[tuple[int, int], int] = {}
 
     for obj in _trigger_sources(game):
         for index, ability in enumerate(_trigger_abilities(game, obj)):
@@ -570,9 +600,10 @@ def check_state_triggers(game: Game) -> None:
             ):
                 continue
 
-            still_true.add(key)
-            if key in armed:
-                continue  # Already triggered and the condition never went false.
+            times = still_true[key] = before.get(key, 0)
+            if times >= STATE_TRIGGER_LIMIT or _waiting(game, obj.id, ability):
+                continue
+            still_true[key] = times + 1
             game.pending_triggers.append(
                 PendingTrigger(
                     obj.id,
@@ -929,6 +960,8 @@ def check_intervening_if(
     in "whenever a creature dies, if it was a Human" - both when the ability
     triggers and when it resolves.
     """
+    if trigger.is_state_trigger:
+        return True  # CR 603.8: the state isn't an intervening "if"
     if trigger.intervening_if.is_always:
         return True
     from ..kernel.conditions import holds

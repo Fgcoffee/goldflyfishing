@@ -206,7 +206,7 @@
             "text": "destroy"
            }
           ],
-          "text": "Whenever this token deals damage to a planeswalker , destroy that planeswalker .",
+          "text": "Whenever this token deals damage to a planeswalker, destroy that planeswalker.",
           "trigger": {
            "$": "TriggerCondition",
            "event_kinds": {

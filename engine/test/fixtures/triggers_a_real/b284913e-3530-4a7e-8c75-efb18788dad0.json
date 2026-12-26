@@ -73,7 +73,7 @@
        "children": [
         {
          "$": "Effect",
-         "kind": 84,
+         "kind": 101,
          "targets": {
           "$": "ObjectFilter",
           "source_only": true

@@ -67,6 +67,8 @@ class EffectKind(IntEnum):
     PUT_ON_LIBRARY = 34
     CREATE_TOKEN = 35
     EXPLORE = 36
+    #: CR 701.50: each of ``targets`` connives ``amount``.
+    CONNIVE = 701050
     #: "Look at the top N cards of your library" / "reveal the top N cards"
     #: (CR 701.20 with ``keywords`` holding "reveal"). Nothing moves: the
     #: cards are set aside, where they are, as the pile the rest of the
@@ -176,6 +178,9 @@ class EffectKind(IntEnum):
     PLAYER_LOSES = 191
     BECOME_MONARCH = 192
     TAKE_INITIATIVE = 193
+    #: CR 731.1: it becomes day, or night (``keywords[0]``); with "if
+    #: neither", only while the game has neither designation.
+    BECOME_DAY_NIGHT = 731
     ADD_ENERGY = 194
     ADD_EXPERIENCE = 195
     #: CR 122.1, 728.1: a player gets counters of a kind with no instruction
@@ -767,6 +772,7 @@ class Effect:
         return (
             self.targets is not None
             and self.targets.up_to
+            and not self.targets.fewest
             and not self.targets_its_player
         )
 

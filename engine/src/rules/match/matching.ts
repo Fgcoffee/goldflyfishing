@@ -509,6 +509,19 @@ function inCommon(game: Game, obj: GameObject, chars: Characteristics, spec: Obj
   return false;
 }
 
+/** Whether these objects all have one land type, or one creature type, in common (CR 205.3i, 205.3m). */
+export function allShare(quality: "land type" | "creature type", cards: readonly Characteristics[]): boolean {
+  const each = cards
+    .map((chars) => (quality === "land type" ? new Set(landTypesOf(chars.typeLine)) : creatureTypesFor(chars)))
+    .filter((types) => types !== null); // null: every type there is, a changeling's
+  return each.length === 0 || [...each[0]!].some((type) => each.every((types) => types.has(type)));
+}
+
+/** Whether these cards all have different names (CR 201.2a: a split card has two). */
+export function differentNames(cards: readonly Characteristics[]): boolean {
+  return cards.every((card, i) => cards.slice(0, i).every((other) => !shares("name", card, other)));
+}
+
 /** Whether two objects have this in common; nothing in common with an object that has none of it. */
 function shares(quality: string, mine: Characteristics, theirs: Characteristics): boolean {
   const meet = (a: ReadonlySet<string>, b: ReadonlySet<string>): boolean => [...a].some((each) => b.has(each));

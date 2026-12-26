@@ -890,9 +890,7 @@
   "oracle_id": "9ba89c25-5302-414f-a2ec-436b8981999d"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 2,
@@ -952,12 +950,6 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-trigger-this-spacecraft-enters",
-        "text": "When this Spacecraft enters"
-       },
-       {
-        "$": "Effect",
         "is_targeted": true,
         "kind": 32,
         "targets": {
@@ -979,7 +971,16 @@
       "text": "When this Spacecraft enters, return up to two target non-Spacecraft creatures to their owners' hands.",
       "trigger": {
        "$": "TriggerCondition",
-       "text": "When this Spacecraft enters"
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
       }
      },
      {
@@ -1068,12 +1069,6 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-trigger-this-spacecraft-attacks",
-        "text": "Whenever this Spacecraft attacks"
-       },
-       {
-        "$": "Effect",
         "amount": {
          "$": "Value",
          "constant": 4
@@ -1090,7 +1085,16 @@
       "text": "Whenever this Spacecraft attacks, defending player mills four cards.",
       "trigger": {
        "$": "TriggerCondition",
-       "text": "Whenever this Spacecraft attacks",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks",
        "trigger_if": {
         "$": "Condition",
         "constraint": {
@@ -1115,53 +1119,8 @@
     "card_hash": "8d9e2cf55e5dc85f04356bd661a65066",
     "face": 0,
     "face_name": "Specimen Freighter",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "unreadable trigger condition",
-      "remaining": [
-       "When",
-       "this",
-       "Spacecraft",
-       "enters",
-       ",",
-       "return",
-       "up",
-       "to",
-       "two",
-       "target",
-       "non-Spacecraft",
-       "creatures",
-       "to",
-       "their",
-       "owners'",
-       "hands",
-       "."
-      ],
-      "rule": "trigger",
-      "text": "When this Spacecraft enters, return up to two target non-Spacecraft creatures to their owners' hands."
-     },
-     {
-      "$": "ParseFailure",
-      "reason": "unreadable trigger condition",
-      "remaining": [
-       "Whenever",
-       "this",
-       "Spacecraft",
-       "attacks",
-       ",",
-       "defending",
-       "player",
-       "mills",
-       "four",
-       "cards",
-       "."
-      ],
-      "rule": "trigger",
-      "text": "Whenever this Spacecraft attacks, defending player mills four cards."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Specimen Freighter",
     "oracle_id": "fb84b94c-dc8c-4182-9b96-abd092b20981"

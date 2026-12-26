@@ -45,7 +45,7 @@ YOU = PlayerFilter(PlayerScope.YOU)
 _SELF_NOUNS = (
     "creature", "permanent", "artifact", "enchantment", "land", "card",
     "spell", "planeswalker", "battle", "equipment", "aura", "vehicle",
-    "token", "saga", "class", "case", "room", "creature's",
+    "token", "saga", "class", "case", "room", "siege", "spacecraft", "creature's",
 )
 
 #: Phase and step triggers. "At the beginning of your upkeep" and its
@@ -102,6 +102,34 @@ def _combat_damage_to_players(stream: Stream, source) -> TriggerCondition | None
         players=players,
         to_player=True,
         text="whenever something deals combat damage to a player",
+    )
+
+
+def _combat_damage_to_permanents(stream: Stream, source) -> TriggerCondition | None:
+    """"deals combat damage to a creature" (Stinkweed Imp): once for each
+    creature it damaged. "Deals combat damage", naming nothing (Umezawa's
+    Jitte): once for all it dealt at the same time (CR 603.2c), which the
+    engines ask of a condition with a source and no recipient."""
+    from dataclasses import replace
+
+    mark = stream.mark()
+    if not (stream.accept_phrase("deals combat damage") or stream.accept_phrase("deal combat damage")):
+        return None
+    recipient = None
+    if stream.accept("to"):
+        recipient, batched = _event_subject(stream)
+        if recipient is None or recipient is _UNREADABLE or batched or recipient.zones != frozenset({Zone.BATTLEFIELD}):
+            stream.reset(mark)
+            return None
+        recipient = replace(recipient, count=None)
+    if not (stream.at(",") or stream.at("during")):
+        stream.reset(mark)
+        return None
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.COMBAT_DAMAGE_DEALT}),
+        source=source,
+        subject=recipient,
+        text="whenever something deals combat damage" + (" to a permanent" if recipient is not None else ""),
     )
 
 
@@ -176,10 +204,6 @@ READ_BLOCKED_BY = True
 #: for a re-read when the body names "those creatures", the batch neither
 #: engine keeps.
 READ_BATCHED_ATTACKED = True
-#: Whether "attacks a player" is read (``_attacked``, value 6); off for a
-#: re-read when the body names something "that player controls", which
-#: isn't bound to the player attacked.
-READ_ATTACKS_A_PLAYER = True
 
 
 def _becomes_blocked_by_a_creature(stream: Stream, subject) -> TriggerCondition | None:
@@ -256,8 +280,6 @@ def _attacked(stream: Stream, subject) -> int:
     if not one and (subject.count is not None or subject.up_to):
         return 0
     for phrase, value in _ATTACKED:
-        if value == 6 and not READ_ATTACKS_A_PLAYER:
-            continue
         if not one and (value not in (1, 6) or not READ_BATCHED_ATTACKED):
             # "One or more creatures attack you" and "... attack a player"
             # only (see _event_trigger): the second triggers once for each
@@ -417,6 +439,13 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
         return None
 
     condition = _step_trigger(stream) or _event_trigger(stream)
+    if condition is None and stream.tokens[start].lower == "when":
+        from .trigger_events import state
+
+        condition = state(stream)
+        if condition is not None:
+            stream.skip_punct(",")
+            return condition
     if condition is None:
         return None
     condition = _while_it_has_counters(stream, condition)
@@ -1411,6 +1440,10 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
             break
     stream.reset(look)
 
+    phases = _each_of_the_main_phases(stream)
+    if phases is not None:
+        return phases
+
     # "your upkeep", "each opponent's upkeep", "each end step". The possessive
     # forms are the same player phrases with an apostrophe-s, which the
     # tokenizer keeps attached to the word.
@@ -1462,6 +1495,30 @@ def _step_trigger(stream: Stream) -> TriggerCondition | None:
     return None
 
 
+def _each_of_the_main_phases(stream: Stream) -> TriggerCondition | None:
+    """"At the beginning of each of your postcombat main phases" (Neheb, the
+    Eternal), "each of your main phases" (Carpet of Flowers), "each of
+    enchanted player's postcombat main phases" (CR 505.1a: every main phase
+    after a combat phase is a postcombat one, extra ones too)."""
+    mark = stream.mark()
+    if stream.accept_phrase("each of your"):
+        players = YOU
+    elif stream.accept_phrase("each of enchanted player's"):
+        players = PlayerFilter(PlayerScope.ENCHANTED_PLAYER)
+    else:
+        return None
+    for phrase in ("precombat main phase", "postcombat main phase", "main phase"):
+        if stream.accept_phrase(phrase + "s"):
+            return TriggerCondition(
+                event_kinds=frozenset({EventKind.PHASE_BEGAN}),
+                players=players,
+                phases=_PHASES[phrase],
+                text=f"at the beginning of each of a player's {phrase}s",
+            )
+    stream.reset(mark)
+    return None
+
+
 #: "the upkeep of enchanted <noun>'s controller".
 _ENCHANTED_NOUNS = ("creature", "land", "artifact", "enchantment", "permanent")
 #: Off for a re-read when the body names an object ("that creature") that
@@ -1477,6 +1534,8 @@ _STEP_OWNERS: tuple[tuple[str, PlayerScope], ...] = (
     ("each player's", PlayerScope.EACH_PLAYER),
     ("target opponent's", PlayerScope.TARGET_OPPONENT),
     ("target player's", PlayerScope.TARGET_PLAYER),
+    ("enchanted player's", PlayerScope.ENCHANTED_PLAYER),
+    ("enchanted opponent's", PlayerScope.ENCHANTED_PLAYER),
     ("an opponent's", PlayerScope.OPPONENT),
     ("each", PlayerScope.EACH_PLAYER),
     ("your", PlayerScope.YOU),
@@ -1591,6 +1650,11 @@ def _event_subject(stream: Stream):
 
 def _event_trigger(stream: Stream) -> TriggerCondition | None:
     """"Whenever <something> <does something>"."""
+    from .trigger_events import named_event
+
+    named = named_event(stream)
+    if named is not None:
+        return named
     mark = stream.mark()
 
     # "this creature enters" / "this permanent dies" - the source itself.
@@ -1982,7 +2046,7 @@ def _self_event(stream: Stream) -> TriggerCondition | None:
             to_player=True,
             text="when this deals combat damage to a player",
         )
-    combat = _combat_damage_to_players(stream, SELF)
+    combat = _combat_damage_to_players(stream, SELF) or _combat_damage_to_permanents(stream, SELF)
     if combat is not None:
         return combat
     if stream.accept_phrase("deals damage"):
@@ -2319,7 +2383,7 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
             to_player=True,
             text="whenever something deals combat damage to a player",
         )
-    combat = _combat_damage_to_players(stream, subject)
+    combat = _combat_damage_to_players(stream, subject) or _combat_damage_to_permanents(stream, subject)
     if combat is not None:
         return combat
     if stream.accept_phrase("deals damage"):
@@ -2647,6 +2711,10 @@ _SIMPLE_EVENTS: tuple[tuple[str, tuple[EventKind, ...], bool], ...] = (
     ("is targeted", (EventKind.TARGETED,), False),
     ("becomes blocked", (EventKind.BECOMES_BLOCKED,), False),
     ("becomes untapped", (EventKind.UNTAPPED,), False),
+    ("become tapped", (EventKind.TAPPED,), False),
+    ("explores", (EventKind.EXPLORED,), False),
+    ("connives", (EventKind.CONNIVED,), False),
+    ("become untapped", (EventKind.UNTAPPED,), False),
     ("becomes attached", (EventKind.ATTACHED,), False),
     ("is turned face up", (EventKind.TURNED_FACE_UP,), False),
     ("is turned face down", (EventKind.TURNED_FACE_DOWN,), False),
@@ -3128,6 +3196,9 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             # once - no written ", if" (CR 603.4) to ask again on resolution.
             **({"trigger_if": event_state} if event_state is not None else {}),
         )
+    done = _player_did(stream, players)
+    if done is not None:
+        return done
     look = stream.mark()
     if stream.accept("tap", "taps"):
         # "Whenever you tap a permanent for {C}" - the player is the one
@@ -3364,6 +3435,31 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             players=players,
             text="whenever a player casts a spell",
         )
+    return None
+
+
+#: What a player does that is one event for the whole of it, longest first.
+_PLAYER_DID: tuple[tuple[tuple[str, ...], frozenset[EventKind]], ...] = (
+    (("scry or surveil", "scries or surveils"), frozenset({EventKind.SCRIED, EventKind.SURVEILLED})),
+    (("scry", "scries"), frozenset({EventKind.SCRIED})),  # CR 701.22d
+    (("surveil", "surveils"), frozenset({EventKind.SURVEILLED})),  # CR 701.25d
+    (("proliferate", "proliferates"), frozenset({EventKind.PROLIFERATED})),
+    (("roll one or more dice", "rolls one or more dice"), frozenset({EventKind.DICE_ROLLED})),
+)
+
+
+def _player_did(stream: Stream, players: PlayerFilter) -> TriggerCondition | None:
+    mark = stream.mark()
+    for phrases, kinds in _PLAYER_DID:
+        if not any(stream.accept_phrase(p) for p in phrases):
+            continue
+        first = _first_time_each_turn(stream) if len(kinds) == 1 else 0
+        if stream.at(",") or stream.at("during", "or"):
+            return TriggerCondition(
+                event_kinds=kinds, players=players, ordinal=first, text=f"whenever a player {phrases[-1]}"
+            )
+        break
+    stream.reset(mark)
     return None
 
 

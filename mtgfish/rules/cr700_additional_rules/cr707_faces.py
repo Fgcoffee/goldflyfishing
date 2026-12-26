@@ -89,7 +89,7 @@ def other_face(obj: GameObject):
     return faces[1 - obj.face_index] if obj.face_index < 2 else faces[0]
 
 
-def transform(game: Game, obj: GameObject) -> bool:
+def transform(game: Game, obj: GameObject, *, bound: bool = False) -> bool:
     """Turn a double-faced permanent over (CR 701.27, 712.18).
 
     Deliberately mutates the object in place. CR 712.18 says a transforming
@@ -100,6 +100,8 @@ def transform(game: Game, obj: GameObject) -> bool:
     """
     if not can_transform(game, obj):
         return False
+    if not bound and any(game.characteristics(obj).has_keyword(k) for k in ("Daybound", "Nightbound")):
+        return False  # CR 702.145b, 702.145e: only due to that ability
 
     obj.face_index = 1 - obj.face_index
     game.invalidate_characteristics()

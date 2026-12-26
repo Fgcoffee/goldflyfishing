@@ -6,7 +6,7 @@
  * cheapest_mode_cost) and cr702_paid_costs.py (apply_emerge).
  */
 
-import { perTargetIncreases, targetTaxes } from "../dummies";
+import { perTargetIncreases, statedTaxes, targetTaxes } from "../dummies";
 import { isEmpty, parseCost, plus } from "../mana/cost";
 import type { Ability, AdditionalCost, AlternativeCost, Cost, Effect } from "../../ir";
 import { riderAbility, waitingRiders } from "../dummies";
@@ -101,7 +101,10 @@ export function computeTotalCost(game: Game, spell: GameObject, playerId: Player
     for (let i = 0; i < extraTargets; i += 1) total.base = plus(total.base, parseCost(mana));
   }
   // "Spells your opponents cast that target this creature cost {2} more" (Boreal Elemental).
-  for (const mana of targetTaxes(game, spell, playerId)) total.base = plus(total.base, parseCost(mana));
+  for (const { mana, life } of targetTaxes(game, spell, playerId)) {
+    if (mana !== "") total.base = plus(total.base, parseCost(mana));
+    if (life > 0) total.additional.push({ $: "CostComponent", kind: CostKind.PAY_LIFE as never, amount: { $: "Value", constant: life } });
+  }
 
   if (fromCommandZone && spell.isCommander) {
     total.increase += commanderTax(player(game, playerId), commanderIdentity(game, spell.id)); // CR 903.8
@@ -330,6 +333,7 @@ function costChanges(game: Game, card: GameObject, playerId: PlayerId): CostChan
       });
     }
   }
+  for (const { mana, times } of statedTaxes(game, spell, playerId)) if (times > 0) out.push({ times, mana: parseCost(mana), coloredOnly: false });
   return out;
 }
 

@@ -76,7 +76,7 @@
    "face": 0,
    "face_name": "Lukka, Bound to Ruin",
    "card_hash": "a214f97d8f8a3929cb662ec592b2daee",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -98,9 +98,41 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-activated-activate-abilities-of",
-       "text": "activate abilities of creatures ."
+       "kind": 120,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "mana_restriction": {
+        "$": "SpendOnlyOn",
+        "key": "to cast creature spells or activate abilities of creatures",
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           4
+          ]
+         },
+         "is_ability": false
+        },
+        "abilities": {
+         "$": "ObjectFilter",
+         "types_all": 4,
+         "zones": {
+          "$set": []
+         }
+        }
+       },
+       "mana_produced": [
+        "{R}",
+        "{G}"
+       ],
+       "colors": 24,
+       "text": "add {R}{G}"
       }
      ],
      "text": "+1: Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of creatures.",
@@ -138,7 +170,6 @@
        },
        "token": {
         "$": "TokenSpec",
-        "name": "Phyrexian",
         "subtypes": [
          "Phyrexian",
          "Beast"
@@ -218,25 +249,8 @@
      "once_each_turn": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "+1: Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of creatures.",
-     "reason": "not fully consumed",
-     "consumed": 13,
-     "remaining": [
-      "activate",
-      "abilities",
-      "of",
-      "creatures",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

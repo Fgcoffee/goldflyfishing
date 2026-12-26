@@ -867,7 +867,7 @@ describe("the effect's X is the spell's X (CR 107.3e)", () => {
     resolveAll(b);
     expect(castBlazeFor(b, 3)).toBe(1);
     resolveAll(b);
-    const hydras = b.game.battlefield.map((id) => b.game.objects.get(id)!).filter((o) => characteristicsOf(b.game, o).name === "Hydra");
+    const hydras = b.game.battlefield.map((id) => b.game.objects.get(id)!).filter((o) => characteristicsOf(b.game, o).name === "Hydra Token");
     expect(hydras.length).toBe(1);
     expect(counterCount(hydras[0]!, "+1/+1")).toBe(3);
     expect(current(b, zaxara).xValue).toBe(0);

@@ -96,16 +96,23 @@
       },
       {
        "$": "Effect",
-       "kind": 146,
-       "targets": {
-        "$": "ObjectFilter",
-        "remembered": true
-       },
-       "duration": 0,
-       "keywords": [
-        "Vampire"
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 146,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "duration": 0,
+         "keywords": [
+          "Vampire"
+         ],
+         "text": "becomes"
+        }
        ],
-       "text": "is X in addition to its other types"
+       "text": "becomes"
       },
       {
        "$": "Effect",
@@ -156,9 +163,16 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "gain-control",
-       "text": "Gain control of target Vampire for as long as you control this."
+       "kind": 77,
+       "targets": {
+        "$": "ObjectFilter",
+        "subtypes_all": [
+         "Vampire"
+        ]
+       },
+       "is_targeted": true,
+       "duration": 10,
+       "text": "gain control"
       }
      ],
      "text": "{3}{B}{B}: Gain control of target Vampire for as long as you control this.",

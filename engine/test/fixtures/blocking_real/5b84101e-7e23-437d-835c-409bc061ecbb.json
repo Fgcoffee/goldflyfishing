@@ -96,7 +96,7 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "attached-object-static",
+       "rule": "cant-be-targeted-by-quality",
        "text": "Enchanted creature can't be the target of spells or abilities your opponents control."
       }
      ],

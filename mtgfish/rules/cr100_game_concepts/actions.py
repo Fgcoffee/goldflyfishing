@@ -221,9 +221,10 @@ def detach(game: Game, attachment: GameObject) -> bool:
     host = game.objects.get(attachment.attached_to)
     if host is not None and attachment.id in host.attachments:
         host.attachments.remove(attachment.id)
+    from_id = attachment.attached_to
     attachment.attached_to = NO_OBJECT
     game.invalidate_characteristics()
-    game.emit(Event(EventKind.UNATTACHED, object_id=attachment.id))
+    game.emit(Event(EventKind.UNATTACHED, object_id=attachment.id, source=from_id))
     return True
 
 
@@ -711,15 +712,19 @@ def mill(game: Game, player_id: PlayerId, count: int, *, source: ObjectId = NO_O
     """CR 701.13. Milling an empty library does not cause a loss on its own."""
     player = game.player(player_id)
     milled = 0
+    cards = []
     for _ in range(count):
         if not player.library:
             break
-        game.move_object(game.objects[player.library[0]], Zone.GRAVEYARD, to_player=player_id)
+        cards.append(game.move_object(game.objects[player.library[0]], Zone.GRAVEYARD, to_player=player_id))
         milled += 1
     if milled:
         game.emit(
             Event(EventKind.MILLED, player=player_id, amount=milled, source=source)
         )
+        # "Whenever one or more nonland cards are milled" asks about each card.
+        for card in cards:
+            game.emit(Event(EventKind.CARD_MILLED, object_id=card.id, player=player_id, source=source))
     return milled
 
 
@@ -803,7 +808,10 @@ def roll_dice(game: Game, player_id: PlayerId, count: int, sides: int) -> list[i
 
     CR 107.1b: a count that came out negative rolls nothing.
     """
-    return [roll_die(game, player_id, sides) for _ in range(max(0, count))]
+    rolls = [roll_die(game, player_id, sides) for _ in range(max(0, count))]
+    if rolls:
+        game.emit(Event(EventKind.DICE_ROLLED, player=player_id, amount=len(rolls)))
+    return rolls
 
 
 def _protected_from(game: Game, target, source_obj) -> bool:

@@ -26,6 +26,11 @@ const DAMAGE: number = ir("EffectKind.DAMAGE");
  */
 export const dividesDamage = (e: Effect): boolean => flag(e.divided) && num(e.kind) === DAMAGE && isTargeted(e);
 
+const ADD_COUNTERS: number = ir("EffectKind.ADD_COUNTERS");
+
+/** Damage divided, or counters distributed, among targets (CR 601.2d). */
+export const dividesAmongTargets = (e: Effect): boolean => dividesDamage(e) || (flag(e.divided) && num(e.kind) === ADD_COUNTERS && isTargeted(e));
+
 const TARGET_PLAYER_SCOPES = new Set([PlayerScopeValues.TARGET_PLAYER, PlayerScopeValues.TARGET_OPPONENT]);
 
 /** "Target player sacrifices a creature": the target is the player (CR 115.1). */
@@ -38,9 +43,9 @@ export function targetsAPlayer(e: Effect): boolean {
   return isTargeted(e) && (e.targets == null || targetsItsPlayer(e));
 }
 
-/** "Up to one target": the target may be left unchosen (CR 601.2c). */
+/** "Up to one target" (not "one or two target creatures"): the target may be left unchosen (CR 601.2c). */
 export function targetOptional(e: Effect): boolean {
-  return e.targets != null && flag(e.targets.up_to) && !targetsItsPlayer(e);
+  return e.targets != null && flag(e.targets.up_to) && num(e.targets.fewest) === 0 && !targetsItsPlayer(e);
 }
 
 export const includesPlayers = (spec: ObjectFilter | null | undefined): boolean => spec != null && flag(spec.includes_players);
