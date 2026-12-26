@@ -7,6 +7,7 @@ import "../../src/rules/cr600_spells_and_abilities/replacement";
 import { describe, expect, it } from "vitest";
 import type { CardDocument } from "../../src/ir";
 import { Color, Phase, Step, Zone } from "../../src/kernel/enums";
+import { event, EventKind } from "../../src/kernel/events";
 import { createObject, player, type Game } from "../../src/kernel/game";
 import type { GameObject } from "../../src/kernel/gameobject";
 import { attach } from "../../src/rules/cr100_game_concepts/actions";
@@ -22,6 +23,7 @@ import { legalActions } from "../../src/rules/legality";
 import { costText } from "../../src/rules/mana/cost";
 import { FREE_CAST } from "../../src/rules/play_permissions";
 import { transform } from "../../src/rules/cr700_additional_rules/faces";
+import { emit } from "../../src/rules/emit";
 import { moveObject } from "../../src/rules/zones";
 import { setAgent } from "./agent_util";
 import DOCS from "./play_permissions_cards.json";
@@ -61,6 +63,45 @@ function castNow(b: RealBoard, obj: GameObject, who = 0): void {
 }
 const inZone = (b: RealBoard, name: string, zone: Zone): GameObject[] =>
   [...b.game.objects.values()].filter((o) => o.zone === zone && !o.supersededBy && b.chars(o).name === name);
+
+describe("a spell from among cards exiled with this", () => {
+  it("Idol of Endurance: one creature spell, free, and no second one", () => {
+    const b = board();
+    const idol = b.play("Idol of Endurance");
+    const kept = [put(b, "Grizzly Bears", Zone.GRAVEYARD), put(b, "Grizzly Bears", Zone.GRAVEYARD)];
+    emit(b.game, event(EventKind.ENTERS_BATTLEFIELD, { objectId: idol.id, player: 0 }));
+    resolveAll(b.game);
+    expect(inZone(b, "Grizzly Bears", Zone.EXILE)).toHaveLength(kept.length);
+    const inExile = inZone(b, "Grizzly Bears", Zone.EXILE);
+    expect(casts(b, inExile[0]!)).toEqual([]);
+    mana(b, Color.WHITE, 2);
+    const [use] = legalActions(b.game, 0).filter((a) => a.source === idol.id && a.kind === ActionKind.ACTIVATE_ABILITY);
+    expect(perform(b.game, 0, use!)).toBe(true);
+    resolveAll(b.game);
+    castNow(b, inExile[0]!);
+    resolveAll(b.game);
+    expect(inZone(b, "Grizzly Bears", Zone.BATTLEFIELD)).toHaveLength(1);
+    expect(casts(b, inExile[1]!)).toEqual([]); // "a creature spell"
+  });
+  it("Nivix, Aerie of the Firemind: later, until your next turn, and only an instant or sorcery", () => {
+    for (const [name, may] of [["Lightning Bolt", 1], ["Grizzly Bears", 0]] as const) {
+      const b = board();
+      const nivix = b.play("Nivix, Aerie of the Firemind");
+      moveObject(b.game, put(b, name, Zone.GRAVEYARD), Zone.LIBRARY, { toTop: true });
+      mana(b, Color.BLUE, 3);
+      mana(b, Color.RED, 1);
+      const [use] = legalActions(b.game, 0).filter((a) => a.source === nivix.id && a.kind === ActionKind.ACTIVATE_ABILITY);
+      expect(perform(b.game, 0, use!)).toBe(true);
+      resolveAll(b.game);
+      const [card] = inZone(b, name, Zone.EXILE);
+      expect(card).toBeDefined(); // still there: nothing is cast as the ability resolves
+      mana(b, Color.RED, 1);
+      mana(b, Color.GREEN, 1);
+      mana(b, Color.WHITE, 1);
+      expect(casts(b, card!).length > 0).toBe(may === 1);
+    }
+  });
+});
 
 describe("lands from elsewhere (CR 305.1)", () => {
   it("Crucible of Worlds: from your graveyard, as your land for the turn", () => {

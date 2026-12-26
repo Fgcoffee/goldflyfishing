@@ -4303,5 +4303,356 @@
   "ir_version": 2,
   "name": "One with the Multiverse",
   "oracle_id": "06bb4272-25d1-46db-8585-15f919267e1e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 22928,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Idol of Endurance",
+     "oracle_text": "When this artifact enters, exile all creature cards with mana value 3 or less from your graveyard until this artifact leaves the battlefield.\n{1}{W}, {T}: Until end of turn, you may cast a creature spell from among cards exiled with this artifact without paying its mana cost.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Idol of Endurance",
+   "oracle_id": "6b946317-8a66-41b7-b902-308784d69b90",
+   "scryfall_uri": "https://scryfall.com/card/m21/23/idol-of-endurance?utm_source=api"
+  },
+  "card_hash": "b88c137384ccac26a458d48a8e26cafe",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 5,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 3,
+          "value": {
+           "$": "Value",
+           "constant": 3
+          }
+         },
+         "owner": 1,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "exile until this leaves"
+       }
+      ],
+      "kind": 2,
+      "text": "When this artifact enters, exile all creature cards with mana value 3 or less from your graveyard until this artifact leaves the battlefield.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "per_turn": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "linked_to_source": true,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             5
+            ]
+           }
+          },
+          "text": "may play from elsewhere",
+          "without_paying": true
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{W}, {T}: Until end of turn, you may cast a creature spell from among cards exiled with this artifact without paying its mana cost."
+     }
+    ],
+    "card_hash": "b88c137384ccac26a458d48a8e26cafe",
+    "face": 0,
+    "face_name": "Idol of Endurance",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Idol of Endurance",
+    "oracle_id": "6b946317-8a66-41b7-b902-308784d69b90"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Idol of Endurance",
+  "oracle_id": "6b946317-8a66-41b7-b902-308784d69b90"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 19859,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Nivix, Aerie of the Firemind",
+     "oracle_text": "{T}: Add {C}.\n{2}{U}{R}, {T}: Exile the top card of your library. Until your next turn, you may cast it if it's an instant or sorcery spell.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Nivix, Aerie of the Firemind",
+   "oracle_id": "9c482f1d-08b4-4882-918c-448a556d3fbe",
+   "scryfall_uri": "https://scryfall.com/card/ddj/36/nivix-aerie-of-the-firemind?utm_source=api"
+  },
+  "card_hash": "a56b145300a5749a83564c7f45db8220",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "from_top": 1,
+         "owner": 1,
+         "zones": {
+          "$set": [
+           0
+          ]
+         }
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "duration": 3,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "types_any": 192,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{U}{R}, {T}: Exile the top card of your library. Until your next turn, you may cast it if it's an instant or sorcery spell."
+     }
+    ],
+    "card_hash": "a56b145300a5749a83564c7f45db8220",
+    "face": 0,
+    "face_name": "Nivix, Aerie of the Firemind",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Nivix, Aerie of the Firemind",
+    "oracle_id": "9c482f1d-08b4-4882-918c-448a556d3fbe"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Nivix, Aerie of the Firemind",
+  "oracle_id": "9c482f1d-08b4-4882-918c-448a556d3fbe"
  }
 ]

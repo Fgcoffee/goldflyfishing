@@ -6153,6 +6153,7 @@
            {
             "$": "Restriction",
             "act": 0,
+            "per_turn": 1,
             "players": {
              "$": "PlayerFilter"
             },

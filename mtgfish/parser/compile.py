@@ -3957,6 +3957,14 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
     if refusal is not None:
         result.failures.append(ParseFailure(text, refusal, rule=rule))
         return Ability.unreadable(text)
+    if any(
+        node.kind is EffectKind.PLAY_FROM_ZONE and node.duration  # lasting, not one moment
+        for effect in bound.effects for node in effect.walk()
+    ):
+        # "Until end of turn, you may play ..." is a permission for a time, not
+        # something played as this resolves (Xanathar, Guild Kingpin).
+        result.failures.append(ParseFailure(text, "a permission for a time read as playing it now", rule=rule))
+        return Ability.unreadable(text)
     if _copy_retarget_not_carried(bound):
         result.failures.append(
             ParseFailure(text, "a copy's 'choose new targets' is not carried onto the copy", rule=rule)
