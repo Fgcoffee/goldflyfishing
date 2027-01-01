@@ -180,7 +180,7 @@ def test_a_partly_built_kind_works_only_for_the_wordings_the_engine_reads():
     partial = dummies.PARTIAL_KINDS
     assert set(partial) <= set(dummies.ENGINE_IMPLEMENTED)
     read = "If a card or token would be put into a graveyard from anywhere, exile it instead."
-    unread = "If a card you didn't control would be put into an opponent's graveyard from anywhere, exile it instead."
+    unread = "If a permanent you control would be put into a graveyard from the battlefield this turn, exile it instead."
     assert read in partial["graveyard-replacement"]
     assert dummies.is_working("graveyard-replacement", (), read)
     assert not dummies.is_working("graveyard-replacement", (), unread)
