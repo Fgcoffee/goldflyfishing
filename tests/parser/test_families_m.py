@@ -480,6 +480,7 @@ MATCHES = [
     ("enchanted-creatures-you-control-get", "creatures you control that are enchanted get +1/+1"),
     ("target-must-be-blocked", "target creature must be blocked this turn if able"),
     ("maximum-hand-size-change", "your maximum hand size is two"),
+    ("maximum-hand-size-change", "your maximum hand size is twenty"),
     (
         "owner-puts-top-or-bottom",
         "the owner of target nonland permanent puts it on their choice of the top or bottom of their library",

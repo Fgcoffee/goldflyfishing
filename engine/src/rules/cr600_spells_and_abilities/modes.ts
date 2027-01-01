@@ -20,11 +20,14 @@ export interface ModeChooser {
   chooseModes?(game: Game, player: PlayerId, source: ObjectId, options: [number, Effect, number][], budget: number): readonly number[];
 }
 
+/** "Put your choice of a flying counter or a lifelink counter on it": not a mode announced with the ability (CR 608.2d). */
+export const choosesAsItResolves = (effect: Effect): boolean => list(effect.keywords).includes("as it resolves");
+
 /** The modal instruction among these effects, if any (CR 700.2); the first found. */
 export function modalEffect(effects: readonly Effect[]): Effect | null {
   for (const effect of effects) {
     for (const node of walk(effect)) {
-      if (num(node.kind) === CHOOSE_MODE && list(node.children).length > 0) return node;
+      if (num(node.kind) === CHOOSE_MODE && list(node.children).length > 0 && !choosesAsItResolves(node)) return node;
     }
   }
   return null;

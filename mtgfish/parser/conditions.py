@@ -55,6 +55,7 @@ def more_conditions(stream: Stream) -> Condition | None:
         more_votes,
         _objects_this_turn,
         _in_a_graveyard,
+        _a_graveyard_holds,
         _their_graveyard,
         _counters_there_are,
         _poison,
@@ -72,6 +73,10 @@ def more_conditions(stream: Stream) -> Condition | None:
         _who_controls_it,
         _prepared,
         _one_has_the_keyword,
+        _lacks_the_keyword,
+        _not_a_token,
+        _what_the_cost_used,
+        _library_emptied,
     ):
         mark = stream.mark()
         found = reader(stream)
@@ -200,6 +205,8 @@ def _cost_paid(stream: Stream) -> Condition | None:
     def paid(keyword: str, words: str) -> Condition:
         return Condition(kind=ConditionKind.ALTERNATIVE_COST_PAID, keyword=keyword, text=words)
 
+    if stream.accept_phrase("it escaped") or stream.accept_phrase("this escaped"):
+        return paid("escape", "it escaped")  # CR 702.138c
     if stream.accept_phrase("this spell was foretold"):
         return paid("foretell", "this spell was foretold")  # CR 702.143c
     if stream.accept("the"):
@@ -228,6 +235,8 @@ def _cast_from(stream: Stream) -> Condition | None:
     if stream.accept_phrase("this spell wasn't cast from your hand"):
         hand = Condition(kind=ConditionKind.CAST_FROM, keyword="hand", text="cast from hand")
         return Condition(kind=ConditionKind.NOT, operands=(hand,), text="it wasn't cast from your hand")
+    if stream.accept_phrase("it wasn't cast") and (stream.done or stream.at(",")):
+        return Condition(kind=ConditionKind.NOT, operands=(Condition(kind=ConditionKind.WAS_CAST, text="it was cast"),), text="it wasn't cast")
     if stream.accept_phrase("you cast it") or stream.accept_phrase("you cast this spell"):
         cast_by_you = True
     elif (
@@ -650,6 +659,28 @@ _GRAVEYARDS = (
 )
 
 
+def _a_graveyard_holds(stream: Stream) -> Condition | None:
+    """"A graveyard has twenty or more cards in it" (Jace, the Perfected
+    Mind), "an opponent has eight or more cards in their graveyard" said of
+    any one player's (CR 404.1: each player has their own)."""
+    from .clauses import _counted_filter
+
+    if not stream.accept_phrase("a graveyard has"):
+        return None
+    constraint, spec = _counted_filter(stream)
+    if spec is None or constraint is None or not stream.accept_phrase("in it"):
+        return None
+    theirs = replace(spec, zones=frozenset({Zone.GRAVEYARD}))
+    return Condition(
+        kind=ConditionKind.OR,
+        operands=tuple(
+            Condition(kind=ConditionKind.COMPARE_COUNTS, players=players, filter=theirs, constraint=constraint, text="a graveyard has that many cards in it")
+            for players in (YOU, OPPONENT)
+        ),
+        text="a graveyard has that many cards in it",
+    )
+
+
 def _in_a_graveyard(stream: Stream) -> Condition | None:
     """"Seven or more cards are in your graveyard", "a creature card is in
     your graveyard", "an instant card and a sorcery card are in your
@@ -699,6 +730,77 @@ def _in_a_graveyard(stream: Stream) -> Condition | None:
     return Condition(kind=ConditionKind.AND, operands=asked, text="cards in a graveyard")
 
 
+#: What a cost does to the object it uses, as the text speaks of it after.
+_USED_UP = ("sacrificed", "discarded", "exiled", "tapped")
+_USED_NOUNS = ("creature", "permanent", "artifact", "land", "enchantment", "card", "token")
+
+
+def _what_the_cost_used(stream: Stream) -> Condition | None:
+    """"If the sacrificed creature was a Human", "if the discarded card
+    wasn't a land card", "if the sacrificed creature's toughness was 4 or
+    greater": the object the cost used, as it last existed (CR 608.2h).
+    ``object_referents`` declines it where no cost used one."""
+    from .nouns import parse_comparison, parse_description
+
+    if not stream.accept("the") or not stream.accept(*_USED_UP):
+        return None
+    word = stream.next().lower
+    negated = False
+    if word.endswith("'s") and word[:-2] in _USED_NOUNS:
+        field = (
+            "mana_value"
+            if stream.accept_phrase("mana value")
+            else next((w for w in ("power", "toughness") if stream.accept(w)), None)
+        )
+        if field is None or not stream.accept("was", "is"):
+            return None
+        bound = parse_comparison(stream)
+        if bound is None:
+            return None
+        spec = ObjectFilter(**{field: bound})
+    elif word in _USED_NOUNS:
+        if word in ("creature", "land", "artifact", "enchantment"):
+            stream.accept("card")
+        negated = bool(stream.accept("wasn't", "isn't"))
+        if not negated and not stream.accept("was", "is"):
+            return None
+        mark = stream.mark()
+        spec = parse_object_filter(stream)
+        if spec is None:
+            stream.reset(mark)
+            spec = parse_description(stream)
+        if spec is None or spec.controller is not ControllerRelation.ANY or spec.remembered or spec.includes_players or spec.designated:
+            return None
+    else:
+        return None
+    condition = Condition(
+        kind=ConditionKind.COST_PAID_MATCHES,
+        filter=replace(spec, count=None, zones=frozenset()),
+        text="what the cost used was ...",
+    )
+    return _not(condition) if negated else condition
+
+
+def _library_emptied(stream: Stream) -> Condition | None:
+    """"Your library has no cards in it", "that library has twenty or more
+    cards in it" is not read: only yours."""
+    from .clauses import _condition_quantity
+
+    if not (stream.accept_phrase("your library has") or stream.accept_phrase("you have")):
+        return None
+    constraint = _condition_quantity(stream)
+    if constraint is None or not stream.accept("card", "cards"):
+        return None
+    if not (stream.accept_phrase("in it") or stream.accept_phrase("in your library")):
+        return None
+    return Condition(
+        kind=ConditionKind.OBJECT_COUNT,
+        filter=ObjectFilter(zones=frozenset({Zone.LIBRARY}), owner=ControllerRelation.YOU),
+        constraint=constraint,
+        text="cards in your library",
+    )
+
+
 def _their_graveyard(stream: Stream) -> Condition | None:
     """"An opponent has eight or more cards in their graveyard": some one
     opponent (CR 102.3), so asked opponent by opponent."""
@@ -711,14 +813,31 @@ def _their_graveyard(stream: Stream) -> Condition | None:
     else:
         return None
     constraint = _condition_quantity(stream)
-    if constraint is None or not stream.accept("card", "cards"):
+    if constraint is None:
         return None
-    if not stream.accept_phrase(theirs):
+    described = ObjectFilter()
+    if not stream.accept("card", "cards"):
+        # "four or more creature cards in your graveyard"
+        described = parse_object_filter(stream)
+        if (
+            described is None
+            or described.count is not None
+            or described.up_to
+            or described.controller is not ControllerRelation.ANY
+            or (described.zones and described.zones != frozenset({Zone.GRAVEYARD}))
+        ):
+            return None
+        if described.zones and described.owner is not ControllerRelation.ANY:
+            # The noun phrase read "in your graveyard" itself.
+            if described.owner is not ControllerRelation.YOU or players is not YOU:
+                return None
+            theirs = ""
+    if theirs and not stream.accept_phrase(theirs):
         return None
     return Condition(
         kind=ConditionKind.COMPARE_COUNTS,
         players=players,
-        filter=ObjectFilter(zones=frozenset({Zone.GRAVEYARD})),
+        filter=replace(described, zones=frozenset({Zone.GRAVEYARD}), owner=ControllerRelation.ANY),
         constraint=constraint,
         text="cards in a graveyard",
     )
@@ -746,12 +865,18 @@ def _counters_there_are(stream: Stream) -> Condition | None:
         counter = _counter_word(stream)
         if counter is None:
             return None
-    if not stream.accept_phrase("on this"):
+    about = ObjectFilter(source_only=True)
+    if stream.accept_phrase("on it"):
+        # "if there are twenty or more counters on it": what "it" is is
+        # settled with the ability (``compile._bind_it``).
+        about = ObjectFilter(remembered=True)
+    elif stream.accept_phrase("on this"):
+        stream.accept(*_SELF_NOUNS)
+    else:
         return None
-    stream.accept(*_SELF_NOUNS)
     return Condition(
         kind=ConditionKind.COUNTER_COUNT,
-        filter=ObjectFilter(source_only=True),
+        filter=about,
         counter_type=counter,
         constraint=constraint,
         text="counters on this",
@@ -991,6 +1116,46 @@ def _one_has_the_keyword(stream: Stream) -> Condition | None:
     return _compare(having, NumericConstraint.at_least(1), f"{spec.describe()} has {name}")
 
 
+def _lacks_the_keyword(stream: Stream) -> Condition | None:
+    """"(If) *it doesn't have suspend*", "this creature doesn't have first
+    strike", "that creature doesn't have vanishing"."""
+    source = stream.accept_phrase("this creature") or stream.accept_phrase("this permanent")
+    if not source and not (
+        stream.accept("it") or stream.accept_phrase("that card") or stream.accept_phrase("that creature")
+        or stream.accept_phrase("the exiled card")
+    ):
+        return None
+    if not stream.accept_phrase("doesn't have"):
+        return None
+    name = stream.peek().lower
+    two = f"{name} {stream.peek(1).lower}"
+    name = two if two in _BY_NAME_ALONE else name
+    if name not in _BY_NAME_ALONE and name not in ("suspend", "vanishing") or not stream.accept_phrase(name):
+        return None
+    if not (stream.done or stream.at(",", ".")):
+        return None
+    which = ObjectFilter(source_only=True) if source else ObjectFilter(remembered=True, zones=frozenset())
+    which = replace(which, lacks_keyword=(name,))
+    if source:
+        return _compare(Value(kind=ValueKind.COUNT, filter=which), NumericConstraint.at_least(1), f"it doesn't have {name}")
+    return Condition(kind=ConditionKind.REMEMBERED_MATCHES, filter=which, text=f"it doesn't have {name}")
+
+
+def _not_a_token(stream: Stream) -> Condition | None:
+    """"(If) this creature isn't a token" (Progenitor Mimic)."""
+    if not (stream.accept("this") and stream.accept("creature", "permanent", "artifact", "enchantment")):
+        return None
+    if not stream.accept_phrase("isn't a token"):
+        return None
+    return itself_no_token()
+
+
+def itself_no_token() -> Condition:
+    """That the source is a card, not a token."""
+    count = Value(kind=ValueKind.COUNT, filter=ObjectFilter(source_only=True, is_token=False))
+    return _compare(count, NumericConstraint.at_least(1), "it isn't a token")
+
+
 #: Keywords asked for by name alone: no quality (protection, landwalk) or cost (ward) to tell apart.
 _BY_NAME_ALONE = frozenset({
     "changeling", "deathtouch", "defender", "double strike", "fear", "first strike", "flash", "flying", "haste", "hexproof",
@@ -1019,6 +1184,14 @@ def _parity_of_counters(stream: Stream) -> Condition | None:
 def _who_controls_it(stream: Stream) -> Condition | None:
     """"Another player controls enchanted creature" (Dog Umbra), "you control
     enchanted creature" (Mishra's Domination)."""
+    if stream.accept_phrase("you controlled it") or stream.accept_phrase("you controlled that permanent") or stream.accept_phrase("it entered under your control"):
+        # "Exile another target nonland permanent. If you controlled it, ..."
+        # (Unyielding Gatekeeper): as it last was (CR 608.2h).
+        return Condition(
+            kind=ConditionKind.REMEMBERED_MATCHES,
+            filter=ObjectFilter(remembered=True, zones=frozenset(), controller=ControllerRelation.YOU),
+            text="you controlled it",
+        )
     if stream.accept_phrase("another player controls") or stream.accept_phrase("an opponent controls"):
         whose = ControllerRelation.OPPONENT
     elif stream.accept_phrase("you control"):

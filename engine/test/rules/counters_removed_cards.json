@@ -1,0 +1,3439 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 8462,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Vigilance",
+      "Protection"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Basri's Lieutenant",
+     "oracle_text": "Vigilance, protection from multicolored\nWhen this creature enters, put a +1/+1 counter on target creature you control.\nWhenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Knight"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Basri's Lieutenant",
+   "oracle_id": "57d0c688-6206-4c83-9fcb-27fd29e2a9ed",
+   "scryfall_uri": "https://scryfall.com/card/j25/171/basris-lieutenant?utm_source=api"
+  },
+  "card_hash": "19862fb80f6f2058bac0253151fa78ee",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     },
+     {
+      "$": "Ability",
+      "keyword": "protection",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "must_be_multicolored": true,
+       "zones": {
+        "$set": []
+       }
+      },
+      "text": "protection from multicolored"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "is_targeted": true,
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, put a +1/+1 counter on target creature you control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "colors": 1,
+           "keywords": [
+            "vigilance"
+           ],
+           "power": {
+            "$": "Value",
+            "constant": 2
+           },
+           "subtypes": [
+            "Knight"
+           ],
+           "toughness": {
+            "$": "Value",
+            "constant": 2
+           }
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "counter_type": "+1/+1",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "kind": 11,
+         "text": "a counter condition"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 4
+       },
+       "text": "whenever something dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "19862fb80f6f2058bac0253151fa78ee",
+    "face": 0,
+    "face_name": "Basri's Lieutenant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Basri's Lieutenant",
+    "oracle_id": "57d0c688-6206-4c83-9fcb-27fd29e2a9ed"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Basri's Lieutenant",
+  "oracle_id": "57d0c688-6206-4c83-9fcb-27fd29e2a9ed"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 21072,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Charge",
+     "oracle_text": "Creatures you control get +1/+1 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Charge",
+   "oracle_id": "36b5022d-fa62-46ea-97ab-23c0f60f62a5",
+   "scryfall_uri": "https://scryfall.com/card/dom/10/charge?utm_source=api"
+  },
+  "card_hash": "2b8c2b59ef4d556b1bc8b6085f9aace6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 0,
+      "text": "Creatures you control get +1/+1 until end of turn."
+     }
+    ],
+    "card_hash": "2b8c2b59ef4d556b1bc8b6085f9aace6",
+    "face": 0,
+    "face_name": "Charge",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Charge",
+    "oracle_id": "36b5022d-fa62-46ea-97ab-23c0f60f62a5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Charge",
+  "oracle_id": "36b5022d-fa62-46ea-97ab-23c0f60f62a5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 3411,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Coalition Relic",
+     "oracle_text": "{T}: Add one mana of any color.\n{T}: Put a charge counter on this artifact.\nAt the beginning of your first main phase, remove all charge counters from this artifact. Add one mana of any color for each charge counter removed this way.",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Coalition Relic",
+   "oracle_id": "008cb342-79f5-4df6-a6b7-0e9e22ed693f",
+   "scryfall_uri": "https://scryfall.com/card/dmc/180/coalition-relic?utm_source=api"
+  },
+  "card_hash": "4be405400afdeee8e8e351ca9a762d9d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any color."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "charge",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: Put a charge counter on this artifact."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 10
+        },
+        "counter_type": "charge",
+        "keywords": [
+         "all"
+        ],
+        "kind": 73,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "remove all counters"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "counter_type": "removed this way",
+         "kind": 25
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your first main phase, remove all charge counters from this artifact. Add one mana of any color for each charge counter removed this way.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 1
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of first main phase"
+      }
+     }
+    ],
+    "card_hash": "4be405400afdeee8e8e351ca9a762d9d",
+    "face": 0,
+    "face_name": "Coalition Relic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Coalition Relic",
+    "oracle_id": "008cb342-79f5-4df6-a6b7-0e9e22ed693f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Coalition Relic",
+  "oracle_id": "008cb342-79f5-4df6-a6b7-0e9e22ed693f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1861,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Proliferate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 6,
+        "kind": 0,
+        "text": "{6}"
+       }
+      ]
+     },
+     "name": "Contagion Engine",
+     "oracle_text": "When this artifact enters, put a -1/-1 counter on each creature target player controls.\n{4}, {T}: Proliferate twice. (Choose any number of permanents and/or players, then give each another counter of each kind already there. Then do it again.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Contagion Engine",
+   "oracle_id": "482bd55a-ba73-4722-8643-94fa12818515",
+   "scryfall_uri": "https://scryfall.com/card/som/145/contagion-engine?utm_source=api"
+  },
+  "card_hash": "4e191d36e8231a6edf58f2f37cba6135",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "-1/-1",
+        "is_targeted": true,
+        "kind": 72,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 4,
+         "types_all": 4
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "When this artifact enters, put a -1/-1 counter on each creature target player controls.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 74,
+        "text": "proliferate so many times"
+       }
+      ],
+      "kind": 1,
+      "text": "{4}, {T}: Proliferate twice."
+     }
+    ],
+    "card_hash": "4e191d36e8231a6edf58f2f37cba6135",
+    "face": 0,
+    "face_name": "Contagion Engine",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Contagion Engine",
+    "oracle_id": "482bd55a-ba73-4722-8643-94fa12818515"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Contagion Engine",
+  "oracle_id": "482bd55a-ba73-4722-8643-94fa12818515"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 691,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Curse of Opulence",
+     "oracle_text": "Enchant player\nWhenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. (A Gold token is an artifact with \"Sacrifice this token: Add one mana of any color.\")",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura",
+       "Curse"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Curse of Opulence",
+   "oracle_id": "ba0d3df2-3acf-46d7-8d64-8d67d1579adc",
+   "scryfall_uri": "https://scryfall.com/card/tdc/209/curse-of-opulence?utm_source=api"
+  },
+  "card_hash": "9a3d9dc049c007998cee1d7dfec8b6d6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "Enchant player"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Gold"
+         ],
+         "types": 1
+        }
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 6
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Gold"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 22,
+         "operands": [
+          {
+           "$": "Condition",
+           "kind": 6,
+           "text": "it's your turn"
+          }
+         ],
+         "text": "an opponent is attacking"
+        },
+        "kind": 1,
+        "text": "does the same"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "attacked": 7,
+       "batched": true,
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "text": "whenever enchanted player is attacked"
+      }
+     }
+    ],
+    "card_hash": "9a3d9dc049c007998cee1d7dfec8b6d6",
+    "face": 0,
+    "face_name": "Curse of Opulence",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Curse of Opulence",
+    "oracle_id": "ba0d3df2-3acf-46d7-8d64-8d67d1579adc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Curse of Opulence",
+  "oracle_id": "ba0d3df2-3acf-46d7-8d64-8d67d1579adc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 3158,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Elspeth Conquers Death",
+     "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Exile target permanent an opponent controls with mana value 3 or greater.\nII — Noncreature spells your opponents cast cost {2} more to cast until your next turn.\nIII — Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter or a loyalty counter on it.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Saga"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 8,
+   "mana_value": 5,
+   "name": "Elspeth Conquers Death",
+   "oracle_id": "40c88392-2aa7-4e12-86a4-8d680219e670",
+   "scryfall_uri": "https://scryfall.com/card/thb/13/elspeth-conquers-death?utm_source=api"
+  },
+  "card_hash": "95a51ddff8eb39670dc01d96a3ac6120",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "chapter": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 2,
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 3
+          }
+         }
+        },
+        "text": "exile"
+       }
+      ],
+      "kind": 2,
+      "text": "Exile target permanent an opponent controls with mana value 3 or greater.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 1,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 1"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "unchecked-context"
+        ],
+        "kind": 998,
+        "rule": "spell-cost-increase",
+        "text": "Noncreature spells your opponents cast cost {2} more to cast until your next turn."
+       }
+      ],
+      "kind": 2,
+      "text": "Noncreature spells your opponents cast cost {2} more to cast until your next turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 2,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 2"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "types_any": 36,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "add counters"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "loyalty",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "keywords": [
+         "as it resolves"
+        ],
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "your choice of counter"
+       }
+      ],
+      "kind": 2,
+      "text": "Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter or a loyalty counter on it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 3,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 3"
+      }
+     }
+    ],
+    "card_hash": "95a51ddff8eb39670dc01d96a3ac6120",
+    "face": 0,
+    "face_name": "Elspeth Conquers Death",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elspeth Conquers Death",
+    "oracle_id": "40c88392-2aa7-4e12-86a4-8d680219e670"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elspeth Conquers Death",
+  "oracle_id": "40c88392-2aa7-4e12-86a4-8d680219e670"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 13295,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 10,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Fire",
+     "oracle_text": "Fire deals 2 damage divided as you choose among one or two targets.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    },
+    {
+     "$": "FaceDef",
+     "colors": 10,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Ice",
+     "oracle_text": "Tap target permanent.\nDraw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 1,
+   "mana_value": 4,
+   "name": "Fire // Ice",
+   "oracle_id": "ae92942b-919c-4ea9-b693-85fcef765d5a",
+   "scryfall_uri": "https://scryfall.com/card/dmr/215/fire-ice?utm_source=api"
+  },
+  "card_hash": "1d55a2c545924d25fc374b0e87ee05dd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "divided-damage",
+        "text": "this deals 2 damage divided as you choose among one or two targets."
+       }
+      ],
+      "kind": 3,
+      "text": "this deals 2 damage divided as you choose among one or two targets."
+     }
+    ],
+    "card_hash": "1d55a2c545924d25fc374b0e87ee05dd",
+    "face": 0,
+    "face_name": "Fire",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fire // Ice",
+    "oracle_id": "ae92942b-919c-4ea9-b693-85fcef765d5a"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter"
+        },
+        "text": "tap/untap"
+       }
+      ],
+      "kind": 0,
+      "text": "Tap target permanent."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     }
+    ],
+    "card_hash": "1d55a2c545924d25fc374b0e87ee05dd",
+    "face": 1,
+    "face_name": "Ice",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fire // Ice",
+    "oracle_id": "ae92942b-919c-4ea9-b693-85fcef765d5a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fire // Ice",
+  "oracle_id": "ae92942b-919c-4ea9-b693-85fcef765d5a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 6125,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Iron Apprentice",
+     "oracle_text": "This creature enters with a +1/+1 counter on it.\nWhen this creature dies, if it had counters on it, put those counters on target creature you control.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Construct"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Iron Apprentice",
+   "oracle_id": "cd0c8db0-67ee-483b-8298-455cce35fef7",
+   "scryfall_uri": "https://scryfall.com/card/neo/248/iron-apprentice?utm_source=api"
+  },
+  "card_hash": "e40d4a96220e9987962a850576970812",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with a +1/+1 counter on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 10
+            },
+            "kind": 73,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "the counters it has"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 10
+            },
+            "is_targeted": true,
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 4
+            },
+            "text": "put those counters on it"
+           }
+          ],
+          "keywords": [
+           "as many"
+          ],
+          "kind": 89,
+          "text": "put as many counters"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "counter_type": "*",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "kind": 11,
+         "text": "a counter condition"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, if it had counters on it, put those counters on target creature you control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "e40d4a96220e9987962a850576970812",
+    "face": 0,
+    "face_name": "Iron Apprentice",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Iron Apprentice",
+    "oracle_id": "cd0c8db0-67ee-483b-8298-455cce35fef7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Iron Apprentice",
+  "oracle_id": "cd0c8db0-67ee-483b-8298-455cce35fef7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 10568,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Lifelink",
+     "oracle_text": "Enchant creature\nEnchanted creature has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lifelink",
+   "oracle_id": "4fe8316a-9cff-43e9-a1d5-993a0c9daf3a",
+   "scryfall_uri": "https://scryfall.com/card/m12/24/lifelink?utm_source=api"
+  },
+  "card_hash": "587ebe3cd682888992a4af2374e3d5a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "lifelink",
+          "kind": 3,
+          "text": "lifelink"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gains lifelink"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature has lifelink."
+     }
+    ],
+    "card_hash": "587ebe3cd682888992a4af2374e3d5a9",
+    "face": 0,
+    "face_name": "Lifelink",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lifelink",
+    "oracle_id": "4fe8316a-9cff-43e9-a1d5-993a0c9daf3a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lifelink",
+  "oracle_id": "4fe8316a-9cff-43e9-a1d5-993a0c9daf3a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 4525,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mage-Ring Network",
+     "oracle_text": "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{T}, Remove any number of storage counters from this land: Add {C} for each storage counter removed this way.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mage-Ring Network",
+   "oracle_id": "136596a0-b179-40be-b42d-c0b992621c95",
+   "scryfall_uri": "https://scryfall.com/card/cmm/1009/mage-ring-network?utm_source=api"
+  },
+  "card_hash": "f8613176a5ec12d12b4ecb4b2fbc147c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "storage",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, {T}: Put a storage counter on this land."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "kind": 1
+         },
+         "counter_type": "storage",
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 32,
+         "text": "remove any number of counters"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}, Remove any number of storage counters from this land: Add {C} for each storage counter removed this way."
+     }
+    ],
+    "card_hash": "f8613176a5ec12d12b4ecb4b2fbc147c",
+    "face": 0,
+    "face_name": "Mage-Ring Network",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mage-Ring Network",
+    "oracle_id": "136596a0-b179-40be-b42d-c0b992621c95"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mage-Ring Network",
+  "oracle_id": "136596a0-b179-40be-b42d-c0b992621c95"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 27113,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Molten Hydra",
+     "oracle_text": "{1}{R}{R}: Put a +1/+1 counter on this creature.\n{T}, Remove all +1/+1 counters from this creature: It deals damage to any target equal to the number of +1/+1 counters removed this way.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Hydra"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Molten Hydra",
+   "oracle_id": "cd5bc95d-4915-4c5a-9b57-2730adf69797",
+   "scryfall_uri": "https://scryfall.com/card/ulg/85/molten-hydra?utm_source=api"
+  },
+  "card_hash": "d502ef891c2a599d709383675b131f49",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{R}{R}: Put a +1/+1 counter on this creature."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "kind": 1
+         },
+         "counter_type": "+1/+1",
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 32,
+         "text": "remove all counters"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}, Remove all +1/+1 counters from this creature: It deals damage to any target equal to the number of +1/+1 counters removed this way."
+     }
+    ],
+    "card_hash": "d502ef891c2a599d709383675b131f49",
+    "face": 0,
+    "face_name": "Molten Hydra",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Molten Hydra",
+    "oracle_id": "cd5bc95d-4915-4c5a-9b57-2730adf69797"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Molten Hydra",
+  "oracle_id": "cd5bc95d-4915-4c5a-9b57-2730adf69797"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 5814,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Oblivion Stone",
+     "oracle_text": "{4}, {T}: Put a fate counter on target permanent.\n{5}, {T}, Sacrifice this artifact: Destroy each nonland permanent without a fate counter on it, then remove all fate counters from all permanents.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Oblivion Stone",
+   "oracle_id": "2fd61c9f-44d2-48d7-a271-8e4208407cca",
+   "scryfall_uri": "https://scryfall.com/card/ncc/373/oblivion-stone?utm_source=api"
+  },
+  "card_hash": "819b920eadb0ddbb352a77706f65e711",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "fate",
+        "is_targeted": true,
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter"
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{4}, {T}: Put a fate counter on target permanent."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 5,
+            "kind": 0,
+            "text": "{5}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "not_matching": [
+          {
+           "$": "ObjectFilter",
+           "counter_constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "has_counter": "fate",
+           "zones": {
+            "$set": []
+           }
+          }
+         ],
+         "types_none": 16
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 10
+        },
+        "counter_type": "fate",
+        "keywords": [
+         "all"
+        ],
+        "kind": 73,
+        "targets": {
+         "$": "ObjectFilter"
+        },
+        "text": "remove all counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{5}, {T}, Sacrifice this artifact: Destroy each nonland permanent without a fate counter on it, then remove all fate counters from all permanents."
+     }
+    ],
+    "card_hash": "819b920eadb0ddbb352a77706f65e711",
+    "face": 0,
+    "face_name": "Oblivion Stone",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Oblivion Stone",
+    "oracle_id": "2fd61c9f-44d2-48d7-a271-8e4208407cca"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Oblivion Stone",
+  "oracle_id": "2fd61c9f-44d2-48d7-a271-8e4208407cca"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 16468,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Ooze Flux",
+     "oracle_text": "{1}{G}, Remove one or more +1/+1 counters from among creatures you control: Create an X/X green Ooze creature token, where X is the number of +1/+1 counters removed this way.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Ooze Flux",
+   "oracle_id": "631d0de7-4810-4bc3-b86b-8e2505ed91f4",
+   "scryfall_uri": "https://scryfall.com/card/gtc/128/ooze-flux?utm_source=api"
+  },
+  "card_hash": "c2cf4f24d6c273e6a7604cf92ce099e4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "among": true,
+         "amount": {
+          "$": "Value",
+          "kind": 1
+         },
+         "counter_type": "+1/+1",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 4
+         },
+         "kind": 32,
+         "text": "remove one or more counters"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 16,
+         "power": {
+          "$": "Value",
+          "kind": 1
+         },
+         "subtypes": [
+          "Ooze"
+         ],
+         "toughness": {
+          "$": "Value",
+          "kind": 1
+         }
+        }
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{G}, Remove one or more +1/+1 counters from among creatures you control: Create an X/X green Ooze creature token, where X is the number of +1/+1 counters removed this way."
+     }
+    ],
+    "card_hash": "c2cf4f24d6c273e6a7604cf92ce099e4",
+    "face": 0,
+    "face_name": "Ooze Flux",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ooze Flux",
+    "oracle_id": "631d0de7-4810-4bc3-b86b-8e2505ed91f4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ooze Flux",
+  "oracle_id": "631d0de7-4810-4bc3-b86b-8e2505ed91f4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 4314,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Ordeal of Nylea",
+     "oracle_text": "Enchant creature\nWhenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has three or more +1/+1 counters on it, sacrifice this Aura.\nWhen you sacrifice this Aura, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Ordeal of Nylea",
+   "oracle_id": "5fff2bf4-9e26-4815-9bf6-672ed7e55b96",
+   "scryfall_uri": "https://scryfall.com/card/fdn/641/ordeal-of-nylea?utm_source=api"
+  },
+  "card_hash": "d645f502043da1382cbe018c0f08c8f6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 3
+          }
+         },
+         "counter_type": "+1/+1",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "kind": 11,
+         "text": "a counter condition"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has three or more +1/+1 counters on it, sacrifice this Aura.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "text": "whenever something attacks"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "keywords": [
+         "tapped"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "supertypes_all": 1,
+         "types_all": 16,
+         "up_to": true,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       }
+      ],
+      "kind": 2,
+      "text": "When you sacrifice this Aura, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         52
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever a player sacrifices something",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "d645f502043da1382cbe018c0f08c8f6",
+    "face": 0,
+    "face_name": "Ordeal of Nylea",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ordeal of Nylea",
+    "oracle_id": "5fff2bf4-9e26-4815-9bf6-672ed7e55b96"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ordeal of Nylea",
+  "oracle_id": "5fff2bf4-9e26-4815-9bf6-672ed7e55b96"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 4768,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Lifelink",
+      "Survival"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Reluctant Role Model",
+     "oracle_text": "Survival — At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it.\nWhenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Survivor"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Reluctant Role Model",
+   "oracle_id": "8d24c12a-a300-4199-b2a9-3d5ead8df617",
+   "scryfall_uri": "https://scryfall.com/card/dsk/26/reluctant-role-model?utm_source=api"
+  },
+  "card_hash": "b610714db88fcba1bb50c93cbe96f6cd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "flying",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "add counters"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "lifelink",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "add counters"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "keywords": [
+         "as it resolves"
+        ],
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "your choice of counter"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "tapped": true
+        },
+        "kind": 5,
+        "text": "a state condition"
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 3
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of second main phase"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 10
+            },
+            "kind": 73,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "the counters it has"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 10
+            },
+            "is_targeted": true,
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "types_all": 4,
+             "up_to": true
+            },
+            "text": "put those counters on it"
+           }
+          ],
+          "keywords": [
+           "as many"
+          ],
+          "kind": 89,
+          "text": "put as many counters"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "counter_type": "*",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "kind": 11,
+         "text": "a counter condition"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 4
+       },
+       "text": "whenever something dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "b610714db88fcba1bb50c93cbe96f6cd",
+    "face": 0,
+    "face_name": "Reluctant Role Model",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Reluctant Role Model",
+    "oracle_id": "8d24c12a-a300-4199-b2a9-3d5ead8df617"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Reluctant Role Model",
+  "oracle_id": "8d24c12a-a300-4199-b2a9-3d5ead8df617"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 1156,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Proliferate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Tekuthal, Inquiry Dominus",
+     "oracle_text": "Flying\nIf you would proliferate, proliferate twice instead.\n{1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on Tekuthal. ({U/P} can be paid with either {U} or 2 life.)",
+     "power": "3",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Phyrexian",
+       "Horror"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Tekuthal, Inquiry Dominus",
+   "oracle_id": "4716ab91-30e6-4c63-8389-a9db8f9414d8",
+   "scryfall_uri": "https://scryfall.com/card/eoc/78/tekuthal-inquiry-dominus?utm_source=api"
+  },
+  "card_hash": "65757b28a1ea490578a8db327e50d353",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "action-amount-replacement",
+        "text": "If you would proliferate, proliferate twice instead."
+       }
+      ],
+      "kind": 3,
+      "text": "If you would proliferate, proliferate twice instead."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 7,
+            "text": "{U/P}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 7,
+            "text": "{U/P}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "among": true,
+         "amount": {
+          "$": "Value",
+          "constant": 3
+         },
+         "counter_type": "*",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "other_than_source": true,
+          "types_any": 37
+         },
+         "kind": 32,
+         "text": "remove counters"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "indestructible",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on this."
+     }
+    ],
+    "card_hash": "65757b28a1ea490578a8db327e50d353",
+    "face": 0,
+    "face_name": "Tekuthal, Inquiry Dominus",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tekuthal, Inquiry Dominus",
+    "oracle_id": "4716ab91-30e6-4c63-8389-a9db8f9414d8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tekuthal, Inquiry Dominus",
+  "oracle_id": "4716ab91-30e6-4c63-8389-a9db8f9414d8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 307,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "The Ozolith",
+     "oracle_text": "Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on The Ozolith.\nAt the beginning of combat on your turn, if The Ozolith has counters on it, you may move all counters from The Ozolith onto target creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "The Ozolith",
+   "oracle_id": "1946ded1-5f53-409f-b0a6-5433bb0357d2",
+   "scryfall_uri": "https://scryfall.com/card/iko/237/the-ozolith?utm_source=api"
+  },
+  "card_hash": "b31660b9356b12c1912ef99e8932a68d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 10
+            },
+            "kind": 73,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "the counters it has"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 10
+            },
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "put those counters on it"
+           }
+          ],
+          "keywords": [
+           "as many"
+          ],
+          "kind": 89,
+          "text": "put as many counters"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "counter_type": "*",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "kind": 11,
+         "text": "a counter condition"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on this.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         2
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 4
+       },
+       "text": "whenever something leaves the battlefield",
+       "uses_last_known_information": true
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 10
+          },
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 10
+            },
+            "kind": 73,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "remove counters"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 10
+            },
+            "is_targeted": true,
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "types_all": 4
+            },
+            "text": "put those counters on it"
+           }
+          ],
+          "kind": 89,
+          "text": "move counters"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, if this has counters on it, you may move all counters from this onto target creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "counter_type": "*",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "a counter condition"
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     }
+    ],
+    "card_hash": "b31660b9356b12c1912ef99e8932a68d",
+    "face": 0,
+    "face_name": "The Ozolith",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "The Ozolith",
+    "oracle_id": "1946ded1-5f53-409f-b0a6-5433bb0357d2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "The Ozolith",
+  "oracle_id": "1946ded1-5f53-409f-b0a6-5433bb0357d2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6663,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Transform",
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Thing in the Ice",
+     "oracle_text": "Defender\nThis creature enters with four ice counters on it.\nWhenever you cast an instant or sorcery spell, remove an ice counter from this creature. Then if it has no ice counters on it, transform it.",
+     "power": "0",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Horror"
+      ],
+      "types": 4
+     }
+    },
+    {
+     "$": "FaceDef",
+     "color_indicator": 2,
+     "colors": 2,
+     "has_mana_cost": false,
+     "keywords": [
+      "Transform",
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Awoken Horror",
+     "oracle_text": "When this creature transforms into Awoken Horror, return all non-Horror creatures to their owners' hands.",
+     "power": "7",
+     "toughness": "8",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Kraken",
+       "Horror"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 3,
+   "mana_value": 2,
+   "name": "Thing in the Ice // Awoken Horror",
+   "oracle_id": "f2c10591-4c0c-4286-af91-e8d8d10a4c9d",
+   "scryfall_uri": "https://scryfall.com/card/inr/91/thing-in-the-ice-awoken-horror?utm_source=api"
+  },
+  "card_hash": "551aff94a3df7072d02c377c62a2c552",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "counter_type": "ice",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with four ice counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "ice",
+        "kind": 73,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "remove counters"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 79,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "transform"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 0,
+          "value": {
+           "$": "Value"
+          }
+         },
+         "counter_type": "ice",
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 11,
+         "text": "a counter condition"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast an instant or sorcery spell, remove an ice counter from this creature. Then if it has no ice counters on it, transform it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "551aff94a3df7072d02c377c62a2c552",
+    "face": 0,
+    "face_name": "Thing in the Ice",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thing in the Ice // Awoken Horror",
+    "oracle_id": "f2c10591-4c0c-4286-af91-e8d8d10a4c9d"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "subtypes_none": [
+          "Horror"
+         ],
+         "types_all": 4
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature transforms into this, return all non-Horror creatures to their owners' hands.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         46
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this transforms"
+      }
+     }
+    ],
+    "card_hash": "551aff94a3df7072d02c377c62a2c552",
+    "face": 1,
+    "face_name": "Awoken Horror",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thing in the Ice // Awoken Horror",
+    "oracle_id": "f2c10591-4c0c-4286-af91-e8d8d10a4c9d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Thing in the Ice // Awoken Horror",
+  "oracle_id": "f2c10591-4c0c-4286-af91-e8d8d10a4c9d"
+ }
+]

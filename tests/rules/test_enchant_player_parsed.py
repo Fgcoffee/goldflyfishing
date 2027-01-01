@@ -53,7 +53,6 @@ def test_misread_shapes_are_unread(card_db):
 
     for name in (
         "Curse of Oblivion",
-        "Witness the End",
         "Curse of the Pierced Heart",
     ):
         parsed = parse_card(card_db.lookup(name))
@@ -63,6 +62,14 @@ def test_misread_shapes_are_unread(card_db):
         assert triggered and all(
             len(a.effects) == 1 and a.effects[0].kind is EffectKind.DUMMY for a in triggered
         ), name
+
+
+def test_the_target_opponent_does_all_of_it(card_db):
+    """"Target opponent exiles two cards from their hand and *loses 2 life*": one player, one target."""
+    (spell,) = [a for a in _abilities(card_db, "Witness the End") if "exiles" in a.text]
+    named, exile = spell.effects[0].children
+    assert named.is_targeted and named.players.scope is PlayerScope.TARGET_OPPONENT
+    assert exile.players.scope is spell.effects[1].players.scope is PlayerScope.CHOSEN_PLAYER
 
 
 def test_defending_player_exiles_from_their_own_library(card_db):

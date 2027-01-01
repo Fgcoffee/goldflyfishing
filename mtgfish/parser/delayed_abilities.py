@@ -27,7 +27,12 @@ from ..rules.kernel.enums import Duration
 from .permissions import standing
 from .tokens import Stream
 
-_FOR_THE_TURN = ("until end of turn", "this turn")
+#: How long it lasts, said first: "*until your next turn*, whenever a creature attacks you, ...".
+_LASTS = {
+    "until end of turn": Duration.END_OF_TURN,
+    "until your next turn": Duration.YOUR_NEXT_TURN,
+    "until the end of your next turn": Duration.END_OF_YOUR_NEXT_TURN,
+}
 EACH_COMBAT = ("at", "the", "beginning", "of", "each", "combat", "this", "turn")
 
 #: What a condition can't say here: its own target, or something named before.
@@ -35,6 +40,8 @@ _NAMED_BEFORE = re.compile(
     r"\b(?:targets?|targeted|this way|chosen|exiled card|that|those|it|he|she|they)\b"
 )
 _THAT_ONE = re.compile(r"^(?:that creature|it) (?!enters)")
+#: "whenever *either of those creatures* deals combat damage": each is "that creature" in turn.
+_ONE_OF_THOSE = re.compile(r"^(?:either|any|one) of those (creature)s\b", re.IGNORECASE)
 #: "that creature" in what the ability does.
 _REFERS = re.compile(r"\b(?:that|those) ([a-z'-]+)")
 #: A sentence after it that is no part of it.
@@ -88,11 +95,16 @@ def _read(stream: Stream) -> Effect | None:
     from .compile import parse_inner_ability
 
     before = " ".join(token.lower for token in stream.tokens[: stream.pos])
-    timed = stream.accept_phrase("until end of turn") and stream.accept(",")
+    lasts = next((how_long for said, how_long in _LASTS.items() if stream.accept_phrase(said)), None)
+    timed = lasts is not None
+    if timed and not stream.accept(","):
+        return None
     word = "whenever" if stream.accept("whenever") else "when" if stream.accept("when") else None
     if word is None or (timed and word == "when"):
         return None
     words = [token.text for token in stream.tokens[stream.pos :]]
+    if before and _ONE_OF_THOSE.match(" ".join(words)):
+        words = ["that", "creature", *words[4:]]
     lower = [text.lower() for text in words]
     if timed:
         said, rest = [], []  # the whole of what follows; the reader finds the comma
@@ -133,8 +145,8 @@ def _read(stream: Stream) -> Effect | None:
         EffectKind.DELAYED_TRIGGER,
         granted_abilities=(ability,),
         repeats=word == "whenever",
-        duration=Duration.END_OF_TURN,
-        text="until end of turn, whenever" if word == "whenever" else "the next time this turn",
+        duration=lasts or Duration.END_OF_TURN,
+        text="for this long, whenever" if word == "whenever" else "the next time this turn",
     )
 
 

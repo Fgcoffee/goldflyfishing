@@ -15,6 +15,7 @@ from mtgfish.parser.compile import OracleAbilities
 from mtgfish.rules.kernel.enums import Phase, Step
 from mtgfish.rules.kernel.events import Event, EventKind
 from mtgfish.rules.kernel.ids import PlayerId
+from mtgfish.rules.kernel.query import ConditionKind
 
 P0 = PlayerId(0)
 
@@ -100,8 +101,9 @@ def test_an_appraiser_put_onto_the_battlefield_does_not_trigger(card_db):
     assert len(board.game.stack) == 0
 
 
-def test_if_you_cast_it_about_another_creature_is_not_read(card_db):
+def test_if_you_cast_it_about_another_creature(card_db):
     """"Whenever another creature you control enters, if you cast it": "it"
-    is the entering creature, and the cast check asks about the source."""
+    is the entering creature, not the source."""
     for name in ("Prototype X-8", "The Sibsig Ceremony"):
-        assert not parse_card(card_db.lookup(name)).fully_parsed, name
+        asked = parse_card(card_db.lookup(name)).faces[0].abilities[1].trigger.intervening_if
+        assert asked.kind is ConditionKind.WAS_CAST and asked.filter.remembered, name

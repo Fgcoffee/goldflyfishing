@@ -27,7 +27,7 @@ import type { Agent } from "../cr100_game_concepts/priority";
 import { emit } from "../emit";
 import { flag, ir, irEqual, list, num, numSet, str } from "../ir_read";
 import { standingConditionHolds } from "../static_effects";
-import { characteristicsOf, printedCharacteristics } from "./layers";
+import { abilitiesElsewhere, characteristicsOf, printedCharacteristics } from "./layers";
 import { chooseModes, modalEffect, noteChosenModes } from "./modes";
 import { execute, newResolution, targetsDependOnX } from "./resolve";
 import { includesPlayers, targetOptional, targetsAPlayer, walk } from "./effect_props";
@@ -81,6 +81,13 @@ export interface DelayedTrigger {
   remembered: readonly ObjectId[];
   /** "Until end of turn, whenever ..." (High Tide): it stops after this turn. */
   lastTurn?: number;
+  /** "Until your next turn, whenever ...": it ends with the other effects of that duration (durations.ts). */
+  duration?: number;
+  createdTurn?: number;
+  /** "That turn's end step" (Final Fortune): the extra turn's place among those waiting, until it is taken; then `onlyTurn`. */
+  extraTurnAt?: number | undefined;
+  /** It triggers during this turn only. */
+  onlyTurn?: number;
   /** A whole ability of its own: its condition is asked as any triggered ability's is, and "it" is what that names. */
   own?: Ability;
 }
@@ -411,7 +418,8 @@ function collectDelayed(game: Game, e: GameEvent, found: Found): void {
   const hooks = matchHooks();
   for (const delayed of delayedOf(game).slice()) {
     if (delayed.lastTurn !== undefined && game.turn > delayed.lastTurn) delayed.expired = true;
-    if (delayed.expired) continue;
+    if (delayed.onlyTurn !== undefined && game.turn > delayed.onlyTurn) delayed.expired = true;
+    if (delayed.expired || delayed.extraTurnAt !== undefined) continue;
     const trigger = delayed.trigger;
     if (delayed.own === undefined ? !eventKinds(trigger).has(e.kind) : !kindsWatched(trigger).has(e.kind)) continue;
     if (!rightPhase(trigger, e)) continue;
@@ -604,11 +612,11 @@ export function noteManaAbility(game: Game, source: GameObject, ability: Ability
 /**
  * The abilities that may trigger for this object: as the layers leave it on
  * the battlefield, on the stack and face down (CR 613.1f, 601.2a, 708.2);
- * printed ones elsewhere.
+ * elsewhere the printed ones and those an effect gives the card there.
  */
 function triggerAbilities(game: Game, obj: GameObject): readonly Ability[] {
   if (obj.faceDown || obj.zone === Zone.BATTLEFIELD || obj.zone === Zone.STACK) return characteristicsOf(game, obj).abilities;
-  return printedCharacteristics(game, obj).abilities;
+  return abilitiesElsewhere(game, obj);
 }
 
 /** CR 603.10a: the abilities a permanent had immediately before it left. */
@@ -719,6 +727,7 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   const fromZones = numSet(trigger.from_zones);
   if (fromZones.size > 0 && (e.fromZone === null || !fromZones.has(e.fromZone))) return false;
   if (flag(trigger.mana_of_chosen_color) && !(e.data as readonly number[]).some((c) => (c & source.chosenColor) !== 0)) return false;
+  if (flag(trigger.colorless_mana) && !(e.data as readonly number[]).includes(0)) return false; // "for {C}"
   // A counter trigger that names a kind fires for that kind alone.
   const counterKind = trigger.counter_kind ?? "";
   if (counterKind && (e.data.length === 0 || e.data[0] !== counterKind)) return false;
@@ -791,7 +800,12 @@ function isNthThisTurn(game: Game, trigger: TriggerCondition, e: GameEvent, sour
     const who = trigger.source != null ? source.controller : "any";
     return (game.turnHistory.get(targetedCountKey(e.objectId, who)) ?? 0) === num(trigger.ordinal);
   }
-  if (trigger.subject != null && TURN_OBJECT_EVENTS.has(e.kind)) {
+  if (trigger.subject != null && TURN_OBJECT_EVENTS.has(e.kind) && !DAMAGE_KINDS.has(e.kind)) {
+    if (e.kind === EventKind.TAPPED || e.kind === EventKind.COUNTER_ADDED) {
+      // "If it's the first time that creature has become tapped this turn": of that one, not of all that did (CR 603.2).
+      const before = game.turnObjects.filter((past) => past.kind === e.kind && past.objectId === e.objectId && (e.kind === EventKind.TAPPED || str(trigger.counter_kind) === "" || past.how === str(trigger.counter_kind)));
+      return before.length === num(trigger.ordinal);
+    }
     const seen = turnObjectCount(game, [e.kind], trigger.subject, [e.player], { source: source.id, controller: source.controller });
     return seen === num(trigger.ordinal);
   }

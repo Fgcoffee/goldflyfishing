@@ -25,10 +25,10 @@ def _ability(card_db, name, start):
 
 
 def test_an_unread_body_keeps_its_outline(card_db):
-    card, ability = _ability(card_db, "Twenty-Toed Toad", "Whenever this creature attacks")
+    card, ability = _ability(card_db, "Smuggler's Share", "At the beginning of each end step")
     assert ability.kind is AbilityKind.TRIGGERED and ability.trigger is not None
     (dummy,) = ability.effects
-    assert dummy.kind is EffectKind.DUMMY and dummy.rule == "unread-triggered-if-there-are"
+    assert dummy.kind is EffectKind.DUMMY and dummy.rule == "unread-triggered-who-had-two"
     # Parsed, but not read and not working; the failure stays recorded.
     assert parsed(ability) and not understood(ability) and not working(ability)
     assert not card.fully_parsed and card.failures

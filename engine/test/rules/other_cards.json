@@ -884,9 +884,7 @@
   "oracle_id": "af65bbf9-e328-4b8b-8caa-c6dff743867b"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 8,
@@ -991,9 +989,19 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-if-an-opponent",
-        "text": "if an opponent was dealt noncombat damage last turn , return this card from your graveyard to your hand ."
+        "from_zone": 3,
+        "kind": 28,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return from a zone",
+        "zone": 1
        }
       ],
       "kind": 2,
@@ -1004,6 +1012,41 @@
         "$set": [
          127
         ]
+       },
+       "functions_in": {
+        "$set": [
+         3
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "kind": 2003,
+        "text": "an opponent was dealt noncombat damage last turn",
+        "value": {
+         "$": "Value",
+         "event_kinds": [
+          60
+         ],
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 22018,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         }
+        }
        },
        "players": {
         "$": "PlayerFilter",
@@ -1016,38 +1059,8 @@
     "card_hash": "50ed80c2d805d2a99f03c7a07a97056b",
     "face": 0,
     "face_name": "Command the Stage",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 7,
-      "reason": "not fully consumed",
-      "remaining": [
-       "if",
-       "an",
-       "opponent",
-       "was",
-       "dealt",
-       "noncombat",
-       "damage",
-       "last",
-       "turn",
-       ",",
-       "return",
-       "this",
-       "card",
-       "from",
-       "your",
-       "graveyard",
-       "to",
-       "your",
-       "hand",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "At the beginning of each upkeep, if an opponent was dealt noncombat damage last turn, return this card from your graveyard to your hand."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Command the Stage",
     "oracle_id": "13bfc51f-d079-40ef-a4ba-47d06d3150a3"
@@ -1160,11 +1173,19 @@
         ],
         "condition": {
          "$": "Condition",
-         "kind": 1,
-         "text": "if it happened this way"
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "if you sacrificed it this way"
         },
-        "kind": 204,
-        "text": "if ... this way"
+        "kind": 1,
+        "text": "if you sacrificed it this way"
        }
       ],
       "kind": 0,

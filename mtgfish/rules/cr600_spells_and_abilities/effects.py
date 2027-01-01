@@ -214,6 +214,10 @@ class EffectKind(IntEnum):
     #: "Choose an opponent.": one of ``players``, whom the controller chooses
     #: (at random, if ``keywords`` says so); "that player" from then on.
     CHOOSE_PLAYER = 608203
+    #: "Exile that card instead of putting it into your graveyard as it
+    #: resolves" (CR 608.2n, 614.1a): marks a spell still on the stack; its
+    #: ``children`` are done to the card once it is exiled.
+    EXILE_AS_IT_RESOLVES = 608204
     #: Static: "While voting, you may vote an additional time" (CR 701.38d).
     EXTRA_VOTE = 701384
     VENTURE = 197
@@ -340,6 +344,11 @@ class EffectKind(IntEnum):
     #: your hand and the other into your graveyard", "sacrifices all
     #: permanents in the pile of their choice".
     SEPARATE_INTO_PILES = 287
+    #: "Each player chooses two creatures they control, then sacrifices the
+    #: rest" (CR 101.4, 608.2d): each child's ``targets`` is a choice made
+    #: from ``targets``; what nobody chose goes as ``keywords[0]`` says, and
+    #: what was chosen gets a ``counter_type`` counter if there is one.
+    KEEP_SOME = 701211
     #: CR 701.12d, 701.12f: every card in one of the players' zones and every
     #: card in another (``from_zone``, ``zone``) change places, an empty zone
     #: too.
@@ -519,6 +528,28 @@ class CopyExceptions:
     abilities: tuple = ()
     #: "it has this ability": the one making the copy (CR 707.9a).
     this_ability: bool = False
+    #: "its name is Mishra's Warform"; "its name is Lazav" on Lazav, the
+    #: Multifarious: the name it has anyway (``own_name``).
+    name: str = ""
+    own_name: bool = False
+    #: "it has its other abilities" (Sakashima of a Thousand Faces): those
+    #: printed on it besides the one making the copy.
+    other_abilities: bool = False
+    #: "its power and toughness are equal to this creature's power and
+    #: toughness" (Hulking Metamorph): the size it has as itself.
+    own_size: bool = False
+    #: "their power is half that creature's power and their toughness is half
+    #: that creature's toughness. Round up each time." (Saw in Half).
+    halved: bool = False
+    #: "its starting loyalty is 1".
+    loyalty: int | None = None
+    #: "it loses soulbond": keywords it doesn't have.
+    loses: tuple[str, ...] = ()
+    #: "it has vanishing 3 if that creature doesn't have vanishing".
+    abilities_if_missing: tuple = ()
+    #: "it enters with an additional +1/+1 counter on it if it's a creature":
+    #: ADD_COUNTERS, each for what its ``targets`` describes (CR 614.1c).
+    enters_with: tuple = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -664,6 +695,14 @@ class Effect:
     mode_costs: tuple = ()
     #: CR 707.9: ", except it has haste" on a copy (COPY_PERMANENT, CREATE_TOKEN).
     copy_except: CopyExceptions | None = None
+    #: What becomes the copy (COPY_PERMANENT), when that isn't the ability's
+    #: source: "*each other creature* becomes a copy of that creature".
+    copiers: ObjectFilter | None = None
+    #: What a copied spell targets instead (COPY_SPELL), or what a spell's
+    #: target becomes (CHANGE_TARGETS), CR 707.10d-e and 115.7: "The copy
+    #: targets *that token*", "change the target ... to *this creature*".
+    #: With the keyword ``for each`` a copy is made for each of them.
+    new_targets: ObjectFilter | None = None
     #: CR 700.2d: normally a mode may not be chosen twice, and some cards say
     #: otherwise in so many words ("You may choose the same mode more than
     #: once"). Every pawprint spell printed so far does.

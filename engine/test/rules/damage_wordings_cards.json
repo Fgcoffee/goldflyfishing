@@ -265,9 +265,7 @@
   "oracle_id": "9a40614b-50a3-422c-849e-53c8b7d3d204"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 4,
@@ -324,12 +322,15 @@
       "effects": [
        {
         "$": "Effect",
-        "keywords": [
-         "drawback"
-        ],
-        "kind": 998,
-        "rule": "unread-triggered-if-no-creatures",
-        "text": "if no creatures are on the battlefield , sacrifice this enchantment ."
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice"
        }
       ],
       "kind": 2,
@@ -340,6 +341,22 @@
         "$set": [
          129
         ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "kind": 2,
+        "text": "there are none on the battlefield"
        },
        "text": "at the beginning of end step"
       }
@@ -392,30 +409,8 @@
     "card_hash": "c8aecea6b1f7423da8b3a57247729210",
     "face": 0,
     "face_name": "Pestilence",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 8,
-      "reason": "not fully consumed",
-      "remaining": [
-       "if",
-       "no",
-       "creatures",
-       "are",
-       "on",
-       "the",
-       "battlefield",
-       ",",
-       "sacrifice",
-       "this",
-       "enchantment",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Pestilence",
     "oracle_id": "dafe63ef-f3d6-45e7-877a-573da92ba85e"

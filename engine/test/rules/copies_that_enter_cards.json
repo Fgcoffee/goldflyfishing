@@ -1,0 +1,1817 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3670,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Clone",
+     "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Shapeshifter"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Clone",
+   "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af",
+   "scryfall_uri": "https://scryfall.com/card/m14/47/clone?utm_source=api"
+  },
+  "card_hash": "27384618a998d2fdf1efcf40714bc972",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 84,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "enters as a copy"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 3,
+      "text": "You may have this creature enter as a copy of any creature on the battlefield."
+     }
+    ],
+    "card_hash": "27384618a998d2fdf1efcf40714bc972",
+    "face": 0,
+    "face_name": "Clone",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Clone",
+    "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Clone",
+  "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 2265,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Indestructible",
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 11,
+        "kind": 0,
+        "text": "{11}"
+       }
+      ]
+     },
+     "name": "Darksteel Colossus",
+     "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nIndestructible (Damage and effects that say \"destroy\" don't destroy this creature.)\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+     "power": "11",
+     "toughness": "11",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 11,
+   "name": "Darksteel Colossus",
+   "oracle_id": "1b09d0cf-403c-4a15-aeee-602a1bdaf0c1",
+   "scryfall_uri": "https://scryfall.com/card/fdn/671/darksteel-colossus?utm_source=api"
+  },
+  "card_hash": "6dd0d8e0a5e45702cc23bc81195ceb71",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Indestructible",
+      "kind": 3,
+      "text": "Indestructible"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "self-shuffle-instead-of-graveyard",
+        "text": "If this would be put into a graveyard from anywhere, reveal this and shuffle it into its owner's library instead."
+       }
+      ],
+      "kind": 3,
+      "text": "If this would be put into a graveyard from anywhere, reveal this and shuffle it into its owner's library instead."
+     }
+    ],
+    "card_hash": "6dd0d8e0a5e45702cc23bc81195ceb71",
+    "face": 0,
+    "face_name": "Darksteel Colossus",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Darksteel Colossus",
+    "oracle_id": "1b09d0cf-403c-4a15-aeee-602a1bdaf0c1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Darksteel Colossus",
+  "oracle_id": "1b09d0cf-403c-4a15-aeee-602a1bdaf0c1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 3297,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Giant Growth",
+     "oracle_text": "Target creature gets +3/+3 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Giant Growth",
+   "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+   "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+  },
+  "card_hash": "707fe58a268f2d468e70da8e364744ab",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 3
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets +3/+3"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gets +3/+3 until end of turn."
+     }
+    ],
+    "card_hash": "707fe58a268f2d468e70da8e364744ab",
+    "face": 0,
+    "face_name": "Giant Growth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Giant Growth",
+    "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Giant Growth",
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": false,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Golem",
+     "oracle_text": "",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "supertypes": 32,
+      "types": 5
+     }
+    }
+   ],
+   "layout": 15,
+   "mana_value": 0,
+   "name": "Golem",
+   "oracle_id": "04868651-a29f-4d40-8c2a-38ced446573a",
+   "scryfall_uri": "https://scryfall.com/card/tlci/13/golem?utm_source=api"
+  },
+  "card_hash": "c1b4ac8433308947f5fdfc99c7b89ccd",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "c1b4ac8433308947f5fdfc99c7b89ccd",
+    "face": 0,
+    "face_name": "Golem",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Golem",
+    "oracle_id": "04868651-a29f-4d40-8c2a-38ced446573a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Golem",
+  "oracle_id": "04868651-a29f-4d40-8c2a-38ced446573a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7410,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Isamaru, Hound of Konda",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dog"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Isamaru, Hound of Konda",
+   "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+   "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+  },
+  "card_hash": "845ab6c0f80175a6554d744ca4c7a2e6",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "845ab6c0f80175a6554d744ca4c7a2e6",
+    "face": 0,
+    "face_name": "Isamaru, Hound of Konda",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Isamaru, Hound of Konda",
+    "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Isamaru, Hound of Konda",
+  "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 3460,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill"
+     ],
+     "loyalty": "3",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Jace Beleren",
+     "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Jace"
+      ],
+      "supertypes": 2,
+      "types": 32
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Jace Beleren",
+   "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+   "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+  },
+  "card_hash": "e9f7cd743f09245582ffacc1bbcdc2cf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "kind": 34,
+         "text": "+2"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "draw"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "+2: Each player draws a card.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -1
+         },
+         "kind": 34,
+         "text": "-1"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "draw"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-1: Target player draws a card.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -10
+         },
+         "kind": 34,
+         "text": "-10"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 20
+        },
+        "is_targeted": true,
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "mill"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-10: Target player mills twenty cards.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "e9f7cd743f09245582ffacc1bbcdc2cf",
+    "face": 0,
+    "face_name": "Jace Beleren",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Jace Beleren",
+    "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Jace Beleren",
+  "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 18,
+   "commander_legal": true,
+   "edhrec_rank": 7496,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Littjara Mirrorlake",
+     "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{2}{G}{G}{U}, {T}, Sacrifice this land: Create a token that's a copy of target creature you control, except it enters with an additional +1/+1 counter on it. Activate only as a sorcery.",
+     "produced_mana": [
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Littjara Mirrorlake",
+   "oracle_id": "3b577179-10d0-43f1-ac17-9dd2d12c965d",
+   "scryfall_uri": "https://scryfall.com/card/ncc/412/littjara-mirrorlake?utm_source=api"
+  },
+  "card_hash": "fd7a45e69ccd0c8a38c5a447fcbfb0b2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "enters tapped"
+       }
+      ],
+      "kind": 3,
+      "text": "This land enters tapped."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 2,
+        "kind": 120,
+        "mana_produced": [
+         "{U}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {U}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {U}."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "copy_except": {
+         "$": "CopyExceptions",
+         "enters_with": [
+          {
+           "$": "Effect",
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "counter_type": "+1/+1",
+           "kind": 72,
+           "targets": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "enters with counters"
+          }
+         ]
+        },
+        "is_targeted": true,
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "create a token copy",
+        "token": {
+         "$": "TokenSpec",
+         "copy_of": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 4
+         }
+        }
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{G}{G}{U}, {T}, Sacrifice this land: Create a token that's a copy of target creature you control, except it enters with an additional +1/+1 counter on it. Activate only as a sorcery.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "fd7a45e69ccd0c8a38c5a447fcbfb0b2",
+    "face": 0,
+    "face_name": "Littjara Mirrorlake",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Littjara Mirrorlake",
+    "oracle_id": "3b577179-10d0-43f1-ac17-9dd2d12c965d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Littjara Mirrorlake",
+  "oracle_id": "3b577179-10d0-43f1-ac17-9dd2d12c965d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 12411,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       }
+      ]
+     },
+     "name": "Precursor Golem",
+     "oracle_text": "When this creature enters, create two 3/3 colorless Golem artifact creature tokens.\nWhenever a player casts an instant or sorcery spell that targets only a single Golem, that player copies that spell for each other Golem that spell could target. Each copy targets a different one of those Golems.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Precursor Golem",
+   "oracle_id": "668fc293-1b8f-4870-9784-4ac660925e30",
+   "scryfall_uri": "https://scryfall.com/card/mm2/225/precursor-golem?utm_source=api"
+  },
+  "card_hash": "277809766fd341187723ed175ad01f2c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "power": {
+          "$": "Value",
+          "constant": 3
+         },
+         "subtypes": [
+          "Golem"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 3
+         },
+         "types": 5
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, create two 3/3 colorless Golem artifact creature tokens.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "for each it could target"
+        ],
+        "kind": 101,
+        "new_targets": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Golem"
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "copy"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a player casts an instant or sorcery spell that targets only a single Golem, that player copies that spell for each other Golem that spell could target. Each copy targets a different one of those Golems.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "targets_matching": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Golem"
+         ]
+        },
+        "targets_only": true,
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "277809766fd341187723ed175ad01f2c",
+    "face": 0,
+    "face_name": "Precursor Golem",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Precursor Golem",
+    "oracle_id": "668fc293-1b8f-4870-9784-4ac660925e30"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Precursor Golem",
+  "oracle_id": "668fc293-1b8f-4870-9784-4ac660925e30"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 576,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Saw in Half",
+     "oracle_text": "Destroy target creature. If that creature dies this way, its controller creates two tokens that are copies of that creature, except their power is half that creature's power and their toughness is half that creature's toughness. Round up each time.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Saw in Half",
+   "oracle_id": "eea18c55-8695-4ba1-9b38-3e7638692f5f",
+   "scryfall_uri": "https://scryfall.com/card/unf/88/saw-in-half?utm_source=api"
+  },
+  "card_hash": "c5bb1fc115e5f2cae86a1cd821ad5df8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 2
+            },
+            "copy_except": {
+             "$": "CopyExceptions",
+             "halved": true
+            },
+            "kind": 35,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 13003
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "create a token copy",
+            "token": {
+             "$": "TokenSpec",
+             "copy_of": {
+              "$": "ObjectFilter",
+              "remembered": true
+             }
+            }
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "filter": {
+            "$": "ObjectFilter",
+            "designated": "died",
+            "remembered": true,
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 18,
+           "text": "if one of them is ..."
+          },
+          "kind": 1,
+          "text": "if ... this way"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 1,
+         "text": "if it happened this way"
+        },
+        "kind": 204,
+        "text": "if ... this way"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature. If that creature dies this way, its controller creates two tokens that are copies of that creature, except their power is half that creature's power and their toughness is half that creature's toughness. Round up each time."
+     }
+    ],
+    "card_hash": "c5bb1fc115e5f2cae86a1cd821ad5df8",
+    "face": 0,
+    "face_name": "Saw in Half",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Saw in Half",
+    "oracle_id": "eea18c55-8695-4ba1-9b38-3e7638692f5f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Saw in Half",
+  "oracle_id": "eea18c55-8695-4ba1-9b38-3e7638692f5f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 368,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Spark Double",
+     "oracle_text": "You may have this creature enter as a copy of a creature or planeswalker you control, except it enters with an additional +1/+1 counter on it if it's a creature, it enters with an additional loyalty counter on it if it's a planeswalker, and it isn't legendary.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Illusion"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Spark Double",
+   "oracle_id": "8dcb35e5-ae44-455f-86e3-4a77d496ff34",
+   "scryfall_uri": "https://scryfall.com/card/rvr/62/spark-double?utm_source=api"
+  },
+  "card_hash": "3dd5fa16a9a3ca01a35c3d61ee3829d5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "copy_except": {
+           "$": "CopyExceptions",
+           "enters_with": [
+            {
+             "$": "Effect",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "counter_type": "+1/+1",
+             "kind": 72,
+             "targets": {
+              "$": "ObjectFilter",
+              "source_only": true,
+              "types_all": 4
+             },
+             "text": "enters with counters"
+            },
+            {
+             "$": "Effect",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "counter_type": "loyalty",
+             "kind": 72,
+             "targets": {
+              "$": "ObjectFilter",
+              "source_only": true,
+              "types_all": 32
+             },
+             "text": "enters with counters"
+            }
+           ],
+           "nonlegendary": true
+          },
+          "kind": 84,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_any": 36
+          },
+          "text": "enters as a copy"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 3,
+      "text": "You may have this creature enter as a copy of a creature or planeswalker you control, except it enters with an additional +1/+1 counter on it if it's a creature, it enters with an additional loyalty counter on it if it's a planeswalker, and it isn't legendary."
+     }
+    ],
+    "card_hash": "3dd5fa16a9a3ca01a35c3d61ee3829d5",
+    "face": 0,
+    "face_name": "Spark Double",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Spark Double",
+    "oracle_id": "8dcb35e5-ae44-455f-86e3-4a77d496ff34"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Spark Double",
+  "oracle_id": "8dcb35e5-ae44-455f-86e3-4a77d496ff34"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 4869,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 6,
+        "kind": 0,
+        "text": "{6}"
+       }
+      ]
+     },
+     "name": "Triskelion",
+     "oracle_text": "This creature enters with three +1/+1 counters on it.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Construct"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Triskelion",
+   "oracle_id": "74f67dcf-5afb-45aa-8d4b-3cdb23f6f2a1",
+   "scryfall_uri": "https://scryfall.com/card/moc/387/triskelion?utm_source=api"
+  },
+  "card_hash": "38b9fbd793e93e24f86ad7f26d07d76a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with three +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "counter_type": "+1/+1",
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 32,
+         "text": "remove counters"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 1,
+      "text": "Remove a +1/+1 counter from this creature: It deals 1 damage to any target."
+     }
+    ],
+    "card_hash": "38b9fbd793e93e24f86ad7f26d07d76a",
+    "face": 0,
+    "face_name": "Triskelion",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Triskelion",
+    "oracle_id": "74f67dcf-5afb-45aa-8d4b-3cdb23f6f2a1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Triskelion",
+  "oracle_id": "74f67dcf-5afb-45aa-8d4b-3cdb23f6f2a1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 928,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Vesuva",
+     "oracle_text": "You may have this land enter tapped as a copy of any land on the battlefield.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Vesuva",
+   "oracle_id": "4001b868-ada1-43f4-92e2-27ab0e80c913",
+   "scryfall_uri": "https://scryfall.com/card/tsr/289/vesuva?utm_source=api"
+  },
+  "card_hash": "38776eb924eea6e8b4e4fe8821921bc7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "tapped"
+        ],
+        "kind": 84,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 16
+        },
+        "text": "enters as a copy"
+       }
+      ],
+      "kind": 3,
+      "text": "You may have this land enter tapped as a copy of any land on the battlefield."
+     }
+    ],
+    "card_hash": "38776eb924eea6e8b4e4fe8821921bc7",
+    "face": 0,
+    "face_name": "Vesuva",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vesuva",
+    "oracle_id": "4001b868-ada1-43f4-92e2-27ab0e80c913"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vesuva",
+  "oracle_id": "4001b868-ada1-43f4-92e2-27ab0e80c913"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 3473,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Zada, Hedron Grinder",
+     "oracle_text": "Whenever you cast an instant or sorcery spell that targets only Zada, copy that spell for each other creature you control that the spell could target. Each copy targets a different one of those creatures.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Ally"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Zada, Hedron Grinder",
+   "oracle_id": "9f7d5e1c-bf5b-4ab9-bd6e-2627b4d22b36",
+   "scryfall_uri": "https://scryfall.com/card/j25/76/zada-hedron-grinder?utm_source=api"
+  },
+  "card_hash": "b83f3f1093092c69636a32a8e7a745b9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "for each it could target"
+        ],
+        "kind": 101,
+        "new_targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "copy"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast an instant or sorcery spell that targets only this, copy that spell for each other creature you control that the spell could target. Each copy targets a different one of those creatures.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "targets_matching": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "targets_only": true,
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "b83f3f1093092c69636a32a8e7a745b9",
+    "face": 0,
+    "face_name": "Zada, Hedron Grinder",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Zada, Hedron Grinder",
+    "oracle_id": "9f7d5e1c-bf5b-4ab9-bd6e-2627b4d22b36"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Zada, Hedron Grinder",
+  "oracle_id": "9f7d5e1c-bf5b-4ab9-bd6e-2627b4d22b36"
+ }
+]

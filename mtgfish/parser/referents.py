@@ -33,6 +33,8 @@ from ..rules.kernel.enums import CardType, Zone
 from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import Condition, ControllerRelation, ObjectFilter, PlayerFilter, PlayerScope, Value, ValueKind
 from .nouns import ONE_GRAVEYARD
+from .counter_moves import counts_none_removed
+from .who_did import nobody_was_asked, picks_where_nobody_looks
 
 #: The state is unknowable from the text - two candidates, or one that an
 #: optional or conditional instruction may or may not have produced.
@@ -50,6 +52,7 @@ TRIGGER_SOURCE = "trigger source"  # what caused the triggering event
 #: would be carried and ignored - refused instead.
 _ANSWERS_PLAYERS = frozenset(
     {
+        EffectKind.CAST_WITHOUT_PAYING,
         EffectKind.ADD_ENERGY,
         EffectKind.AMASS,
         EffectKind.ADD_EXPERIENCE,
@@ -80,6 +83,7 @@ _ANSWERS_PLAYERS = frozenset(
         EffectKind.RESTRICTION,
         EffectKind.REVEAL,
         EffectKind.SACRIFICE,
+        EffectKind.KEEP_SOME,
         EffectKind.SCRY,
         EffectKind.SEARCH_LIBRARY,
         EffectKind.SET_LIFE,
@@ -177,6 +181,12 @@ def bind_ability(ability: Ability) -> Ability:
         ability = _each_other_player(replace(ability, effects=effects))
     if _mentions_referred(ability):
         raise Unbound("unbound player reference")
+    if picks_where_nobody_looks(ability):
+        raise Unbound("which players, where nothing asks")
+    if counts_none_removed(ability):
+        raise Unbound("counters nothing removed")
+    if nobody_was_asked(ability):
+        raise Unbound("who did what nobody noted")
     if _mentions_referred(ability, PlayerScope.TRIGGER_OTHER_OPPONENTS) and not (
         ability.trigger is not None and _initial_state(ability).player == PlayerFilter(PlayerScope.TRIGGER_PLAYER)
     ):
@@ -399,6 +409,16 @@ _KNOWN_FROM_THE_EVENT = frozenset(
 )
 
 
+#: What a player has, which the engines ask of the event's player (``theirOwn`` in conditions.ts).
+_THEIR_OWN = frozenset({ValueKind.LIFE_TOTAL, ValueKind.CARDS_IN_HAND, ValueKind.POISON_COUNTERS})
+
+
+def _known_player(state: _State) -> PlayerFilter:
+    if not isinstance(state.player, PlayerFilter) or state.player.scope not in _KNOWN_FROM_THE_EVENT:
+        raise Unbound("a condition about a player the event doesn't name")
+    return state.player
+
+
 def _bind_condition(condition, state: _State):
     """A condition with "that player" bound to the player the trigger names."""
     if condition is None:
@@ -419,6 +439,12 @@ def _bind_condition(condition, state: _State):
         if not isinstance(state.player, PlayerFilter) or state.player.scope not in _KNOWN_FROM_THE_EVENT:
             raise Unbound("a condition about a player the event doesn't name")
         changes["value"] = replace(asked, players=state.player)
+    elif asked is not None and asked.kind in _THEIR_OWN and asked.players is not None and asked.players.scope is PlayerScope.REFERRED_PLAYER:
+        changes["value"] = replace(asked, players=_known_player(state))
+    against = condition.constraint.value if condition.constraint is not None else None
+    if against is not None and against.kind in _THEIR_OWN and against.players is not None and against.players.scope is PlayerScope.REFERRED_PLAYER:
+        # "no opponent has more life than *that player*"
+        changes["constraint"] = replace(condition.constraint, value=replace(against, players=_known_player(state)))
     if condition.operands:
         operands = tuple(_bind_condition(c, state) for c in condition.operands)
         if any(a is not b for a, b in zip(operands, condition.operands)):

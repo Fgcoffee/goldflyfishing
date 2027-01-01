@@ -299,11 +299,17 @@ def _resolve_self_reference(
             guarded.extend(_shortened_names(name, planeswalker_types))
 
     for form in sorted({f for f in exact if f}, key=len, reverse=True):
-        text = re.sub(_name_pattern(form), "this", text)
+        text = re.sub(
+            _name_pattern(form),
+            lambda m: m.group(0) if _INSIDE_A_NAME.search(m.string, 0, m.start()) else "this",
+            text,
+        )
     for form in sorted({f for f in guarded if f} - set(exact), key=len, reverse=True):
         text = re.sub(
             _name_pattern(form),
-            lambda m: "this" if _is_self_mention(m.string, m.start(), m.end()) else m.group(0),
+            lambda m: "this"
+            if _is_self_mention(m.string, m.start(), m.end()) and not _INSIDE_A_NAME.search(m.string, 0, m.start())
+            else m.group(0),
             text,
         )
     # "another target creature gets +X/+X ..., where X is *Picard's* power",
@@ -316,6 +322,10 @@ def _resolve_self_reference(
     text = text.replace("this's", "its")
     return _own_pronouns(text) if legendary else text
 
+
+#: "A Kobold creature token named *Kobolds of Kher Keep*", "a card named
+#: *Hammer of Nazahn*": another thing's name, with this card's in it.
+_INSIDE_A_NAME = re.compile(r"\bnamed (?:[A-Z][\w'-]* )+of $")
 
 #: "He", "she", "him" and "her" on a legendary character's card are the card
 #: itself (CR 201.5): every other object is "it" and every player "they".

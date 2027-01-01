@@ -38,13 +38,18 @@ def test_choose_target_opponent():
 @pytest.mark.parametrize("text", [
     # By then "that creature" is the card exiled, or revealed.
     "Choose target creature. Exile the top card of your library. This deals 2 damage to that creature.",
-    # A "may" in the first branch: when does "otherwise" hold?
-    "If it's a land card, you may put it onto the battlefield tapped. Otherwise, put it into your hand.",
     # A static ability's "otherwise" is no second instruction.
     "This creature has trample as long as it has two or fewer oil counters on it. Otherwise, it has hexproof.",
 ])
 def test_left_unread(text):
     assert read(text) is None
+
+
+def test_otherwise_after_a_may_holds_when_it_was_declined_too():
+    """Fecund Greenshell: a land you choose not to put onto the battlefield goes to your hand."""
+    asked, otherwise = read("If it's a land card, you may put it onto the battlefield tapped. Otherwise, put it into your hand.")
+    assert asked.kind is EffectKind.CONDITIONAL and asked.children[0].kind is EffectKind.OPTIONAL
+    assert otherwise.kind is EffectKind.IF_YOU_DONT
 
 
 def test_otherwise_is_the_other_branch():
@@ -133,8 +138,12 @@ def test_a_triggers_own_if_covers_all_of_it(card_db):
     assert [e.kind for e in ability.effects] == [EffectKind.PREVENT_DAMAGE, EffectKind.GRANT_ABILITY]
 
 
-def test_otherwise_after_two_questions_is_not_read(card_db):
-    """"If creature, A. If land, B. Otherwise, C.": C is for neither."""
+def test_otherwise_after_two_questions_is_for_neither(card_db):
+    """"If creature, A. If land, B. Otherwise, C." (Misfortune Teller): a creature land is both, and C is for neither."""
     from mtgfish.parser.compile import parse_card
 
-    assert not parse_card(card_db.lookup("Misfortune Teller")).fully_parsed
+    exile, creature = parse_card(card_db.lookup("Misfortune Teller")).faces[0].abilities[1].effects
+    rogue, land_too = creature.children
+    assert (rogue.kind, land_too.kind) == (EffectKind.CREATE_TOKEN, EffectKind.CONDITIONAL) and not land_too.otherwise
+    (land,) = creature.otherwise
+    assert [e.kind for e in land.children] == [EffectKind.CREATE_TOKEN] and [e.kind for e in land.otherwise] == [EffectKind.GAIN_LIFE]

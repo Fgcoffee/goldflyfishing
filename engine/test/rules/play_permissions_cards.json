@@ -2298,9 +2298,7 @@
   "oracle_id": "c5c2d209-e3ef-4b0d-85f5-e7402dcf09eb"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 6,
@@ -2446,9 +2444,26 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-if-there-are",
-        "text": "if there are fourteen or more cards in your graveyard , you may transform this ."
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 79,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "transform"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
        }
       ],
       "kind": 2,
@@ -2460,6 +2475,28 @@
          127
         ]
        },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 14
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "kind": 2,
+        "text": "there are ..."
+       },
        "players": {
         "$": "PlayerFilter"
        },
@@ -2470,34 +2507,8 @@
     "card_hash": "40c160ab1ce0703e8ee7d8640f2fde38",
     "face": 0,
     "face_name": "Emet-Selch, Unsundered",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 7,
-      "reason": "not fully consumed",
-      "remaining": [
-       "if",
-       "there",
-       "are",
-       "fourteen",
-       "or",
-       "more",
-       "cards",
-       "in",
-       "your",
-       "graveyard",
-       ",",
-       "you",
-       "may",
-       "transform",
-       "this",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "At the beginning of your upkeep, if there are fourteen or more cards in your graveyard, you may transform this."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Emet-Selch, Unsundered // Hades, Sorcerer of Eld",
     "oracle_id": "3b102ccc-7629-457c-aba6-e9b00fd50c85"

@@ -144,6 +144,16 @@ class Act(IntEnum):
     STATION = 117
     #: CR 609.4, 702.3b: "can attack as though it didn't have defender".
     ATTACK_DESPITE_DEFENDER = 118
+    #: CR 508.1d: requirements, which forbid nothing. ``subject`` attacks if
+    #: able - one of ``players``, where any are named ("attacks that player
+    #: this combat if able");
+    ATTACK_IF_ABLE = 119
+    #: and a player who isn't one of ``players`` ("attack a player other than
+    #: you if able", Kardur).
+    ATTACK_ANOTHER_IF_ABLE = 120
+    #: "If an opponent would begin an extra turn, that player skips that turn
+    #: instead" (Stranglehold; CR 614.1b, 614.10).
+    BEGIN_EXTRA_TURN = 121
 
 
 @dataclass(frozen=True, slots=True)

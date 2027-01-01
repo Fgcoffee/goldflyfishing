@@ -128,11 +128,12 @@ def test_enter_as_a_copy_reads(card_db, name):
     assert parse_card(_card(card_db, name)).fully_parsed
 
 
-def test_an_exception_not_modelled_leaves_the_copy_unread(card_db):
+def test_an_exception_is_read_with_the_copy(card_db):
     """"Except it enters with an additional +1/+1 counter on it if it's a
-    creature": not read, and not dropped either (auditor's F177), or the card
-    would run as a plain Clone."""
-    assert not parse_card(_card(card_db, "Spark Double")).fully_parsed
+    creature" (auditor's F177): without it the card would run as a plain Clone."""
+    parsed = parse_card(_card(card_db, "Spark Double"))
+    (copy,) = [e for a in parsed.faces[0].abilities for t in a.effects for e in t.walk() if e.copy_except is not None]
+    assert parsed.fully_parsed and len(copy.copy_except.enters_with) == 2
 
 
 @pytest.mark.parametrize("name", ["Deflecting Swat", "Patchwork Banner"])

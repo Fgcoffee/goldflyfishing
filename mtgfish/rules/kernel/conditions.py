@@ -381,6 +381,8 @@ def holds(
         return any(results) if _existential(condition.players) else all(results)
 
     if kind is ConditionKind.IS_YOUR_TURN:
+        if condition.players is not None:
+            return game.active_player in _players_asked(game, condition, None, controller, source, event)
         return game.active_player == controller
 
     if kind is ConditionKind.COUNTER_COUNT:
@@ -415,6 +417,20 @@ def holds(
 
         subject = _subject(game, condition, source)
         return subject != NO_OBJECT and is_solved(game, subject)
+
+    if kind is ConditionKind.COST_PAID_MATCHES:
+        from .matching import matches
+        from .values import _paid_as_it_was
+
+        asking = game.objects.get(source)
+        for object_id in getattr(asking, "cost_paid_objects", ()):
+            paid, chars = game.objects.get(object_id), _paid_as_it_was(game, object_id)
+            if paid is not None and chars is not None and matches(
+                game, paid, condition.filter, source=source, controller=controller,
+                override=chars, allow_stale=True,
+            ):  # fmt: skip
+                return True
+        return False
 
     if kind is ConditionKind.IS_PREPARED:
         from ..cr700_additional_rules.cr722_preparation import is_prepared
@@ -487,6 +503,9 @@ def holds(
     if kind is ConditionKind.IS_HARNESSED:
         obj = game.objects.get(source)
         return bool(obj is not None and obj.harnessed and obj.zone is Zone.BATTLEFIELD)
+
+    if kind is ConditionKind.CAN_BE_DONE:
+        return True  # the TypeScript engine asks the instruction (resolve.ts ``couldBeDone``)
 
     if kind is ConditionKind.SPELL_MANA_EXCEEDS_POWER_OR_TOUGHNESS:
         # CR 702.191a. The spell is the trigger event's object; one that has

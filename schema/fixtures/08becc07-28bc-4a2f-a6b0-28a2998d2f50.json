@@ -56,7 +56,7 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",

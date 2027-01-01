@@ -1333,6 +1333,41 @@ def _do_amass(resolution: Resolution, effect: Effect) -> None:
     resolution.remembered = chosen
 
 
+def _do_keep_some(resolution: Resolution, effect: Effect) -> None:
+    """Players choose what they keep, in turn order, and then the rest goes."""
+    from ..kernel.matching import find, matches
+
+    game = resolution.game
+    scope = {"source": resolution.source, "controller": resolution.controller}
+    pool = find(game, effect.targets, **scope)
+    own = "their own" in effect.keywords
+    choosers = list(_players(resolution, effect))
+    if own:
+        pool = [obj for obj in pool if obj.controller in choosers]
+    kept: list = []
+    for player_id in choosers:
+        theirs = [obj for obj in pool if not own or obj.controller == player_id]
+        chooser = getattr(game.agent_for(player_id), "choose_objects", None)
+        for child in effect.children:
+            wanted = child.targets.count.constant
+            spec = replace(child.targets, count=None, up_to=False, at_random=False)
+            could = [obj for obj in theirs if matches(game, obj, spec, **scope)]
+            could.sort(key=lambda obj: (-game.characteristics(obj).mana_value, obj.id))
+            picked = chooser(game, player_id, child, list(could), wanted) if chooser and len(could) > wanted else None
+            kept += [obj for obj in could if picked is None or obj in picked][:wanted]
+    for obj in dict.fromkeys(kept):
+        if effect.counter_type:
+            actions.add_counters(game, obj, effect.counter_type, 1, source=resolution.source)
+    for obj in pool:
+        if obj in kept:
+            continue
+        if "destroyed" in effect.keywords:
+            actions.destroy(game, obj, source=resolution.source)
+        else:
+            actions.sacrifice(game, obj, source=resolution.source)
+    resolution.remembered = [obj.id for obj in dict.fromkeys(kept)]
+
+
 def _do_create_token(resolution: Resolution, effect: Effect) -> None:
     """CR 111.1: create tokens, as many as the effect says, for whoever it says.
 
@@ -3205,7 +3240,7 @@ def _do_extra_land_drop(resolution: Resolution, effect: Effect) -> None:
 
 def _do_extra_turn(resolution: Resolution, effect: Effect) -> None:
     for player_id in _players(resolution, effect):
-        resolution.game.extra_turns.append(player_id)
+        resolution.game.extra_turns.extend([player_id] * max(1, _amount(resolution, effect)))
 
 
 
@@ -4850,6 +4885,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.PROCESS: _typescript_only,
     EffectKind.REPEAT_PROCESS: _typescript_only,
     EffectKind.CHOOSE_PLAYER: _typescript_only,
+    EffectKind.EXILE_AS_IT_RESOLVES: _typescript_only,
     EffectKind.IN_EXTRA_PHASE: _typescript_only,
     EffectKind.EXCHANGE_ZONES: _typescript_only,
     EffectKind.VENTURE: _do_venture,
@@ -4860,6 +4896,7 @@ EXECUTORS: dict[EffectKind, Executor] = {
     EffectKind.GIVE_GIFT: _do_give_gift,
     EffectKind.REMOVE_FROM_COMBAT: _do_remove_from_combat,
     EffectKind.AMASS: _do_amass,
+    EffectKind.KEEP_SOME: _do_keep_some,
 }
 
 # Every continuous-effect opcode registers a continuous effect rather than

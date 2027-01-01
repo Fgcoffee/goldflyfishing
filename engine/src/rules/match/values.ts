@@ -30,6 +30,7 @@ export interface EvaluateOptions {
   readonly dieResults?: readonly number[];
   /** How often the resolving ability has resolved this turn, this time included. */
   readonly timesResolved?: number;
+  readonly timesActivated?: number;
   /** What came of the resolution's last coin flips (CR 705). */
   readonly coins?: Coins;
   /** What the resolution last acted on ("each creature destroyed this way"). */
@@ -40,6 +41,8 @@ export interface EvaluateOptions {
   readonly thatPlayer?: PlayerId;
   /** What the resolution has revealed ("for each card revealed this way"). */
   readonly shown?: readonly ObjectId[];
+  /** Which players did what the resolution last had players do ("for each opponent who drew a card this way"). */
+  readonly whoDid?: ReadonlySet<PlayerId> | null;
 }
 
 /** The bound "that player" of the evaluation in progress, read by `among`. */
@@ -93,6 +96,7 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   if (kind === ValueKind.EVENT_AMOUNT) return options.eventAmount ?? 0;
   // CR 706.4: several dice total.
   if (kind === ValueKind.TIMES_RESOLVED_THIS_TURN) return options.timesResolved ?? 0;
+  if (kind === ValueKind.TIMES_ACTIVATED_THIS_TURN) return options.timesActivated ?? 0;
   if (kind === ValueKind.DIE_ROLL_RESULT) return (options.dieResults ?? []).reduce((a, b) => a + b, 0);
   // CR 705.2: of the coins this resolution flipped.
   if (kind === ValueKind.COIN_FLIPS_WON) return options.coins?.won ?? 0;
@@ -108,6 +112,9 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   // CR 608.2c: what this resolution has done so far, by amount.
   if (kind === ValueKind.AMOUNT_THIS_WAY) {
     const tally = options.thisWay;
+    const theirs = num(value.players?.scope) === PlayerScope.EACH_OPPONENT && num(list(value.event_kinds)[0]) === EventKind.EXCESS_DAMAGE;
+    if (theirs) return tally?.get(-EventKind.EXCESS_DAMAGE) ?? 0;
+    if (value.counter_type === "by you") return tally?.get(-num(list(value.event_kinds)[0])) ?? 0;
     return list(value.event_kinds).reduce<number>((t, e) => t + (tally?.get(num(e)) ?? 0), 0);
   }
   // CR 702.23a-b: the creatures blocking the source now.
@@ -118,11 +125,18 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   // CR 702.125b: players who have left the game are not counted.
   if (kind === ValueKind.PLAYER_COUNT) {
     if (!value.players) return 0;
-    const living = resolvePlayers(game, value.players, { controller }).filter((p) => !playerOf(game, p).hasLost);
+    const living = resolvePlayers(game, value.players, { controller, source, whoDid: options.whoDid ?? null, remembered }).filter((p) => !playerOf(game, p).hasLost);
     const deeds = list(value.event_kinds).map(num);
     if (deeds.length === 0) return living.length;
     noteBoardRead(game, BoardRead.ANYTHING);
     return living.filter((p) => timesThisTurn(game, deeds, p) >= Math.max(1, value.constant ?? 1)).length;
+  }
+  // "The greatest number of artifacts an opponent controls": counted for each of them apart.
+  if (kind === ValueKind.MOST_OF_A_PLAYER) {
+    const [each] = list(value.operands);
+    if (each === undefined || value.players == null) return 0;
+    const living = resolvePlayers(game, value.players, { controller, source, whoDid: options.whoDid ?? null, remembered }).filter((p) => !playerOf(game, p).hasLost);
+    return Math.max(0, ...living.map((p) => evaluate(game, each, { ...options, controller: p })));
   }
   if (kind === ValueKind.X) {
     const obj = game.objects.get(source);
@@ -181,11 +195,11 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
   }
   // CR 103.4c: every game here is Commander.
   if (kind === ValueKind.STARTING_LIFE) return COMMANDER_STARTING_LIFE;
-  if (kind === ValueKind.OBJECT_EVENTS_THIS_TURN) {
+  if (kind === ValueKind.OBJECT_EVENTS_THIS_TURN || kind === ValueKind.OBJECT_EVENTS_LAST_TURN) {
     const players = resolvePlayers(game, value.players ?? YOU, { controller });
     // "before it": what happened before the event about the object spoken of.
     const before = flag(value.of_affected) ? options.remembered?.[0] ?? source : undefined;
-    return turnObjectCount(game, list(value.event_kinds).map(num), value.filter, players, { source, controller, before });
+    return turnObjectCount(game, list(value.event_kinds).map(num), value.filter, players, { source, controller, before, how: str(value.counter_type), lastTurn: kind === ValueKind.OBJECT_EVENTS_LAST_TURN });
   }
   // CR 903.4: fixed before the game; CR 903.4f: undefined with no commander.
   if (kind === ValueKind.COMMANDER_COLOUR_IDENTITY) {
@@ -246,6 +260,10 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     const types = new Set(among(game, value.filter, source, controller, remembered).flatMap((obj) => characteristicsOf(game, obj).typeLine.subtypes));
     return BASIC_LAND_TYPES.filter((t) => types.has(t)).length;
   }
+  if (kind === ValueKind.MOST_ALIKE_AMONG) {
+    if (!value.filter) return 0;
+    return mostAlike(among(game, value.filter, source, controller, remembered).map((obj) => characteristicsOf(game, obj)), str(value.counter_type));
+  }
   if (kind === ValueKind.MOST_SHARING_A_CREATURE_TYPE) {
     if (!value.filter) return 0;
     return mostSharingACreatureType(game, among(game, value.filter, source, controller, remembered));
@@ -256,6 +274,14 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     const obj = game.objects.get(subject);
     return obj === undefined ? 0 : (basePower(characteristicsOf(game, obj)) ?? 0);
   }
+  if (kind === ValueKind.SPELLS_CAST_THIS_GAME && str(value.counter_type) === "others named this") {
+    // "You've cast another spell named Approach of the Second Sun this game": this one doesn't count, whoever cast the others.
+    const spell = game.objects.get(source);
+    if (spell === undefined || controller === NO_PLAYER) return 0;
+    noteBoardRead(game, BoardRead.ANYTHING);
+    const cast = playerOf(game, controller).namesCast.get(characteristicsOf(game, spell).name) ?? 0;
+    return Math.max(0, cast - (spell.wasCast && spell.controller === controller ? 1 : 0));
+  }
   if (
     kind === ValueKind.LIFE_TOTAL ||
     kind === ValueKind.CARDS_IN_HAND ||
@@ -263,6 +289,7 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     kind === ValueKind.ENERGY ||
     kind === ValueKind.EXPERIENCE ||
     kind === ValueKind.TURNS_BEGUN ||
+    kind === ValueKind.SPELLS_CAST_THIS_GAME ||
     kind === ValueKind.COMMANDER_CASTS
   ) {
     return playerValue(game, value, kind, controller);
@@ -322,7 +349,7 @@ function ofNamedObjects(
  * (`game.costPaidLastKnown`, written by paying.ts), since the object left
  * behind is off the board and would read as printed.
  */
-function paidAsItWas(game: Game, objectId: ObjectId): Characteristics | null {
+export function paidAsItWas(game: Game, objectId: ObjectId): Characteristics | null {
   const paid = game.objects.get(objectId);
   if (paid === undefined) return null;
   if (paid.supersededBy) {
@@ -449,6 +476,18 @@ function mostSharingACreatureType(game: Game, found: readonly GameObject[]): num
   return every + Math.max(0, ...counts.values());
 }
 
+/** The most of these that share a name, a color, a card type, or all their card types. */
+function mostAlike(all: readonly Characteristics[], what: string): number {
+  const bits = (n: number): number[] => [...Array(32).keys()].map((i) => 2 ** i).filter((bit) => (n & bit) !== 0);
+  const counts = new Map<string | number, number>();
+  for (const chars of all) {
+    const types = chars.typeLine.types;
+    const alike: (string | number)[] = what === "name" ? (chars.name === "" ? [] : [chars.name]) : what === "color" ? bits(chars.colors) : what === "card type" ? bits(types) : [types];
+    for (const each of alike) counts.set(each, (counts.get(each) ?? 0) + 1);
+  }
+  return Math.max(0, ...counts.values());
+}
+
 /** A player-scoped value; several players give the largest. */
 function playerValue(game: Game, value: Value, kind: number, controller: PlayerId): number {
   const players = num(value.players?.scope) === PlayerScope.THAT_PLAYER && (boundThatPlayer ?? NO_PLAYER) !== NO_PLAYER ? [boundThatPlayer as PlayerId] : resolvePlayers(game, value.players ?? YOU, { controller });
@@ -461,6 +500,7 @@ function playerValue(game: Game, value: Value, kind: number, controller: PlayerI
     if (kind === ValueKind.POISON_COUNTERS) return p.poison;
     if (kind === ValueKind.EXPERIENCE) return p.experience;
     if (kind === ValueKind.TURNS_BEGUN) return p.turnsBegun;
+    if (kind === ValueKind.SPELLS_CAST_THIS_GAME) return p.spellsCast;
     // CR 903.8: cast from the command zone; two commanders' casts count together.
     if (kind === ValueKind.COMMANDER_CASTS) return [...p.commanderCasts.values()].reduce((a, b) => a + b, 0);
     return p.energy;

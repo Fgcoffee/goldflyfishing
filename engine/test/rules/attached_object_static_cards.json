@@ -1070,16 +1070,65 @@
            }
           },
           "text": "tap/untap"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "menace",
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "add counters"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "trample",
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "add counters"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "lifelink",
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "add counters"
+           }
+          ],
+          "keywords": [
+           "as it resolves"
+          ],
+          "kind": 3,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "your choice of counter"
          }
         ],
         "kind": 204,
         "text": "if you do"
-       },
-       {
-        "$": "Effect",
-        "kind": 998,
-        "rule": "keyword-counter",
-        "text": "put your choice of a menace, trample, or lifelink counter on it."
        }
       ],
       "kind": 2,
@@ -3847,9 +3896,26 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Equipped creature gets +1/+1 for each counter on this Equipment."
+        "amount": {
+         "$": "Value",
+         "counter_type": "*",
+         "kind": 10
+        },
+        "amount2": {
+         "$": "Value",
+         "counter_type": "*",
+         "kind": 10
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
        }
       ],
       "kind": 3,
@@ -5535,15 +5601,18 @@
     "abilities": [
      {
       "$": "Ability",
-      "effects": [
-       {
-        "$": "Effect",
-        "kind": 998,
-        "rule": "enchant-described-object",
-        "text": "Enchant creature, land, or planeswalker"
-       }
-      ],
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
       "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_any": 52
+      },
       "text": "Enchant creature, land, or planeswalker"
      },
      {
@@ -7499,9 +7568,28 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Equipped creature gets +1/+1 for each counter on it."
+        "amount": {
+         "$": "Value",
+         "counter_type": "*",
+         "kind": 10,
+         "of_affected": true
+        },
+        "amount2": {
+         "$": "Value",
+         "counter_type": "*",
+         "kind": 10,
+         "of_affected": true
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
        }
       ],
       "kind": 3,

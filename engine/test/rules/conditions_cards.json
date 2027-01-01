@@ -3063,9 +3063,7 @@
   "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 20,
@@ -3182,9 +3180,12 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-twice",
-        "text": "twice ."
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 74,
+        "text": "proliferate so many times"
        }
       ],
       "kind": 2,
@@ -3208,20 +3209,8 @@
     "card_hash": "a804d987219a82c9bb90e37d7bbaacd3",
     "face": 0,
     "face_name": "Agent Frank Horrigan",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 7,
-      "reason": "not fully consumed",
-      "remaining": [
-       "twice",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "Whenever this enters or attacks, proliferate twice."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Agent Frank Horrigan",
     "oracle_id": "aedcde3b-3ed5-443c-a81c-03d785153e55"

@@ -88,8 +88,8 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "unread-triggered-if-its-on",
-       "text": "if it's on the battlefield , it loses \" enchant creature card in a graveyard \" and gains \" enchant creature put onto the battlefield with this Aura . \" Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it . When this Aura leaves the battlefield , that creature's controller sacrifices it ."
+       "rule": "unread-triggered-it-loses-enchant",
+       "text": "it loses \" enchant creature card in a graveyard \" and gains \" enchant creature put onto the battlefield with this Aura . \" Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it . When this Aura leaves the battlefield , that creature's controller sacrifices it ."
       }
      ],
      "text": "When this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.",
@@ -103,6 +103,23 @@
       "subject": {
        "$": "ObjectFilter",
        "source_only": true
+      },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 2,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "this is on the battlefield"
       },
       "text": "when this enters"
      }
@@ -252,14 +269,8 @@
      "$": "ParseFailure",
      "text": "When this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.",
      "reason": "not fully consumed",
-     "consumed": 5,
+     "consumed": 11,
      "remaining": [
-      "if",
-      "it's",
-      "on",
-      "the",
-      "battlefield",
-      ",",
       "it",
       "loses",
       "\"",

@@ -1851,14 +1851,24 @@
         "$": "Effect",
         "amount": {
          "$": "Value",
-         "constant": 1,
-         "event_kinds": [
-          63
-         ],
          "kind": 18002,
          "players": {
           "$": "PlayerFilter",
-          "scope": 3
+          "scope": 3,
+          "who": {
+           "$": "Condition",
+           "event_kinds": [
+            {
+             "$int": 63
+            }
+           ],
+           "kind": 8,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 12
+           },
+           "text": "lost ... this turn"
+          }
          }
         },
         "counter_type": "+1/+1",

@@ -159,7 +159,7 @@ DUMMIES = (
         "402.2",
         whole=(
             r"(?:each opponent's|your|each player's) maximum hand size is (?:reduced|increased) by [a-z0-9]+\.",
-            r"(?:each opponent's|your|each player's) maximum hand size is (?:one|two|three|four|five|zero)\.",
+            r"(?:each opponent's|your|each player's) maximum hand size is (?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fifteen|twenty)\.",
         ),
     ),
     Dummy(

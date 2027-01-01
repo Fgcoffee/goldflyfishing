@@ -452,11 +452,51 @@ def _one_of_several(stream: Stream) -> None:
             at += 1
 
 
+def _an_opponent_does_one_of(stream: Stream) -> TriggerCondition | None:
+    """"Whenever an opponent attacks you with two or more creatures, draws
+    their second card each turn, *or* casts their second spell each turn, ..."
+    (Trouble in Pairs): each read as if it said "an opponent" itself."""
+    start = stream.mark()
+    if not stream.at_phrase("an opponent"):
+        return None
+    parts = [[]]
+    at = start + 2
+    while at < len(stream.tokens) and stream.tokens[at].text != ".":
+        token = stream.tokens[at]
+        if token.text == ",":
+            if len(parts) > 2 and parts[-1][:1] and parts[-1][0].lower == "or":
+                break
+            parts.append([])
+        else:
+            parts[-1].append(token)
+        at += 1
+    if len(parts) < 3 or not parts[-1] or parts[-1][0].lower != "or":
+        return None
+    parts[-1] = parts[-1][1:]
+    events = []
+    for part in parts:
+        one = Stream(tokens=[*stream.tokens[start : start + 2], *part, *Stream.of(",").tokens[:1]])
+        event = _event_trigger(one)
+        if event is None or not one.at(",") or event.alternatives or not event.intervening_if.is_always:
+            return None
+        events.append(event)
+    stream.reset(at)
+    return TriggerCondition(
+        event_kinds=frozenset().union(*(event.event_kinds for event in events)),
+        alternatives=tuple(events),
+        text="whenever an opponent does one of several things",
+    )
+
+
 def parse_trigger(stream: Stream) -> TriggerCondition | None:
     """The condition half of a triggered ability, up to and including its comma."""
     start = stream.mark()
     if not stream.accept("at", "when", "whenever"):
         return None
+    several = _an_opponent_does_one_of(stream)
+    if several is not None:
+        stream.skip_punct(",")
+        return several
     _one_of_several(stream)
 
     condition = _step_trigger(stream) or _event_trigger(stream)
@@ -490,17 +530,21 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
         stream.reset(start)
         return None
 
-    intervening = _not_their_turn(stream, condition) or _intervening_if(stream)
+    asked_from = stream.mark()
+    intervening = _not_their_turn(stream, condition) or _no_token_itself(stream, condition) or _intervening_if(stream)
     if (
         intervening is not None
         and _names_was_cast(intervening)
         and not (condition.subject is not None and condition.subject.source_only)
     ):
         # "Whenever another creature you control enters, if you cast it":
-        # "it" is the entering creature, and WAS_CAST asks only about the
-        # source (Prototype X-8, The Sibsig Ceremony). Not read.
-        stream.reset(start)
-        return None
+        # "it" is the entering creature, not the source (The Sibsig Ceremony),
+        # and "you" is who cast it, whoever controls it now (Wild Pair).
+        if EventKind.ENTERS_BATTLEFIELD not in condition.event_kinds:
+            stream.reset(start)
+            return None
+        said = " ".join(t.lower for t in stream.tokens[asked_from : stream.mark()])
+        intervening = _cast_of_the_trigger_object(intervening, by_you="you cast it" in said)
     if intervening is not None:
         # CR 603.4 adds a check to the trigger; it takes nothing away. The
         # condition used to be rebuilt field by field, and every field the
@@ -691,6 +735,9 @@ def _spell_that_targets(stream: Stream, spec):
     from dataclasses import replace
 
     look = stream.mark()
+    if stream.accept_phrase("with a single target") and stream.at(","):
+        return replace(spec, targets_only=True)  # CR 115.9a
+    stream.reset(look)
     if not stream.accept_phrase("that targets"):
         return spec
     # CR 115.9c: "targets only this creature", "targets only a single
@@ -2456,7 +2503,9 @@ def _subject_event(stream: Stream, subject: ObjectFilter) -> TriggerCondition | 
     if by_blocker is not None:
         return by_blocker
 
-    zoned = _leaves_zone(stream, subject)
+    from .trigger_events import cards_put_somewhere
+
+    zoned = _leaves_zone(stream, subject) or cards_put_somewhere(stream, subject)
     if zoned is not None:
         return zoned
 
@@ -2549,8 +2598,9 @@ def _put_into_graveyard(stream: Stream, subject: ObjectFilter):
     if not (stream.accept("is", "are") and stream.accept_phrase("put into")):
         stream.reset(mark)
         return None
-    owner = _graveyard_owner(stream)
-    if owner is None or not stream.accept("graveyard"):
+    # "... are put into graveyards from anywhere": whosever (Dennick, Pious Apparition).
+    owner = ControllerRelation.ANY if stream.at("graveyards") else _graveyard_owner(stream)
+    if owner is None or not stream.accept("graveyard", "graveyards"):
         stream.reset(mark)
         return None
 
@@ -2575,10 +2625,13 @@ def _put_into_graveyard(stream: Stream, subject: ObjectFilter):
             stream.reset(mark)
             return None
         subject = replace(subject, owner=owner)
+    # "... from anywhere for the first time each turn" (Crawling Sensation): one of those, whenever this arrived.
+    first = kind is EventKind.PUT_INTO_GRAVEYARD and not origins and stream.accept_phrase("for the first time each turn")
     return TriggerCondition(
         event_kinds=frozenset({kind}),
         subject=subject,
         from_zones=origins,
+        ordinal=1 if first else 0,
         uses_last_known_information=True,
         text="whenever something is put into a graveyard",
     )
@@ -3311,13 +3364,14 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             tapped is not None
             and tapped is not _UNREADABLE
             and not batched
-            and stream.accept_phrase("for mana")
+            and ((colourless := stream.accept_phrase("for {C}")) or stream.accept_phrase("for mana"))
             and not stream.at("of")
         ):
             return TriggerCondition(
                 event_kinds=frozenset({EventKind.TAPPED_FOR_MANA}),
                 subject=tapped,
                 players=players,
+                colorless_mana=bool(colourless),
                 text="whenever a player taps something for mana",
             )
         stream.reset(look)
@@ -3608,6 +3662,22 @@ def _attack_threshold(stream: Stream) -> TriggerCondition | None:
     )
 
 
+def _no_token_itself(stream: Stream, condition: TriggerCondition) -> Condition | None:
+    """"When this enchantment enters, *if it's not a token*, ...", "if
+    they're not a token" (The Notary Hobbits): asked of the source."""
+    if condition.subject is None or not condition.subject.source_only:
+        return None
+    mark = stream.mark()
+    stream.skip_punct(",")
+    for words in ("if it's not a token", "if they're not a token", "if it isn't a token"):
+        if stream.accept_phrase(words) and stream.accept(","):
+            from .conditions import itself_no_token
+
+            return itself_no_token()
+    stream.reset(mark)
+    return None
+
+
 def _intervening_if(stream: Stream) -> Condition | None:
     """CR 603.4: "..., if <condition>, <effect>".
 
@@ -3676,9 +3746,20 @@ def _of_the_trigger_object(condition: Condition | None) -> Condition | None:
     return replace(condition, kind=ConditionKind.TRIGGER_OBJECT_MATCHES, filter=replace(condition.filter, remembered=False))
 
 
+def _cast_of_the_trigger_object(condition: Condition, by_you: bool) -> Condition:
+    """"If you cast it", "if it wasn't cast", of what the event is about."""
+    from dataclasses import replace
+
+    if condition.operands:
+        return replace(condition, operands=tuple(_cast_of_the_trigger_object(c, by_you) for c in condition.operands))
+    if condition.kind not in (ConditionKind.WAS_CAST, ConditionKind.CAST_FROM):
+        return condition
+    return replace(condition, filter=ObjectFilter(remembered=True), players=PlayerFilter(PlayerScope.YOU) if by_you else None)
+
+
 def _names_was_cast(condition) -> bool:
     """Whether a condition is, or contains, "if you cast it"."""
-    if condition.kind is ConditionKind.WAS_CAST:
+    if condition.kind in (ConditionKind.WAS_CAST, ConditionKind.CAST_FROM) and condition.filter is None:
         return True
     return any(_names_was_cast(c) for c in getattr(condition, "operands", ()) or ())
 

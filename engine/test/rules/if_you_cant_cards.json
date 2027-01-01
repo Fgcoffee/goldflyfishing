@@ -1,0 +1,1422 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 10111,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Cruel Reality",
+     "oracle_text": "Enchant player\nAt the beginning of enchanted player's upkeep, that player sacrifices a creature or planeswalker of their choice. If the player can't, they lose 5 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura",
+       "Curse"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Cruel Reality",
+   "oracle_id": "2e3cc9b6-7849-4385-a487-c8f5364174e7",
+   "scryfall_uri": "https://scryfall.com/card/akh/84/cruel-reality?utm_source=api"
+  },
+  "card_hash": "50370fcc144e37c76bd6ddfff1938ec8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "Enchant player"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13002
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_any": 36
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 60903,
+         "text": "that can be done"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13002
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_any": 36
+          },
+          "text": "sacrifice"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13002
+          },
+          "text": "lose life"
+         }
+        ],
+        "text": "if you can't"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of enchanted player's upkeep, that player sacrifices a creature or planeswalker of their choice. If the player can't, they lose 5 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 14001
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "50370fcc144e37c76bd6ddfff1938ec8",
+    "face": 0,
+    "face_name": "Cruel Reality",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cruel Reality",
+    "oracle_id": "2e3cc9b6-7849-4385-a487-c8f5364174e7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cruel Reality",
+  "oracle_id": "2e3cc9b6-7849-4385-a487-c8f5364174e7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 11553,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill",
+      "Deathtouch"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Egon, God of Death",
+     "oracle_text": "Deathtouch\nAt the beginning of your upkeep, exile two cards from your graveyard. If you can't, sacrifice Egon and draw a card.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "God"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    },
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill",
+      "Deathtouch"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Throne of Death",
+     "oracle_text": "At the beginning of your upkeep, mill a card.\n{2}{B}, {T}, Exile a creature card from your graveyard: Draw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 4,
+   "mana_value": 3,
+   "name": "Egon, God of Death // Throne of Death",
+   "oracle_id": "8fa7bd8f-f712-4dd1-9ffb-e30dfe744389",
+   "scryfall_uri": "https://scryfall.com/card/khm/92/egon-god-of-death-throne-of-death?utm_source=api"
+  },
+  "card_hash": "787d535b49af82b24dfc0d463d2614ce",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Deathtouch",
+      "kind": 3,
+      "text": "Deathtouch"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 2
+           },
+           "owner": 1,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "exile"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 60903,
+         "text": "that can be done"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 2
+           },
+           "owner": 1,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "exile"
+         },
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "text": "if you can't"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, exile two cards from your graveyard. If you can't, sacrifice this and draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "787d535b49af82b24dfc0d463d2614ce",
+    "face": 0,
+    "face_name": "Egon, God of Death",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Egon, God of Death // Throne of Death",
+    "oracle_id": "8fa7bd8f-f712-4dd1-9ffb-e30dfe744389"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "mill"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, mill a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "owner": 1,
+          "types_all": 4,
+          "zones": {
+           "$set": [
+            3
+           ]
+          }
+         },
+         "kind": 12,
+         "text": "exile a card"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{B}, {T}, Exile a creature card from your graveyard: Draw a card."
+     }
+    ],
+    "card_hash": "787d535b49af82b24dfc0d463d2614ce",
+    "face": 1,
+    "face_name": "Throne of Death",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Egon, God of Death // Throne of Death",
+    "oracle_id": "8fa7bd8f-f712-4dd1-9ffb-e30dfe744389"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Egon, God of Death // Throne of Death",
+  "oracle_id": "8fa7bd8f-f712-4dd1-9ffb-e30dfe744389"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1469,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       }
+      ]
+     },
+     "name": "Eldrazi Monument",
+     "oracle_text": "Creatures you control get +1/+1 and have flying and indestructible.\nAt the beginning of your upkeep, sacrifice a creature. If you can't, sacrifice this artifact.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Eldrazi Monument",
+   "oracle_id": "c7ee1b21-d02e-49ef-95d6-d6dbf2f886ae",
+   "scryfall_uri": "https://scryfall.com/card/cma/216/eldrazi-monument?utm_source=api"
+  },
+  "card_hash": "13c1b8f3fe12b55fdf435b75db959397",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 1
+          },
+          "duration": 0,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "gets +1/+1"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "flying",
+            "kind": 3,
+            "text": "flying"
+           },
+           {
+            "$": "Ability",
+            "keyword": "indestructible",
+            "kind": 3,
+            "text": "indestructible"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "and has flying, indestructible"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control get +1/+1 and have flying and indestructible."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 60903,
+         "text": "that can be done"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "text": "sacrifice"
+         },
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "text": "if you can't"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, sacrifice a creature. If you can't, sacrifice this artifact.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "13c1b8f3fe12b55fdf435b75db959397",
+    "face": 0,
+    "face_name": "Eldrazi Monument",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Eldrazi Monument",
+    "oracle_id": "c7ee1b21-d02e-49ef-95d6-d6dbf2f886ae"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Eldrazi Monument",
+  "oracle_id": "c7ee1b21-d02e-49ef-95d6-d6dbf2f886ae"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 17502,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Greenbelt Rampager",
+     "oracle_text": "When this creature enters, pay {E}{E} (two energy counters). If you can't, return this creature to its owner's hand and you get {E}.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elephant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Greenbelt Rampager",
+   "oracle_id": "c63a17b8-d183-48c7-bb04-edbfffba1e03",
+   "scryfall_uri": "https://scryfall.com/card/aer/107/greenbelt-rampager?utm_source=api"
+  },
+  "card_hash": "3f4346a82749759b950d70af1d1756ae",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 200,
+          "pay_cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 2
+             },
+             "kind": 31,
+             "text": "pay energy"
+            }
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "pay energy"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 60903,
+         "text": "that can be done"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "kind": 32,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "return to hand"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 194,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "get 1 energy"
+         }
+        ],
+        "text": "if you can't"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, pay {E}{E}. If you can't, return this creature to its owner's hand and you get {E}.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "3f4346a82749759b950d70af1d1756ae",
+    "face": 0,
+    "face_name": "Greenbelt Rampager",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Greenbelt Rampager",
+    "oracle_id": "c63a17b8-d183-48c7-bb04-edbfffba1e03"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Greenbelt Rampager",
+  "oracle_id": "c63a17b8-d183-48c7-bb04-edbfffba1e03"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 16391,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Treasure",
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Patient Naturalist",
+     "oracle_text": "When this creature enters, mill three cards. Put a land card from among the milled cards into your hand. If you can't, create a Treasure token. (To mill three cards, put the top three cards of your library into your graveyard.)",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Scout"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Patient Naturalist",
+   "oracle_id": "ba7c1062-f777-4ba9-84df-ec340a9ec514",
+   "scryfall_uri": "https://scryfall.com/card/otj/174/patient-naturalist?utm_source=api"
+  },
+  "card_hash": "0dbd65e5e141b601d69e3c29651877aa",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "mill"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 28,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "from_pile": true,
+           "types_all": 16,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "put into hand",
+          "zone": 1
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 60903,
+         "text": "that can be done"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "kind": 28,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "from_pile": true,
+           "types_all": 16,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "put into hand",
+          "zone": 1
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Treasure"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "text": "if you can't"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, mill three cards. Put a land card from among the milled cards into your hand. If you can't, create a Treasure token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "0dbd65e5e141b601d69e3c29651877aa",
+    "face": 0,
+    "face_name": "Patient Naturalist",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Patient Naturalist",
+    "oracle_id": "ba7c1062-f777-4ba9-84df-ec340a9ec514"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Patient Naturalist",
+  "oracle_id": "ba7c1062-f777-4ba9-84df-ec340a9ec514"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 6973,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       }
+      ]
+     },
+     "name": "Rust Elemental",
+     "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice another artifact. If you can't, tap this creature and you lose 4 life.",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Rust Elemental",
+   "oracle_id": "21af6b08-1dd1-4e7f-be7b-cc8e70c578c7",
+   "scryfall_uri": "https://scryfall.com/card/mrd/234/rust-elemental?utm_source=api"
+  },
+  "card_hash": "2060e5f301bf180abed31bb12ea2a3b6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "other_than_source": true,
+           "types_all": 1
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 60903,
+         "text": "that can be done"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "other_than_source": true,
+           "types_all": 1
+          },
+          "text": "sacrifice"
+         },
+         {
+          "$": "Effect",
+          "kind": 70,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "tap/untap"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 4
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "lose life"
+         }
+        ],
+        "text": "if you can't"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, sacrifice another artifact. If you can't, tap this creature and you lose 4 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "2060e5f301bf180abed31bb12ea2a3b6",
+    "face": 0,
+    "face_name": "Rust Elemental",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rust Elemental",
+    "oracle_id": "21af6b08-1dd1-4e7f-be7b-cc8e70c578c7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rust Elemental",
+  "oracle_id": "21af6b08-1dd1-4e7f-be7b-cc8e70c578c7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Sol Ring",
+     "oracle_text": "{T}: Add {C}{C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Sol Ring",
+   "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+   "scryfall_uri": "https://scryfall.com/card/trc/499/sol-ring?utm_source=api"
+  },
+  "card_hash": "aa4762effaf477444dbc92fe0079debf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "card_hash": "aa4762effaf477444dbc92fe0079debf",
+    "face": 0,
+    "face_name": "Sol Ring",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sol Ring",
+    "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sol Ring",
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+ }
+]

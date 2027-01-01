@@ -11,7 +11,7 @@
  * (CR 510.4), checked at that moment. Blocked stays blocked (CR 509.1h).
  */
 
-import { attackConditionHolds, attacksThisTurnIfAble, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers } from "../dummies";
+import { attackConditionHolds, attacksDespiteDefender, attacksOnlyAlone, blockCapacity, cantAttackAlone, cantBlockAlone, combatLimits, hasPlaceholder, minimumBlockers } from "../dummies";
 import type { Ability, Effect } from "../../ir";
 import { CardType, Color, Duration, Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -41,7 +41,7 @@ import { emit } from "../emit";
 import { ir, num } from "../ir_read";
 import { costText, isEmpty, type ManaCost } from "../mana/cost";
 import { affordable, attackCost, blockCost, pay } from "./combat_costs";
-import { Act, enforceBlockRequirements, powerFor, prohibited } from "./restrictions";
+import { Act, enforceBlockRequirements, powerFor, attackRequirements, prohibited } from "./restrictions";
 
 const STATIC: number = ir("AbilityKind.STATIC");
 
@@ -252,6 +252,8 @@ export function declareAttackers(game: Game): void {
 
   payExertCosts(game, combat, active, agent);
 
+  // CR 508.1f, 603.2: attacking taps it, and it becomes tapped ("whenever a Dwarf you control becomes tapped", Magda).
+  for (const obj of tappedHere) if (combat.attacking.has(obj.id)) emit(game, event(EventKind.TAPPED, { objectId: obj.id, player: obj.controller, data: ["attacking"] }));
   invalidateAllCharacteristics(game);
   combat.declaredPower = [...combat.attacking.keys()].reduce((sum, id) => sum + (charsOf(game, game.objects.get(id)!).power ?? 0), 0);
   for (const attackerId of sortedIds(combat.attacking.keys())) {
@@ -560,7 +562,7 @@ function costsToAttack(game: Game, obj: GameObject, defender: Defender): boolean
 /** CR 508.1e: goad (CR 701.38) and "attacks each combat if able". */
 function mustAttack(game: Game, obj: GameObject): boolean {
   if (goadersOf(game, obj).size > 0) return true;
-  if (attacksThisTurnIfAble(game, obj)) return true; // Basandra, Bident of Thassa (rules/dummies.ts)
+  if (attackRequirements(game, obj).attacks) return true; // Basandra, Bident of Thassa
   return hasKeyword(charsOf(game, obj), "Attacks each combat if able");
 }
 
@@ -573,11 +575,34 @@ function forcedDefender(game: Game, obj: GameObject, active: PlayerId): PlayerId
     const preferred = others.filter((p) => !goaders.has(p));
     if (preferred.length > 0) return preferred[0]!;
   }
-  return others[0]!;
+  return requiredPlayers(game, obj)?.[0] ?? others[0]!;
+}
+
+/**
+ * The players this creature has to attack one of, being able to at no cost
+ * (CR 508.1d): "attacks that player this combat if able", "attacks a player
+ * other than you if able". Null where nothing asks, or none of them can be.
+ */
+function requiredPlayers(game: Game, obj: GameObject): PlayerId[] | null {
+  const { players, butNot } = attackRequirements(game, obj);
+  if (players.size === 0 && butNot.size === 0) return null;
+  const can = opponents(game, obj.controller).filter((p) => restrictionsAllow(game, obj, p) && !costsToAttack(game, obj, p));
+  const named = can.filter((p) => players.has(p));
+  const others = can.filter((p) => !butNot.has(p));
+  const both = named.filter((p) => others.includes(p));
+  const best = both.length > 0 ? both : named.length > 0 ? named : butNot.size > 0 ? others : [];
+  return best.length > 0 ? best : null;
+}
+
+/** Whether this attack obeys every restriction, and the requirements about whom it attacks as far as it can (CR 508.1c-d). */
+function attackIsPermitted(game: Game, obj: GameObject, defender: Defender): boolean {
+  if (!restrictionsAllow(game, obj, defender)) return false;
+  const required = requiredPlayers(game, obj);
+  return required === null || (typeof defender === "number" && required.includes(defender));
 }
 
 /** Restrictions on attacking (CR 508.1c-d). */
-function attackIsPermitted(game: Game, obj: GameObject, defender: Defender): boolean {
+function restrictionsAllow(game: Game, obj: GameObject, defender: Defender): boolean {
   if (!canAttack(game, obj)) return false;
   if (!mayBeAttacked(game, obj, defender)) return false;
   const [player, permanent] = resolveDefender(game, defender);

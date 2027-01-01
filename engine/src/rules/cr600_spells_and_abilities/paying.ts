@@ -15,12 +15,13 @@ import { activatesAsThoughHaste } from "../dummies";
 import type { Ability, Cost, CostComponent } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
-import { agentFor, BoardRead, boardStateChanged, invalidateAllCharacteristics, permanents, player, type Game } from "../../kernel/game";
+import { agentFor, BoardRead, boardStateChanged, invalidateAllCharacteristics, opponents, permanents, player, type Game } from "../../kernel/game";
 import { addCounters as putObjectCounters, ANY_COUNTER, counterCount, isLive, removeCounters as takeObjectCounters, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { addCounters, bounce, detach, discard, exert, exile, mill, removeCounters, sacrifice } from "../cr100_game_concepts/actions";
 import {
+  asksForX,
   CostKind,
   componentKind,
   components,
@@ -38,7 +39,7 @@ import { charsManaValue, hasKeyword, hasType, isCreature } from "../cr200_parts_
 import { emit } from "../emit";
 import { manaSpentOn } from "../dummies";
 import { noteSpent } from "../mana_riders";
-import { flag, ir, list, num, numSet } from "../ir_read";
+import { flag, ir, list, num, numSet, str } from "../ir_read";
 import {
   increasedBy,
   isEmpty,
@@ -52,6 +53,7 @@ import { addMana, manaKind, poolSnapshot, poolTotal, removeMana } from "../mana/
 import { endWhileSourceTapped } from "./durations";
 import { moveObject } from "../zones";
 import { activationManaCost, possibleActivationCosts } from "./activation_costs";
+import { activatorOf } from "./activating";
 import { CastError } from "./cast_error";
 import {
   checkPayable,
@@ -135,7 +137,7 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
     if (onStack) {
       context!.manaSpent = Math.max(0, payment.mana.reduce((t, [, n]) => t + n, 0) - helpedWith);
       // CR 702.51a, 702.126a: a creature tapped for convoke pays for mana; it isn't mana.
-      context!.manaPaid = payment.mana.filter(([kind, n]) => n > 0 && kind.from !== HELPED).map(([kind, n]) => ({ color: kind.color, amount: n, from: kind.from }));
+      context!.manaPaid = payment.mana.filter(([kind, n]) => n > 0 && kind.from !== HELPED).map(([kind, n]) => ({ color: kind.color, amount: n, from: kind.snow ? `${kind.from} snow`.trim() : kind.from }));
     }
     for (const [kind, amount] of payment.mana) {
       removeMana(p.manaPool, kind, amount);
@@ -698,7 +700,8 @@ export function activationRefusal(game: Game, playerId: PlayerId, source: GameOb
   if (!numSet(ability.functions_in, [Zone.BATTLEFIELD]).has(source.zone)) return "that ability does not function in that zone";
   // CR 602.2, 108.4a: a card in hand has no controller; its owner activates.
   const activator = source.zone === Zone.BATTLEFIELD || source.zone === Zone.STACK ? source.controller : source.owner;
-  if (activator !== playerId) return "only its controller may activate that ability";
+  const others = str(ability.activators);
+  if (others === "opponents" ? activator === playerId || !opponents(game, activator).includes(playerId) : others !== "any player" && activator !== playerId) return "only its controller may activate that ability";
   if (list(ability.effects).some((e) => [...walk(e)].some(isUnparsedEffect))) return "ability could not be understood";
   const condition = ability.activation_condition;
   if (condition !== undefined && num(condition.kind) !== 0 && !matchHooks().holds(game, condition, { source: source.id, controller: playerId })) {
@@ -740,10 +743,24 @@ export function tapSick(game: Game, obj: GameObject): boolean {
 }
 
 /** Whether an ability's cost could be paid now, for an announced X (CR 107.3a), and these targets if they are chosen. */
-export function canPayActivation(game: Game, source: GameObject, ability: Ability, xValue = 0, targets?: readonly (readonly number[])[]): boolean {
+/** "Remove all charge counters from this", "remove any number of ...", "remove one or more ...": a cost that says how many only so. */
+const countersTaken = (cost: Cost | null | undefined): CostComponent | undefined =>
+  components(cost).find((c) => componentKind(c) === CostKind.REMOVE_COUNTERS && (c.text ?? "") !== "remove counters" && asksForX(cost));
+
+/** X as it's announced (CR 107.3a), but for a cost that takes all of the counters, or at least one. */
+export function settledX(game: Game, source: GameObject, ability: Ability, announced: number): number {
+  const taken = countersTaken(ability.cost);
+  if (taken?.text === "remove all counters") return counterCount(source, taken.counter_type ?? "");
+  return taken?.text === "remove one or more counters" ? Math.max(1, announced) : announced;
+}
+
+export function canPayActivation(game: Game, source: GameObject, ability: Ability, announced = 0, targets?: readonly (readonly number[])[]): boolean {
   const cost = ability.cost;
+  const xValue = settledX(game, source, ability, announced);
+  const taken = countersTaken(cost);
+  if (taken !== undefined && !enoughCounters(game, activatorOf(source), taken, xValue, source)) return false;
   if (costIsUnparsed(cost)) return false;
-  const p = player(game, source.controller);
+  const p = player(game, activatorOf(source));
   const hooks = matchHooks();
   if (requiresTapping(cost)) {
     if (source.tapped) return false;
@@ -787,8 +804,8 @@ export function canPayActivation(game: Game, source: GameObject, ability: Abilit
     if (isEmpty(manaCost)) return true;
     if (findPayment(p.manaPool, manaCost, { lifeAvailable: lifeToPayWith(game, p.id, activationUse(ability).forCost), context: paymentContextOf(game, p.id, paying) }) !== null) return true;
     // A mana ability's own cost is left to the planner's search rather than recursing.
-    if (flag(ability.is_mana_ability)) return couldProduce(game, source.controller, manaCost);
-    return canProduceFor(game, source.controller, manaCost, paying);
+    if (flag(ability.is_mana_ability)) return couldProduce(game, activatorOf(source), manaCost);
+    return canProduceFor(game, activatorOf(source), manaCost, paying);
   });
 }
 
@@ -811,10 +828,10 @@ function couldProduce(game: Game, playerId: PlayerId, cost: ManaCost): boolean {
  */
 export function payActivation(game: Game, source: GameObject, ability: Ability, xValue = 0, targets: readonly (readonly number[])[] = []): void {
   const cost = ability.cost;
-  const p = player(game, source.controller);
+  const p = player(game, activatorOf(source));
   if (requiresTapping(cost)) {
     source.tapped = true;
-    emit(game, event(EventKind.TAPPED, { objectId: source.id, player: source.controller }));
+    emit(game, event(EventKind.TAPPED, { objectId: source.id, player: activatorOf(source) }));
   }
   const manaCost = activationManaCost(game, source, ability, xValue, targets);
   if (!isEmpty(manaCost)) {
@@ -822,26 +839,26 @@ export function payActivation(game: Game, source: GameObject, ability: Ability, 
     const find = () => findPayment(p.manaPool, manaCost, { lifeAvailable: lifeToPayWith(game, p.id, activationUse(ability).forCost), context: paymentContextOf(game, p.id, paying) });
     let payment = find();
     if (payment === null) {
-      tapForMana(game, source.controller, manaCost, paying);
+      tapForMana(game, activatorOf(source), manaCost, paying);
       payment = find();
     }
     if (payment === null) throw new CastError("cannot pay the mana cost");
     for (const [kind, amount] of payment.mana) removeMana(p.manaPool, kind, amount);
-    if (payment.life) payLife(game, source.controller, payment.life, source.id);
+    if (payment.life) payLife(game, activatorOf(source), payment.life, source.id);
   }
   for (const component of nonManaComponents(cost)) {
     const kind = componentKind(component);
     if (kind === CostKind.TAP_SELF) continue;
     if (kind === CostKind.LOYALTY) {
-      const change = component.amount == null ? 0 : matchHooks().evaluate(game, component.amount, { controller: source.controller, xValue });
+      const change = component.amount == null ? 0 : matchHooks().evaluate(game, component.amount, { controller: activatorOf(source), xValue });
       // A cost, not an effect: nothing doubles it (CR 606.4). Its counters are put on it all the same (CR 122.6).
       if (change >= 0) putObjectCounters(source, "loyalty", change);
       else if (takeObjectCounters(source, "loyalty", -change) < -change) throw new CastError("not enough loyalty counters");
       invalidateAllCharacteristics(game);
-      if (change > 0) emit(game, event(EventKind.COUNTER_ADDED, { objectId: source.id, player: source.controller, source: source.id, amount: change, data: ["loyalty"] }));
+      if (change > 0) emit(game, event(EventKind.COUNTER_ADDED, { objectId: source.id, player: activatorOf(source), source: source.id, amount: change, data: ["loyalty"] }));
       continue;
     }
-    const cycler = source.controller;
+    const cycler = activatorOf(source);
     payComponent(game, cycler, component, source, activationUse(ability));
     if (kind === CostKind.DISCARD && isThisCard(component) && isCyclingAbility(ability)) {
       // CR 702.29c-f: cycled - the card as it is now (it triggers from where it went).

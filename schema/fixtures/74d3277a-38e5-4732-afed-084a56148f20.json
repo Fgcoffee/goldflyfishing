@@ -78,16 +78,65 @@
       },
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "delayed-mana-equal-to-countered-spell-mana-value",
-       "text": "At the beginning of your next main phase, add an amount of {C} equal to that spell's mana value."
+       "kind": 213,
+       "amount": {
+        "$": "Value",
+        "kind": 5,
+        "filter": {
+         "$": "ObjectFilter",
+         "remembered": true
+        }
+       },
+       "trigger": {
+        "$": "TriggerCondition",
+        "event_kinds": {
+         "$set": [
+          121
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "phases": {
+         "$set": [
+          {
+           "$int": 1
+          },
+          {
+           "$int": 3
+          }
+         ]
+        },
+        "text": "at the next main phase"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 120,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "amount": {
+          "$": "Value",
+          "kind": 1
+         },
+         "amount2": {
+          "$": "Value",
+          "kind": 1
+         },
+         "mana_produced": [
+          "{C}"
+         ],
+         "text": "add {C}"
+        }
+       ],
+       "text": "later"
       }
      ],
      "text": "Counter target spell. At the beginning of your next main phase, add an amount of {C} equal to that spell's mana value."
     }
    ],
-   "failures": [],
-   "authored": true
+   "failures": []
   }
  ],
  "bracket": []

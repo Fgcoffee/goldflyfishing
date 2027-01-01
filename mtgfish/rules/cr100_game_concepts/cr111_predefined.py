@@ -5,8 +5,8 @@ The parser gives such a token its type and subtype; what it can do is
 written here, in the rules' words, and read by the same parser that reads
 cards. The TypeScript engine gets the same abilities from the generated
 ``engine/src/ir/predefined_tokens.ts``. The Incubator token (CR 111.10i) is
-built whole by ``incubate`` and the Role tokens (CR 111.10j-r) by their own
-instruction.
+built whole by ``incubate``, and a Role token (CR 111.10j-r) carries its
+abilities from the instruction that makes it (``role_abilities``).
 """
 
 from __future__ import annotations
@@ -56,6 +56,35 @@ PREDEFINED: dict[str, tuple[CardType, tuple[str, ...]]] = {
         ("Indestructible", "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell."),
     ),
 }
+
+
+#: Role -> its abilities besides enchant creature (CR 111.10j-r). A Role is a
+#: colorless Aura Role enchantment token with the name given here.
+ROLES: dict[str, tuple[str, ...]] = {
+    "Cursed": ("Enchanted creature has base power and toughness 1/1.",),
+    "Monster": ("Enchanted creature gets +1/+1 and has trample.",),
+    "Royal": ("Enchanted creature gets +1/+1 and has ward {1}.",),
+    "Sorcerer": ('Enchanted creature gets +1/+1 and has "Whenever this creature attacks, scry 1."',),
+    "Virtuous": ("Enchanted creature gets +1/+1 for each enchantment you control.",),
+    "Wicked": (
+        "Enchanted creature gets +1/+1.",
+        "When this token is put into a graveyard from the battlefield, each opponent loses 1 life.",
+    ),
+    "Young Hero": (
+        'Enchanted creature has "Whenever this creature attacks, if its toughness is 3 or less, put a +1/+1'
+        ' counter on it."',
+    ),
+}
+
+
+@lru_cache(maxsize=None)
+def role_abilities(name: str) -> tuple[Ability, ...]:
+    """Enchant creature, and what CR 111.10j-r gives the Role of this name."""
+    from ...parser.compile import parse_inner_ability
+
+    abilities = tuple(parse_inner_ability(text) for text in ("Enchant creature", *ROLES[name]))
+    assert None not in abilities, name
+    return abilities
 
 
 @lru_cache(maxsize=None)

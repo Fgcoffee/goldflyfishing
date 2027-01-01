@@ -48,7 +48,7 @@ def bans(stream: Stream) -> Effect | None:
     while not stream.done and not stream.at("."):
         words.append(stream.next().text)
     sentence = " ".join(words).replace(" ,", ",")
-    if "can't" not in words or '"' in sentence or "this turn" in sentence or "until " in sentence.lower():
+    if ("can't" not in words and not _ONLY_WHEN.fullmatch(sentence)) or '"' in sentence or "this turn" in sentence or "until " in sentence.lower():
         stream.reset(mark)
         return None
     found = _sentence(sentence)
@@ -58,6 +58,32 @@ def bans(stream: Stream) -> Effect | None:
     if isinstance(found, Effect):
         return found
     return Effect(EffectKind.RESTRICTION, restrictions=tuple(found), text=sentence)
+
+
+#: A "can only" is a "can't" at any other time (CR 101.2, 307.1).
+_ONLY_WHEN = re.compile(
+    r"(?P<who>each opponent|your opponents|players|each player|you) can cast spells(?P<more> and activate abilities)? only"
+    r" (?P<when>during (?:their own turns?|your turn)|any time (?:they|you) could cast a sorcery)"
+    r"(?: and you can cast no more than (?P<number>one|two|three) spells? each turn)?",
+    re.IGNORECASE,
+)
+
+
+def _only_when(who: str, more: str | None, when: str, number: str | None) -> list[Restriction] | None:
+    """"Players can cast spells only during their own turns" (Dosan), "each
+    opponent can cast spells only any time they could cast a sorcery" (Teferi)."""
+    players = _players(who)
+    yours = players is not None and players.scope is PlayerScope.YOU
+    if players is None or yours != ("you" in when.split() or "your" in when.split()):
+        return None
+    kind = ConditionKind.SORCERY_TIMING if "sorcery" in when else ConditionKind.IS_YOUR_TURN
+    then = Condition(kind=kind, players=None if yours else PlayerFilter(PlayerScope.THAT_PLAYER), text=when)
+    otherwise = Condition(kind=ConditionKind.NOT, operands=(then,), text="at any other time")
+    acts = (Act.ACTIVATE_ABILITY, Act.ACTIVATE_MANA_ABILITY, Act.ACTIVATE_LOYALTY_ABILITY) if more else ()
+    out = [_ban(act, players=players, condition=otherwise) for act in (Act.CAST_SPELL, *acts)]
+    if number:
+        out.append(_ban(Act.CAST_SPELL, subject=ObjectFilter(zones=ANY_STACK), players=players, per_turn=_COUNT[number]))
+    return out
 
 
 _LED = re.compile(r"(?P<how>As long as|During) (?P<when>[^,]+), (?P<rest>.+)", re.IGNORECASE)
@@ -76,6 +102,9 @@ def _sentence(sentence: str):
         if not isinstance(found, list) or any(not r.condition.is_always for r in found):
             return None
         return [replace(r, condition=asked) for r in found]
+    only = _ONLY_WHEN.fullmatch(sentence)
+    if only is not None:
+        return _only_when(**only.groupdict())
     for pattern, read in _SENTENCES:
         said = pattern.fullmatch(sentence)
         if said is not None:

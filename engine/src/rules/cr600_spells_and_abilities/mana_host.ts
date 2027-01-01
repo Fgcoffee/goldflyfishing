@@ -35,7 +35,9 @@ import { chooseModes, legalModes, modalEffect } from "./modes";
 import {
   ALL_SINGLE_COLORS,
   amount2Of,
+  combinationsOf,
   countOf,
+  eachItsOwnColour,
   firstColor,
   isSnowSource,
   manaColorChoices,
@@ -43,6 +45,7 @@ import {
   manaRestrictionOf,
   newResolution,
   resolveManaAbility,
+  singleColors,
 } from "./resolve";
 import { resolveManaTriggers, noteManaAbility } from "./triggers";
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
@@ -103,7 +106,7 @@ export const MANA_HOST: ManaPlanHost<Game> = {
     payActivation(game, obj, ability);
     const modes = option.modes.length > 0 ? chooseModes(game, obj, list(ability.effects), playerId, { announced: option.modes }) : [];
     resolveManaAbility(
-      newResolution(game, obj.id, playerId, { chosenModes: modes, manaColor: option.color }),
+      newResolution(game, obj.id, playerId, { chosenModes: modes, manaColor: option.color, manaColors: option.colors ?? null }),
       list(ability.effects),
       { tapped: requiresTapping(ability.cost) },
     );
@@ -147,9 +150,9 @@ export function manaOptions(game: Game, playerId: PlayerId): ManaOption[][] {
       if (condition != null && num(condition.kind) !== 0 && !matchHooks().holds(game, condition, { source: obj.id, controller: playerId })) return;
       const cost = activationManaCost(game, obj, ability);
       const manaCost: ManaCost | null = isEmpty(cost) ? null : cost;
-      for (const [modes, color, produces] of outcomes(game, obj, ability, playerId)) {
+      for (const [modes, color, produces, colors] of outcomes(game, obj, ability, playerId)) {
         if (produces.length === 0) continue;
-        options.push({ source: obj.id, abilityIndex: index, modes, color, produces, manaCost, drawback: optionDrawback(ability, modes), ability });
+        options.push({ source: obj.id, abilityIndex: index, modes, color, ...(colors === null ? {} : { colors }), produces, manaCost, drawback: optionDrawback(ability, modes), ability });
       }
     });
     if (options.length > 0) perSource.push(sortSourceOptions(options));
@@ -173,17 +176,17 @@ export function stillActivatable(game: Game, option: ManaOption): Ability | null
   return canPayActivation(game, obj, ability!) ? ability! : null;
 }
 
-type Outcome = [number[], Color, ManaKind[]];
+type Outcome = [number[], Color, ManaKind[], readonly Color[] | null];
 
-/** (modes, colour, mana added) for each way the ability can be activated. */
+/** (modes, colour, mana added, each mana's colour where each has its own) for each way the ability can be activated. */
 function outcomes(game: Game, obj: GameObject, ability: Ability, playerId: PlayerId): Outcome[] {
   const effects = list(ability.effects);
   const modal = modalEffect(effects);
-  if (modal === null) return produced(game, obj, effects, playerId).map(([c, p]) => [[], c, p]);
+  if (modal === null) return produced(game, obj, effects, playerId).map(([c, p, each]) => [[], c, p, each]);
   const out: Outcome[] = [];
   for (const mode of legalModes(game, obj, modal, playerId)) {
     const branch = effects.map((e) => (e === modal ? list(modal.children)[mode]! : e));
-    for (const [c, p] of produced(game, obj, branch, playerId)) out.push([[mode], c, p]);
+    for (const [c, p, each] of produced(game, obj, branch, playerId)) out.push([[mode], c, p, each]);
   }
   return out;
 }
@@ -203,8 +206,8 @@ function choosesColour(effects: readonly Effect[]): boolean {
   );
 }
 
-/** (colour choice, mana) pairs for effects with no modes left; one "any colour" choice is branched on. */
-function produced(game: Game, obj: GameObject, effectsIn: readonly Effect[], playerId: PlayerId): [Color, ManaKind[]][] {
+/** (colour choice, mana, colours chosen one by one) for effects with no modes left; one "any colour" choice is branched on. */
+function produced(game: Game, obj: GameObject, effectsIn: readonly Effect[], playerId: PlayerId): [Color, ManaKind[], readonly Color[] | null][] {
   const effects = withColourLimit(game, obj, playerId, effectsIn); // mana-colour-limit (rules/dummies.ts)
   const adds = addManaEffects(effects);
   if (adds.length === 0) return [];
@@ -212,24 +215,34 @@ function produced(game: Game, obj: GameObject, effectsIn: readonly Effect[], pla
     // "Choose a color. Add ... of that color": each choice predicted with it recorded.
     const before = obj.chosenColor;
     try {
-      return ALL_SINGLE_COLORS.map((color): [Color, ManaKind[]] => {
+      return ALL_SINGLE_COLORS.map((color): [Color, ManaKind[], null] => {
         obj.chosenColor = color;
-        return [color, adds.flatMap((e) => predict(game, obj, e, playerId, color))];
+        return [color, adds.flatMap((e) => predict(game, obj, e, playerId, color)), null];
       });
     } finally {
       obj.chosenColor = before;
     }
+  }
+  const own = adds.find((e) => eachItsOwnColour(e) !== null);
+  if (own !== undefined) {
+    // "Two mana in any combination of colors": every combination is a way (CR 106.1b).
+    const n = countOf(newResolution(game, obj.id, playerId), own);
+    return combinationsOf(singleColors(manaColorChoices(game, playerId, own)), n, eachItsOwnColour(own)!).map((each) => [
+      Color.NONE,
+      adds.flatMap((e) => predict(game, obj, e, playerId, Color.NONE, each)),
+      each,
+    ]);
   }
   let menu = 0;
   for (const e of adds) {
     if (list(e.mana_produced).length === 0 && !flag(e.colors_chosen) && num(e.colors)) menu |= manaColorChoices(game, playerId, e);
   }
   const choices = menu ? ALL_SINGLE_COLORS.filter((c) => (menu & c) !== 0) : [Color.NONE];
-  return choices.map((color): [Color, ManaKind[]] => [color, adds.flatMap((e) => predict(game, obj, e, playerId, color))]);
+  return choices.map((color): [Color, ManaKind[], null] => [color, adds.flatMap((e) => predict(game, obj, e, playerId, color)), null]);
 }
 
 /** What ADD_MANA would add, without adding it. */
-function predict(game: Game, obj: GameObject, effect: Effect, playerId: PlayerId, color: Color): ManaKind[] {
+function predict(game: Game, obj: GameObject, effect: Effect, playerId: PlayerId, color: Color, each: readonly Color[] = []): ManaKind[] {
   const snow = isSnowSource(game, obj);
   const resolution = newResolution(game, obj.id, playerId);
   const restriction = manaRestrictionOf(effect, obj);
@@ -240,6 +253,7 @@ function predict(game: Game, obj: GameObject, effect: Effect, playerId: PlayerId
     return times(repeat, () => symbols.map((s) => manaKindOf(s, { snow, restriction }))).flat();
   }
   const amount = countOf(resolution, effect);
+  if (eachItsOwnColour(effect) !== null) return each.map((c) => manaKind(c, { snow, restriction }));
   if (flag(effect.colors_chosen)) return times(amount, () => manaKind((obj.chosenColor || Color.NONE) as Color, { snow, restriction }));
   if (num(effect.colors)) {
     const menu = manaColorChoices(game, playerId, effect);

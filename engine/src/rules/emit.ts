@@ -11,7 +11,8 @@
 
 import { event, EventKind, eventText, type GameEvent } from "../kernel/events";
 import { attackedPlayerKey, BoardRead, boardStateChanged, logRecord, player, objectDamagedKey, playerDamagedKey, targetedCountKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../kernel/game";
-import { NO_OBJECT, NO_PLAYER } from "../kernel/ids";
+import { Zone } from "../kernel/enums";
+import { NO_OBJECT, NO_PLAYER, type PlayerId } from "../kernel/ids";
 import { increaseSpeed } from "./cr100_game_concepts/player";
 import { GENERAL_TERM_EVENTS, note } from "./cr700_additional_rules/general";
 import { collectTriggers as collectFromTriggers } from "./cr600_spells_and_abilities/triggers";
@@ -56,17 +57,27 @@ const CHANGES: ReadonlyMap<number, number> = new Map([
   [EventKind.LIFE_LOST, BoardRead.LIFE],
 ]);
 
+/** This much of that, for this player, and once more. */
+function tally(history: Map<string, number>, kind: number, pid: PlayerId, amount: number): void {
+  for (const [key, more] of [[turnHistoryKey(kind, pid), Math.max(1, Math.trunc(amount || 0))], [turnHistoryCountKey(kind, pid), 1]] as const) {
+    history.set(key, (history.get(key) ?? 0) + more);
+  }
+}
+
 /** Tally an event so "did this happen this turn" can be answered. */
 function recordThisTurn(game: Game, e: GameEvent): void {
   const history = game.turnHistory;
-  const key = turnHistoryKey(e.kind, e.player);
-  history.set(key, (history.get(key) ?? 0) + Math.max(1, Math.trunc(e.amount || 0)));
-  const counted = turnHistoryCountKey(e.kind, e.player);
-  history.set(counted, (history.get(counted) ?? 0) + 1);
+  tally(history, e.kind, e.player, e.amount);
   if (e.kind === EventKind.DAMAGE_DEALT || e.kind === EventKind.COMBAT_DAMAGE_DEALT) {
     // Damage to a creature is filed under its controller too: this is whose it was.
     const dealt = e.objectId === NO_OBJECT ? playerDamagedKey(e.kind, e.player) : objectDamagedKey(e.kind, e.objectId);
     history.set(dealt, (history.get(dealt) ?? 0) + Math.max(0, e.amount));
+    const excess = e.objectId === NO_OBJECT ? 0 : Number(e.data[0] ?? 0);
+    if (excess > 0) {
+      tally(history, EventKind.EXCESS_DAMAGE, e.player, excess);
+      history.set(objectDamagedKey(EventKind.EXCESS_DAMAGE, e.objectId), 1);
+    }
+    if (e.objectId === NO_OBJECT) tally(history, EventKind.DAMAGED_PLAYER, e.player, e.amount);
   }
   if (e.kind === EventKind.ATTACKS && e.data[0] === NO_OBJECT) history.set(attackedPlayerKey(e.player, e.amount), 1);
   if (e.kind === EventKind.TARGETED) {
@@ -76,6 +87,8 @@ function recordThisTurn(game: Game, e: GameEvent): void {
       history.set(k, (history.get(k) ?? 0) + 1);
     }
   }
+  if (e.kind === EventKind.ZONE_CHANGE && e.toZone === Zone.EXILE) tally(history, EventKind.PUT_INTO_EXILE, e.player, 1);
+  if (e.kind === EventKind.ZONE_CHANGE && e.toZone === Zone.HAND) tally(history, EventKind.PUT_INTO_HAND, e.player, 1);
   recordTurnObject(game, e);
   boardStateChanged(game, BoardRead.ANYTHING | (CHANGES.get(e.kind) ?? 0));
 }

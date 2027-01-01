@@ -2289,9 +2289,7 @@
   "oracle_id": "e1b74ef7-ab6b-4d40-8087-3f3a448b7e0a"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 9,
@@ -2353,12 +2351,42 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-plain-once-during-each",
-        "text": "Once during each of your turns , you may cast a creature spell from among cards in your graveyard that were put there from anywhere other than the battlefield this turn ."
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "per_turn": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "designated": "put there from elsewhere this turn",
+           "owner": 1,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "text": "may play from elsewhere"
        }
       ],
       "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "kind": 6,
+       "text": "it's your turn"
+      },
       "text": "Once during each of your turns, you may cast a creature spell from among cards in your graveyard that were put there from anywhere other than the battlefield this turn."
      },
      {
@@ -2453,49 +2481,8 @@
     "card_hash": "829b9da75f25abd0429ca6c83d021306",
     "face": 0,
     "face_name": "Banon, the Returners' Leader",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "not fully consumed",
-      "remaining": [
-       "Once",
-       "during",
-       "each",
-       "of",
-       "your",
-       "turns",
-       ",",
-       "you",
-       "may",
-       "cast",
-       "a",
-       "creature",
-       "spell",
-       "from",
-       "among",
-       "cards",
-       "in",
-       "your",
-       "graveyard",
-       "that",
-       "were",
-       "put",
-       "there",
-       "from",
-       "anywhere",
-       "other",
-       "than",
-       "the",
-       "battlefield",
-       "this",
-       "turn",
-       "."
-      ],
-      "rule": "plain",
-      "text": "Once during each of your turns, you may cast a creature spell from among cards in your graveyard that were put there from anywhere other than the battlefield this turn."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Banon, the Returners' Leader",
     "oracle_id": "1b62e88f-d544-4c01-a5a2-1c185a3c9c1e"

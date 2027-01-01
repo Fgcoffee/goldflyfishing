@@ -185,6 +185,9 @@ class ValueKind(IntEnum):
     #: "The chosen number" (Talion, the Kindly Lord): what the source recorded
     #: as it entered, or as its spell or ability resolved. Nothing until then.
     CHOSEN_NUMBER = 705007
+    #: "The greatest number of artifacts an opponent controls": the most
+    #: ``operands[0]`` comes to for any one of ``players``, who is "you" in it.
+    MOST_OF_A_PLAYER = 705008
     #: CR 608.2c: "the life lost this way", "the damage dealt this way" - how
     #: much of something the resolving spell or ability has itself done so
     #: far. ``event_kinds`` names the events whose amounts are totalled. Not a
@@ -248,6 +251,17 @@ class ValueKind(IntEnum):
     #: "For each time it has attacked this turn": declared as an attacker, by
     #: the one object spoken of (the source, or the one affected).
     TIMES_ATTACKED_THIS_TURN = 22017
+    #: ``OBJECT_EVENTS_THIS_TURN`` of the turn before ("if you had another
+    #: creature enter under your control last turn", Ephara).
+    OBJECT_EVENTS_LAST_TURN = 22018
+    #: The most of what ``filter`` finds that are alike in ``counter_type``:
+    #: "eight or more artifacts with the same name as one another" ("name"),
+    #: "two cards that share a color" ("color"), "a card type", "all card types".
+    MOST_ALIKE_AMONG = 201002
+    #: "This ability has been activated four or more times this turn" (Dragon Whelp).
+    TIMES_ACTIVATED_THIS_TURN = 602005
+    #: Spells a player has cast this game (Once Upon a Time).
+    SPELLS_CAST_THIS_GAME = 601013
     #: "The number of time votes" (CR 701.38): in the last vote, for the
     #: choice ``counter_type`` names.
     VOTES = 701380
@@ -362,6 +376,8 @@ class Value:
         if self.kind is ValueKind.DEVOTION:
             names = " and ".join(c.name.lower() for c in self.colors) or "nothing"
             return f"your devotion to {names}"
+        if self.kind is ValueKind.MOST_OF_A_PLAYER:
+            return f"the most of {self.operands[0]} for any one of {self.players}"
         if self.kind in (ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG):
             word = (
                 "greatest" if self.kind is ValueKind.GREATEST_AMONG else "least"
@@ -591,6 +607,12 @@ class PlayerFilter:
     #: players" 0 and 0 - no most.
     fewest: int = 1
     most: int = 1
+    #: "Each player *who can't* discards a card", "for each opponent *who does*"
+    #: (CR 608.2c): "did" or "didn't" do what this resolution just had them do.
+    this_way: str = ""
+    #: "Each player *who controls a creature with power 4 or greater*": asked
+    #: of each of them as ``PlayerScope.THAT_PLAYER``.
+    who: Condition | None = None
 
     @property
     def is_single(self) -> bool:
@@ -643,6 +665,10 @@ class PlayerFilter:
             base += f" who controls {self.controls.describe()}"
         if self.life_constraint is not None:
             base += f" with life {self.life_constraint}"
+        if self.who is not None:
+            base += f" of whom it's true that {self.who}"
+        if self.this_way:
+            base += " who did" if self.this_way == "did" else " who didn't"
         return base
 
 
@@ -908,6 +934,12 @@ class ObjectFilter:
     #: "A spell *from anywhere other than your hand*": it was cast, and not
     #: from one of these zones (read as ``cast_from`` is).
     not_cast_from: frozenset[Zone] = frozenset()
+    #: "It entered from your graveyard or you cast it from your graveyard": a
+    #: permanent that was put onto the battlefield from one of these zones, or
+    #: was cast from one (CR 400.7d).
+    entered_from: frozenset[Zone] = frozenset()
+    #: "A spell was *warped*" (CR 702.185): the alternative cost it was cast for.
+    cast_for: str = ""
     #: "a spell *with {X} in its mana cost*" (CR 107.3, 202.1): True, an
     #: {X} among its mana cost's symbols; False, none; None, either.
     mana_cost_has_x: bool | None = None
@@ -1084,6 +1116,10 @@ class ObjectFilter:
                 parts.append(f"with a {self.has_counter} counter on it")
         return parts
 
+    def _designation(self) -> str:
+        """``designated`` as a card would say it: "was milled this turn", "is goaded"."""
+        return self.designated if self.designated == "died" else f"{'was' if ' ' in self.designated else 'is'} {self.designated}"
+
     def _state(self) -> list[str]:
         parts: list[str] = []
         if self.attacks:
@@ -1105,6 +1141,7 @@ class ObjectFilter:
                 self.entered_this_turn,
             ),
             ("that attacked this turn", "that didn't attack this turn", self.attacked_this_turn),
+            (f"that {self._designation()}", "", bool(self.designated) or None),
             ("summoning sick", "not summoning sick", self.summoning_sick),
             (
                 "that came under its controller's control since their last upkeep",
@@ -1143,6 +1180,8 @@ class ObjectFilter:
             parts.append("that convoked it")
         if self.targets_matching is not None:
             parts.append(f"that targets {'only ' if self.targets_only else ''}{self.targets_matching.describe()}")
+        elif self.targets_only:
+            parts.append("with a single target")
         if self.targets_player is not None:
             parts.append(f"that targets {self.targets_player}")
         if self.same_name_in_graveyard:
@@ -1167,6 +1206,10 @@ class ObjectFilter:
             parts.append("cast from " + " or ".join(sorted(z.name.lower() for z in self.cast_from)))
         if self.mana_cost_has_x is not None:
             parts.append(("with" if self.mana_cost_has_x else "without") + " {X} in its mana cost")
+        if self.entered_from:
+            parts.append("entered or cast from " + " or ".join(sorted(z.name.lower() for z in self.entered_from)))
+        if self.cast_for:
+            parts.append(f"cast for its {self.cast_for} cost")
         if self.not_cast_from:
             parts.append("cast from anywhere other than " + " or ".join(sorted(z.name.lower() for z in self.not_cast_from)))
         return parts
@@ -1226,6 +1269,9 @@ class ConditionKind(IntEnum):
     WORD_WAS_CHOSEN = 60702
     #: CR 722.3a: the permanent has the prepared designation.
     IS_PREPARED = 72203
+    #: CR 608.2h: "if the sacrificed creature was a Human" - an object the
+    #: cost used, described as it last existed.
+    COST_PAID_MATCHES = 60803
     #: CR 702.178a: "Max speed - ..." functions only while the ability's
     #: controller is at maximum speed. A condition rather than an ability word,
     #: because unlike Landfall it genuinely gates whether the ability works.
@@ -1293,6 +1339,9 @@ class ConditionKind(IntEnum):
     #: creature's power or this creature's toughness". "That spell" is the
     #: one the trigger event was about; asked again on resolution (CR 603.4).
     SPELL_MANA_EXCEEDS_POWER_OR_TOUGHNESS = 18002
+    #: "Sacrifice a creature. *If you can't*, sacrifice this artifact": asked
+    #: of the instruction it guards, just before it's carried out (CR 609.3).
+    CAN_BE_DONE = 60903
     #: CR 309.7: "if you've completed a dungeon". ``Condition.keyword``, when
     #: set, names the dungeon ("if you haven't completed Tomb of
     #: Annihilation" is the negation of the named form).
@@ -1376,6 +1425,20 @@ class ConditionKind(IntEnum):
     #: event: the trigger event's player (who drew, gained or lost life, or
     #: cast the spell) is the active player (CR 102.1).
     EVENT_PLAYERS_TURN = 7102
+    #: ``operands`` as they stood when the source was cast (CR 601.2i): "if you
+    #: controlled a Dragon as you cast this spell". Never of a copy (CR 707.10).
+    AS_IT_WAS_CAST = 601209
+    #: The trigger's permanent was tapped by being declared as an attacker (CR 508.1f).
+    TAPPED_BY_ATTACKING = 50801
+    #: ``keyword`` was noted of the source this turn: "added mana with this
+    #: ability" (Carpet of Flowers).
+    NOTED_THIS_TURN = 60904
+    #: How many cards that fit ``filter`` are above this card in its graveyard
+    #: (CR 404.2), or just the next one up with ``keyword`` "directly".
+    CARDS_ABOVE = 40402
+    #: "Any time they could cast a sorcery" (CR 307.1): one of ``players`` has
+    #: a main phase of their own turn now, and the stack is empty.
+    SORCERY_TIMING = 30701
     UNPARSED = 99
 
 
@@ -1520,7 +1583,9 @@ class Condition:
         if kind is ConditionKind.AT_MAX_SPEED:
             return "you are at max speed"
         if kind is ConditionKind.IS_YOUR_TURN:
-            return "it is your turn"
+            return "it is your turn" if self.players is None else f"it is the turn of {self.players}"
+        if kind is ConditionKind.SORCERY_TIMING:
+            return f"{self.players or 'you'} could cast a sorcery"
         if kind is ConditionKind.IS_MAIN_PHASE:
             return "it is a main phase"
         if kind is ConditionKind.NO_MANA_SPENT:
@@ -1532,6 +1597,8 @@ class Condition:
                 "this is a creature and the mana spent to cast that spell is"
                 " greater than its power or its toughness"
             )
+        if kind is ConditionKind.CAN_BE_DONE:
+            return "that can be done"
         if kind is ConditionKind.WAS_KICKED:
             return "it was kicked"
         if kind is ConditionKind.ALTERNATIVE_COST_PAID:
@@ -1544,6 +1611,8 @@ class Condition:
             return f"{self.counter_type} was chosen"
         if kind is ConditionKind.IS_PREPARED:
             return "it's prepared"
+        if kind is ConditionKind.COST_PAID_MATCHES:
+            return f"what the cost used was {self.filter.describe() if self.filter else 'there'}"
         if kind is ConditionKind.CLASS_LEVEL:
             return f"this class is level {self.constraint}"
         if kind is ConditionKind.COUNTER_COUNT:

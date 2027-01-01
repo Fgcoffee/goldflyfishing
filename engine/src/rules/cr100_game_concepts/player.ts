@@ -36,6 +36,8 @@ export interface Player {
   speed: number;
   /** Turns of theirs that have begun this game ("your first, second, or third turn"). */
   turnsBegun: number;
+  /** Spells cast this game ("the first spell you've cast this game"). */
+  spellsCast: number;
   speedIncreasedThisTurn: boolean;
   dungeon: ObjectId;
   ventureRoom: number;
@@ -55,6 +57,8 @@ export interface Player {
   lifeLostThisTurn: number;
   commanders: ObjectId[];
   commanderCasts: Map<ObjectId, number>;
+  /** How many spells of each name they have cast this game ("another spell named Approach of the Second Sun"). */
+  namesCast: Map<string, number>;
   commanderDamage: Map<ObjectId, number>;
   outsideGame: unknown[];
   companion: unknown;
@@ -86,6 +90,7 @@ export function newPlayer(id: PlayerId, fields: Partial<Player> = {}): Player {
     experience: 0,
     speed: 0,
     turnsBegun: 0,
+    spellsCast: 0,
     speedIncreasedThisTurn: false,
     dungeon: NO_OBJECT,
     ventureRoom: 0,
@@ -105,6 +110,7 @@ export function newPlayer(id: PlayerId, fields: Partial<Player> = {}): Player {
     lifeLostThisTurn: 0,
     commanders: [],
     commanderCasts: new Map(),
+    namesCast: new Map(),
     commanderDamage: new Map(),
     outsideGame: [],
     companion: null,
@@ -139,6 +145,7 @@ export function clonePlayer(p: Player): Player {
     manaPool: cloneManaPool(p.manaPool),
     commanders: p.commanders.slice(),
     commanderCasts: new Map(p.commanderCasts),
+    namesCast: new Map(p.namesCast),
     commanderDamage: new Map(p.commanderDamage),
     outsideGame: p.outsideGame.slice(),
   };

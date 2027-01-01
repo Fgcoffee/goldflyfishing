@@ -56,13 +56,46 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "blocker-filter-restriction",
-       "text": "Black creatures you control can't be blocked this turn except by black creatures."
+       "kind": 150,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "colors_any": 4,
+        "controller": 1
+       },
+       "duration": 1,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 24,
+         "subject": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "colors_any": 4,
+          "controller": 1
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "not_matching": [
+           {
+            "$": "ObjectFilter",
+            "types_all": 4,
+            "colors_any": 4,
+            "zones": {
+             "$set": []
+            }
+           }
+          ]
+         },
+         "text": "can't be blocked by"
+        }
+       ],
+       "text": "can't"
       }
      ],
      "text": "Black creatures you control can't be blocked this turn except by black creatures."

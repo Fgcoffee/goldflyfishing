@@ -957,14 +957,21 @@
       "effects": [
        {
         "$": "Effect",
+        "duration": 1,
         "is_targeted": true,
-        "kind": 998,
-        "rule": "attacks-this-turn-if-able",
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 119,
+          "text": "attack if able"
+         }
+        ],
         "targets": {
          "$": "ObjectFilter",
          "types_all": 4
         },
-        "text": "Target creature attacks this turn if able"
+        "text": "attacks if able"
        }
       ],
       "kind": 1,
@@ -5619,9 +5626,93 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "each-player-chooses-objects",
-        "text": "Each opponent chooses a permanent they control of each permanent type and sacrifices the rest."
+        "children": [
+         {
+          "$": "Effect",
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 1
+          },
+          "text": "kept"
+         },
+         {
+          "$": "Effect",
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 2
+          },
+          "text": "kept"
+         },
+         {
+          "$": "Effect",
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "text": "kept"
+         },
+         {
+          "$": "Effect",
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 8
+          },
+          "text": "kept"
+         },
+         {
+          "$": "Effect",
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 16
+          },
+          "text": "kept"
+         },
+         {
+          "$": "Effect",
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 32
+          },
+          "text": "kept"
+         }
+        ],
+        "keywords": [
+         "sacrificed",
+         "their own"
+        ],
+        "kind": 701211,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "targets": {
+         "$": "ObjectFilter"
+        },
+        "text": "keep some; the rest goes"
        }
       ],
       "is_loyalty_ability": true,
@@ -9445,9 +9536,19 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "extra-turn-skipped",
-        "text": "If an opponent would begin an extra turn, that player skips that turn instead."
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 121,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          },
+          "text": "skips extra turns"
+         }
+        ],
+        "text": "extra turns are skipped"
        }
       ],
       "kind": 3,

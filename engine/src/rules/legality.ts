@@ -17,6 +17,7 @@ import { action, ActionKind, PASS, type Action } from "./cr100_game_concepts/pri
 import { asAction, available as specialAvailable } from "./cr100_game_concepts/special_actions";
 import { additionalCosts, alternativeCosts, hasKeyword, hasType, isLand, type Characteristics } from "./cr200_parts_of_a_card/characteristics";
 import { Act, permitted, prohibited } from "./cr500_turn_structure/restrictions";
+import { activatedBy } from "./cr600_spells_and_abilities/activating";
 import { CastError } from "./cr600_spells_and_abilities/cast_error";
 import { checkPayable, lifeToPayWith } from "./cr600_spells_and_abilities/cost_checks";
 import { includesPlayers, targetOptional, targetsAPlayer } from "./cr600_spells_and_abilities/effect_props";
@@ -437,6 +438,8 @@ function activationSources(game: Game, playerId: PlayerId): GameObject[] {
   const p = player(game, playerId);
   return [
     ...[...permanents(game, playerId)].sort(byId),
+    // CR 602.2: and another's permanent with an ability that says so ("any player may activate this ability").
+    ...[...permanents(game)].filter((o) => o.controller !== playerId && (characteristicsOf(game, o).abilities as readonly Ability[]).some((a) => str(a.activators) !== "")).sort(byId),
     ...objs(p.hand).sort(byId),
     ...objs(game.command).filter((o) => o.owner === playerId).sort(byId),
     ...objs(p.graveyard).sort(byId),
@@ -454,7 +457,7 @@ function activatable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Act
       if (flag(ability.is_loyalty_ability) && !sorcerySpeed) return;
       if (activationLimitReached(obj, ability, index)) return;
       if (activationForbiddenByChosenName(game, obj, flag(ability.is_mana_ability))) return; // Pithing Needle (CR 602.5)
-      if (!canPayActivation(game, obj, ability)) return;
+      if (!activatedBy(obj, ability, playerId, () => canPayActivation(game, obj, ability))) return;
       if (abilityIsTargeted(ability) && !abilityTargetsAvailable(game, obj, ability, playerId)) return;
       const act = flag(ability.is_loyalty_ability)
         ? Act.ACTIVATE_LOYALTY_ABILITY

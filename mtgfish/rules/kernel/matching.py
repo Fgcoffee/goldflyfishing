@@ -419,7 +419,11 @@ def matches(
         ):
             return False
 
-    if spec.targets_matching is not None and spec.targets_only:
+    if spec.targets_only and spec.targets_matching is None:
+        # CR 115.9a: "with a single target" counts each time something became a target of it.
+        if sum(len(group) for group in obj.targets) != 1:
+            return False
+    elif spec.targets_matching is not None and spec.targets_only:
         # CR 115.9c: one different object or player was chosen; CR 115.9b: an
         # object no longer where it was is ignored.
         chosen = {t for group in obj.targets for t in group}

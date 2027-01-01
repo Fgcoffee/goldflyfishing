@@ -62,7 +62,7 @@
    "face": 0,
    "face_name": "Infesting Radroach",
    "card_hash": "4cf7748b739ad856b84bb31eb895f989",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -139,9 +139,22 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-if-this-creature",
-       "text": "if this creature is in your graveyard , you may return it to your hand ."
+       "kind": 4,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 32,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "return to hand"
+        }
+       ],
+       "text": "may"
       }
      ],
      "text": "Whenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.",
@@ -163,40 +176,39 @@
        "$": "PlayerFilter",
        "scope": 1
       },
+      "intervening_if": {
+       "$": "Condition",
+       "kind": 2,
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true,
+        "zones": {
+         "$set": [
+          3
+         ]
+        }
+       },
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "text": "this is there"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
       "text": "whenever cards are milled"
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "Whenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.",
-     "reason": "not fully consumed",
-     "consumed": 8,
-     "remaining": [
-      "if",
-      "this",
-      "creature",
-      "is",
-      "in",
-      "your",
-      "graveyard",
-      ",",
-      "you",
-      "may",
-      "return",
-      "it",
-      "to",
-      "your",
-      "hand",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

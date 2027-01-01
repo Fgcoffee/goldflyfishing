@@ -51,7 +51,7 @@ import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-spent-rider", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "attacks-this-turn-if-able", "stated-replacement-effect"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-spent-rider", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "stated-replacement-effect"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -59,7 +59,7 @@ const DUMMY = ir("EffectKind.DUMMY") as number;
  * unbuilt, the placeholder is skipped and the rest of its ability runs. The
  * parser's registry decides (mtgfish/parser/dummies.py); mirrored here.
  */
-export const BONUS_DUMMIES: ReadonlySet<string> = new Set<string>(["mana-spent-trigger", "delayed-mana-equal-to-countered-spell-mana-value"]);
+export const BONUS_DUMMIES: ReadonlySet<string> = new Set<string>(["mana-spent-trigger"]);
 
 /**
  * Placeholder kinds that are drawbacks (enters tapped, upkeep costs, "sacrifice
@@ -119,7 +119,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "cast-only-restriction": (e) => String(e.text ?? "") === CONDITION_READ || castRestrictionOf(String(e.text ?? "")) !== null,
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
-  "action-amount-replacement": (e) => actionAmountTokensOf(String(e.text ?? "")) !== null,
+  "action-amount-replacement": (e) => actionAmountTokensOf(String(e.text ?? "")) !== null || PROLIFERATES_TWICE.test(String(e.text ?? "")),
   "enters-with-counters": (e) => enteringCountersOf(String(e.text ?? "")) !== null,
   "escapes-with-counters": (e) => escapeCountersOf(String(e.text ?? "")) !== null,
   "others-enter-with-additional-counters": (e) => othersEnteringCountersOf(String(e.text ?? "")) !== null,
@@ -216,24 +216,6 @@ export function enterInstead(game: Game, obj: GameObject, controller: PlayerId):
   const chosen = [...fit].sort((a, b) => Number(b.tapped) - Number(a.tapped) || a.id - b.id).slice(0, count);
   for (const p of chosen) sacrifice(game, p, { source: obj.id });
   return Zone.BATTLEFIELD;
-}
-
-// -- attacks-this-turn-if-able: "... attack(s) this turn if able" ---------------------------------
-
-const ATTACK_REQ_KEY = (obj: GameObject): string => `placeholder|attacks-this-turn|${obj.id}@${obj.enteredBatch}`;
-
-/**
- * CR 508.1d: a requirement to attack, settled on these objects as the
- * effect resolves (CR 611.2c: objects that come later aren't affected),
- * until the turn ends. Kept by the engine, not as a granted ability, so a
- * creature that loses its abilities still has it. A new object after a
- * zone change does not (CR 400.7: keyed by its entry).
- */
-export function requireAttackThisTurn(game: Game, objects: readonly GameObject[]): void {
-  for (const obj of objects) if (obj.zone === Zone.BATTLEFIELD) game.turnHistory.set(ATTACK_REQ_KEY(obj), 1);
-}
-export function attacksThisTurnIfAble(game: Game, obj: GameObject): boolean {
-  return game.turnHistory.has(ATTACK_REQ_KEY(obj));
 }
 
 // -- discards-counted-cards ----------------------------------------------------------------
@@ -392,7 +374,7 @@ const handSizeOf = (text: string): { who: "you" | "opponents"; set?: number; del
   if (m !== null && NUMBER_WORDS[m[3]!] !== undefined) return { who: m[1] === "your" ? "you" : "opponents", delta: (m[2] === "increased" ? 1 : -1) * NUMBER_WORDS[m[3]!]! };
   return null;
 };
-const NUMBER_WORDS: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+const NUMBER_WORDS: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fifteen: 15, twenty: 20 };
 
 /**
  * CR 402.2: "Each player has a maximum hand size, which is normally seven
@@ -735,17 +717,17 @@ const SEARCH_BAN: ReadonlySet<string> = new Set(["players-cant-search-libraries"
 /** As an instant or sorcery resolves: Shadow of Doubt's "this turn" (a static on the spell) takes effect. */
 export function spellStaticsAsItResolves(game: Game, spell: GameObject): void {
   // Windfall, Dark Deal: the parser gives their one instruction as a static line (rules.md).
-  for (const d of dummiesOf(game, spell, HAND_SWAP)) {
+  for (const d of staticDummiesOf(game, spell, HAND_SWAP)) {
     const mode = handSwapOf(String(d.text ?? ""));
     if (mode !== null) discardHandsThenDraw(game, spell.id, mode);
   }
   // Summer Bloom: "You may play up to three additional lands this turn." (CR 305.2)
-  for (const d of dummiesOf(game, spell, LAND_PLAYS)) {
+  for (const d of staticDummiesOf(game, spell, LAND_PLAYS)) {
     const rule = landPlaysOf(String(d.text ?? ""));
     if (rule !== null && "thisTurn" in rule) player(game, spell.controller).maxLands += rule.thisTurn;
   }
   // The Last Agni Kai: "Until end of turn, you don't lose unspent red mana ..."
-  for (const d of dummiesOf(game, spell, KEEP_MANA)) {
+  for (const d of staticDummiesOf(game, spell, KEEP_MANA)) {
     const rule = manaKeptOf(String(d.text ?? ""));
     if (rule === null || !rule.thisTurn) continue;
     const key = KEEP_MANA_KEY + spell.controller;
@@ -753,7 +735,7 @@ export function spellStaticsAsItResolves(game: Game, spell: GameObject): void {
     game.turnHistory.set(key, rule.colours === -1 || now === -1 ? -1 : now | rule.colours);
   }
   // Divine Light, Safe Passage, Endure: "prevent all damage ... this turn" (CR 615).
-  for (const d of dummiesOf(game, spell, PREVENT_ALL)) {
+  for (const d of staticDummiesOf(game, spell, PREVENT_ALL)) {
     const read = preventAllOf(String(d.text ?? ""));
     if (read === null || !read.thisTurn) continue;
     const built = replacementFromEffect(read.effect as unknown as Effect, { source: spell.id, controller: spell.controller, duration: Duration.END_OF_TURN, createdTurn: game.turn });
@@ -763,7 +745,7 @@ export function spellStaticsAsItResolves(game: Game, spell: GameObject): void {
     }
   }
   // Dread Charge: "... can't be blocked this turn except by ..." (CR 509.1b, 611.2b).
-  for (const d of dummiesOf(game, spell, BLOCKER_FILTER)) {
+  for (const d of staticDummiesOf(game, spell, BLOCKER_FILTER)) {
     const read = blockerFilterOf(String(d.text ?? ""));
     if (read === null || !read.thisTurn) continue;
     registerStanding(game, {
@@ -771,9 +753,9 @@ export function spellStaticsAsItResolves(game: Game, spell: GameObject): void {
       source: spell.id, controller: spell.controller, text: String(d.text ?? ""), duration: Duration.END_OF_TURN, created_turn: game.turn,
     });
   }
-  if (dummiesOf(game, spell, UNPREVENTABLE).some((d) => unpreventableOf(String(d.text ?? "")) === "this turn")) game.turnHistory.set(UNPREVENTABLE_KEY, 1);
-  if (dummiesOf(game, spell, SEARCH_BAN).some((d) => /this turn/i.test(String(d.text ?? "")))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
-  for (const d of dummiesOf(game, spell, FOR_DURATION)) {
+  if (staticDummiesOf(game, spell, UNPREVENTABLE).some((d) => unpreventableOf(String(d.text ?? "")) === "this turn")) game.turnHistory.set(UNPREVENTABLE_KEY, 1);
+  if (staticDummiesOf(game, spell, SEARCH_BAN).some((d) => /this turn/i.test(String(d.text ?? "")))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
+  for (const d of staticDummiesOf(game, spell, FOR_DURATION)) {
     const tide = tideOf(String(d.text ?? ""));
     if (tide === null) continue;
     // CR 603.7: a delayed triggered ability, created as it resolves, firing
@@ -1292,6 +1274,17 @@ export function actionAmountTokensOf(text: string): ExtraTokensRule | null {
   return null;
 }
 const ACTION_AMOUNT: ReadonlySet<string> = new Set(["action-amount-replacement"]);
+
+/** "If you would proliferate, proliferate twice instead" (Tekuthal): each such permanent doubles what's there (CR 614.5). */
+const PROLIFERATES_TWICE = /^if you would proliferate, proliferate twice instead\.?$/i;
+export function proliferatingFactor(game: Game, pid: PlayerId): number {
+  let times = 1;
+  for (const obj of permanents(game)) {
+    if (obj.controller !== pid) continue;
+    for (const effect of dummiesOf(game, obj, ACTION_AMOUNT)) if (PROLIFERATES_TWICE.test(String(effect.text ?? "").trim())) times *= 2;
+  }
+  return times;
+}
 
 /**
  * Read the wordings: Peregrin Took ("If one or more tokens would be created
@@ -3803,8 +3796,38 @@ export function protectionColour(game: Game, controller: PlayerId): number {
   return best;
 }
 
+/**
+ * "Protection from colorless or from the color of your choice" (Giver of Runes),
+ * "from artifacts or from ..." (Apostle's Blessing): the other one, if the agent
+ * picks it, or if the opponents' newest spell or ability is such a thing. "" for a colour.
+ */
+export function protectionOther(game: Game, controller: PlayerId, effect: Effect): "" | "colorless" | "artifacts" {
+  const offered = list(effect.keywords).find((w) => w === "colorless" || w === "artifacts") as "colorless" | "artifacts" | undefined;
+  if (offered === undefined) return "";
+  const agent = agentFor(game, controller) as { chooseQuality?(g: Game, p: PlayerId, kind: string): unknown } | null;
+  const picked = agent?.chooseQuality?.(game, controller, offered);
+  if (picked === offered || picked === true) return offered;
+  if (picked != null) return "";
+  for (let i = game.stack.length - 1; i >= 0; i -= 1) {
+    const obj = game.objects.get(game.stack[i]!);
+    if (obj === undefined || obj.controller === controller) continue;
+    const chars = characteristicsOf(game, obj.kind === ObjectKind.ABILITY ? game.objects.get(obj.source) ?? obj : obj);
+    return (offered === "colorless" ? chars.colors === 0 : (chars.typeLine.types & CardType.ARTIFACT) !== 0) ? offered : "";
+  }
+  return "";
+}
+
+const PROTECTION_FROM = {
+  colorless: { must_be_colorless: true },
+  artifacts: { types_all: CardType.ARTIFACT },
+} as const;
+
 /** The GRANT_ABILITY a protection-chosen-colour dummy stands for, once the colour is chosen (CR 702.16). */
-export function protectionGrant(effect: Effect, colour: number): Effect {
+export function protectionGrant(effect: Effect, colour: number, other: "" | "colorless" | "artifacts" = ""): Effect {
+  if (other !== "") {
+    const from = { $: "Ability", kind: STATIC, keyword: "Protection", quality: { $: "ObjectFilter", ...PROTECTION_FROM[other], zones: { $set: [] } }, text: `Protection from ${other}` } as unknown as Ability;
+    return { ...effect, kind: ir("EffectKind.GRANT_ABILITY") as never, rule: "", keywords: [], granted_abilities: [from], text: `gains protection from ${other}` };
+  }
   const word = { [Color.WHITE]: "white", [Color.BLUE]: "blue", [Color.BLACK]: "black", [Color.RED]: "red", [Color.GREEN]: "green" }[colour] ?? "white";
   const protection = {
     $: "Ability",
@@ -3893,6 +3916,12 @@ function dummiesOf(game: Game, obj: GameObject, rules: ReadonlySet<string>): Eff
   }
   return out;
 }
+
+/** Only lines read as static: one among a spell's own instructions is carried out where it stands. */
+const staticDummiesOf = (game: Game, obj: GameObject, rules: ReadonlySet<string>): Effect[] =>
+  (characteristicsOf(game, obj).abilities as readonly Ability[])
+    .filter((ability) => num(ability.kind) === ir("AbilityKind.STATIC"))
+    .flatMap((ability) => list(ability.effects).filter((e) => num(e.kind) === DUMMY && rules.has(String(e.rule))));
 
 const pt = (game: Game, obj: GameObject): [number, number] => {
   const c = characteristicsOf(game, obj);

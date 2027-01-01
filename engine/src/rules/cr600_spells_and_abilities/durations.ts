@@ -88,6 +88,9 @@ function endThose(game: Game, over: (entry: Timed) => boolean): boolean {
   }
   const replacements = (game.replacementEffects as Timed[]).filter((r) => !r.used && !over(r));
   if (replacements.length !== game.replacementEffects.length) game.replacementEffects = replacements;
+  // "Until your next turn, whenever a creature attacks you, ..." (CR 603.7b): delayed abilities with such a duration.
+  const delayed = (game.delayedTriggers as Partial<Timed>[]).filter((t) => t.duration === undefined || !over(t as Timed));
+  if (delayed.length !== game.delayedTriggers.length) game.delayedTriggers = delayed;
   return changed;
 }
 

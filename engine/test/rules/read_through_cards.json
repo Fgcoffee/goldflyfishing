@@ -1,0 +1,4391 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 17553,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Madness"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Basking Rootwalla",
+     "oracle_text": "{1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.\nMadness {0} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Lizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Basking Rootwalla",
+   "oracle_id": "b2ec080f-ad5d-4274-91e3-bc6ac89fc3e4",
+   "scryfall_uri": "https://scryfall.com/card/uma/156/basking-rootwalla?utm_source=api"
+  },
+  "card_hash": "4cbb7274eb1c0c01a60703c8b70a5bfd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +2/+2"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "{1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "kind": 0,
+             "text": "{0}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Madness",
+       "text": "Madness {0}"
+      },
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Madness",
+      "kind": 3,
+      "text": "Madness {0}"
+     }
+    ],
+    "card_hash": "4cbb7274eb1c0c01a60703c8b70a5bfd",
+    "face": 0,
+    "face_name": "Basking Rootwalla",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Basking Rootwalla",
+    "oracle_id": "b2ec080f-ad5d-4274-91e3-bc6ac89fc3e4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Basking Rootwalla",
+  "oracle_id": "b2ec080f-ad5d-4274-91e3-bc6ac89fc3e4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 23487,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Bison Whistle",
+     "oracle_text": "{1}, {T}: Look at the top card of your library. If it's a Bison card, you may put it onto the battlefield. If it's a creature card, you may reveal it and put it into your hand. Otherwise, you may put it into your graveyard.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Bison Whistle",
+   "oracle_id": "47e77918-13ec-47ce-9256-5a3b5bf8d315",
+   "scryfall_uri": "https://scryfall.com/card/tle/131/bison-whistle?utm_source=api"
+  },
+  "card_hash": "07a93011a49ccc4e249d40e805977db0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 10001,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "look at the top"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 33,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "put onto the battlefield",
+            "zone": 2
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "subtypes_all": [
+           "Bison"
+          ],
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "kind": 25,
+              "targets": {
+               "$": "ObjectFilter",
+               "remembered": true
+              },
+              "text": "reveal"
+             },
+             {
+              "$": "Effect",
+              "kind": 28,
+              "targets": {
+               "$": "ObjectFilter",
+               "remembered": true
+              },
+              "text": "put into a zone",
+              "zone": 1
+             }
+            ],
+            "kind": 4,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "may"
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "filter": {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "types_all": 4,
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 18,
+           "text": "it is ..."
+          },
+          "kind": 1,
+          "text": "if"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "kind": 28,
+              "targets": {
+               "$": "ObjectFilter",
+               "remembered": true
+              },
+              "text": "put into a zone",
+              "zone": 3
+             }
+            ],
+            "kind": 4,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "may"
+           }
+          ],
+          "kind": 201,
+          "text": "if you don't"
+         }
+        ],
+        "kind": 201,
+        "text": "if you don't"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, {T}: Look at the top card of your library. If it's a Bison card, you may put it onto the battlefield. If it's a creature card, you may reveal it and put it into your hand. Otherwise, you may put it into your graveyard."
+     }
+    ],
+    "card_hash": "07a93011a49ccc4e249d40e805977db0",
+    "face": 0,
+    "face_name": "Bison Whistle",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bison Whistle",
+    "oracle_id": "47e77918-13ec-47ce-9256-5a3b5bf8d315"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bison Whistle",
+  "oracle_id": "47e77918-13ec-47ce-9256-5a3b5bf8d315"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 6406,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Proliferate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Carnivorous Canopy",
+     "oracle_text": "Destroy target artifact, enchantment, or creature with flying. If that permanent's mana value was 3 or less, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Carnivorous Canopy",
+   "oracle_id": "b3360259-19df-43c6-95a9-e76770f2fb77",
+   "scryfall_uri": "https://scryfall.com/card/one/162/carnivorous-canopy?utm_source=api"
+  },
+  "card_hash": "0f827671be829b01a895410f2d161950",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "types_any": 9,
+           "zones": {
+            "$set": []
+           }
+          },
+          {
+           "$": "ObjectFilter",
+           "has_keyword": [
+            "flying"
+           ],
+           "types_all": 4,
+           "zones": {
+            "$set": []
+           }
+          }
+         ]
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 74,
+          "text": "proliferate"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "mana_value": {
+           "$": "NumericConstraint",
+           "comparison": 3,
+           "value": {
+            "$": "Value",
+            "constant": 3
+           }
+          },
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "its mana value ..."
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target artifact, enchantment, or creature with flying. If that permanent's mana value was 3 or less, proliferate."
+     }
+    ],
+    "card_hash": "0f827671be829b01a895410f2d161950",
+    "face": 0,
+    "face_name": "Carnivorous Canopy",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Carnivorous Canopy",
+    "oracle_id": "b3360259-19df-43c6-95a9-e76770f2fb77"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Carnivorous Canopy",
+  "oracle_id": "b3360259-19df-43c6-95a9-e76770f2fb77"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 10603,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Colossal Dreadmaw",
+     "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dinosaur"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Colossal Dreadmaw",
+   "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+   "scryfall_uri": "https://scryfall.com/card/j25/646/colossal-dreadmaw?utm_source=api"
+  },
+  "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     }
+    ],
+    "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+    "face": 0,
+    "face_name": "Colossal Dreadmaw",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Colossal Dreadmaw",
+    "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Colossal Dreadmaw",
+  "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 28,
+   "commander_legal": true,
+   "edhrec_rank": 7590,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 28,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Coram, the Undertaker",
+     "oracle_text": "Coram gets +X/+0, where X is the greatest power among creature cards in all graveyards.\nWhenever Coram attacks, each player mills a card.\nDuring each of your turns, you may play a land and cast a spell from among cards in graveyards that were put there from libraries this turn.",
+     "power": "0",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Warrior"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Coram, the Undertaker",
+   "oracle_id": "51c511c0-783a-456d-a7e2-959f6e8ddfc8",
+   "scryfall_uri": "https://scryfall.com/card/m3c/7/coram-the-undertaker?utm_source=api"
+  },
+  "card_hash": "cfb0dd7cafe84b0c7a21e5423b745952",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "zones": {
+           "$set": [
+            3
+           ]
+          }
+         },
+         "kind": 18,
+         "operands": [
+          {
+           "$": "Value",
+           "kind": 3,
+           "of_affected": true
+          }
+         ]
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +X/+0"
+       }
+      ],
+      "kind": 3,
+      "text": "this gets +X/+0, where X is the greatest power among creature cards in all graveyards."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "mill"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, each player mills a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 1,
+          "per_turn": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "designated": "put there from library this turn",
+           "types_all": 16,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "text": "may play from elsewhere"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "per_turn": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "designated": "put there from library this turn",
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "kind": 6,
+       "text": "during your turn"
+      },
+      "text": "During each of your turns, you may play a land and cast a spell from among cards in graveyards that were put there from libraries this turn."
+     }
+    ],
+    "card_hash": "cfb0dd7cafe84b0c7a21e5423b745952",
+    "face": 0,
+    "face_name": "Coram, the Undertaker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Coram, the Undertaker",
+    "oracle_id": "51c511c0-783a-456d-a7e2-959f6e8ddfc8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Coram, the Undertaker",
+  "oracle_id": "51c511c0-783a-456d-a7e2-959f6e8ddfc8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 22702,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Craw Wurm",
+     "oracle_text": "",
+     "power": "6",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wurm"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Craw Wurm",
+   "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+   "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+  },
+  "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+    "face": 0,
+    "face_name": "Craw Wurm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Craw Wurm",
+    "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Craw Wurm",
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 12,
+   "commander_legal": true,
+   "edhrec_rank": 4906,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Dark Fortress",
+     "oracle_text": "{T}: Add {C}.\n{T}: Add {B} or {R}. Activate only if this land entered this turn or if you control a basic land.",
+     "produced_mana": [
+      "B",
+      "C",
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Dark Fortress",
+   "oracle_id": "40760bfa-a423-487c-ba29-043b2d00c736",
+   "scryfall_uri": "https://scryfall.com/card/msh/264/dark-fortress?utm_source=api"
+  },
+  "card_hash": "939bc6c8a76902311d18092f1af099af",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     },
+     {
+      "$": "Ability",
+      "activation_condition": {
+       "$": "Condition",
+       "kind": 21,
+       "operands": [
+        {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "entered_this_turn": true,
+          "source_only": true
+         },
+         "kind": 5,
+         "text": "it entered or attacked this turn"
+        },
+        {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "supertypes_all": 1,
+          "types_all": 16
+         },
+         "kind": 5,
+         "text": "you control ..."
+        }
+       ],
+       "text": "you control at least 1 object (this permanent itself) that entered this turn and you control at least 1 basic land"
+      },
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 4,
+          "kind": 120,
+          "mana_produced": [
+           "{B}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {B}"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 8,
+          "kind": 120,
+          "mana_produced": [
+           "{R}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {R}"
+         }
+        ],
+        "kind": 3,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add one of several"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {B} or {R}. Activate only if this land entered this turn or if you control a basic land."
+     }
+    ],
+    "card_hash": "939bc6c8a76902311d18092f1af099af",
+    "face": 0,
+    "face_name": "Dark Fortress",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Dark Fortress",
+    "oracle_id": "40760bfa-a423-487c-ba29-043b2d00c736"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Dark Fortress",
+  "oracle_id": "40760bfa-a423-487c-ba29-043b2d00c736"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 5902,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Exorcise",
+     "oracle_text": "Exile target artifact, enchantment, or creature with power 4 or greater.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Exorcise",
+   "oracle_id": "58916455-844c-4d97-908f-8205bdc117c0",
+   "scryfall_uri": "https://scryfall.com/card/dsk/8/exorcise?utm_source=api"
+  },
+  "card_hash": "8327502a0b6a3dedb26e999b09ab03d8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "types_any": 9,
+           "zones": {
+            "$set": []
+           }
+          },
+          {
+           "$": "ObjectFilter",
+           "power": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 4
+            }
+           },
+           "types_all": 4,
+           "zones": {
+            "$set": []
+           }
+          }
+         ]
+        },
+        "text": "exile"
+       }
+      ],
+      "kind": 0,
+      "text": "Exile target artifact, enchantment, or creature with power 4 or greater."
+     }
+    ],
+    "card_hash": "8327502a0b6a3dedb26e999b09ab03d8",
+    "face": 0,
+    "face_name": "Exorcise",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Exorcise",
+    "oracle_id": "58916455-844c-4d97-908f-8205bdc117c0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Exorcise",
+  "oracle_id": "58916455-844c-4d97-908f-8205bdc117c0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 39,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Fabled Passage",
+     "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Fabled Passage",
+   "oracle_id": "0c85b8f7-0bd0-4680-9ec5-d4b110460a54",
+   "scryfall_uri": "https://scryfall.com/card/trc/529/fabled-passage?utm_source=api"
+  },
+  "card_hash": "047f616748f2f5cd009e0c7736176af5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "tapped"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "supertypes_all": 1,
+         "types_all": 16,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 71,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "types_all": 16
+          },
+          "text": "tap/untap"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 4
+          }
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 16
+         },
+         "kind": 5,
+         "text": "you control ..."
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 1,
+      "text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land."
+     }
+    ],
+    "card_hash": "047f616748f2f5cd009e0c7736176af5",
+    "face": 0,
+    "face_name": "Fabled Passage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fabled Passage",
+    "oracle_id": "0c85b8f7-0bd0-4680-9ec5-d4b110460a54"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fabled Passage",
+  "oracle_id": "0c85b8f7-0bd0-4680-9ec5-d4b110460a54"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 2681,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Flesh Duplicate",
+     "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it has vanishing 3 if that creature doesn't have vanishing. (A permanent with vanishing 3 enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Shapeshifter",
+       "Rebel"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Flesh Duplicate",
+   "oracle_id": "1869eb1e-7786-4fea-8a92-2bd839de47df",
+   "scryfall_uri": "https://scryfall.com/card/who/44/flesh-duplicate?utm_source=api"
+  },
+  "card_hash": "f981eb195d79d1cf3b71695e01303fde",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "copy_except": {
+           "$": "CopyExceptions",
+           "abilities_if_missing": [
+            {
+             "$": "Ability",
+             "effects": [
+              {
+               "$": "Effect",
+               "amount": {
+                "$": "Value",
+                "constant": 3
+               },
+               "counter_type": "time",
+               "kind": 72,
+               "text": "enters with 3 time counters"
+              }
+             ],
+             "keyword": "vanishing",
+             "kind": 3,
+             "text": "vanishing"
+            },
+            {
+             "$": "Ability",
+             "effects": [
+              {
+               "$": "Effect",
+               "amount": {
+                "$": "Value",
+                "constant": 1
+               },
+               "counter_type": "time",
+               "kind": 73
+              },
+              {
+               "$": "Effect",
+               "children": [
+                {
+                 "$": "Effect",
+                 "kind": 31
+                }
+               ],
+               "condition": {
+                "$": "Condition",
+                "constraint": {
+                 "$": "NumericConstraint",
+                 "comparison": 0,
+                 "value": {
+                  "$": "Value"
+                 }
+                },
+                "filter": {
+                 "$": "ObjectFilter",
+                 "has_counter": "time",
+                 "source_only": true
+                },
+                "kind": 2
+               },
+               "kind": 1
+              }
+             ],
+             "keyword": "vanishing",
+             "kind": 2,
+             "text": "vanishing upkeep",
+             "trigger": {
+              "$": "TriggerCondition",
+              "event_kinds": {
+               "$set": [
+                127
+               ]
+              },
+              "players": {
+               "$": "PlayerFilter"
+              },
+              "text": "at the beginning of your upkeep"
+             }
+            }
+           ]
+          },
+          "kind": 84,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "enters as a copy"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 3,
+      "text": "You may have this creature enter as a copy of any creature on the battlefield, except it has vanishing 3 if that creature doesn't have vanishing."
+     }
+    ],
+    "card_hash": "f981eb195d79d1cf3b71695e01303fde",
+    "face": 0,
+    "face_name": "Flesh Duplicate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Flesh Duplicate",
+    "oracle_id": "1869eb1e-7786-4fea-8a92-2bd839de47df"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Flesh Duplicate",
+  "oracle_id": "1869eb1e-7786-4fea-8a92-2bd839de47df"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 12304,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Transfigure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Fleshwrither",
+     "oracle_text": "Transfigure {1}{B}{B} ({1}{B}{B}, Sacrifice this creature: Search your library for a creature card with the same mana value as this creature, put that card onto the battlefield, then shuffle. Transfigure only as a sorcery.)",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Horror"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Fleshwrither",
+   "oracle_id": "49815e6d-b9c5-4e45-949e-34d34b3543e8",
+   "scryfall_uri": "https://scryfall.com/card/fut/84/fleshwrither?utm_source=api"
+  },
+  "card_hash": "f13300cc7453c509bd65ce23cfb87a55",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 4,
+            "kind": 2,
+            "text": "{B}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this creature"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "not shuffled yet"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 0,
+          "value": {
+           "$": "Value",
+           "kind": 5
+          }
+         },
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           0
+          ]
+         }
+        },
+        "text": "search for a creature with the same mana value",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "then shuffle"
+       }
+      ],
+      "keyword": "Transfigure",
+      "kind": 1,
+      "text": "Transfigure {1}{B}{B}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "f13300cc7453c509bd65ce23cfb87a55",
+    "face": 0,
+    "face_name": "Fleshwrither",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fleshwrither",
+    "oracle_id": "49815e6d-b9c5-4e45-949e-34d34b3543e8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fleshwrither",
+  "oracle_id": "49815e6d-b9c5-4e45-949e-34d34b3543e8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7411,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Glorious Anthem",
+     "oracle_text": "Creatures you control get +1/+1.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Glorious Anthem",
+   "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087",
+   "scryfall_uri": "https://scryfall.com/card/m21/21/glorious-anthem?utm_source=api"
+  },
+  "card_hash": "0519e03389e0cec2290e9661c1b7b546",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control get +1/+1."
+     }
+    ],
+    "card_hash": "0519e03389e0cec2290e9661c1b7b546",
+    "face": 0,
+    "face_name": "Glorious Anthem",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Glorious Anthem",
+    "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Glorious Anthem",
+  "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 24818,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Magnanimous Magistrate",
+     "oracle_text": "This creature enters with five reprieve counters on it.\nWhenever another nontoken creature you control dies, if its mana value was 1 or greater, you may remove that many reprieve counters from this creature. If you do, return that card to the battlefield under its owner's control.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Advisor"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Magnanimous Magistrate",
+   "oracle_id": "ecd3ddd7-2fa8-466b-9319-ae51c744a05f",
+   "scryfall_uri": "https://scryfall.com/card/j22/7/magnanimous-magistrate?utm_source=api"
+  },
+  "card_hash": "7662a32c59de55953644890ec264f293",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 5
+        },
+        "counter_type": "reprieve",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with five reprieve counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "filter": {
+              "$": "ObjectFilter",
+              "remembered": true
+             },
+             "kind": 5
+            },
+            "counter_type": "reprieve",
+            "kind": 73,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "remove counters"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 33,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "return",
+            "under_owners_control": true,
+            "zone": 2
+           }
+          ],
+          "kind": 204,
+          "text": "if you do"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "mana_value": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "its mana value ..."
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever another nontoken creature you control dies, if its mana value was 1 or greater, you may remove that many reprieve counters from this creature. If you do, return that card to the battlefield under its owner's control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_token": false,
+        "other_than_source": true,
+        "types_all": 4
+       },
+       "text": "whenever something dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "7662a32c59de55953644890ec264f293",
+    "face": 0,
+    "face_name": "Magnanimous Magistrate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Magnanimous Magistrate",
+    "oracle_id": "ecd3ddd7-2fa8-466b-9319-ae51c744a05f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Magnanimous Magistrate",
+  "oracle_id": "ecd3ddd7-2fa8-466b-9319-ae51c744a05f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 15882,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Raptor Companion",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dinosaur"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Raptor Companion",
+   "oracle_id": "20e65887-c68c-4dc0-b74b-9ce093f40b06",
+   "scryfall_uri": "https://scryfall.com/card/bbd/102/raptor-companion?utm_source=api"
+  },
+  "card_hash": "ac5a687d2b1a399f9af1d8bbf0b70d54",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "ac5a687d2b1a399f9af1d8bbf0b70d54",
+    "face": 0,
+    "face_name": "Raptor Companion",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Raptor Companion",
+    "oracle_id": "20e65887-c68c-4dc0-b74b-9ce093f40b06"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Raptor Companion",
+  "oracle_id": "20e65887-c68c-4dc0-b74b-9ce093f40b06"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 10152,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Reenact the Crime",
+     "oracle_text": "Exile target nonland card in a graveyard that was put there from anywhere this turn. Copy it. You may cast the copy without paying its mana cost.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Reenact the Crime",
+   "oracle_id": "ebb88893-427f-496c-82a8-94d2bafb5e4c",
+   "scryfall_uri": "https://scryfall.com/card/mkm/70/reenact-the-crime?utm_source=api"
+  },
+  "card_hash": "2e356aab7e866f5a0982e4a151b3fe0c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "designated": "put there this turn",
+         "types_none": 16,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "kind": 101,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "copy"
+       },
+       {
+        "$": "Effect",
+        "kind": 103,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "you may play it"
+       }
+      ],
+      "kind": 0,
+      "text": "Exile target nonland card in a graveyard that was put there from anywhere this turn. Copy it. You may cast the copy without paying its mana cost."
+     }
+    ],
+    "card_hash": "2e356aab7e866f5a0982e4a151b3fe0c",
+    "face": 0,
+    "face_name": "Reenact the Crime",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Reenact the Crime",
+    "oracle_id": "ebb88893-427f-496c-82a8-94d2bafb5e4c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Reenact the Crime",
+  "oracle_id": "ebb88893-427f-496c-82a8-94d2bafb5e4c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 585,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Reprieve",
+     "oracle_text": "Return target spell to its owner's hand.\nDraw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Reprieve",
+   "oracle_id": "f0449cbd-855c-4c20-a1f5-f76a395d8d39",
+   "scryfall_uri": "https://scryfall.com/card/ltr/26/reprieve?utm_source=api"
+  },
+  "card_hash": "a23ff04a5f7c9fb3bd21059aac5e1ae3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 0,
+      "text": "Return target spell to its owner's hand."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw a card."
+     }
+    ],
+    "card_hash": "a23ff04a5f7c9fb3bd21059aac5e1ae3",
+    "face": 0,
+    "face_name": "Reprieve",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Reprieve",
+    "oracle_id": "f0449cbd-855c-4c20-a1f5-f76a395d8d39"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Reprieve",
+  "oracle_id": "f0449cbd-855c-4c20-a1f5-f76a395d8d39"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 14629,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Reptilian Recruiter",
+     "oracle_text": "Trample\nWhen this creature enters, choose target creature. If that creature's power is 2 or less or if you control another Lizard, gain control of that creature until end of turn, untap it, and it gains haste until end of turn.",
+     "power": "4",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Lizard",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Reptilian Recruiter",
+   "oracle_id": "a12a66b5-ea4a-4a58-b0f0-13152598b7e6",
+   "scryfall_uri": "https://scryfall.com/card/blb/149/reptilian-recruiter?utm_source=api"
+  },
+  "card_hash": "4c3f7e47df32cec5206516590dd99907",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "choose target"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "kind": 77,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "gain control"
+         },
+         {
+          "$": "Effect",
+          "kind": 71,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "tap/untap"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "haste",
+            "kind": 3,
+            "text": "haste"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "gains haste"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 21,
+         "operands": [
+          {
+           "$": "Condition",
+           "filter": {
+            "$": "ObjectFilter",
+            "power": {
+             "$": "NumericConstraint",
+             "comparison": 3,
+             "value": {
+              "$": "Value",
+              "constant": 2
+             }
+            },
+            "remembered": true,
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 18,
+           "text": "its power ..."
+          },
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "filter": {
+            "$": "ObjectFilter",
+            "controller": 1,
+            "other_than_source": true,
+            "subtypes_all": [
+             "Lizard"
+            ]
+           },
+           "kind": 5,
+           "text": "you control ..."
+          }
+         ],
+         "text": "the object just referred to is object with power 2 or less and you control at least 1 another Lizard"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, choose target creature. If that creature's power is 2 or less or if you control another Lizard, gain control of that creature until end of turn, untap it, and it gains haste until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "4c3f7e47df32cec5206516590dd99907",
+    "face": 0,
+    "face_name": "Reptilian Recruiter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Reptilian Recruiter",
+    "oracle_id": "a12a66b5-ea4a-4a58-b0f0-13152598b7e6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Reptilian Recruiter",
+  "oracle_id": "a12a66b5-ea4a-4a58-b0f0-13152598b7e6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 8457,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Revivify",
+     "oracle_text": "Roll a d20 and add the number of creature cards in your graveyard that were put there from the battlefield this turn.\n1—14 | Return all creature cards in your graveyard that were put there from the battlefield this turn to your hand.\n15+ | Return those cards from your graveyard to the battlefield.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Revivify",
+   "oracle_id": "55eb3c21-6834-4c62-8ab9-54b901531fed",
+   "scryfall_uri": "https://scryfall.com/card/afc/10/revivify?utm_source=api"
+  },
+  "card_hash": "085f70c56d453ba4b914aea23903d49b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "dice_add": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "designated": "put there from the battlefield this turn",
+          "owner": 1,
+          "types_all": 4,
+          "zones": {
+           "$set": [
+            3
+           ]
+          }
+         },
+         "kind": 2
+        },
+        "dice_sides": 20,
+        "kind": 202,
+        "text": "roll dice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 32,
+          "targets": {
+           "$": "ObjectFilter",
+           "designated": "put there from the battlefield this turn",
+           "owner": 1,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "return to hand"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 20,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          },
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "constant": 14
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          }
+         ],
+         "text": "the result was in this range"
+        },
+        "kind": 1,
+        "text": "results table"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "from_zone": 3,
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "designated": "put there from the battlefield this turn",
+           "owner": 1,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "return from a zone",
+          "zone": 2
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 15
+          }
+         },
+         "kind": 2003,
+         "text": "the result was in this range",
+         "value": {
+          "$": "Value",
+          "kind": 29
+         }
+        },
+        "kind": 1,
+        "text": "results table"
+       }
+      ],
+      "kind": 0,
+      "text": "Roll a d20 and add the number of creature cards in your graveyard that were put there from the battlefield this turn. | 1 - 14 | Return all creature cards in your graveyard that were put there from the battlefield this turn to your hand. | 15+ | Return those cards from your graveyard to the battlefield. |"
+     }
+    ],
+    "card_hash": "085f70c56d453ba4b914aea23903d49b",
+    "face": 0,
+    "face_name": "Revivify",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Revivify",
+    "oracle_id": "55eb3c21-6834-4c62-8ab9-54b901531fed"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Revivify",
+  "oracle_id": "55eb3c21-6834-4c62-8ab9-54b901531fed"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 24022,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Devoid"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Ruin in Their Wake",
+     "oracle_text": "Devoid (This card has no color.)\nSearch your library for a basic land card and reveal it. You may put that card onto the battlefield tapped if you control a land named Wastes. Otherwise, put that card into your hand. Then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Ruin in Their Wake",
+   "oracle_id": "68adbc52-34dd-47c4-bb1c-0c51033fe7cc",
+   "scryfall_uri": "https://scryfall.com/card/ogw/122/ruin-in-their-wake?utm_source=api"
+  },
+  "card_hash": "2099f0a980c5fb5b8e8bdaf6a4d7dcc6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 145,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "is colorless"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "is_characteristic_defining": true,
+      "keyword": "Devoid",
+      "kind": 3,
+      "text": "Devoid"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "stays",
+         "not shuffled yet"
+        ],
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "supertypes_all": 1,
+         "types_all": 16,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 0
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "tapped"
+            ],
+            "kind": 33,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "put onto the battlefield",
+            "zone": 2
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "named": [
+           "Wastes"
+          ],
+          "types_all": 16
+         },
+         "kind": 5,
+         "text": "you control ..."
+        },
+        "kind": 1,
+        "text": "if ..."
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 28,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put into a zone",
+          "zone": 1
+         }
+        ],
+        "kind": 201,
+        "text": "if you don't"
+       },
+       {
+        "$": "Effect",
+        "kind": 24,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "shuffle"
+       }
+      ],
+      "kind": 0,
+      "text": "Search your library for a basic land card and reveal it. You may put that card onto the battlefield tapped if you control a land named Wastes. Otherwise, put that card into your hand. Then shuffle."
+     }
+    ],
+    "card_hash": "2099f0a980c5fb5b8e8bdaf6a4d7dcc6",
+    "face": 0,
+    "face_name": "Ruin in Their Wake",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ruin in Their Wake",
+    "oracle_id": "68adbc52-34dd-47c4-bb1c-0c51033fe7cc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ruin in Their Wake",
+  "oracle_id": "68adbc52-34dd-47c4-bb1c-0c51033fe7cc"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 5137,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Savage Order",
+     "oracle_text": "As an additional cost to cast this spell, sacrifice a creature with power 4 or greater.\nSearch your library for a Dinosaur creature card, put it onto the battlefield, then shuffle. It gains indestructible until your next turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Savage Order",
+   "oracle_id": "8dd5b7d5-3d92-40e2-9572-bf70ae591bed",
+   "scryfall_uri": "https://scryfall.com/card/rex/6/savage-order?utm_source=api"
+  },
+  "card_hash": "af76e3d4069fa69d23fc87a05949e936",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "additional_cost": {
+       "$": "AdditionalCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "filter": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "power": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 4
+            }
+           },
+           "types_all": 4
+          },
+          "kind": 10,
+          "text": "sacrifice"
+         }
+        ]
+       },
+       "text": "as an additional cost"
+      },
+      "functions_in": {
+       "$set": [
+        1,
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "As an additional cost to cast this spell, sacrifice a creature with power 4 or greater."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes_all": [
+          "Dinosaur"
+         ],
+         "types_all": 4,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "duration": 3,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "indestructible",
+          "kind": 3,
+          "text": "indestructible"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gains indestructible"
+       }
+      ],
+      "kind": 0,
+      "text": "Search your library for a Dinosaur creature card, put it onto the battlefield, then shuffle. It gains indestructible until your next turn."
+     }
+    ],
+    "card_hash": "af76e3d4069fa69d23fc87a05949e936",
+    "face": 0,
+    "face_name": "Savage Order",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Savage Order",
+    "oracle_id": "8dd5b7d5-3d92-40e2-9572-bf70ae591bed"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Savage Order",
+  "oracle_id": "8dd5b7d5-3d92-40e2-9572-bf70ae591bed"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 12,
+   "commander_legal": true,
+   "edhrec_rank": 29623,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 12,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Singe-Mind Ogre",
+     "oracle_text": "When this creature enters, target player reveals a card at random from their hand, then loses life equal to that card's mana value.",
+     "power": "3",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Ogre",
+       "Mutant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Singe-Mind Ogre",
+   "oracle_id": "a0f26f84-9607-4411-bca5-681ba4e57756",
+   "scryfall_uri": "https://scryfall.com/card/arb/45/singe-mind-ogre?utm_source=api"
+  },
+  "card_hash": "d9da4db8012c54b14bd48d2de4ff172d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 4
+          },
+          "text": "choose target"
+         },
+         {
+          "$": "Effect",
+          "kind": 25,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13008
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "at_random": true,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "owner": 1,
+           "zones": {
+            "$set": [
+             1
+            ]
+           }
+          },
+          "text": "from their hand"
+         }
+        ],
+        "kind": 0,
+        "text": "from their hand"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "kind": 5
+        },
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13008
+        },
+        "text": "lose life"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, target player reveals a card at random from their hand, then loses life equal to that card's mana value.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "d9da4db8012c54b14bd48d2de4ff172d",
+    "face": 0,
+    "face_name": "Singe-Mind Ogre",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Singe-Mind Ogre",
+    "oracle_id": "a0f26f84-9607-4411-bca5-681ba4e57756"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Singe-Mind Ogre",
+  "oracle_id": "a0f26f84-9607-4411-bca5-681ba4e57756"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Sol Ring",
+     "oracle_text": "{T}: Add {C}{C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Sol Ring",
+   "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+   "scryfall_uri": "https://scryfall.com/card/trc/499/sol-ring?utm_source=api"
+  },
+  "card_hash": "aa4762effaf477444dbc92fe0079debf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "card_hash": "aa4762effaf477444dbc92fe0079debf",
+    "face": 0,
+    "face_name": "Sol Ring",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sol Ring",
+    "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sol Ring",
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 8623,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Summoner's Sending",
+     "oracle_text": "At the beginning of your end step, you may exile target creature card from a graveyard. If you do, create a 1/1 white Spirit creature token with flying. Put a +1/+1 counter on it if the exiled card's mana value is 4 or greater.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Summoner's Sending",
+   "oracle_id": "46b01055-4839-4b95-aa53-b954e9669e03",
+   "scryfall_uri": "https://scryfall.com/card/fic/29/summoners-sending?utm_source=api"
+  },
+  "card_hash": "ed9f9bbd8636372caf48002f98e73a88",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "exile"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "colors": 1,
+           "keywords": [
+            "flying"
+           ],
+           "power": {
+            "$": "Value",
+            "constant": 1
+           },
+           "subtypes": [
+            "Spirit"
+           ],
+           "toughness": {
+            "$": "Value",
+            "constant": 1
+           }
+          }
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "+1/+1",
+            "kind": 72,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "add counters"
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "filter": {
+            "$": "ObjectFilter",
+            "mana_value": {
+             "$": "NumericConstraint",
+             "comparison": 5,
+             "value": {
+              "$": "Value",
+              "constant": 4
+             }
+            },
+            "remembered": true,
+            "this_way": "exiled",
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 18,
+           "text": "its mana value ..."
+          },
+          "kind": 1,
+          "text": "if ..."
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your end step, you may exile target creature card from a graveyard. If you do, create a 1/1 white Spirit creature token with flying. Put a +1/+1 counter on it if the exiled card's mana value is 4 or greater.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of end step"
+      }
+     }
+    ],
+    "card_hash": "ed9f9bbd8636372caf48002f98e73a88",
+    "face": 0,
+    "face_name": "Summoner's Sending",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Summoner's Sending",
+    "oracle_id": "46b01055-4839-4b95-aa53-b954e9669e03"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Summoner's Sending",
+  "oracle_id": "46b01055-4839-4b95-aa53-b954e9669e03"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Swamp",
+     "oracle_text": "({T}: Add {B}.)",
+     "produced_mana": [
+      "B"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Swamp"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Swamp",
+   "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+   "scryfall_uri": "https://scryfall.com/card/mdd/296/swamp?utm_source=api"
+  },
+  "card_hash": "3ce0b6f23b8bcd0344b558d489306fbf",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "3ce0b6f23b8bcd0344b558d489306fbf",
+    "face": 0,
+    "face_name": "Swamp",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Swamp",
+    "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Swamp",
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 4964,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Treasure"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Treasure Chest",
+     "oracle_text": "{4}, Sacrifice this artifact: Roll a d20.\n1 | Trapped! — You lose 3 life.\n2—9 | Create five Treasure tokens.\n10—19 | You gain 3 life and draw three cards.\n20 | Search your library for a card. If it's an artifact card, you may put it onto the battlefield. Otherwise, put that card into your hand. Then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Treasure Chest",
+   "oracle_id": "3df26058-c58d-4869-ae32-922d28c3aca2",
+   "scryfall_uri": "https://scryfall.com/card/afr/252/treasure-chest?utm_source=api"
+  },
+  "card_hash": "326c6978fd8883a58a5fbf088a46aca3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "dice_sides": 20,
+        "kind": 202,
+        "text": "roll dice"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "lose life"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 0,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "kind": 2003,
+         "text": "the result was in this range",
+         "value": {
+          "$": "Value",
+          "kind": 29
+         }
+        },
+        "kind": 1,
+        "text": "results table"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Treasure"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 20,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 2
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          },
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "constant": 9
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          }
+         ],
+         "text": "the result was in this range"
+        },
+        "kind": 1,
+        "text": "results table"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 51,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "gain life"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 20,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 10
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          },
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "constant": 19
+            }
+           },
+           "kind": 2003,
+           "text": "the result was in this range",
+           "value": {
+            "$": "Value",
+            "kind": 29
+           }
+          }
+         ],
+         "text": "the result was in this range"
+        },
+        "kind": 1,
+        "text": "results table"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "keywords": [
+           "stays",
+           "not shuffled yet"
+          ],
+          "kind": 23,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "search library",
+          "zone": 0
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "kind": 33,
+              "targets": {
+               "$": "ObjectFilter",
+               "remembered": true
+              },
+              "text": "put onto the battlefield",
+              "zone": 2
+             }
+            ],
+            "kind": 4,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "may"
+           }
+          ],
+          "condition": {
+           "$": "Condition",
+           "filter": {
+            "$": "ObjectFilter",
+            "remembered": true,
+            "types_all": 1,
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 18,
+           "text": "it is ..."
+          },
+          "kind": 1,
+          "text": "if"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 28,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "put into a zone",
+            "zone": 1
+           }
+          ],
+          "kind": 201,
+          "text": "if you don't"
+         },
+         {
+          "$": "Effect",
+          "kind": 24,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "shuffle"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 0,
+          "value": {
+           "$": "Value",
+           "constant": 20
+          }
+         },
+         "kind": 2003,
+         "text": "the result was in this range",
+         "value": {
+          "$": "Value",
+          "kind": 29
+         }
+        },
+        "kind": 1,
+        "text": "results table"
+       }
+      ],
+      "kind": 1,
+      "text": "{4}, Sacrifice this artifact: Roll a d20. | 1 | You lose 3 life. | 2 - 9 | Create five Treasure tokens. | 10 - 19 | You gain 3 life and draw three cards. | 20 | Search your library for a card. If it's an artifact card, you may put it onto the battlefield. Otherwise, put that card into your hand. Then shuffle. |"
+     }
+    ],
+    "card_hash": "326c6978fd8883a58a5fbf088a46aca3",
+    "face": 0,
+    "face_name": "Treasure Chest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Treasure Chest",
+    "oracle_id": "3df26058-c58d-4869-ae32-922d28c3aca2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Treasure Chest",
+  "oracle_id": "3df26058-c58d-4869-ae32-922d28c3aca2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Wastes",
+     "oracle_text": "{T}: Add {C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Wastes",
+   "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4",
+   "scryfall_uri": "https://scryfall.com/card/eoc/191/wastes?utm_source=api"
+  },
+  "card_hash": "6d67a20c9c19c3bd3c37370a6e1231a5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     }
+    ],
+    "card_hash": "6d67a20c9c19c3bd3c37370a6e1231a5",
+    "face": 0,
+    "face_name": "Wastes",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wastes",
+    "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wastes",
+  "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 26767,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Devoid"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Witness the End",
+     "oracle_text": "Devoid (This card has no color.)\nTarget opponent exiles two cards from their hand and loses 2 life.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Witness the End",
+   "oracle_id": "340d2261-9454-4ab0-827c-49c7e76c7781",
+   "scryfall_uri": "https://scryfall.com/card/ogw/82/witness-the-end?utm_source=api"
+  },
+  "card_hash": "9a3d2e9a41a7d69a4130a96de5f1e75b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 145,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "is colorless"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "is_characteristic_defining": true,
+      "keyword": "Devoid",
+      "kind": 3,
+      "text": "Devoid"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 5
+          },
+          "text": "choose target"
+         },
+         {
+          "$": "Effect",
+          "kind": 30,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 13008
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 2
+           },
+           "owner": 1,
+           "zones": {
+            "$set": [
+             1
+            ]
+           }
+          },
+          "text": "from their hand"
+         }
+        ],
+        "kind": 0,
+        "text": "from their hand"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13008
+        },
+        "text": "lose life"
+       }
+      ],
+      "kind": 0,
+      "text": "Target opponent exiles two cards from their hand and loses 2 life."
+     }
+    ],
+    "card_hash": "9a3d2e9a41a7d69a4130a96de5f1e75b",
+    "face": 0,
+    "face_name": "Witness the End",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Witness the End",
+    "oracle_id": "340d2261-9454-4ab0-827c-49c7e76c7781"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Witness the End",
+  "oracle_id": "340d2261-9454-4ab0-827c-49c7e76c7781"
+ }
+]

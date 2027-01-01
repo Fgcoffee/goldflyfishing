@@ -291,6 +291,10 @@ def _keyword_line(paragraph: str) -> list[str] | None:
         # comma, "the Skyshark" isn't a keyword and the whole line was refused.
         return [paragraph]
 
+    if re.fullmatch(r"Enchant [a-z]+, [a-z]+, or [a-z]+", paragraph):
+        # "Enchant creature, land, or planeswalker" (CR 702.5a): one ability.
+        return [paragraph]
+
     # Older printings kept in the oracle separate keywords with a semicolon
     # ("Flying; flanking", "Protection from black; flanking") - the same list,
     # so the same split. Left whole, the line either failed or, worse, handed

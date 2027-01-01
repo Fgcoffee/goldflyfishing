@@ -401,14 +401,15 @@ def test_upkeep_of_enchanted_creatures_controller(card_db):
 
 
 def test_if_its_not_their_turn(card_db):
-    for name in ("Glademuse", "March of the World Ooze", "Zurzoth, Chaos Rider"):
+    for name in ("Glademuse", "March of the World Ooze", "Zurzoth, Chaos Rider", "Scytheclaw Raptor"):
         ability = _ability(card_db, name, "Whenever")
         not_theirs = ability.trigger.intervening_if
         assert not_theirs.kind is ConditionKind.NOT
         assert not_theirs.operands[0].kind is ConditionKind.EVENT_PLAYERS_TURN
         assert _dummies(ability) == []
-    # "this creature deals 4 damage to them": "them" is read as the spell.
-    assert _dummies(_ability(card_db, "Scytheclaw Raptor", "Whenever"))
+    # "This creature deals 4 damage to them": the player who cast the spell.
+    (damage,) = _ability(card_db, "Scytheclaw Raptor", "Whenever").effects
+    assert damage.players.scope.name == "TRIGGER_PLAYER" and damage.targets is None
 
 
 def test_while_youre_the_monarch(card_db):

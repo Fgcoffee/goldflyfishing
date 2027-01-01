@@ -22,6 +22,7 @@ import { abilityKeyword, charsManaValue, hasKeyword, hasSubtype, hasType, keywor
 import { emit } from "../emit";
 import { allShare, differentNames } from "../match/matching";
 import { flag, ir, list, num, str } from "../ir_read";
+import { activatorOf } from "./activating";
 import { CastError } from "./cast_error";
 import { constantOf, dividesAmongTargets, includesPlayers, isTargeted, playerFilter, targetOptional, targetsAPlayer, targetsItsPlayer } from "./effect_props";
 import { measuredAgainstIt } from "./about";
@@ -710,23 +711,23 @@ export function validateAbilityTargets(
   chosenModes: readonly number[] = [],
   xValue = 0,
 ): void {
-  const slots = targetedNodes(list(ability.effects), chosenOrNull(chosenModes), { game, controller: source.controller, source });
+  const slots = targetedNodes(list(ability.effects), chosenOrNull(chosenModes), { game, controller: activatorOf(source), source });
   const effects = aboutWhoWasPicked(game, slots, targets);
   if (targets.length < effects.length) throw new CastError("not every required target was chosen");
   checkDistinctTargets(effects, targets);
   effects.forEach((effect, index) => {
     const chosen = index < targets.length ? targets[index]! : [];
-    checkNumberOfTargets(game, effect, chosen, targetBounds(game, effect, source.controller, xValue, source.id));
+    checkNumberOfTargets(game, effect, chosen, targetBounds(game, effect, activatorOf(source), xValue, source.id));
     for (const id of chosen) {
       if (isPlayerTarget(id)) {
         if (player(game, targetPlayer(id)).hasLost) throw new CastError("that player has left the game");
-        checkPlayerTarget(game, effect, id, source.controller);
+        checkPlayerTarget(game, effect, id, activatorOf(source));
         continue;
       }
       if (targetsAPlayer(effect)) throw new CastError("only a player can be this target");
       const candidate = game.objects.get(id);
       if (candidate === undefined) throw new CastError("target no longer exists");
-      if (effect.targets != null && !matchHooks().matches(game, candidate, effect.targets, { source: source.id, controller: source.controller })) {
+      if (effect.targets != null && !matchHooks().matches(game, candidate, effect.targets, { source: source.id, controller: activatorOf(source) })) {
         throw new CastError("illegal target");
       }
     }

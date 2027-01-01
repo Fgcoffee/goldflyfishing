@@ -1574,3 +1574,30 @@ Each newly working ability was read against its card, and 84 cards are played in
 - F277* (fixed): "mana from a **Treasure** (a Cave, an artifact) was spent to cast it" was always false. The origin of each mana was looked up on the card object, which carries no abilities in a running game, so no origin was ever recorded (CR 106.3, 601.2h). Every card counted as working that asks where its mana came from was affected.
 - New: a choice made as a permanent enters (CR 614.12a) is used by the rest of the card: the chosen color, type, player, word, number or card name in statics, triggers, costs, protection and mana abilities, and the anchor words of Sieges (CR 614.12b): an ability under "Khans -" works only when that word was chosen.
 - New: "enters with an additional +1/+1 counter" for groups and for amounts worked out as it enters; mana with something attached to it ("spend this mana only to cast ...", "a creature cast with this mana enters with a counter", "can't be countered"); becoming prepared; "can attack as though it didn't have defender", damage by toughness, crewing with greater power.
+
+## 1 Jan 2027 (third part): questions with "if", choosing among several, counters moved, and the most-played cards
+
+Each newly working ability was read against its card. A star marks a fault that was in cards **already counted as working**.
+
+- F278* (fixed): a permanent that enters as a copy skipped the copied card's own "enters tapped", "enters with" and "as this enters" instructions (CR 707.5, 614.12), and a token that is a copy of a planeswalker or a Saga got no counters.
+- F279* (fixed): "target spell **with a single target**" was accepted and never checked (CR 115.9a).
+- F280* (fixed): mana "in any combination of colors" was all of one colour (CR 106.1b). About 40 cards.
+- F281* (fixed): "attack this turn if able", said of a group, didn't hold for creatures that came later (CR 611.2c).
+- F282* (fixed): X counted as 0 in the mana value of a spell on the stack (CR 202.3e).
+- F283* (fixed): "you may sacrifice (tap) ... **If you do, copy that spell**" made no copy (Mica, Reader of Ruins; Aziza, Mage Tower Captain).
+- F284* (fixed): "each **other** ..." in a permanent's ability didn't leave out the object just named (Kusari-Gama).
+- F285* (fixed): "artifact, enchantment, or creature **with flying**" asked every one of them for flying. 14 cards (Broken Wings, Vivien Reid, Exorcise, Make Your Move).
+- F286* (fixed): after a search of the library, "it" or "that card" could be another object of the same description (CR 608.2c). 52 cards (Fabled Passage, Archdruid's Charm, Eldritch Evolution, Stonehewer Giant).
+- F287* (fixed): transfigure fetched any creature, and the creature wasn't sacrificed (Fleshwrither, CR 702.71a).
+- F288* (fixed): one "then shuffle" shuffled twice. About 21 cards.
+- F289* (fixed): "each player **who can't** ..." was asked of the ability's controller (Plaguecrafter, Entropic Battlecruiser, Liliana, Waker of the Dead, Momentum Breaker; CR 608.2c).
+- F290* (fixed): "if **you** sacrificed (discarded) a ... this way" held when only another player had (Rise of the Witch-king, Deadly Brew, Fanatic of the Harrowing).
+- F291* (fixed): "if **it** had a ... counter on it" asked the ability's source, not the object spoken of (CR 603.10a, 608.2h). About 40 cards.
+- F292* (fixed): "put **its counters** on ..." put one counter of a kind called "its" (CR 122.5). About 12 cards.
+- F293* (fixed): attacking tapped a creature without it "becoming tapped", so nothing that watches for that ever triggered on an attack (Magda, Brazen Outlaw, Kilo, Apex of Hope, Quest for Renewal; CR 508.1f, 603.2). About 60 cards.
+- F294 (fixed): "you and that player each ..." carried the sentences after it over to both players. Infernal Offering's "each player who sacrificed a creature this way" is off until the engine keeps who did.
+- F295* (fixed): Spell Queller let **its own** owner cast the exiled card, not the card's owner.
+- New: an "if" asked of other players, of this turn and the last, of what was done this way, of how the spell was cast ("as you cast this spell", CR 601.2b); "instead" in the second of two sentences; counters moved, doubled and given; libraries searched for several different things; what each player did ("who sacrificed a creature this way").
+- New: single cards among the most played, each with a play test (`most_played_real.test.ts`): Approach of the Second Sun, Trouble in Pairs, Mangara, the Diplomat, Urza, Lord High Artificer, Teferi, Time Raveler, Teferi, Mage of Zhalfir, The Black Gate, Haven of the Spirit Dragon, Skyclave Apparition, Endurance, Breach the Multiverse, Laelia, Terastodon, Well of Lost Dreams, Giver of Runes, Cavern-Hoard Dragon, Final Fortune.
+- New: "can cast spells only during their own turns (only any time they could cast a sorcery)" (CR 307.5); "put into a graveyard this way"; "the color of your choice" as it resolves (CR 608.2d); extra turns skipped (CR 614.10) and "that turn's end step"; "X can't be greater than ..." for an {X} paid on resolution (CR 107.3f).
+- New: what only the spell itself knows is settled as its delayed trigger is created (CR 603.7c): "for each creature card put into your graveyard this way" (Song of Blood), "if this spell was kicked" (Vigorous Charge).

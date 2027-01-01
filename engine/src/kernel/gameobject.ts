@@ -7,7 +7,7 @@
  * characteristics cache is dropped on clone and rebuilt on demand.
  */
 
-import type { Ability } from "../ir";
+import type { Ability, Effect } from "../ir";
 import type { Characteristics } from "../rules/cr200_parts_of_a_card/characteristics";
 import { Zone } from "./enums";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId, type Timestamp } from "./ids";
@@ -56,6 +56,8 @@ export interface GameObject {
   /** CR 303.4b: the player this Aura enchants. */
   attachedPlayer: PlayerId;
   attachments: ObjectId[];
+  /** What was attached to it as it left the battlefield (CR 608.2h): "if it was equipped". */
+  hadAttached?: readonly ObjectId[];
   regenerationShields: number;
   goadedBy: Set<PlayerId>;
   /** Of those, the ones goading it "for the rest of the game". */
@@ -81,6 +83,9 @@ export interface GameObject {
   /** CR 702.30a: came under its controller's control since their last turn. */
   newlyControlled: boolean;
   enteredBattlefieldTurn: number;
+  /** The turn it came to the zone it is in, and how if that is asked ("milled"): CR 400.7. */
+  arrivedTurn: number;
+  arrivedBy: string;
   /** For an ability on the stack: the ability. */
   ability: Ability | null;
   source: ObjectId;
@@ -88,6 +93,8 @@ export interface GameObject {
   targets: number[][];
   triggerEvent: unknown;
   wasCast: boolean;
+  /** Who cast it (CR 601.2a), kept by the permanent it became. */
+  castBy: PlayerId;
   chosenType: string;
   chosenColor: number;
   chosenName: string;
@@ -113,6 +120,8 @@ export interface GameObject {
   manaOfAnyType: boolean;
   /** "If a spell cast this way would be put into a graveyard, exile it instead" (CR 614.1a). */
   exiledInsteadOfGraveyard: boolean;
+  /** "Exile that card instead of putting it into your graveyard as it resolves" (CR 608.2n): what does so, and what is done to the card then. */
+  exiledAsItResolves: { by: ObjectId; controller: PlayerId; then: readonly Effect[] }[] | null;
   /** "Spells you cast this way cost {2} less" (CR 601.2f): what the permission it was cast with adds. */
   costsMore: number;
   /** "That creature enters with a finality counter on it", "... enters tapped" (CR 614.1c). */
@@ -128,6 +137,12 @@ export interface GameObject {
   tributePaid: boolean;
   bestowed: boolean;
   castFrom: Zone | null;
+  /** A permanent: the zone it came onto the battlefield from. */
+  enteredFrom: Zone | null;
+  /** What held as it was cast, by what was asked ("if you controlled a Dragon as you cast this spell"); null until then. */
+  asItWasCast: ReadonlyMap<string, boolean> | null;
+  /** For an activated ability on the stack: which of its source's it is. */
+  abilityIndex: number;
   alternativeCostOffered: unknown;
   prepareCopyOf: ObjectId;
   harnessed: boolean;
@@ -201,11 +216,14 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     arrivedSinceLastTurn: false,
     newlyControlled: true,
     enteredBattlefieldTurn: -1,
+    arrivedTurn: -1,
+    arrivedBy: "",
     ability: null,
     source: NO_OBJECT,
     targets: [],
     triggerEvent: null,
     wasCast: false,
+    castBy: NO_PLAYER,
     chosenType: "",
     chosenColor: 0,
     chosenName: "",
@@ -222,6 +240,7 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     castWithoutPaying: false,
     manaOfAnyType: false,
     exiledInsteadOfGraveyard: false,
+    exiledAsItResolves: null,
     costsMore: 0,
     entersWithCounter: "",
     entersWithMore: [],
@@ -232,6 +251,9 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     tributePaid: false,
     bestowed: false,
     castFrom: null,
+    enteredFrom: null,
+    asItWasCast: null,
+    abilityIndex: -1,
     alternativeCostOffered: null,
     prepareCopyOf: NO_OBJECT,
     harnessed: false,

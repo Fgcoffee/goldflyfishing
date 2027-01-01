@@ -89,9 +89,82 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "attached-object-static",
-       "text": "Enchanted land has \"{T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources.\""
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "duration": 0,
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 1,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 120,
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 2
+           },
+           "mana_restriction": {
+            "$": "SpendOnlyOn",
+            "key": "to cast outlaw spells or activate abilities of outlaw sources",
+            "filter": {
+             "$": "ObjectFilter",
+             "subtypes_any": [
+              "Assassin",
+              "Mercenary",
+              "Pirate",
+              "Rogue",
+              "Warlock"
+             ],
+             "zones": {
+              "$set": [
+               4
+              ]
+             },
+             "is_ability": false
+            },
+            "abilities": {
+             "$": "ObjectFilter",
+             "subtypes_any": [
+              "Assassin",
+              "Mercenary",
+              "Pirate",
+              "Rogue",
+              "Warlock"
+             ],
+             "zones": {
+              "$set": []
+             }
+            }
+           },
+           "colors": 31,
+           "text": "add mana of any color"
+          }
+         ],
+         "text": "{T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources.",
+         "cost": {
+          "$": "Cost",
+          "components": [
+           {
+            "$": "CostComponent",
+            "kind": 1,
+            "text": "{T}"
+           }
+          ]
+         },
+         "is_mana_ability": true
+        }
+       ],
+       "text": "gains {T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources."
       }
      ],
      "text": "Enchanted land has \"{T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources.\""

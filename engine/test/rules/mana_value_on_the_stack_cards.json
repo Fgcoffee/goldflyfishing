@@ -1,0 +1,390 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 8323,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Spell Snare",
+     "oracle_text": "Counter target spell with mana value 2.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Spell Snare",
+   "oracle_id": "38877c68-b69b-4ee1-8e8f-5137a184a8f7",
+   "scryfall_uri": "https://scryfall.com/card/ecl/71/spell-snare?utm_source=api"
+  },
+  "card_hash": "e6f93ccb472d7bac948d0aff89f4917e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 100,
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 0,
+          "value": {
+           "$": "Value",
+           "constant": 2
+          }
+         },
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "counter"
+       }
+      ],
+      "kind": 0,
+      "text": "Counter target spell with mana value 2."
+     }
+    ],
+    "card_hash": "e6f93ccb472d7bac948d0aff89f4917e",
+    "face": 0,
+    "face_name": "Spell Snare",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Spell Snare",
+    "oracle_id": "38877c68-b69b-4ee1-8e8f-5137a184a8f7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Spell Snare",
+  "oracle_id": "38877c68-b69b-4ee1-8e8f-5137a184a8f7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1140,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Up the Beanstalk",
+     "oracle_text": "When this enchantment enters and whenever you cast a spell with mana value 5 or greater, draw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Up the Beanstalk",
+   "oracle_id": "050f5733-7c0b-4991-9a6c-7ea12ccf0ca9",
+   "scryfall_uri": "https://scryfall.com/card/woe/195/up-the-beanstalk?utm_source=api"
+  },
+  "card_hash": "54b4d5ec14d3f1cb7f7c08a94eea3abb",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment enters and whenever you cast a spell with mana value 5 or greater, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "alternatives": [
+        {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           1
+          ]
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "when this enters"
+        },
+        {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           20
+          ]
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "subject": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "is_ability": false,
+          "mana_value": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 5
+           }
+          },
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "text": "whenever a player casts a spell"
+        }
+       ],
+       "event_kinds": {
+        "$set": [
+         1,
+         20
+        ]
+       },
+       "text": "when this enters and whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "54b4d5ec14d3f1cb7f7c08a94eea3abb",
+    "face": 0,
+    "face_name": "Up the Beanstalk",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Up the Beanstalk",
+    "oracle_id": "050f5733-7c0b-4991-9a6c-7ea12ccf0ca9"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Up the Beanstalk",
+  "oracle_id": "050f5733-7c0b-4991-9a6c-7ea12ccf0ca9"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 417,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       }
+      ]
+     },
+     "name": "Walking Ballista",
+     "oracle_text": "This creature enters with X +1/+1 counters on it.\n{4}: Put a +1/+1 counter on this creature.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Construct"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Walking Ballista",
+   "oracle_id": "4b515bb0-f275-4400-8032-3173b799ab40",
+   "scryfall_uri": "https://scryfall.com/card/2xm/306/walking-ballista?utm_source=api"
+  },
+  "card_hash": "820f615634b96900deeea8dd88928070",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with X +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{4}: Put a +1/+1 counter on this creature."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "counter_type": "+1/+1",
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 32,
+         "text": "remove counters"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 1,
+      "text": "Remove a +1/+1 counter from this creature: It deals 1 damage to any target."
+     }
+    ],
+    "card_hash": "820f615634b96900deeea8dd88928070",
+    "face": 0,
+    "face_name": "Walking Ballista",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Walking Ballista",
+    "oracle_id": "4b515bb0-f275-4400-8032-3173b799ab40"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Walking Ballista",
+  "oracle_id": "4b515bb0-f275-4400-8032-3173b799ab40"
+ }
+]

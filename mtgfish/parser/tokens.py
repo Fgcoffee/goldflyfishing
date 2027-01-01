@@ -34,7 +34,9 @@ class TokenKind(IntEnum):
 WORD_NUMBERS = {
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
     "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-    "eleven": 11, "twelve": 12, "thirteen": 13, "fifteen": 15, "twenty": 20,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+    "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+    "thirty": 30, "forty": 40, "fifty": 50,
     "a": 1, "an": 1,
 }
 
@@ -187,6 +189,8 @@ class Stream:
     #: other player's "may pay" ("that player may pay {4}"): only then is
     #: "if they do" / "if the player does" read (``clauses._if_you_do``).
     offer_to_another_player: bool = False
+    #: The instruction before is "any player may ..." ("if a player does", "if no one does").
+    offer_to_anyone: bool = False
     #: "Exile target creature and all other creatures *its controller controls*":
     #: set while the second half is read, where "its" is the target's.
     beside_a_target: bool = False
@@ -241,7 +245,7 @@ class Stream:
         the cursor untouched, because a half-consumed phrase is how a parser
         ends up confidently wrong.
         """
-        words = phrase.split()
+        words = phrase.replace("and/or", "and or").split()  # two tokens, as read
         mark = self.mark()
         for word in words:
             if not self.accept(word):

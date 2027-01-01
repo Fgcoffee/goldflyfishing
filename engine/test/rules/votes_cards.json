@@ -180,6 +180,10 @@
         "children": [
          {
           "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
           "kind": 170,
           "players": {
            "$": "PlayerFilter"

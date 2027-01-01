@@ -284,10 +284,10 @@ def test_removing_a_counter_reads(subtype_registry):
     assert removal.is_targeted
 
 
-def test_removing_all_counters_is_not_guessed_at():
-    """The executor takes a count. How many are there is a question about the
-    game, not about the card, so the sentence is left unread."""
-    assert effects_of("Remove all +1/+1 counters from target creature.") is None
+def test_removing_all_counters_says_all_not_a_number():
+    """How many are there is a question about the game, not about the card."""
+    (removed,) = effects_of("Remove all +1/+1 counters from target creature.")
+    assert removed.kind.name == "REMOVE_COUNTERS" and "all" in removed.keywords and removed.counter_type == "+1/+1"
 
 
 # ---------------------------------------------------------------------------

@@ -16,7 +16,7 @@ import { addCounters, counterCount, isLive, newGameObject, objectText, ObjectKin
 import { matchHooks } from "../../kernel/hooks";
 import { allocateObjectId, allocateTimestamp, isPlayerTarget, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { popDepth, pushDepth } from "../../kernel/log";
-import { attach, attachToPlayer, carryLinks } from "../cr100_game_concepts/actions";
+import { attach, attachToPlayer, carryLinks, recordLink } from "../cr100_game_concepts/actions";
 import { hasType } from "../cr200_parts_of_a_card/characteristics";
 import { isPermanentType } from "../cr200_parts_of_a_card/typeline";
 import { CastMode, RESOLUTION_ZONE } from "../cr300_card_types/card_types";
@@ -26,6 +26,7 @@ import { onPermanentSpellResolved, resolutionDestination } from "../cr700_additi
 import { emit } from "../emit";
 import { ir, list, num } from "../ir_read";
 import { moveObject } from "../zones";
+import { activatorOf } from "./activating";
 import { withAnnouncedX } from "./casting";
 import { characteristicsOf } from "./layers";
 import { execute, newResolution, type Resolution } from "./resolve";
@@ -222,12 +223,22 @@ function resolveNonpermanent(game: Game, obj: GameObject, chars: Characteristics
   // CR 715.3d Adventure to exile, CR 720.3d Omen to the library; CR 702.27a buyback.
   let destination = RESOLUTION_ZONE.get(obj.castMode) ?? null;
   if (destination === null) destination = resolutionDestination(game, obj);
+  const rather = destination === null || destination === Zone.GRAVEYARD ? (obj.exiledAsItResolves ?? []) : [];
   if (destination === null) destination = Zone.GRAVEYARD;
-  const moved = moveObject(game, obj, destination, { toPlayer: obj.owner });
+  const moved = moveObject(game, obj, rather.length > 0 ? Zone.EXILE : destination, { toPlayer: obj.owner });
+  if (rather.length > 0 && moved.zone === Zone.EXILE) exiledAsItResolved(game, moved, rather[0]!);
   if (obj.castMode === CastMode.ADVENTURE) {
     moved.playableFromHereBy = obj.controller; // CR 715.3d: the creature half
     moved.playableFace = 0;
   }
+}
+
+/** "... If you do, return it to your hand at the beginning of the next end step" (Feather): what is done to the card exiled. */
+function exiledAsItResolved(game: Game, card: GameObject, what: NonNullable<GameObject["exiledAsItResolves"]>[number]): void {
+  recordLink(game, what.by, card.id); // CR 607.2a: "cards exiled with this"
+  const resolution = newResolution(game, what.by, what.controller);
+  resolution.remembered = [card.id];
+  execute(resolution, what.then);
 }
 
 /** Count this resolution against its controller and name (CR 702.192a), after it ran. */
@@ -318,8 +329,8 @@ export function pushAbility(
 ): GameObject {
   const obj = newGameObject(allocateObjectId(game.ids), {
     kind: ObjectKind.ABILITY,
-    owner: source.controller,
-    controller: source.controller,
+    owner: activatorOf(source),
+    controller: activatorOf(source),
     zone: Zone.STACK,
     timestamp: allocateTimestamp(game.ids),
     ability,
@@ -330,7 +341,7 @@ export function pushAbility(
   });
   game.objects.set(obj.id, obj);
   game.stack.push(obj.id);
-  emit(game, event(EventKind.PUT_ON_STACK, { objectId: obj.id, player: source.controller, source: source.id }));
+  emit(game, event(EventKind.PUT_ON_STACK, { objectId: obj.id, player: activatorOf(source), source: source.id }));
   return obj;
 }
 

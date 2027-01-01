@@ -80,12 +80,19 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
+       "kind": 50,
+       "targets": {
+        "$": "ObjectFilter",
+        "remembered": true
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
        "keywords": [
-        "unchecked-context"
+        "what it's attacking"
        ],
-       "rule": "damage-to-described-recipients",
-       "text": "this creature deals 1 damage to the player or planeswalker it's attacking."
+       "text": "deal damage"
       }
      ],
      "text": "Whenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.",

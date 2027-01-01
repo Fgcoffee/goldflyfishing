@@ -1293,9 +1293,7 @@
   "oracle_id": "395aa62e-0786-4bd8-a88f-998e4700742e"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 8,
@@ -1363,9 +1361,42 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-plain-where-x-is",
-        "text": "where X is the greatest number of artifacts an opponent controls ."
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": -1
+          },
+          {
+           "$": "Value",
+           "kind": 705008,
+           "operands": [
+            {
+             "$": "Value",
+             "filter": {
+              "$": "ObjectFilter",
+              "controller": 1,
+              "types_all": 1
+             },
+             "kind": 2
+            }
+           ],
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 3
+           }
+          }
+         ]
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "costs less to cast"
        }
       ],
       "kind": 3,
@@ -1438,30 +1469,8 @@
     "card_hash": "9d1d52dbe23baa942a568ccab70d9610",
     "face": 0,
     "face_name": "Cavern-Hoard Dragon",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 8,
-      "reason": "not fully consumed",
-      "remaining": [
-       "where",
-       "X",
-       "is",
-       "the",
-       "greatest",
-       "number",
-       "of",
-       "artifacts",
-       "an",
-       "opponent",
-       "controls",
-       "."
-      ],
-      "rule": "plain",
-      "text": "This spell costs {X} less to cast, where X is the greatest number of artifacts an opponent controls."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Cavern-Hoard Dragon",
     "oracle_id": "939e8448-013a-4aef-9a92-7c883a77a1a0"

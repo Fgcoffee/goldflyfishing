@@ -202,9 +202,11 @@ export function characteristicsOf(game: Game, obj: GameObject): Characteristics 
 
 /** Characteristics before any continuous effect: the copiable values (CR 613.2). */
 export function printedCharacteristics(game: Game, obj: GameObject): Characteristics {
-  const key = `${obj.faceIndex}|${obj.flipped ? 1 : 0}|${obj.faceDown ? 1 : 0}|${game.abilityProvider.generation ?? 0}`;
+  const x = obj.zone === Zone.STACK ? obj.xValue : 0; // CR 202.3e
+  const key = `${obj.faceIndex}|${obj.flipped ? 1 : 0}|${obj.faceDown ? 1 : 0}|${x}|${game.abilityProvider.generation ?? 0}`;
   if (obj.printed !== null && obj.printedKey === key) return obj.printed;
-  const printed = buildPrinted(game, obj);
+  let printed = buildPrinted(game, obj);
+  if (x > 0) printed = replaceCharacteristics(printed, { chosenX: x });
   obj.printed = printed;
   obj.printedKey = key;
   return printed;
@@ -329,6 +331,11 @@ export function computeCharacteristics(game: Game, obj: GameObject): Characteris
     return applyCda(game, obj, printedCharacteristics(game, obj));
   }
   return board(game).get(obj.id) ?? printedCharacteristics(game, obj);
+}
+
+/** The abilities of an object off the battlefield: with those an effect gives it there ("it gains suspend"), or as printed. */
+export function abilitiesElsewhere(game: Game, obj: GameObject): readonly Ability[] {
+  return (board(game).get(obj.id) ?? printedCharacteristics(game, obj)).abilities;
 }
 
 type Grants = Map<ObjectId, [Ability, number][]>;
@@ -1216,7 +1223,7 @@ export function keywordAbility(word: string): Ability {
 }
 
 /** A "becomes a copy" effect in force, with the values it gives (faces.ts copyPermanent). */
-export type CopyEffect = Effect & { copied?: Characteristics };
+export type CopyEffect = Effect & { copied?: Characteristics; /** The instruction that made it, for an object entering as a copy. */ madeBy?: Effect };
 
 /**
  * cr707_faces.py `copiable_characteristics`: printed characteristics of the
@@ -1248,9 +1255,12 @@ const setsSize = (a: Ability): boolean =>
  * creature types (changeling). `own` is the ability making the copy, for
  * "except it has this ability".
  */
-export function withCopyExceptions(chars: Characteristics, except: CopyExceptions | null | undefined, own: Ability | null = null): Characteristics {
+export function withCopyExceptions(
+  chars: Characteristics, except: CopyExceptions | null | undefined, own: Ability | null = null, itself: Characteristics | null = null,
+): Characteristics {
   if (except == null) return chars;
-  let { abilities, typeLine: line, power, toughness, colors, manaCost, hasManaCost } = chars;
+  let { abilities, typeLine: line, power, toughness, colors, manaCost, hasManaCost, name, loyalty } = chars;
+  const had = new Set(abilities.map((a) => abilityKeyword(a).toLowerCase()));
   const without = (word: string): void => {
     abilities = abilities.filter((a) => abilityKeyword(a).toLowerCase() !== word);
   };
@@ -1277,9 +1287,30 @@ export function withCopyExceptions(chars: Characteristics, except: CopyException
     colors = num(except.colors) | (flag(except.add_colors) ? colors : 0);
     without("devoid");
   }
+  if (flag(except.own_size) && itself !== null) {
+    [power, toughness] = [itself.power, itself.toughness];
+    abilities = abilities.filter((a) => !setsSize(a));
+  }
+  if (flag(except.halved)) {
+    // "Half that creature's power ... Round up": set values, so no ability defines them (CR 707.9d).
+    [power, toughness] = [power === null ? null : Math.ceil(power / 2), toughness === null ? null : Math.ceil(toughness / 2)];
+    abilities = abilities.filter((a) => !setsSize(a));
+  }
+  if (except.loyalty != null) loyalty = num(except.loyalty);
+  if (str(except.name)) name = str(except.name);
+  else if (flag(except.own_name) && itself !== null) name = itself.name;
+  for (const word of strs(except.loses)) without(word.toLowerCase());
   if (flag(except.no_mana_cost)) [manaCost, hasManaCost] = [makeCharacteristics().manaCost, false];
-  const added = [...list(except.abilities), ...(flag(except.this_ability) && own !== null ? [own] : [])];
-  return replaceCharacteristics(chars, { typeLine: line, power, toughness, colors, manaCost, hasManaCost, abilities: [...abilities, ...added] });
+  const added = [
+    ...(list(except.abilities) as Ability[]),
+    ...(list(except.abilities_if_missing) as Ability[]).filter((a) => !had.has(abilityKeyword(a).toLowerCase())),
+    // "It has its other abilities": all but the one making it a copy.
+    ...(flag(except.other_abilities) && itself !== null ? itself.abilities.filter((a) => own === null || !irEqual(a, own)) : []),
+    ...(flag(except.this_ability) && own !== null ? [own] : []),
+  ];
+  return replaceCharacteristics(chars, {
+    typeLine: line, power, toughness, colors, manaCost, hasManaCost, name, loyalty, abilities: [...abilities, ...added],
+  });
 }
 
 /** Layer 3 (CR 612): from/to subtype pairs in `keywords`; subtypes only (CR 612.2). */

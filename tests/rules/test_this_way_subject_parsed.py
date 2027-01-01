@@ -78,14 +78,21 @@ def test_the_subject_becomes_the_condition(card_db):
 @pytest.mark.parametrize(
     "name",
     [
-        # "If you didn't put a card into your hand this way" - a negation.
-        "Adventure Awaits",
         # "If damage is prevented this way" - not an object.
         "Acolyte's Reward",
-        # "If a Saproling was sacrificed this way" - the cost's, not the
-        # resolution's.
-        "Thallid Omnivore",
     ],
 )
 def test_a_subject_not_understood_is_not_read(card_db, name):
     assert not parse_card(card_db.lookup(name)).fully_parsed
+
+
+def test_sacrificed_this_way_to_pay_is_the_costs(card_db):
+    """Thallid Omnivore: "If a Saproling was sacrificed this way" asks about what paid the cost."""
+    (ability,) = parse_card(card_db.lookup("Thallid Omnivore")).faces[0].abilities
+    assert ability.effects[1].condition.kind.name == "COST_PAID_MATCHES"
+
+
+def test_no_card_put_into_hand_this_way(card_db):
+    """Adventure Awaits: "If you didn't put a card into your hand this way, draw a card"."""
+    (spell,) = parse_card(card_db.lookup("Adventure Awaits")).faces[0].abilities
+    assert spell.effects[-1].condition.kind.name == "NOT"

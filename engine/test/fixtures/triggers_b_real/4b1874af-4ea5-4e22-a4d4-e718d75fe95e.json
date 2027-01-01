@@ -181,12 +181,34 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "stated-conditional-static",
-       "text": "As long as this creature is on the battlefield, it's a land in addition to its other types."
+       "kind": 146,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "duration": 0,
+       "types": 16,
+       "text": "becomes"
       }
      ],
-     "text": "As long as this creature is on the battlefield, it's a land in addition to its other types."
+     "text": "As long as this creature is on the battlefield, it's a land in addition to its other types.",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 2,
+      "filter": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "constraint": {
+       "$": "NumericConstraint",
+       "comparison": 5,
+       "value": {
+        "$": "Value",
+        "constant": 1
+       }
+      },
+      "text": "this is there"
+     }
     },
     {
      "$": "Ability",

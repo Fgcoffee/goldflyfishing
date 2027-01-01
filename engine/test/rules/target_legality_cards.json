@@ -1153,6 +1153,7 @@
         },
         "targets": {
          "$": "ObjectFilter",
+         "targets_only": true,
          "zones": {
           "$set": [
            4

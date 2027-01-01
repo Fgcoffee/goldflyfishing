@@ -94,8 +94,29 @@ def _asked(which: str, value: Value, constraint: NumericConstraint, text: str) -
     )
 
 
+_SYMBOLS = {"{W}": Color.WHITE, "{U}": Color.BLUE, "{B}": Color.BLACK, "{R}": Color.RED, "{G}": Color.GREEN}
+
+
 def _so_much(stream: Stream) -> Condition | None:
     comparison, number = Comparison.GE, 1
+    quality = {"{C}": "colorless", "{S}": "from snow"}.get(stream.peek().text)  # CR 107.4c, 107.4h
+    if quality is not None:
+        stream.next()
+        negated = stream.accept_phrase("wasn't spent to cast")
+        which = _spell(stream) if negated or stream.accept_phrase("was spent to cast") else None
+        constraint = NumericConstraint(Comparison.EQ, Value.of(0)) if negated else NumericConstraint(Comparison.GE, Value.of(1))
+        return None if which is None else _asked(which, Value(kind=ValueKind.MANA_SPENT, counter_type=quality), constraint, "that mana was spent to cast it")
+    symbol = _SYMBOLS.get(stream.peek().text)
+    if symbol is not None:
+        # "{G} was spent to cast it" (CR 106.6: one mana of that colour)
+        mark = stream.mark()
+        stream.next()
+        which = _spell(stream) if stream.accept_phrase("was spent to cast") else None
+        if which is not None:
+            value = Value(kind=ValueKind.MANA_SPENT, colors=symbol)
+            return _asked(which, value, NumericConstraint(Comparison.GE, Value.of(1)), "that mana was spent to cast it")
+        stream.reset(mark)
+        return None
     if stream.accept("no"):
         comparison, number = Comparison.EQ, 0
     elif stream.accept_phrase("at least"):

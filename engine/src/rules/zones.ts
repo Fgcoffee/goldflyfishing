@@ -49,6 +49,8 @@ export interface MoveOptions {
   tapped?: boolean;
   /** "... onto the battlefield with a finality counter on it": given as it enters (CR 122.6). */
   counters?: readonly (readonly [string, number])[];
+  /** The object whose ability or spell puts it there ("if it wasn't put onto the battlefield with this ability"). */
+  by?: ObjectId;
   /** Done to the new permanent as part of entering, before anything sees it enter (an Aura enters attached, CR 303.4). */
   asItEnters?: (permanent: GameObject) => void;
 }
@@ -246,12 +248,15 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   if (onBattlefield) {
     created.enteredBattlefieldTurn = game.turn;
     created.enteredBatch = game.eventBatch;
+    created.enteredFrom = fromZone;
     created.summoningSick = true;
     created.tapped = options.tapped ?? false;
     // CR 310.9a: a battle's protector is chosen as it enters.
     chooseProtector(game, created);
   }
 
+  created.arrivedTurn = game.turn;
+  if (options.by !== undefined) created.arrivedBy = `put there by ${options.by}`;
   // The old object keeps its old zone: last-known information (CR 603.6e).
   obj.supersededBy = created.id;
   created.previousId = obj.id;
@@ -369,6 +374,7 @@ function detachAll(game: Game, obj: GameObject): [attachment: ObjectId, from: Ob
     unattached.push([attachment.id, obj.id]);
     attachment.attachedTo = NO_OBJECT;
   }
+  if (obj.attachments.length > 0) obj.hadAttached = obj.attachments;
   obj.attachments = [];
   return unattached;
 }
@@ -395,6 +401,8 @@ export function carryPaymentRecord(spell: GameObject, permanent: GameObject): vo
   permanent.phyrexianPaidWithLife = spell.phyrexianPaidWithLife;
   permanent.chosenPlayer = spell.chosenPlayer;
   permanent.wasCast = spell.wasCast;
+  permanent.asItWasCast = spell.asItWasCast;
+  permanent.castBy = spell.castBy;
   permanent.castFrom = spell.castFrom; // CR 400.7d: "if you cast it from your hand"
   permanent.xValue = spell.xValue; // CR 107.3m: "enters with X +1/+1 counters"
 }

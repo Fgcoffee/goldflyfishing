@@ -646,7 +646,38 @@
            },
            {
             "$": "Effect",
-            "text": "the search shuffles"
+            "children": [
+             {
+              "$": "Effect",
+              "kind": 24,
+              "players": {
+               "$": "PlayerFilter"
+              },
+              "text": "shuffle"
+             }
+            ],
+            "condition": {
+             "$": "Condition",
+             "constraint": {
+              "$": "NumericConstraint",
+              "comparison": 5,
+              "value": {
+               "$": "Value",
+               "constant": 1
+              }
+             },
+             "kind": 2003,
+             "text": "you searched your library this way",
+             "value": {
+              "$": "Value",
+              "event_kinds": [
+               86
+              ],
+              "kind": 7001
+             }
+            },
+            "kind": 1,
+            "text": "if"
            }
           ],
           "condition": {

@@ -137,6 +137,7 @@ export interface Game {
    * still true after they leave (CR 608.2h). See rules/turn_objects.
    */
   turnObjects: readonly TurnObject[];
+  lastTurnObjects: readonly TurnObject[];
   /**
    * What the board as last computed was read from besides the objects
    * themselves (`BoardRead` bits): a static ability applies at any given
@@ -262,6 +263,7 @@ export function newGame(players: Player[], options: NewGameOptions = {}): Game {
     turnHistory: new Map(),
     lastTurnHistory: new Map(),
     turnObjects: [],
+    lastTurnObjects: [],
     boardReads: 0,
     observer: null,
     eventBatch: 0,
@@ -451,6 +453,11 @@ export function objectDamagedKey(kind: number, obj: ObjectId): string {
 /** How much damage a player was dealt this turn (`kind`: combat damage or other), not their creatures. */
 export function playerDamagedKey(kind: number, player: PlayerId): string {
   return `${kind}|${player}|to them`;
+}
+
+/** That this was done this turn with an ability of this object's ("if you haven't added mana with this ability this turn"). */
+export function notedKey(what: string, source: ObjectId): string {
+  return `noted|${what}|${source}`;
 }
 
 /** Write a log entry stamped with the game's current time. */

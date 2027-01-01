@@ -235,6 +235,16 @@ class EventKind(IntEnum):
     ENERGY_PAID = 107014
     #: "Whenever players finish voting" (CR 701.38).
     VOTED = 701038
+    #: Never announced, only tallied (emit.ts): damage in excess of what was
+    #: lethal (CR 120.10), and damage dealt to a player rather than to what they
+    #: control, for what "this way" and "this turn" ask of them.
+    EXCESS_DAMAGE = 120010
+    DAMAGED_PLAYER = 120003
+    #: The same for a counter, by who put it there (CR 122.6).
+    PUT_A_COUNTER = 122006
+    #: And a card put into its owner's hand, however it got there.
+    PUT_INTO_HAND = 402001
+    PUT_INTO_EXILE = 406001
     #: CR 701.43a: ``player`` exerted a permanent (``object_id``).
     EXERTED = 701043
     #: CR 701.34: ``player`` proliferated, whatever got a counter.

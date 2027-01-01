@@ -125,6 +125,17 @@ def _inert_extent(ability) -> dict:
     return {"words": words, "unread": min(unread, words), "engine": False}
 
 
+def _nodes(ability):
+    """Every instruction of an ability, and of the abilities it grants: a
+    wording only ever given by another ability (Monastery Siege's Dragons) is
+    asked about like any other, or ``partial_kinds`` forgets it each time it's read."""
+    for effect in ability.effects:
+        for node in effect.walk():
+            yield node
+            for granted in node.granted_abilities:
+                yield from _nodes(granted)
+
+
 def _census_one(card) -> dict:
     from ..parser import parse_card
     from ..parser.compile import parsed as parsed_ability
@@ -153,8 +164,7 @@ def _census_one(card) -> dict:
             }
             dummies = [
                 [node.rule, list(node.keywords) if is_unread_placeholder(node.rule) else [], node.text]
-                for effect in ability.effects
-                for node in effect.walk()
+                for node in _nodes(ability)
                 if node.kind.name == "DUMMY"
             ]
             if dummies:

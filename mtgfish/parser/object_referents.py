@@ -193,12 +193,19 @@ def _may_have_paid(ability: Ability, spell_paid: bool = False) -> bool:
     )
 
 
+def _about_the_cost(condition) -> bool:
+    return condition is not None and (
+        condition.kind is ConditionKind.COST_PAID_MATCHES
+        or any(_about_the_cost(each) for each in condition.operands)
+    )
+
+
 def settle_referents(ability: Ability, *, spell_paid: bool = False) -> Ability | None:
     """The ability with every one-shot "its"/"that <noun>'s" settled, or
     None when one of them cannot be."""
     if ability.kind not in (AbilityKind.SPELL, AbilityKind.ACTIVATED, AbilityKind.TRIGGERED):
-        if any(
-            _mentions_cost(effect.amount) or _mentions_cost(effect.amount2)
+        if _about_the_cost(ability.static_condition) or any(
+            _mentions_cost(effect.amount) or _mentions_cost(effect.amount2) or _about_the_cost(effect.condition)
             for top in ability.effects
             for effect in top.walk()
         ):
@@ -241,6 +248,7 @@ def settle_referents(ability: Ability, *, spell_paid: bool = False) -> Ability |
         state = _COST
     token = _PAID.set(_may_have_paid(ability, spell_paid))
     itself = _ABOUT_ITSELF.set(about_itself)
+    away = _SENT_AWAY.set(False)
     try:
         effects, _ = _settle_all(ability.effects, state)
     except Unsettled:
@@ -248,6 +256,7 @@ def settle_referents(ability: Ability, *, spell_paid: bool = False) -> Ability |
     finally:
         _PAID.reset(token)
         _ABOUT_ITSELF.reset(itself)
+        _SENT_AWAY.reset(away)
     return ability if effects == ability.effects else replace(ability, effects=effects)
 
 
@@ -278,6 +287,50 @@ _ASKS_WHETHER_DONE = frozenset(
 )
 
 
+#: What leaves the object it acts on somewhere else, its characteristics known
+#: from then on (CR 608.2h).
+_SENDS_AWAY = frozenset({EffectKind.COUNTER_SPELL, EffectKind.DESTROY, EffectKind.EXILE, EffectKind.SACRIFICE})
+
+#: Whether the object spoken of is one an instruction before sent away.
+_SENT_AWAY: ContextVar[bool] = ContextVar("sent_away", default=False)
+
+
+def _known_as_it_left(effect: Effect, state: int) -> tuple[Value, tuple[Effect, ...]] | None:
+    """"Counter target spell. At the beginning of your next main phase, add
+    an amount of {C} equal to *that spell's mana value*" (Mana Drain): the
+    spell has left, so the number is what it was as it did (CR 608.2h, 603.7c).
+
+    The delayed effect holds the value as its own ``amount``, taken as it is
+    created, and what it does later reads it as X. ``None`` for anything else."""
+    if state != _ACTED_ON or not _SENT_AWAY.get():
+        return None
+    nodes = [node for child in effect.children for node in child.walk()]
+    values = {
+        value
+        for node in nodes
+        for value in (node.amount, node.amount2)
+        if value.kind in _CHARACTERISTICS and (value.of_affected or value.filter == REMEMBERED)
+    }
+    if len(values) != 1 or any(v.kind is ValueKind.X for node in nodes for v in (node.amount, node.amount2)):
+        return None
+    if any(node.kind in REMEMBERS for node in nodes):
+        return None  # "... sacrifice it. You gain life equal to its toughness": as it is then
+    (value,) = values
+    settled = _settle_leaf(Effect(EffectKind.NOTHING, amount=value), state).get("amount", value)
+    the_x = Value(ValueKind.X)
+
+    def asks(node: Effect) -> Effect:
+        return replace(
+            node,
+            amount=the_x if node.amount == value else node.amount,
+            amount2=the_x if node.amount2 == value else node.amount2,
+            children=tuple(asks(child) for child in node.children),
+            otherwise=tuple(asks(child) for child in node.otherwise),
+        )
+
+    return settled, tuple(asks(child) for child in effect.children)
+
+
 def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Effect, int]:
     changes: dict = {}
     after = state
@@ -298,7 +351,11 @@ def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Eff
         # they were expected, so a value about one that has left is not
         # there to read later.
         inner = _LOST if state != _NOTHING else _NOTHING
-        children, _ = _settle_all(effect.children, inner)
+        later = effect.children
+        known = _known_as_it_left(effect, state)
+        if known is not None:
+            changes["amount"], later = known
+        children, _ = _settle_all(later, inner)
         if children != effect.children:
             changes["children"] = children
     else:
@@ -318,6 +375,9 @@ def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Eff
             if otherwise != effect.otherwise:
                 changes["otherwise"] = otherwise
 
+    if _about_the_cost(effect.condition) and not _PAID.get():
+        # "If the sacrificed creature was a Human", with nothing a cost used.
+        raise Unsettled
     if _condition_points_back(effect.condition):
         # "If its power is less than the revealed card's power": conditions
         # are evaluated without the resolution's memory, so a value about a
@@ -338,6 +398,10 @@ def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Eff
     elif not effect.children:
         changes.update(_settle_continuous(effect, state))
 
+    if effect.kind in _SENDS_AWAY:
+        _SENT_AWAY.set(True)
+    elif effect.kind in REMEMBERS or effect.kind is EffectKind.DISCARD:
+        _SENT_AWAY.set(False)
     if effect.kind in REMEMBERS or effect.kind is EffectKind.DISCARD:
         # An instruction that acted on the source itself ("sacrifice this
         # artifact") leaves the source remembered, and a later "that
@@ -365,6 +429,8 @@ def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Eff
         # antecedent. Whatever a later reference is settled to, it is not
         # that one.
         after = _AMBIGUOUS
+    if effect.kind is EffectKind.REVEAL and effect.targets is not None and not effect.targets.source_only and not effect.targets.from_pile:
+        after = _MANY if _plural(effect) else _ACTED_ON  # "that card's mana value", of the one revealed
     settled = replace(effect, **changes) if changes else effect
     return settled, after
 

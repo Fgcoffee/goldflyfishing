@@ -2050,6 +2050,9 @@
          "constant": 2
         },
         "colors": 31,
+        "keywords": [
+         "any combination"
+        ],
         "kind": 120,
         "mana_restriction": {
          "$": "SpendOnlyOn",

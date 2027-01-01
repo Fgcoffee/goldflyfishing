@@ -73,6 +73,10 @@
        "players": {
         "$": "PlayerFilter"
        },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
        "text": "take an extra turn"
       },
       {

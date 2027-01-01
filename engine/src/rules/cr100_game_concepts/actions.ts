@@ -137,6 +137,7 @@ export function mill(game: Game, playerId: PlayerId, count: number, options: { s
     cards.push(moveObject(game, game.objects.get(top) as GameObject, Zone.GRAVEYARD, { toPlayer: playerId }));
   }
   if (cards.length === 0) return 0;
+  for (const card of cards) card.arrivedBy = "milled";
   emit(game, event(EventKind.MILLED, { player: playerId, amount: cards.length, source }));
   // CR 701.17c: each milled card, where it went.
   for (const card of cards) emit(game, event(EventKind.CARD_MILLED, { objectId: card.id, player: playerId, source }));

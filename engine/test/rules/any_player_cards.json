@@ -1,0 +1,1986 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 21894,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Argothian Wurm",
+     "oracle_text": "Trample\nWhen this creature enters, any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wurm"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Argothian Wurm",
+   "oracle_id": "f8aa1893-60e5-439e-9316-872a9f6b6c94",
+   "scryfall_uri": "https://scryfall.com/card/usg/236/argothian-wurm?utm_source=api"
+  },
+  "card_hash": "2e98bcab80072cd09f8a35d30d297527",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 16
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "anyone may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 34,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "put on library"
+         }
+        ],
+        "kind": 204,
+        "text": "if a player does"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "2e98bcab80072cd09f8a35d30d297527",
+    "face": 0,
+    "face_name": "Argothian Wurm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Argothian Wurm",
+    "oracle_id": "f8aa1893-60e5-439e-9316-872a9f6b6c94"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Argothian Wurm",
+  "oracle_id": "f8aa1893-60e5-439e-9316-872a9f6b6c94"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 18368,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 6,
+        "kind": 0,
+        "text": "{6}"
+       }
+      ]
+     },
+     "name": "Armageddon Clock",
+     "oracle_text": "At the beginning of your upkeep, put a doom counter on this artifact.\nAt the beginning of your draw step, this artifact deals damage equal to the number of doom counters on it to each player.\n{4}: Remove a doom counter from this artifact. Any player may activate this ability but only during any upkeep step.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Armageddon Clock",
+   "oracle_id": "70d90ef4-0cda-405f-abf1-734fa909efa6",
+   "scryfall_uri": "https://scryfall.com/card/me4/180/armageddon-clock?utm_source=api"
+  },
+  "card_hash": "13a3ffab5bbc0471706fcb8f2565966b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "doom",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, put a doom counter on this artifact.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "counter_type": "doom",
+         "kind": 10
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your draw step, this artifact deals damage equal to the number of doom counters on it to each player.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         128
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of draw step"
+      }
+     },
+     {
+      "$": "Ability",
+      "activation_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "kind": 13,
+       "text": "only during any upkeep step"
+      },
+      "activators": "any player",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "doom",
+        "kind": 73,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "remove counters"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{4}: Remove a doom counter from this artifact. Any player may activate this ability but only during any upkeep step."
+     }
+    ],
+    "card_hash": "13a3ffab5bbc0471706fcb8f2565966b",
+    "face": 0,
+    "face_name": "Armageddon Clock",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Armageddon Clock",
+    "oracle_id": "70d90ef4-0cda-405f-abf1-734fa909efa6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Armageddon Clock",
+  "oracle_id": "70d90ef4-0cda-405f-abf1-734fa909efa6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 20250,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Madness"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Brain Gorgers",
+     "oracle_text": "When you cast this spell, any player may sacrifice a creature of their choice. If a player does, counter Brain Gorgers.\nMadness {1}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+     "power": "4",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Brain Gorgers",
+   "oracle_id": "3b9369ae-8827-45d1-af85-c777cde8e1bc",
+   "scryfall_uri": "https://scryfall.com/card/plc/65/brain-gorgers?utm_source=api"
+  },
+  "card_hash": "694e82fade937f005d3eef0ced02fd78",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "anyone may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 100,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "counter"
+         }
+        ],
+        "kind": 204,
+        "text": "if a player does"
+       }
+      ],
+      "kind": 2,
+      "text": "When you cast this spell, any player may sacrifice a creature of their choice. If a player does, counter this.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever a player casts a spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 1,
+             "kind": 0,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 4,
+             "kind": 2,
+             "text": "{B}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Madness",
+       "text": "Madness {1}{B}"
+      },
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Madness",
+      "kind": 3,
+      "text": "Madness {1}{B}"
+     }
+    ],
+    "card_hash": "694e82fade937f005d3eef0ced02fd78",
+    "face": 0,
+    "face_name": "Brain Gorgers",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Brain Gorgers",
+    "oracle_id": "3b9369ae-8827-45d1-af85-c777cde8e1bc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Brain Gorgers",
+  "oracle_id": "3b9369ae-8827-45d1-af85-c777cde8e1bc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 9674,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Browbeat",
+     "oracle_text": "Any player may have Browbeat deal 5 damage to them. If no one does, target player draws three cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Browbeat",
+   "oracle_id": "11cd0c42-4148-4d82-9172-b1a1967fe319",
+   "scryfall_uri": "https://scryfall.com/card/a25/123/browbeat?utm_source=api"
+  },
+  "card_hash": "6f2b9033b9a26feac90df0b4a65a4bc0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "kind": 50,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 12
+          },
+          "text": "deal damage"
+         }
+        ],
+        "keywords": [
+         "have"
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "anyone may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "is_targeted": true,
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 4
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 201,
+        "text": "if no one does"
+       }
+      ],
+      "kind": 0,
+      "text": "Any player may have this deal 5 damage to them. If no one does, target player draws three cards."
+     }
+    ],
+    "card_hash": "6f2b9033b9a26feac90df0b4a65a4bc0",
+    "face": 0,
+    "face_name": "Browbeat",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Browbeat",
+    "oracle_id": "11cd0c42-4148-4d82-9172-b1a1967fe319"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Browbeat",
+  "oracle_id": "11cd0c42-4148-4d82-9172-b1a1967fe319"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": false,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "DOOM",
+     "oracle_text": "(Theme color: {B})",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1048576
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "DOOM",
+   "oracle_id": "9d325ff0-4b6b-4ed9-8c25-e19b9fd26065",
+   "scryfall_uri": "https://scryfall.com/card/fmsc/32/doom?utm_source=api"
+  },
+  "card_hash": "81565b642cb7ea662b383a68aa55a303",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "81565b642cb7ea662b383a68aa55a303",
+    "face": 0,
+    "face_name": "DOOM",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "DOOM",
+    "oracle_id": "9d325ff0-4b6b-4ed9-8c25-e19b9fd26065"
+   }
+  ],
+  "ir_version": 2,
+  "name": "DOOM",
+  "oracle_id": "9d325ff0-4b6b-4ed9-8c25-e19b9fd26065"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 8773,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Desecration Demon",
+     "oracle_text": "Flying\nAt the beginning of each combat, any opponent may sacrifice a creature of their choice. If a player does, tap this creature and put a +1/+1 counter on it.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Demon"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Desecration Demon",
+   "oracle_id": "ef75be00-1a88-47a1-a1ae-fe2c9881a798",
+   "scryfall_uri": "https://scryfall.com/card/fdn/603/desecration-demon?utm_source=api"
+  },
+  "card_hash": "44abce49796db285d3473679f06cfc6d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "anyone may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 70,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "tap/untap"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "kind": 204,
+        "text": "if a player does"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of each combat, any opponent may sacrifice a creature of their choice. If a player does, tap this creature and put a +1/+1 counter on it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 2
+       },
+       "text": "at the beginning of combat"
+      }
+     }
+    ],
+    "card_hash": "44abce49796db285d3473679f06cfc6d",
+    "face": 0,
+    "face_name": "Desecration Demon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Desecration Demon",
+    "oracle_id": "ef75be00-1a88-47a1-a1ae-fe2c9881a798"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Desecration Demon",
+  "oracle_id": "ef75be00-1a88-47a1-a1ae-fe2c9881a798"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 21688,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Detention Vortex",
+     "oracle_text": "Enchant nonland permanent\nEnchanted permanent can't attack or block, and its activated abilities can't be activated.\n{3}: Destroy this Aura. Only your opponents may activate this ability and only as a sorcery.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Detention Vortex",
+   "oracle_id": "5383a1c1-662f-46fe-a0e5-0f38efe1a37a",
+   "scryfall_uri": "https://scryfall.com/card/stx/13/detention-vortex?utm_source=api"
+  },
+  "card_hash": "c183c890117b1bf88ae92e91a6a30006",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_none": 16
+      },
+      "text": "Enchant nonland permanent"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Enchanted permanent can't attack or block, and its activated abilities can't be activated."
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted permanent can't attack or block, and its activated abilities can't be activated."
+     },
+     {
+      "$": "Ability",
+      "activators": "opponents",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{3}: Destroy this Aura. Only your opponents may activate this ability and only as a sorcery.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "c183c890117b1bf88ae92e91a6a30006",
+    "face": 0,
+    "face_name": "Detention Vortex",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Detention Vortex",
+    "oracle_id": "5383a1c1-662f-46fe-a0e5-0f38efe1a37a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Detention Vortex",
+  "oracle_id": "5383a1c1-662f-46fe-a0e5-0f38efe1a37a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 17564,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Excavation",
+     "oracle_text": "{1}, Sacrifice a land: Draw a card. Any player may activate this ability.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Excavation",
+   "oracle_id": "9f7b2ec6-a828-499b-a2ac-766bdaaf30c1",
+   "scryfall_uri": "https://scryfall.com/card/pcy/33/excavation?utm_source=api"
+  },
+  "card_hash": "4898bad6c642fa063ae46a2a7ba2cedd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "activators": "any player",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "types_all": 16
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, Sacrifice a land: Draw a card. Any player may activate this ability."
+     }
+    ],
+    "card_hash": "4898bad6c642fa063ae46a2a7ba2cedd",
+    "face": 0,
+    "face_name": "Excavation",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Excavation",
+    "oracle_id": "9f7b2ec6-a828-499b-a2ac-766bdaaf30c1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Excavation",
+  "oracle_id": "9f7b2ec6-a828-499b-a2ac-766bdaaf30c1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 9945,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Feral Hydra",
+     "oracle_text": "This creature enters with X +1/+1 counters on it.\n{3}: Put a +1/+1 counter on this creature. Any player may activate this ability.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Hydra",
+       "Beast"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Feral Hydra",
+   "oracle_id": "b5d5dd1f-2d31-4849-8cb9-08354dd48d31",
+   "scryfall_uri": "https://scryfall.com/card/jmp/395/feral-hydra?utm_source=api"
+  },
+  "card_hash": "9623a8a5433fb188017fed48f25f073c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with X +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "activators": "any player",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{3}: Put a +1/+1 counter on this creature. Any player may activate this ability."
+     }
+    ],
+    "card_hash": "9623a8a5433fb188017fed48f25f073c",
+    "face": 0,
+    "face_name": "Feral Hydra",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Feral Hydra",
+    "oracle_id": "b5d5dd1f-2d31-4849-8cb9-08354dd48d31"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Feral Hydra",
+  "oracle_id": "b5d5dd1f-2d31-4849-8cb9-08354dd48d31"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 21417,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Oona's Prowler",
+     "oracle_text": "Flying\nDiscard a card: This creature gets -2/-0 until end of turn. Any player may activate this ability.",
+     "power": "3",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Faerie",
+       "Rogue"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Oona's Prowler",
+   "oracle_id": "4f87252e-3218-4759-accc-a4f186fa8857",
+   "scryfall_uri": "https://scryfall.com/card/2x2/85/oonas-prowler?utm_source=api"
+  },
+  "card_hash": "78657632ed5b5db742920a9a75bf4710",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "activators": "any player",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 11,
+         "text": "discard"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -2
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets -2/-0"
+       }
+      ],
+      "kind": 1,
+      "text": "Discard a card: This creature gets -2/-0 until end of turn. Any player may activate this ability."
+     }
+    ],
+    "card_hash": "78657632ed5b5db742920a9a75bf4710",
+    "face": 0,
+    "face_name": "Oona's Prowler",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Oona's Prowler",
+    "oracle_id": "4f87252e-3218-4759-accc-a4f186fa8857"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Oona's Prowler",
+  "oracle_id": "4f87252e-3218-4759-accc-a4f186fa8857"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 16485,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Saproling Cluster",
+     "oracle_text": "{1}, Discard a card: Create a 1/1 green Saproling creature token. Any player may activate this ability.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Saproling Cluster",
+   "oracle_id": "3b64051e-d320-4991-bc9e-6e1435a23c17",
+   "scryfall_uri": "https://scryfall.com/card/nem/114/saproling-cluster?utm_source=api"
+  },
+  "card_hash": "68375bada0c3db3757d966a81900de00",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "activators": "any player",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 11,
+         "text": "discard"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 16,
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Saproling"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, Discard a card: Create a 1/1 green Saproling creature token. Any player may activate this ability."
+     }
+    ],
+    "card_hash": "68375bada0c3db3757d966a81900de00",
+    "face": 0,
+    "face_name": "Saproling Cluster",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Saproling Cluster",
+    "oracle_id": "3b64051e-d320-4991-bc9e-6e1435a23c17"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Saproling Cluster",
+  "oracle_id": "3b64051e-d320-4991-bc9e-6e1435a23c17"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 26978,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Scandalmonger",
+     "oracle_text": "{2}: Target player discards a card. Any player may activate this ability but only as a sorcery.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Boar",
+       "Monger"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Scandalmonger",
+   "oracle_id": "2d98d8d8-e277-42c4-bf94-dd7d7f2047c3",
+   "scryfall_uri": "https://scryfall.com/card/mmq/158/scandalmonger?utm_source=api"
+  },
+  "card_hash": "789b90c63f38646c99f8a2a52211134b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "activators": "any player",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 21,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "discard"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{2}: Target player discards a card. Any player may activate this ability but only as a sorcery.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "789b90c63f38646c99f8a2a52211134b",
+    "face": 0,
+    "face_name": "Scandalmonger",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Scandalmonger",
+    "oracle_id": "2d98d8d8-e277-42c4-bf94-dd7d7f2047c3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Scandalmonger",
+  "oracle_id": "2d98d8d8-e277-42c4-bf94-dd7d7f2047c3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11769,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Vexing Devil",
+     "oracle_text": "When this creature enters, any opponent may have it deal 4 damage to them. If a player does, sacrifice this creature.",
+     "power": "4",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Devil"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Vexing Devil",
+   "oracle_id": "b582e485-c024-47f0-ad6f-b918d32288ba",
+   "scryfall_uri": "https://scryfall.com/card/inr/178/vexing-devil?utm_source=api"
+  },
+  "card_hash": "6ba3027cf85e24414af7318cc8f53d7e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 4
+          },
+          "kind": 50,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 12
+          },
+          "text": "deal damage"
+         }
+        ],
+        "keywords": [
+         "have"
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "anyone may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 204,
+        "text": "if a player does"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, any opponent may have it deal 4 damage to them. If a player does, sacrifice this creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "6ba3027cf85e24414af7318cc8f53d7e",
+    "face": 0,
+    "face_name": "Vexing Devil",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vexing Devil",
+    "oracle_id": "b582e485-c024-47f0-ad6f-b918d32288ba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vexing Devil",
+  "oracle_id": "b582e485-c024-47f0-ad6f-b918d32288ba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 19002,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Well of Knowledge",
+     "oracle_text": "{2}: Draw a card. Any player may activate this ability but only during their draw step.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Well of Knowledge",
+   "oracle_id": "99e2b36b-1fab-4b09-b371-d97a6854dfbc",
+   "scryfall_uri": "https://scryfall.com/card/wth/162/well-of-knowledge?utm_source=api"
+  },
+  "card_hash": "6a35d3711bd806dd8716ba7af5de5f34",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "activation_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value",
+         "constant": 2
+        }
+       },
+       "kind": 13,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "only during your draw step"
+      },
+      "activators": "any player",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{2}: Draw a card. Any player may activate this ability but only during their draw step."
+     }
+    ],
+    "card_hash": "6a35d3711bd806dd8716ba7af5de5f34",
+    "face": 0,
+    "face_name": "Well of Knowledge",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Well of Knowledge",
+    "oracle_id": "99e2b36b-1fab-4b09-b371-d97a6854dfbc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Well of Knowledge",
+  "oracle_id": "99e2b36b-1fab-4b09-b371-d97a6854dfbc"
+ }
+]

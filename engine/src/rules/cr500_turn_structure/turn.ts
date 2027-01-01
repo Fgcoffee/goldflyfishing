@@ -41,6 +41,7 @@ import { isAbout, staticEffects } from "../static_effects";
 import { endWhileSourcePersists, endWhileSourceTapped, expireAsEndStepBegins, expireAtCleanup, expireAtEndOfCombat, expireAtStartOfTurn, somethingLastsWhileTapped } from "../cr600_spells_and_abilities/durations";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { execute, newResolution } from "../cr600_spells_and_abilities/resolve";
+import type { DelayedTrigger } from "../cr600_spells_and_abilities/triggers";
 import { controlsAnAttraction, rollToVisit } from "../cr700_additional_rules/attractions";
 import {
   checkDayNightTransition,
@@ -149,9 +150,21 @@ function restart(game: Game, options: TurnOptions, depth: number): Game {
 }
 
 /** Whose turn is next. CR 500.7: the most recent extra turn is taken first. */
-function nextActivePlayer(game: Game): PlayerId {
-  const extra = game.extraTurns.pop();
-  return extra !== undefined ? extra : nextPlayer(game, game.activePlayer);
+export function nextActivePlayer(game: Game): PlayerId {
+  let extra = game.extraTurns.pop();
+  // CR 614.1b: "that player skips that turn instead" (Stranglehold). It never happens, so nothing waits for it.
+  while (extra !== undefined && prohibited(game, Act.BEGIN_EXTRA_TURN, { player: extra }) !== null) {
+    for (const delayed of game.delayedTriggers as DelayedTrigger[]) if (delayed.extraTurnAt === game.extraTurns.length) delayed.expired = true;
+    extra = game.extraTurns.pop();
+  }
+  if (extra === undefined) return nextPlayer(game, game.activePlayer);
+  // "At the beginning of that turn's end step" (Final Fortune): this is that turn.
+  for (const delayed of game.delayedTriggers as DelayedTrigger[]) {
+    if (delayed.extraTurnAt !== game.extraTurns.length) continue;
+    delayed.extraTurnAt = undefined;
+    delayed.onlyTurn = game.turn + 1;
+  }
+  return extra;
 }
 
 /** CR 505.1a-b: main phases counted within the turn. */
@@ -171,6 +184,7 @@ export function takeTurn(game: Game, options: TurnOptions = DEFAULT_TURN_OPTIONS
   active.turnsBegun += 1;
   game.lastTurnHistory = new Map(game.turnHistory);
   game.turnHistory.clear();
+  game.lastTurnObjects = game.turnObjects;
   game.turnObjects = [];
   // "This turn" starts over for whatever the board asks about it.
   invalidateAllCharacteristics(game);
@@ -499,7 +513,7 @@ export function discardToHandSize(game: Game): void {
 }
 
 /** CR 514.2: damage wears off and until-end-of-turn effects end, together. */
-function clearDamageAndExpireEffects(game: Game): void {
+export function clearDamageAndExpireEffects(game: Game): void {
   for (const obj of permanents(game)) {
     obj.damage = 0;
     obj.dealtDeathtouchDamage = false;

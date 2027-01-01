@@ -9,7 +9,8 @@
  * been rewound (CR 601.2h); the priority loop treats it as not having happened.
  */
 
-import type { Ability } from "../../ir";
+import type { Ability, Condition } from "../../ir";
+import { matchHooks } from "../../kernel/hooks";
 import { Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import { invalidateAllCharacteristics, logRecord, player, type Game } from "../../kernel/game";
@@ -34,6 +35,7 @@ import {
   activationRefusal,
   canPayActivation,
   manaPayable,
+  settledX,
   manaCheckpoint,
   pay,
   payActivation,
@@ -64,6 +66,7 @@ import type { StandingPermission } from "../cr500_turn_structure/restrictions";
 import { faceCharacteristics } from "./layers";
 import { asItWouldBeCast, nameOfCost } from "./total_cost";
 import { fromIR } from "../mana/cost";
+import { activatedBy } from "./activating";
 import { payCost } from "./paying";
 
 export { CastError } from "./cast_error";
@@ -155,6 +158,7 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
   spell.baseController = playerId; // CR 112.2, 110.2b: and of the permanent it becomes, whoever owns the card
   spell.castFrom = originZone;
   spell.wasCast = true; // CR 601.2, 707.10
+  spell.castBy = playerId;
   spell.alternativeCostOffered = offered;
   const chosenAlternative = offered ?? chosenAlternativeCost(game, cardObject, act);
   if (chosenAlternative !== null && str(chosenAlternative.keyword).toLowerCase() === "bestow") {
@@ -197,6 +201,7 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
     // CR 107.3b: without paying the mana cost, the only choice for its X is 0.
     const announced = act.alternativeCost === FREE_CAST || (price !== null && !flag(price.pays_mana_cost) && !asksForX(price.cost)) ? { ...act, xValue: 0 } : act;
     spell.xValue = announced.xValue;
+    if (spell.xValue > 0) invalidateAllCharacteristics(game); // its mana value counts it (CR 202.3e)
     // CR 601.2b-c: which cost was chosen comes first; some targets are there only for it (CR 702.113b).
     spell.alternativeCostPaid = nameOfCost(chosenAlternativeCost(game, spell, act));
     // CR 601.2c-d: targets, chosen now if the action didn't bring them.
@@ -225,6 +230,7 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
     throw e;
   }
   recordUse(game, permission);
+  noteAsItWasCast(game, spell);
 
   if (spell.isCommander && fromCommandZone) {
     // CR 903.8: only casts from the command zone increase the tax.
@@ -235,12 +241,34 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
   spentManaDoes(game, spell);
   logRecord(game, `${player(game, playerId).name} casts ${nameOf(game, spell)}`, { kind: "cast", player: playerId });
   game.spellsCastThisTurn += 1; // CR 731.2
+  player(game, playerId).spellsCast += 1;
+  const { name } = characteristicsOf(game, spell);
+  if (name !== "") player(game, playerId).namesCast.set(name, (player(game, playerId).namesCast.get(name) ?? 0) + 1); // CR 708.2a: none face down
   // CR 601.2i: only now do cast triggers fire.
   emit(game, event(EventKind.CAST_SPELL, { objectId: spell.id, player: playerId }));
   putCastTriggers(game, spell); // CR 702.56a, 702.78a
   for (const rider of riders.taken) if (rider.rider === "cascade") putRiderCascade(game, spell);
   putStormTriggers(game, spell); // keyword-storm (rules/dummies.ts)
   return spell;
+}
+
+const AS_IT_WAS_CAST: number = ir("ConditionKind.AS_IT_WAS_CAST");
+
+/** Answer now what the spell, or the permanent it becomes, asks "as you cast this spell" (CR 601.2i, 608.2h). */
+function noteAsItWasCast(game: Game, spell: GameObject): void {
+  const asked = new Map<string, boolean>();
+  const look = (node: unknown): void => {
+    if (node === null || typeof node !== "object") return;
+    const condition = node as Condition;
+    if (condition.$ === "Condition" && num(condition.kind) === AS_IT_WAS_CAST) {
+      const holds = list(condition.operands).every((each) => matchHooks().holds(game, each, { source: spell.id, controller: spell.controller }));
+      asked.set(JSON.stringify(condition.operands), holds);
+      return;
+    }
+    Object.values(node).forEach(look);
+  };
+  list(characteristicsOf(game, spell).abilities).forEach(look);
+  if (asked.size > 0) spell.asItWasCast = asked;
 }
 
 /** CR 702.85a: a cascade a rider gave the spell triggers as it is cast. */
@@ -281,10 +309,12 @@ export function activateAbility(game: Game, playerId: PlayerId, act: Action): Ga
     throw new CastError("that ability has already been activated as often as it may be");
   }
   // CR 107.3a, 601.2b: X is announced first; with no X a stray value is ignored.
-  const xValue = asksForX(ability.cost) ? Math.max(0, act.xValue) : 0;
-  return withAnnouncedX(game, source.id, ability, xValue, () => {
-    if (!canPayActivation(game, source, ability, xValue)) throw new CastError("cannot pay the activation cost");
-    return activate(game, playerId, act, source, ability, xValue);
+  return activatedBy(source, ability, playerId, () => {
+    const xValue = asksForX(ability.cost) ? settledX(game, source, ability, Math.max(0, act.xValue)) : 0;
+    return withAnnouncedX(game, source.id, ability, xValue, () => {
+      if (!canPayActivation(game, source, ability, xValue)) throw new CastError("cannot pay the activation cost");
+      return activate(game, playerId, act, source, ability, xValue);
+    });
   });
 }
 
@@ -340,6 +370,7 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
     return null;
   }
   const stackObject = pushAbility(game, source, ability, { targets, xValue, chosenModes });
+  stackObject.abilityIndex = act.abilityIndex;
   stackObject.dividedAmounts = division;
   announceTargets(game, stackObject, playerId); // CR 602.2b, 702.21a
   stackObject.costPaidObjects = source.costPaidObjects.slice();

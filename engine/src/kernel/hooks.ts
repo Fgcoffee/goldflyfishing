@@ -19,6 +19,8 @@ import type { GameObject } from "./gameobject";
 import type { ObjectId, PlayerId } from "./ids";
 
 export interface MatchContext {
+  /** Which players did what the resolution last had players do ("each player who can't", CR 608.2c). */
+  whoDid?: ReadonlySet<PlayerId> | null;
   /** The object whose ability is asking ("this", "other"). */
   readonly source?: ObjectId;
   /** Who "you" is. */

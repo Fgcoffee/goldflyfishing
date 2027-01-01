@@ -45,6 +45,8 @@ export interface ManaOption {
   readonly modes: readonly number[];
   /** The colour picked for an "add one mana of any color" effect. */
   readonly color: Color;
+  /** The colour picked for each mana of an "add two mana in any combination of colors" effect. */
+  readonly colors?: readonly Color[];
   readonly produces: readonly ManaKind[];
   /** The ability's own mana cost - a Signet's {1} - paid from the pool. */
   readonly manaCost: ManaCost | null;
@@ -136,6 +138,26 @@ function producesKey(option: ManaOption): string {
   return option.produces.map(manaKindKey).join(";");
 }
 
+/** Every colour some symbol of the cost, or of a source's own cost, can be paid with. */
+function coloursWanted(cost: ManaCost, sources: readonly (readonly ManaOption[])[]): number {
+  let wanted = 0;
+  for (const s of cost.symbols) wanted |= s.colors;
+  for (const o of sources.flat()) for (const s of o.manaCost?.symbols ?? []) wanted |= s.colors;
+  return wanted;
+}
+
+/** The options that pay differently: mana of colours nothing here asks for is all the same. The first of each is kept, so the plan found is the same. */
+function withoutTwins(options: readonly ManaOption[], wanted: number): ManaOption[] {
+  const seen = new Set<string>();
+  return options.filter((o) => {
+    const made = o.produces.map((k) => (k.color && (k.color & wanted) === 0 ? `~${manaKindKey({ ...k, color: Color.NONE })}` : manaKindKey(k))).sort();
+    const key = [o.abilityIndex, o.drawback, o.manaCost === null ? "" : o.manaCost.symbols.map((s) => s.text).join(""), ...made].join(";");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export interface PlanInput {
   /** The player's pool now. */
   readonly pool: ManaPool;
@@ -173,6 +195,10 @@ export function planPayment(input: PlanInput): ManaOption[] | null {
       if (va !== vb) return va - vb;
       return (a[0] as ManaOption).source - (b[0] as ManaOption).source;
     });
+  const wanted = coloursWanted(cost, sources);
+  sources.forEach((options, i) => {
+    sources[i] = withoutTwins(options, wanted);
+  });
   const limits = ceilings(sources);
   const needs = colourNeeds(cost);
   let budget = SEARCH_BUDGET;

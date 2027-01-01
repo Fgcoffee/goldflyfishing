@@ -4002,66 +4002,39 @@
       "effects": [
        {
         "$": "Effect",
-        "children": [
-         {
-          "$": "Effect",
-          "amount": {
-           "$": "Value",
-           "constant": 1
-          },
-          "kind": 35,
-          "players": {
-           "$": "PlayerFilter",
-           "scope": 3
-          },
-          "targets": {
-           "$": "ObjectFilter",
-           "remembered": true
-          },
-          "text": "create a token copy",
-          "token": {
-           "$": "TokenSpec",
-           "copy_of": {
-            "$": "ObjectFilter",
-            "remembered": true
-           }
-          }
-         },
-         {
-          "$": "Effect",
-          "keywords": [
-           "for the rest of the game"
-          ],
-          "kind": 85,
-          "targets": {
-           "$": "ObjectFilter",
-           "remembered": true
-          },
-          "text": "goad for the rest of the game"
-         }
-        ],
-        "condition": {
-         "$": "Condition",
-         "kind": 22,
-         "operands": [
-          {
-           "$": "Condition",
-           "filter": {
-            "$": "ObjectFilter",
-            "is_token": true,
-            "remembered": true,
-            "zones": {
-             "$set": []
-            }
-           },
-           "kind": 18,
-           "text": "it is ..."
-          }
-         ],
-         "text": "it isn't ..."
+        "amount": {
+         "$": "Value",
+         "constant": 1
         },
-        "kind": 1,
-        "text": "if"
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "create a token copy",
+        "token": {
+         "$": "TokenSpec",
+         "copy_of": {
+          "$": "ObjectFilter",
+          "remembered": true
+         }
+        }
+       },
+       {
+        "$": "Effect",
+        "keywords": [
+         "for the rest of the game"
+        ],
+        "kind": 85,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "goad for the rest of the game"
        }
       ],
       "kind": 2,
@@ -4072,6 +4045,28 @@
         "$set": [
          1
         ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "kind": 2003,
+        "text": "it isn't a token",
+        "value": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "is_token": false,
+          "source_only": true
+         },
+         "kind": 2
+        }
        },
        "subject": {
         "$": "ObjectFilter",

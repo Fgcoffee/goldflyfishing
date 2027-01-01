@@ -45,7 +45,7 @@
    "face": 0,
    "face_name": "Aetherflux Conduit",
    "card_hash": "43fb37779e03babd6a4d62d81adebb9b",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -137,24 +137,24 @@
       "components": [
        {
         "$": "CostComponent",
-        "kind": 99,
-        "text": "{T}, Pay fifty {E}"
+        "kind": 1,
+        "text": "{T}"
+       },
+       {
+        "$": "CostComponent",
+        "kind": 31,
+        "amount": {
+         "$": "Value",
+         "constant": 50
+        },
+        "text": "pay energy"
        }
       ]
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "{T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs.",
-     "reason": "unreadable cost component at 'Pay'",
-     "rule": "cost"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

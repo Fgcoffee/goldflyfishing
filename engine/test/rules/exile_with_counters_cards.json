@@ -1,0 +1,1185 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 2303,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Delay",
+     "oracle_text": "Counter target spell. If the spell is countered this way, exile it with three time counters on it instead of putting it into its owner's graveyard. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Delay",
+   "oracle_id": "983caa3f-7089-4e66-825d-4086a5adb9bb",
+   "scryfall_uri": "https://scryfall.com/card/tsr/61/delay?utm_source=api"
+  },
+  "card_hash": "d88941dfb1ac16540156f9547bc21879",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "counter_type": "time",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "is_targeted": true,
+        "kind": 100,
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "counter",
+        "zone": 5
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "effects": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "counter_type": "time",
+              "kind": 73,
+              "targets": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "remove a time counter"
+             }
+            ],
+            "functions_in": {
+             "$set": [
+              5
+             ]
+            },
+            "keyword": "suspend",
+            "kind": 2,
+            "text": "At the beginning of your upkeep, remove a time counter.",
+            "trigger": {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               127
+              ]
+             },
+             "functions_in": {
+              "$set": [
+               5
+              ]
+             },
+             "intervening_if": {
+              "$": "Condition",
+              "constraint": {
+               "$": "NumericConstraint",
+               "comparison": 5,
+               "value": {
+                "$": "Value",
+                "constant": 1
+               }
+              },
+              "counter_type": "time",
+              "filter": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "kind": 11,
+              "text": "it has a time counter on it"
+             },
+             "players": {
+              "$": "PlayerFilter"
+             },
+             "text": "at the beginning of your upkeep, if it is suspended"
+            }
+           },
+           {
+            "$": "Ability",
+            "effects": [
+             {
+              "$": "Effect",
+              "keywords": [
+               "suspend"
+              ],
+              "kind": 103,
+              "targets": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "cast it without paying its mana cost"
+             }
+            ],
+            "functions_in": {
+             "$set": [
+              5
+             ]
+            },
+            "keyword": "suspend",
+            "kind": 2,
+            "text": "When the last time counter is removed, cast it without paying its mana cost.",
+            "trigger": {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               43
+              ]
+             },
+             "functions_in": {
+              "$set": [
+               5
+              ]
+             },
+             "intervening_if": {
+              "$": "Condition",
+              "constraint": {
+               "$": "NumericConstraint",
+               "comparison": 0,
+               "value": {
+                "$": "Value"
+               }
+              },
+              "counter_type": "time",
+              "filter": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "kind": 11,
+              "text": "the last time counter was removed"
+             },
+             "subject": {
+              "$": "ObjectFilter",
+              "source_only": true
+             },
+             "text": "when the last time counter is removed"
+            }
+           },
+           {
+            "$": "Ability",
+            "effects": [
+             {
+              "$": "Effect",
+              "duration": 5,
+              "granted_abilities": [
+               {
+                "$": "Ability",
+                "keyword": "Haste",
+                "kind": 3,
+                "text": "Haste"
+               }
+              ],
+              "kind": 143,
+              "targets": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "it has haste"
+             }
+            ],
+            "keyword": "suspend",
+            "kind": 3,
+            "static_condition": {
+             "$": "Condition",
+             "keyword": "suspend",
+             "kind": 24,
+             "text": "it was cast this way"
+            },
+            "text": "If you cast it this way, it gains haste until you lose control of it."
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "gains suspend, suspend, suspend"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "lacks_keyword": [
+           "suspend"
+          ],
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it doesn't have suspend"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "Counter target spell. If the spell is countered this way, exile it with three time counters on it instead of putting it into its owner's graveyard. If it doesn't have suspend, it gains suspend."
+     }
+    ],
+    "card_hash": "d88941dfb1ac16540156f9547bc21879",
+    "face": 0,
+    "face_name": "Delay",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Delay",
+    "oracle_id": "983caa3f-7089-4e66-825d-4086a5adb9bb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Delay",
+  "oracle_id": "983caa3f-7089-4e66-825d-4086a5adb9bb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 15519,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Epochrasite",
+     "oracle_text": "This creature enters with three +1/+1 counters on it if you didn't cast it from your hand.\nWhen this creature dies, exile it with three time counters on it and it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may cast this card without paying its mana cost. It has haste.)",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Construct"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Epochrasite",
+   "oracle_id": "54e2d2ff-51d2-48a5-ab2e-7d9de8c78b7e",
+   "scryfall_uri": "https://scryfall.com/card/cm2/187/epochrasite?utm_source=api"
+  },
+  "card_hash": "a06ac9c9feb4e698b81226c87203e039",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "text": "enters with counters"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 22,
+         "operands": [
+          {
+           "$": "Condition",
+           "keyword": "hand",
+           "kind": 22004,
+           "text": "cast from hand"
+          }
+         ],
+         "text": "you didn't cast it from your hand"
+        },
+        "kind": 1,
+        "text": "if ..."
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with three +1/+1 counters on it if you didn't cast it from your hand."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "exile"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "counter_type": "time",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "kind": 0,
+        "text": "exile with counters on it"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "counter_type": "time",
+            "kind": 73,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "remove a time counter"
+           }
+          ],
+          "functions_in": {
+           "$set": [
+            5
+           ]
+          },
+          "keyword": "suspend",
+          "kind": 2,
+          "text": "At the beginning of your upkeep, remove a time counter.",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             127
+            ]
+           },
+           "functions_in": {
+            "$set": [
+             5
+            ]
+           },
+           "intervening_if": {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 5,
+             "value": {
+              "$": "Value",
+              "constant": 1
+             }
+            },
+            "counter_type": "time",
+            "filter": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "kind": 11,
+            "text": "it has a time counter on it"
+           },
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "text": "at the beginning of your upkeep, if it is suspended"
+          }
+         },
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "suspend"
+            ],
+            "kind": 103,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "cast it without paying its mana cost"
+           }
+          ],
+          "functions_in": {
+           "$set": [
+            5
+           ]
+          },
+          "keyword": "suspend",
+          "kind": 2,
+          "text": "When the last time counter is removed, cast it without paying its mana cost.",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             43
+            ]
+           },
+           "functions_in": {
+            "$set": [
+             5
+            ]
+           },
+           "intervening_if": {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value"
+             }
+            },
+            "counter_type": "time",
+            "filter": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "kind": 11,
+            "text": "the last time counter was removed"
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "when the last time counter is removed"
+          }
+         },
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "duration": 5,
+            "granted_abilities": [
+             {
+              "$": "Ability",
+              "keyword": "Haste",
+              "kind": 3,
+              "text": "Haste"
+             }
+            ],
+            "kind": 143,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "it has haste"
+           }
+          ],
+          "keyword": "suspend",
+          "kind": 3,
+          "static_condition": {
+           "$": "Condition",
+           "keyword": "suspend",
+           "kind": 24,
+           "text": "it was cast this way"
+          },
+          "text": "If you cast it this way, it gains haste until you lose control of it."
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "gains suspend, suspend, suspend"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, exile it with three time counters on it and it gains suspend.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "a06ac9c9feb4e698b81226c87203e039",
+    "face": 0,
+    "face_name": "Epochrasite",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Epochrasite",
+    "oracle_id": "54e2d2ff-51d2-48a5-ab2e-7d9de8c78b7e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Epochrasite",
+  "oracle_id": "54e2d2ff-51d2-48a5-ab2e-7d9de8c78b7e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 9,
+   "commander_legal": true,
+   "edhrec_rank": 5764,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 9,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Feather, the Redeemed",
+     "oracle_text": "Flying\nWhenever you cast an instant or sorcery spell that targets a creature you control, exile that card instead of putting it into your graveyard as it resolves. If you do, return it to your hand at the beginning of the next end step.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Feather, the Redeemed",
+   "oracle_id": "aa219936-661b-4ccb-8741-78b70cff2b1a",
+   "scryfall_uri": "https://scryfall.com/card/war/197/feather-the-redeemed?utm_source=api"
+  },
+  "card_hash": "aa75239da7118a9354d5a18da9186c04",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 32,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "return to hand"
+           }
+          ],
+          "kind": 213,
+          "text": "later",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             129
+            ]
+           },
+           "text": "at the next end step"
+          }
+         }
+        ],
+        "kind": 608204,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "exile it as it resolves"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast an instant or sorcery spell that targets a creature you control, exile that card instead of putting it into your graveyard as it resolves. If you do, return it to your hand at the beginning of the next end step.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "targets_matching": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "aa75239da7118a9354d5a18da9186c04",
+    "face": 0,
+    "face_name": "Feather, the Redeemed",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Feather, the Redeemed",
+    "oracle_id": "aa219936-661b-4ccb-8741-78b70cff2b1a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Feather, the Redeemed",
+  "oracle_id": "aa219936-661b-4ccb-8741-78b70cff2b1a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 3297,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Giant Growth",
+     "oracle_text": "Target creature gets +3/+3 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Giant Growth",
+   "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+   "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+  },
+  "card_hash": "707fe58a268f2d468e70da8e364744ab",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 3
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets +3/+3"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gets +3/+3 until end of turn."
+     }
+    ],
+    "card_hash": "707fe58a268f2d468e70da8e364744ab",
+    "face": 0,
+    "face_name": "Giant Growth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Giant Growth",
+    "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Giant Growth",
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 5502,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Suspend",
+     "oracle_text": "Exile target creature and put two time counters on it. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Suspend",
+   "oracle_id": "fef9425d-82d5-470b-9cbc-8c03a001099e",
+   "scryfall_uri": "https://scryfall.com/card/mh2/68/suspend?utm_source=api"
+  },
+  "card_hash": "0841f016712bef039fae7ca38c56483b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "counter_type": "time",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "effects": [
+             {
+              "$": "Effect",
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "counter_type": "time",
+              "kind": 73,
+              "targets": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "remove a time counter"
+             }
+            ],
+            "functions_in": {
+             "$set": [
+              5
+             ]
+            },
+            "keyword": "suspend",
+            "kind": 2,
+            "text": "At the beginning of your upkeep, remove a time counter.",
+            "trigger": {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               127
+              ]
+             },
+             "functions_in": {
+              "$set": [
+               5
+              ]
+             },
+             "intervening_if": {
+              "$": "Condition",
+              "constraint": {
+               "$": "NumericConstraint",
+               "comparison": 5,
+               "value": {
+                "$": "Value",
+                "constant": 1
+               }
+              },
+              "counter_type": "time",
+              "filter": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "kind": 11,
+              "text": "it has a time counter on it"
+             },
+             "players": {
+              "$": "PlayerFilter"
+             },
+             "text": "at the beginning of your upkeep, if it is suspended"
+            }
+           },
+           {
+            "$": "Ability",
+            "effects": [
+             {
+              "$": "Effect",
+              "keywords": [
+               "suspend"
+              ],
+              "kind": 103,
+              "targets": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "cast it without paying its mana cost"
+             }
+            ],
+            "functions_in": {
+             "$set": [
+              5
+             ]
+            },
+            "keyword": "suspend",
+            "kind": 2,
+            "text": "When the last time counter is removed, cast it without paying its mana cost.",
+            "trigger": {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               43
+              ]
+             },
+             "functions_in": {
+              "$set": [
+               5
+              ]
+             },
+             "intervening_if": {
+              "$": "Condition",
+              "constraint": {
+               "$": "NumericConstraint",
+               "comparison": 0,
+               "value": {
+                "$": "Value"
+               }
+              },
+              "counter_type": "time",
+              "filter": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "kind": 11,
+              "text": "the last time counter was removed"
+             },
+             "subject": {
+              "$": "ObjectFilter",
+              "source_only": true
+             },
+             "text": "when the last time counter is removed"
+            }
+           },
+           {
+            "$": "Ability",
+            "effects": [
+             {
+              "$": "Effect",
+              "duration": 5,
+              "granted_abilities": [
+               {
+                "$": "Ability",
+                "keyword": "Haste",
+                "kind": 3,
+                "text": "Haste"
+               }
+              ],
+              "kind": 143,
+              "targets": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "it has haste"
+             }
+            ],
+            "keyword": "suspend",
+            "kind": 3,
+            "static_condition": {
+             "$": "Condition",
+             "keyword": "suspend",
+             "kind": 24,
+             "text": "it was cast this way"
+            },
+            "text": "If you cast it this way, it gains haste until you lose control of it."
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "gains suspend, suspend, suspend"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "lacks_keyword": [
+           "suspend"
+          ],
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it doesn't have suspend"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "Exile target creature and put two time counters on it. If it doesn't have suspend, it gains suspend."
+     }
+    ],
+    "card_hash": "0841f016712bef039fae7ca38c56483b",
+    "face": 0,
+    "face_name": "Suspend",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Suspend",
+    "oracle_id": "fef9425d-82d5-470b-9cbc-8c03a001099e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Suspend",
+  "oracle_id": "fef9425d-82d5-470b-9cbc-8c03a001099e"
+ }
+]

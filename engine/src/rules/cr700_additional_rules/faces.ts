@@ -17,7 +17,7 @@ import type { Ability, CopyExceptions, Effect, TokenSpec } from "../../ir";
 import { copyTokenCard } from "../cr100_game_concepts/tokens";
 import type { CardDef, FaceDef } from "../../kernel/card";
 import { CardType, Layout, Zone } from "../../kernel/enums";
-import { event, EventKind } from "../../kernel/events";
+import { event, EventKind, playerNamedBy, type GameEvent } from "../../kernel/events";
 import { agentFor, invalidateAllCharacteristics, logRecord, type Game } from "../../kernel/game";
 import { newGameObject, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { allocateObjectId, allocateTimestamp, NO_OBJECT, type PlayerId } from "../../kernel/ids";
@@ -141,14 +141,15 @@ export function copyPermanent(
   game: Game,
   copier: GameObject,
   original: GameObject,
-  options: { duration?: number; except?: CopyExceptions | null; ability?: Ability | null } = {},
+  options: { duration?: number; except?: CopyExceptions | null; ability?: Ability | null; madeBy?: Effect } = {},
 ): boolean {
   const effect: CopyEffect = {
     $: "Effect",
     kind: ir("EffectKind.COPY_PERMANENT"),
     copy_source: original.id,
-    copied: withCopyExceptions(copiableCharacteristics(game, original), options.except, options.ability ?? null),
+    copied: withCopyExceptions(copiableCharacteristics(game, original), options.except, options.ability ?? null, copiableCharacteristics(game, copier)),
     text: `copy of ${characteristicsOf(game, original).name}`,
+    ...(options.madeBy !== undefined ? { madeBy: options.madeBy } : {}),
   };
   game.continuousEffects.push({
     effect,
@@ -183,7 +184,7 @@ export const MAY_CHOOSE_NEW_TARGETS = "may choose new targets";
 export function copySpell(
   game: Game,
   original: GameObject,
-  options: { controller?: PlayerId | null; mayChooseNewTargets?: boolean; except?: CopyExceptions | null } = {},
+  options: { controller?: PlayerId | null; mayChooseNewTargets?: boolean; except?: CopyExceptions | null; targets?: Targets } = {},
 ): GameObject | null {
   if (original.zone !== Zone.STACK) return null;
   if (original.ability === null && prohibited(game, Act.COPY, { obj: original }) !== null) return null; // "This spell can't be copied" (CR 101.2)
@@ -202,7 +203,7 @@ export function copySpell(
     ability: original.ability,
     source: original.source,
     // CR 707.2: the choices made when casting are copied too.
-    targets: original.targets.map((t) => [...t]),
+    targets: (options.targets ?? original.targets).map((t) => [...t]), // or those an effect says (CR 707.10e)
     chosenModes: [...original.chosenModes],
     dividedAmounts: original.dividedAmounts.map((g) => [...g]), // CR 115.7f: kept with new targets too
     xValue: original.xValue,
@@ -216,6 +217,38 @@ export function copySpell(
   logRecord(game, `A copy of ${characteristicsOf(game, original).name || "a spell"} is put onto the stack`, { kind: "copy", player: owner });
   emit(game, event(EventKind.COPIED, { objectId: copy.id, source: original.id, player: owner }));
   return copy;
+}
+
+/** What each of a spell's or ability's targeting instructions could point at, if this player controlled it. */
+function slotCandidates(game: Game, onStack: GameObject, controller: PlayerId): Targets | null {
+  const modes = onStack.chosenModes.length ? onStack.chosenModes : null;
+  const source = onStack.ability !== null ? (game.objects.get(onStack.source) ?? onStack) : onStack;
+  const effects = onStack.ability !== null ? abilityTargetingEffects(onStack.ability as Ability, modes, { game, controller, source }) : targetingEffects(game, onStack);
+  if (effects.length !== onStack.targets.length) return null;
+  // CR 115.5: a spell on the stack can't target itself.
+  return candidatesForEach(game, source, effects, controller, playerNamedBy(onStack.triggerEvent as GameEvent | null)).map((ids) => ids.filter((id) => id !== onStack.id));
+}
+
+/**
+ * The targets a copy has that's to target this player or object (CR 707.10d-e): every one of them is it, and it must be
+ * legal for each instance of the word "target"; null when it isn't, and then there is no copy.
+ */
+export function allTargeting(game: Game, original: GameObject, onto: number, controller: PlayerId): Targets | null {
+  const candidates = slotCandidates(game, original, controller);
+  if (candidates === null || original.targets.flat().length === 0) return null;
+  return original.targets.every((group, i) => group.length === 0 || candidates[i]!.includes(onto)) ? original.targets.map((group) => (group.length > 0 ? [onto] : [])) : null;
+}
+
+/** CR 115.7a-b: "change a target of that spell to this creature": one of them, if this is a legal one and not one already. */
+export function changeATarget(game: Game, onStack: GameObject, onto: number): boolean {
+  const candidates = slotCandidates(game, onStack, onStack.controller);
+  if (candidates === null) return false;
+  const slot = onStack.targets.findIndex((group, i) => group.length > 0 && !group.includes(onto) && candidates[i]!.includes(onto));
+  if (slot < 0) return false;
+  onStack.targets = onStack.targets.map((group, i) => (i === slot ? [onto, ...group.slice(1)] : group.slice()));
+  invalidateAllCharacteristics(game);
+  logRecord(game, `A target of #${onStack.id} is changed`, { kind: "effect" });
+  return true;
 }
 
 interface NewTargetChooser {

@@ -1286,7 +1286,7 @@ def test_keyword_action_with_x(card_db, name, kind):
     assert not node.amount.is_constant
 
 
-@pytest.mark.parametrize("name, kind", [("Flame of Anor", "CONTROLS_MATCHING"), ("Molten Collapse", "EVENT_THIS_TURN")])
+@pytest.mark.parametrize("name, kind", [("Flame of Anor", "AS_IT_WAS_CAST"), ("Molten Collapse", "EVENT_THIS_TURN")])
 def test_mode_upgrade_on_a_single_condition(card_db, name, kind):
     """CR 700.2: "Choose one. If <condition>, you may choose two/both instead."
     The printed one stays the floor."""
@@ -1297,12 +1297,14 @@ def test_mode_upgrade_on_a_single_condition(card_db, name, kind):
     assert condition.kind.name == kind and budget == 2 and up_to and at_least == 1
 
 
-def test_mode_upgrade_refuses_a_compound_condition(card_db):
-    """"you control an artifact and an enchantment" would read as either one."""
+def test_mode_upgrade_on_a_compound_condition_asks_both(card_db):
+    """"You control an artifact and an enchantment": one of each, not either one."""
     from mtgfish.parser.compile import parse_card
 
     face = parse_card(card_db.lookup("Soul Transfer")).faces[0]
-    assert not any(e.kind is EffectKind.CHOOSE_MODE for a in face.abilities for e in a.effects)
+    (mode,) = [e for a in face.abilities for e in a.effects if e.kind is EffectKind.CHOOSE_MODE]
+    (both,) = mode.modes_instead[0].operands
+    assert both.kind.name == "AND" and [c.filter.types_all.name for c in both.operands] == ["ARTIFACT", "ENCHANTMENT"]
 
 
 def test_exactly_n_life_and_descended_conditions():
@@ -1387,7 +1389,7 @@ def test_becomes_blocked_by_a_kind_of_creature(card_db):
     assert ability.trigger.source.colors_any == Color.WHITE or ability.trigger.source.colors_all == Color.WHITE
 
 
-@pytest.mark.parametrize("name", ["Citadel Siege", "Monastery Siege"])
+@pytest.mark.parametrize("name", ["Citadel Siege", "Frontier Siege"])
 def test_anchor_word_abilities_are_gated(card_db, name):
     """CR 607.2m: "• Khans - ..." exists only if Khans was chosen: each such
     ability is one the permanent has while that word is the one chosen."""

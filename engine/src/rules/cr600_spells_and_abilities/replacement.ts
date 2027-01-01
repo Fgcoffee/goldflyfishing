@@ -24,7 +24,7 @@ import type { Ability, Condition, Effect, ObjectFilter, PlayerFilter, TokenSpec,
 import { CardType, Zone } from "../../kernel/enums";
 import { event, EventKind, REDIRECTED, replaced, withAmount, type EventKind as EventKindT, type GameEvent } from "../../kernel/events";
 import { agentFor, invalidateAllCharacteristics, livingPlayers, logRecord, player, type Game } from "../../kernel/game";
-import { addCounters as putCountersRaw, type GameObject } from "../../kernel/gameobject";
+import { addCounters as putCountersRaw, counterCount, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { emit } from "../emit";
@@ -36,7 +36,8 @@ import { chapterNumbers } from "../cr300_card_types/card_types";
 import { becomePrepared } from "../cr700_additional_rules/preparation";
 import { junkyardReplacement } from "../cr700_additional_rules/attractions";
 import { copyPermanent } from "../cr700_additional_rules/faces";
-import { characteristicsOf } from "./layers";
+import { characteristicsOf, type CopyEffect } from "./layers";
+import { enteringCounters } from "../zones";
 import { installReplacementHooks } from "./replacement_hooks";
 import { execute, newResolution } from "./resolve";
 
@@ -640,7 +641,7 @@ function perform(game: Game, effect: ReplacementEffect, e: GameEvent): GameEvent
  * battlefield yet, so applied at the moment of entry rather than registered.
  * Taplands enter tapped through here.
  */
-export function applySelfEntryReplacements(game: Game, obj: GameObject, fromZone: Zone | null = null): void {
+export function applySelfEntryReplacements(game: Game, obj: GameObject, fromZone: Zone | null = null, copies = 0): void {
   sagaEntersWithLoreCounters(game, obj);
   for (const ability of characteristicsOf(game, obj).abilities) {
     if (num(ability.kind) !== STATIC || flag(ability.unparsed)) continue;
@@ -659,8 +660,15 @@ export function applySelfEntryReplacements(game: Game, obj: GameObject, fromZone
           continue;
         }
         if (kind === EK.COPY_PERMANENT && isEntryCopy(node)) {
-          enterAsCopy(game, obj, node);
-          continue;
+          if (copies >= MOST_COPIES_ON_ENTERING || !enterAsCopy(game, obj, node, ability)) continue;
+          // CR 707.5, 614.12: now it enters as what it copies, with what that says of entering.
+          const copied = characteristicsOf(game, obj);
+          for (const [counter, amount] of enteringCounters(copied)) {
+            if (counterCount(obj, counter) === 0) addCounters(game, obj, counter, amount, { source: obj.id });
+          }
+          applySelfEntryReplacements(game, obj, fromZone, copies + 1);
+          if (!copiedAgain(game, obj, node)) entersWithAsACopy(game, obj, node);
+          return;
         }
         if (!isSelfEntry(node)) continue;
         if (kind === EK.ENTERS_AS_CHOICE) {
@@ -682,6 +690,30 @@ export function applySelfEntryReplacements(game: Game, obj: GameObject, fromZone
     }
   }
 }
+
+/** A Clone copying a Clone that copied nothing may copy again (CR 707.5); this many times, no more. */
+const MOST_COPIES_ON_ENTERING = 4;
+
+/** CR 707.9e: whether another copy effect came after this one, as it entered: this one's extra counters don't happen. */
+function copiedAgain(game: Game, obj: GameObject, node: Effect): boolean {
+  const last = [...game.continuousEffects].reverse().find((ce) => ce.source === obj.id && (ce.effect as CopyEffect).copied !== undefined);
+  return last !== undefined && (last.effect as CopyEffect).madeBy !== node;
+}
+
+/** "Except it enters with an additional +1/+1 counter on it if it's a creature" (CR 707.9e-f). */
+export function entersWithAsACopy(game: Game, obj: GameObject, node: Effect, original: GameObject | null = null): void {
+  const copied = original ?? (game.objects.get(num((lastCopyOf(game, obj)?.effect as CopyEffect | undefined)?.copy_source)) ?? null);
+  for (const counters of list(node.copy_except?.enters_with) as Effect[]) {
+    if (list(counters.keywords).includes(COPIES_YOURS) && copied?.controller !== obj.controller) continue;
+    if (counters.targets != null && !matchHooks().matches(game, obj, counters.targets, { source: obj.id, controller: obj.controller })) continue;
+    const amount = matchHooks().evaluate(game, counters.amount!, { source: obj.id, controller: obj.controller, xValue: obj.xValue });
+    if (amount > 0) addCounters(game, obj, str(counters.counter_type), amount, { source: obj.id });
+  }
+}
+/** The parser's `clauses.COPIES_YOURS`. */
+const COPIES_YOURS = "if you control what it copies";
+const lastCopyOf = (game: Game, obj: GameObject) =>
+  [...game.continuousEffects].reverse().find((ce) => ce.source === obj.id && (ce.effect as CopyEffect).copied !== undefined);
 
 /**
  * How many counters "enters with" gives: a number the card says, or one
@@ -914,21 +946,21 @@ function isEntryCopy(effect: Effect): boolean {
 /**
  * CR 614.1c, 706.2: the permanent enters already being something else. The
  * agent's `chooseCopyTarget` (null declines); without one, the biggest
- * candidate by power, then mana value, then id, so replays match. The
- * "except it's a Shapeshifter" tail isn't modelled (the parser consumes it).
+ * candidate by power, then mana value, then id, so replays match. Returns
+ * whether it became one.
  */
-function enterAsCopy(game: Game, obj: GameObject, effect: Effect): void {
+function enterAsCopy(game: Game, obj: GameObject, effect: Effect, ability: Ability): boolean {
   const spec = effect.targets ?? null;
-  if (spec === null) return;
+  if (spec === null) return false;
   const candidates = matchHooks()
     .find(game, spec, { source: obj.id, controller: obj.controller })
     .filter((other) => other.id !== obj.id);
-  if (candidates.length === 0) return; // it enters as itself
+  if (candidates.length === 0) return false; // it enters as itself
   const agent = entryAgent(game, obj.controller);
   let chosen: GameObject;
   if (typeof agent.chooseCopyTarget === "function") {
     const picked = agent.chooseCopyTarget(game, obj.controller, candidates);
-    if (picked == null) return;
+    if (picked == null) return false;
     chosen = picked;
   } else {
     const key = (o: GameObject): [number, number, number] => {
@@ -940,9 +972,11 @@ function enterAsCopy(game: Game, obj: GameObject, effect: Effect): void {
       return a[0] > b[0] || (a[0] === b[0] && (a[1] > b[1] || (a[1] === b[1] && a[2] > b[2]))) ? o : best;
     });
   }
-  copyPermanent(game, obj, chosen, { except: effect.copy_except ?? null });
+  copyPermanent(game, obj, chosen, { except: effect.copy_except ?? null, ability, duration: num(effect.duration), madeBy: effect });
+  if (list(effect.keywords).includes("tapped")) obj.tapped = true; // "enter tapped as a copy of" (Vesuva)
   invalidateAllCharacteristics(game);
   logRecord(game, `${characteristicsOf(game, obj).name} enters as a copy`, { kind: "replace", player: obj.controller });
+  return true;
 }
 
 /** Whether this effect is one of the "as it enters" shapes (by its text, as the parser marks them). */

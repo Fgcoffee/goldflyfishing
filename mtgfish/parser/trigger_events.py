@@ -201,8 +201,18 @@ def _attack_with_several(stream: Stream) -> TriggerCondition | None:
             once_each_turn=bool(stream.accept_phrase("for the first time each turn")),
             text="whenever you attack with enough power",
         )
+    mark = stream.mark()
+    if stream.accept_phrase("an opponent attacks with creatures") and stream.at(","):
+        # "..., if two or more of those creatures are attacking you ..." (Mangara, the Diplomat).
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.ATTACKERS_DECLARED}), players=PlayerFilter(PlayerScope.OPPONENT), text="whenever an opponent attacks",
+        )
+    stream.reset(mark)
+    whom = ""
     if stream.accept_phrase("a player attacks with"):
         players = PlayerFilter(PlayerScope.EACH_PLAYER)
+    elif stream.accept_phrase("an opponent attacks you with"):
+        players, whom = PlayerFilter(PlayerScope.OPPONENT), "you"
     elif stream.accept_phrase("an opponent attacks with") or stream.accept_phrase("another player attacks with"):
         players = PlayerFilter(PlayerScope.OPPONENT)
     else:
@@ -218,7 +228,7 @@ def _attack_with_several(stream: Stream) -> TriggerCondition | None:
         players=players,
         trigger_if=Condition(
             kind=ConditionKind.OBJECT_COUNT,
-            filter=replace(spec, count=None, up_to=False, attacking=True),
+            filter=replace(spec, count=None, up_to=False, attacking=True, attacks=whom),
             constraint=NumericConstraint.at_least(number),
             text=f"{number} or more of them attack",
         ),
@@ -504,3 +514,55 @@ _READERS = (
     _day_and_night,
     _unattached,
 )
+
+
+# -- cards put into exile or a library (CR 400.7, 406.2) ----------------------------------
+
+#: "From your library and/or your graveyard", "from graveyards and/or the battlefield".
+_ORIGINS = {
+    "your library": (Zone.LIBRARY, True), "your graveyard": (Zone.GRAVEYARD, True), "your hand": (Zone.HAND, True),
+    "graveyards": (Zone.GRAVEYARD, False), "the battlefield": (Zone.BATTLEFIELD, False),
+}
+
+
+def _origins(stream: Stream) -> tuple[frozenset[Zone], bool] | None:
+    """Where from, and whether that is all yours; no zones at all for anywhere."""
+    if not stream.accept("from"):
+        return None
+    if stream.accept("anywhere"):
+        return frozenset(), False
+    found = []
+    while True:
+        said = next((words for words in _ORIGINS if stream.accept_phrase(words)), None)
+        if said is None:
+            return None
+        found.append(_ORIGINS[said])
+        if not stream.accept_phrase("and or") and not stream.accept("and", "or"):
+            break
+    yours = {own for _, own in found}
+    return None if len(yours) > 1 else (frozenset(zone for zone, _ in found), yours == {True})
+
+
+def cards_put_somewhere(stream: Stream, subject: ObjectFilter) -> TriggerCondition | None:
+    """"Whenever one or more cards are put into exile from your library and/or
+    your graveyard" (Laelia), "... into a library from anywhere" (Wan Shi
+    Tong). A token isn't a card (CR 108.2b), and moving a card about in one
+    library isn't putting it there from anywhere."""
+    mark = stream.mark()
+    of_cards = mark > 0 and stream.tokens[mark - 1].lower in ("card", "cards")
+    if of_cards and stream.accept("is", "are") and stream.accept_phrase("put into"):
+        to = Zone.EXILE if stream.accept("exile") else Zone.LIBRARY if stream.accept_phrase("a library") else None
+        whence = None if to is None else _origins(stream)
+        if whence is not None:
+            zones, yours = whence
+            owner = ControllerRelation.YOU if yours else subject.owner
+            return TriggerCondition(
+                event_kinds=frozenset({EventKind.ZONE_CHANGE}),
+                subject=replace(subject, zones=frozenset(), owner=owner, is_token=False),
+                from_zones=zones or frozenset(zone for zone in Zone if zone is not to),
+                to_zones=frozenset({to}),
+                uses_last_known_information=True,
+                text=f"whenever cards are put into {'exile' if to is Zone.EXILE else 'a library'}",
+            )
+    stream.reset(mark)
+    return None

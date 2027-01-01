@@ -6,10 +6,10 @@
  * none are left.
  */
 
-import type { Condition, ObjectFilter, PlayerFilter } from "../../ir";
+import type { Condition, ObjectFilter, PlayerFilter, Value } from "../../ir";
 import { CardType, Phase, Step, Zone } from "../../kernel/enums";
 import { EventKind, looksBackInTime, type GameEvent } from "../../kernel/events";
-import { BoardRead, COMBAT_PHASES_KEY, drawStepStartKey, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
+import { BoardRead, COMBAT_PHASES_KEY, drawStepStartKey, notedKey, noteBoardRead, player as playerOf, turnHistoryCountKey, turnHistoryKey, type Game } from "../../kernel/game";
 import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { charsManaValue, hasType } from "../cr200_parts_of_a_card/characteristics";
@@ -21,7 +21,7 @@ import { paidAdditionalKeywords } from "../cr700_additional_rules/paid_costs";
 import { ConditionKind, ControllerRelation, PlayerScope, ValueKind } from "./enums";
 import { combatOf, compare, find, matches, partnerOf, resolvePlayers } from "./matching";
 import { turnObjectCount } from "../turn_objects";
-import { evaluate, manaSpentOf, popcount, type EvaluateOptions } from "./values";
+import { evaluate, manaSpentOf, paidAsItWas, popcount, type EvaluateOptions } from "./values";
 
 export interface HoldsOptions {
   readonly source?: ObjectId;
@@ -61,8 +61,12 @@ function attackingTheMostLife(game: Game, source: ObjectId): boolean {
 function rememberedMatches(game: Game, condition: Condition, remembered: readonly ObjectId[], controller: PlayerId, source: ObjectId): boolean {
   if (remembered.length === 0 || !condition.filter) return false;
   const filter = condition.filter;
+  const types = num(filter.types_any) | num(filter.types_all);
+  const noPermanent = types !== 0 && (types & ~(CardType.INSTANT | CardType.SORCERY)) === 0;
   return remembered.some((id) => {
-    const obj = game.objects.get(id);
+    const it = game.objects.get(id);
+    // "Whenever a face-down creature you control dies, exile it if it's an instant or sorcery card": the card it is now.
+    const obj = noPermanent && it?.zone === Zone.BATTLEFIELD && it.supersededBy ? game.objects.get(it.supersededBy) : it;
     return obj !== undefined && matches(game, obj, filter, { controller, source, allowStale: true });
   });
 }
@@ -106,6 +110,15 @@ function playersAsked(game: Game, spec: PlayerFilter, options: HoldsOptions): Pl
     default:
       return resolvePlayers(game, spec, { controller: options.controller ?? NO_PLAYER });
   }
+}
+
+const OF_THE_EVENT: ReadonlySet<number> = new Set([PlayerScope.TRIGGER_PLAYER, PlayerScope.TRIGGER_SOURCE_CONTROLLER, PlayerScope.TRIGGER_OBJECT_CONTROLLER, PlayerScope.ATTACKED_PLAYER]);
+
+/** A value, one the event's player has told of them ("no opponent has more life than that player"); null if there is nobody. */
+function theirOwn(game: Game, value: Value, asked: EvaluateOptions, options: HoldsOptions): number | null {
+  if (!value.players || !OF_THE_EVENT.has(num(value.players.scope))) return evaluate(game, value, asked);
+  const [who] = playersAsked(game, value.players, options);
+  return who === undefined ? null : evaluate(game, { ...value, players: { ...value.players, scope: PlayerScope.THAT_PLAYER } as PlayerFilter }, { ...asked, thatPlayer: who });
 }
 
 /** How much of something happened in the turn `history` tells of, against a constraint; "count" asks how many times. */
@@ -157,6 +170,12 @@ function objectOfEvent(game: Game, event: GameEvent | null | undefined): GameObj
  */
 function castObject(game: Game, condition: Condition, source: ObjectId, event: GameEvent | null | undefined): GameObject | undefined {
   return flag(condition.filter?.remembered) ? objectOfEvent(game, event) : game.objects.get(source);
+}
+
+/** "If *you* cast it", of what entered (CR 400.7d): who cast it, whoever controls it now. Otherwise whoever did. */
+function castByThem(condition: Condition, obj: GameObject | undefined, controller: PlayerId): GameObject | undefined {
+  const asks = flag(condition.filter?.remembered) && condition.players != null && num(condition.players.scope) === PlayerScope.YOU;
+  return asks && obj?.castBy !== controller ? undefined : obj;
 }
 
 /** One player's count against a value, player by player: "an opponent controls more lands than you". */
@@ -220,18 +239,21 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       return triggerObjectMatches(game, condition, event, source, controller);
     case ConditionKind.VALUE_COMPARE: {
       if (!condition.value || !constraint) return false;
-      if (num(condition.value.kind) === ValueKind.OBJECT_EVENTS_THIS_TURN) {
+      const lastTurn = num(condition.value.kind) === ValueKind.OBJECT_EVENTS_LAST_TURN;
+      if (lastTurn || num(condition.value.kind) === ValueKind.OBJECT_EVENTS_THIS_TURN) {
         // "If that player didn't cast a creature spell this turn" (Predatory Advantage).
         const players = playersAsked(game, condition.value.players ?? YOU, options);
         if (players.length === 0) return false;
-        return compare(constraint.comparison, turnObjectCount(game, list(condition.value.event_kinds).map(num), condition.value.filter, players, { source, controller }), expectedValue());
+        return compare(constraint.comparison, turnObjectCount(game, list(condition.value.event_kinds).map(num), condition.value.filter, players, { source, controller, how: str(condition.value.counter_type), lastTurn }), expectedValue());
       }
-      return compare(constraint.comparison, evaluate(game, condition.value, { remembered, ...(options.thatPlayer === undefined ? {} : { thatPlayer: options.thatPlayer }), ...options.numbers, source, controller }), expectedValue());
+      const asked = { remembered, ...(options.thatPlayer === undefined ? {} : { thatPlayer: options.thatPlayer }), ...options.numbers, source, controller };
+      const [is, against] = [condition.value, constraint.value].map((value) => theirOwn(game, value, asked, options));
+      return is !== null && against !== null && compare(constraint.comparison, is!, against!);
     }
     case ConditionKind.ALWAYS:
       return true;
     case ConditionKind.WAS_CAST:
-      return castObject(game, condition, source, event)?.wasCast ?? false;
+      return castByThem(condition, castObject(game, condition, source, event), controller)?.wasCast ?? false;
     case ConditionKind.COMPARE_COUNTS:
       return compareCounts(game, condition, options);
     case ConditionKind.EVENT_THIS_TURN:
@@ -239,7 +261,7 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     case ConditionKind.EVENT_LAST_TURN:
       return happened(game, condition, options, game.lastTurnHistory);
     case ConditionKind.CAST_FROM: {
-      const from = castObject(game, condition, source, event)?.castFrom ?? null;
+      const from = castByThem(condition, castObject(game, condition, source, event), controller)?.castFrom ?? null;
       return from !== null && from === CAST_ZONES[str(condition.keyword)];
     }
     case ConditionKind.DAY_OR_NIGHT: {
@@ -284,10 +306,22 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       return existential(condition.players) ? results.some(Boolean) : results.every(Boolean);
     }
     case ConditionKind.IS_YOUR_TURN:
-      return game.activePlayer === controller;
+      // "Only during their own turns": that player's, not this permanent's controller's.
+      return condition.players == null ? game.activePlayer === controller : playersAsked(game, condition.players, options).includes(game.activePlayer);
+    case ConditionKind.SORCERY_TIMING:
+      // CR 307.1: a main phase of theirs, and nothing on the stack (not even what is resolving, CR 608.2n).
+      return (
+        (game.phase === Phase.PRECOMBAT_MAIN || game.phase === Phase.POSTCOMBAT_MAIN) && game.stack.length === 0 &&
+        playersAsked(game, condition.players ?? YOU, options).includes(game.activePlayer)
+      );
     case ConditionKind.COUNTER_COUNT: {
       if (!constraint) return false;
-      const subject = game.objects.get(subjectOf(condition, source));
+      // "If *it* had a +1/+1 counter on it": what was just acted on, or what the event was about as it last was
+      // (CR 603.10a); the permanent itself where nothing else has been named.
+      const it = flag(condition.filter?.remembered) && list(condition.filter?.specific).length === 0
+        ? game.objects.get(remembered[0] ?? NO_OBJECT) ?? objectOfEvent(game, event)
+        : undefined;
+      const subject = it ?? game.objects.get(subjectOf(condition, source));
       if (subject === undefined) return false;
       return compare(constraint.comparison, counterCount(subject, condition.counter_type ?? ""), expectedValue());
     }
@@ -305,6 +339,16 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     case ConditionKind.WORD_WAS_CHOSEN: {
       const subject = game.objects.get(subjectOf(condition, source));
       return subject !== undefined && subject.chosenWord !== "" && subject.chosenWord.toLowerCase() === str(condition.counter_type).toLowerCase();
+    }
+    case ConditionKind.COST_PAID_MATCHES: {
+      // "If the sacrificed creature was a Human": an object the cost used, as it last existed (CR 608.2h).
+      const filter = condition.filter;
+      if (!filter) return false;
+      return (game.objects.get(source)?.costPaidObjects ?? []).some((id) => {
+        const paid = game.objects.get(id);
+        const chars = paidAsItWas(game, id);
+        return paid !== undefined && chars !== null && matches(game, paid, filter, { source, controller, override: chars, allowStale: true });
+      });
     }
     case ConditionKind.IS_PREPARED:
       return game.preparedPermanents.has(subjectOf(condition, source));
@@ -384,7 +428,28 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
     case ConditionKind.HAS_CITYS_BLESSING:
       return controller !== NO_PLAYER && playerOf(game, controller).hasCityBlessing;
     case ConditionKind.IS_MONARCH:
-      return controller !== NO_PLAYER && playerOf(game, controller).isMonarch;
+      // "An opponent is the monarch", "that player is the monarch"; otherwise you.
+      return playersAsked(game, condition.players ?? YOU, options).some((p) => playerOf(game, p).isMonarch);
+    case ConditionKind.AS_IT_WAS_CAST: {
+      const spell = game.objects.get(source);
+      if (spell === undefined || !spell.wasCast) return false; // CR 707.10: a copy wasn't cast
+      // Still being cast: the modes are chosen for what holds now (CR 601.2b).
+      if (spell.asItWasCast === null) return spell.zone === Zone.STACK && list(condition.operands).every((c) => holds(game, c, options));
+      return spell.asItWasCast.get(JSON.stringify(condition.operands)) ?? false;
+    }
+    case ConditionKind.TAPPED_BY_ATTACKING:
+      return event?.kind === EventKind.TAPPED && event.data[0] === "attacking";
+    case ConditionKind.NOTED_THIS_TURN:
+      return game.turnHistory.has(notedKey(str(condition.keyword), source));
+    case ConditionKind.CARDS_ABOVE: {
+      // CR 404.2: a graveyard is ordered, the newest card on top.
+      const obj = game.objects.get(source);
+      if (obj === undefined || obj.zone !== Zone.GRAVEYARD || !condition.filter || !constraint) return false;
+      const pile = playerOf(game, obj.owner).graveyard;
+      const above = pile.slice(pile.indexOf(obj.id) + 1, str(condition.keyword) === "directly" ? pile.indexOf(obj.id) + 2 : undefined);
+      const fits = above.filter((id) => matches(game, game.objects.get(id)!, condition.filter!, { source, controller }));
+      return compare(constraint.comparison, fits.length, expectedValue());
+    }
     case ConditionKind.COMPLETED_DUNGEON: {
       // CR 309.7: read the record.
       if (controller === NO_PLAYER) return false;
@@ -417,6 +482,7 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       if (str(condition.keyword) === "tribute") return spell?.tributePaid ?? false; // CR 702.104b
       if (spell === undefined || spell.additionalCostsPaid.length === 0) return false;
       if (!str(condition.keyword)) return true;
+      if (str(condition.keyword) === "kicker twice") return paidAdditionalKeywords(game, spell).filter((k) => k === "kicker").length > 1; // CR 702.33f
       // CR 702.33e, 702.175b: a rider is linked to its own keyword's cost
       // (CR 607): "if its offspring cost was paid" isn't answered by kicker.
       return paidAdditionalKeywords(game, spell).includes(str(condition.keyword).toLowerCase());

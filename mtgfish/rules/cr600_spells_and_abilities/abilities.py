@@ -193,6 +193,9 @@ class TriggerCondition:
     #: "Is tapped for mana *of the chosen color*" (Gauntlet of Power): the
     #: mana, as the event's data gives its colours, includes that one.
     mana_of_chosen_color: bool = field(default=False, repr=False)
+    #: "Whenever you tap a permanent *for {C}*" (CR 106.12a): that some of the
+    #: mana produced was colorless.
+    colorless_mana: bool = field(default=False, repr=False)
 
     text: str = ""
 
@@ -227,6 +230,9 @@ class Ability:
     #: cost on the turn it entered, symbol by symbol as CR 118.7 reduces.
     reduced_by_own_mana_cost_on_entry: bool = False
     activation_condition: Condition = ALWAYS
+    #: CR 602.2: who else may activate it - "any player", or "opponents" for
+    #: "only your opponents may activate this ability" (not its controller).
+    activators: str = ""
 
     # -- triggered ----------------------------------------------------------
     trigger: TriggerCondition | None = None

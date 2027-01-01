@@ -8058,9 +8058,7 @@
   "oracle_id": "9b06f2bf-146d-4b30-b467-e16f1a942253"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 8,
@@ -8111,9 +8109,47 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-plain-you-can-cast",
-        "text": "You can cast spells only during your turn and you can cast no more than two spells each turn ."
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "condition": {
+           "$": "Condition",
+           "kind": 22,
+           "operands": [
+            {
+             "$": "Condition",
+             "kind": 6,
+             "text": "during your turn"
+            }
+           ],
+           "text": "at any other time"
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "can't cast spell"
+         },
+         {
+          "$": "Restriction",
+          "act": 0,
+          "per_turn": 2,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't cast spell"
+         }
+        ],
+        "text": "You can cast spells only during your turn and you can cast no more than two spells each turn"
        }
       ],
       "kind": 3,
@@ -8173,37 +8209,8 @@
     "card_hash": "1d1e7e76d876c074df2ef16531716030",
     "face": 0,
     "face_name": "Fires of Invention",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "not fully consumed",
-      "remaining": [
-       "You",
-       "can",
-       "cast",
-       "spells",
-       "only",
-       "during",
-       "your",
-       "turn",
-       "and",
-       "you",
-       "can",
-       "cast",
-       "no",
-       "more",
-       "than",
-       "two",
-       "spells",
-       "each",
-       "turn",
-       "."
-      ],
-      "rule": "plain",
-      "text": "You can cast spells only during your turn and you can cast no more than two spells each turn."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Fires of Invention",
     "oracle_id": "27e27681-9221-4e64-8c78-e153a86bc6e0"

@@ -65,7 +65,7 @@
    "face": 0,
    "face_name": "Meren of Clan Nel Toth",
    "card_hash": "0ed6bf5bf2c57b490958127012f31cd4",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -112,9 +112,70 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-triggered-if-that-cards",
-       "text": "If that card's mana value is less than or equal to the number of experience counters you have , return it to the battlefield . Otherwise , put it into your hand ."
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "zones": {
+         "$set": [
+          3
+         ]
+        },
+        "owner": 1
+       },
+       "is_targeted": true,
+       "text": "choose target"
+      },
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 18,
+        "filter": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "zones": {
+          "$set": []
+         },
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 3,
+          "value": {
+           "$": "Value",
+           "kind": 22071,
+           "players": {
+            "$": "PlayerFilter"
+           }
+          }
+         }
+        },
+        "text": "its mana value ..."
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 33,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "zone": 2,
+         "text": "return"
+        }
+       ],
+       "otherwise": [
+        {
+         "$": "Effect",
+         "kind": 28,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "zone": 1,
+         "text": "put into a zone"
+        }
+       ],
+       "text": "if"
       }
      ],
      "text": "At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.",
@@ -132,53 +193,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.",
-     "reason": "not fully consumed",
-     "consumed": 16,
-     "remaining": [
-      "If",
-      "that",
-      "card's",
-      "mana",
-      "value",
-      "is",
-      "less",
-      "than",
-      "or",
-      "equal",
-      "to",
-      "the",
-      "number",
-      "of",
-      "experience",
-      "counters",
-      "you",
-      "have",
-      ",",
-      "return",
-      "it",
-      "to",
-      "the",
-      "battlefield",
-      ".",
-      "Otherwise",
-      ",",
-      "put",
-      "it",
-      "into",
-      "your",
-      "hand",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

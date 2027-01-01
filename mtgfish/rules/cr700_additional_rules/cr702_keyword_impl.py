@@ -3818,6 +3818,7 @@ def _transmute(instance: KeywordInstance) -> tuple[Ability, ...]:
                     ),
                     zone=Zone.HAND,
                     amount=Value.of(1),
+                    keywords=("not shuffled yet",),
                     text="search for a card with the same mana value as the discarded card",
                 ),
                 Effect(EffectKind.SHUFFLE, players=YOU, text="then shuffle"),
@@ -3829,6 +3830,11 @@ def _transmute(instance: KeywordInstance) -> tuple[Ability, ...]:
             text=instance.text or instance.name,
         ),
     )
+
+
+_SACRIFICE_THIS = CostComponent(
+    CostKind.SACRIFICE, amount=Value.of(1), filter=SOURCE_ONLY, text="sacrifice this creature"
+)
 
 
 @register("Transfigure")
@@ -3845,15 +3851,23 @@ def _transfigure(instance: KeywordInstance) -> tuple[Ability, ...]:
                     EffectKind.SEARCH_LIBRARY,
                     players=YOU,
                     targets=ObjectFilter(
-                        types_all=CardType.CREATURE, zones=frozenset({Zone.LIBRARY})
+                        types_all=CardType.CREATURE,
+                        zones=frozenset({Zone.LIBRARY}),
+                        # "As this creature": what it last was (CR 608.2h).
+                        mana_value=NumericConstraint(
+                            Comparison.EQ,
+                            Value(kind=ValueKind.MANA_VALUE, of_affected=False),
+                        ),
                     ),
                     zone=Zone.BATTLEFIELD,
                     amount=Value.of(1),
+                    keywords=("not shuffled yet",),
                     text="search for a creature with the same mana value",
                 ),
                 Effect(EffectKind.SHUFFLE, players=YOU, text="then shuffle"),
             ),
-            cost=instance.cost or Cost(()),
+            # The cost printed is all but the sacrifice, as transmute's is all but the discard.
+            cost=Cost((*(instance.cost or Cost(())).components, _SACRIFICE_THIS)),
             timing=Timing.SORCERY,
             keyword=instance.name,
             text=instance.text or instance.name,

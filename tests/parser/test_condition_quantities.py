@@ -159,8 +159,9 @@ def test_a_test_about_it_is_asked_of_it():
     assert condition.filter.attacking
 
 
-def test_several_creatures_attacking_is_not_one_object():
-    assert unread("three or more creatures are attacking")
+def test_several_creatures_attacking_are_counted():
+    condition = read("three or more creatures are attacking")
+    assert condition.kind.name == "OBJECT_COUNT" and condition.filter.attacking and condition.constraint.value.constant == 3
 
 
 # -- values -------------------------------------------------------------------------

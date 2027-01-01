@@ -408,11 +408,18 @@ def _pay_life(stream: Stream) -> CostComponent | None:
     return CostComponent(CostKind.PAY_LIFE, amount=amount, text="pay life")
 
 
+#: How many counters a cost may take without a number (CR 107.3): "one or more" is an X of at least 1.
+HOW_MANY_COUNTERS = ("all", "any number of", "one or more")
+
+
 def _remove_counters(stream: Stream) -> CostComponent | None:
     mark = stream.mark()
     if not stream.accept("remove"):
         return None
-    amount = parse_value(stream) or Value.of(1)
+    # "Remove all charge counters from this", "remove any number of storage counters from this": an X, announced
+    # with the ability or told by what's there (``paying.ts`` ``settledX``).
+    so_many = next((words for words in HOW_MANY_COUNTERS if stream.accept_phrase(words)), "")
+    amount = Value(kind=ValueKind.X) if so_many else parse_value(stream) or Value.of(1)
     token = stream.peek()
     if token.kind is TokenKind.PT:
         stream.next()
@@ -449,8 +456,8 @@ def _remove_counters(stream: Stream) -> CostComponent | None:
             amount=amount,
             filter=replace(spec, count=None),
             among=bool(among),
-            text="remove counters",
-        )
+            text=f"remove {so_many} counters" if so_many else "remove counters",
+        ) if so_many != "all" else None
     stream.accept("this")
     # The module already knows every noun a card uses for itself; this one
     # place listed three of them, so "remove a wish counter from this
@@ -461,7 +468,7 @@ def _remove_counters(stream: Stream) -> CostComponent | None:
         counter_type=counter,
         amount=amount,
         filter=SELF,
-        text="remove counters",
+        text=f"remove {so_many} counters" if so_many else "remove counters",
     )
 
 

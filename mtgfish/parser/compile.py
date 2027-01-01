@@ -19,6 +19,7 @@ from ..rules.cr700_additional_rules.keywords import lookup as keyword_lookup
 from ..rules.kernel.enums import Timing, Zone
 from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter, PlayerFilter, PlayerScope, Value, ValueKind
+from .counter_moves import so_many_paid
 from .clauses import AS_IT_ENTERS, _THE_COPIES, parse_effects, pile_references_ok
 from .errors import ParseFailure
 from .normalize import normalize
@@ -1281,6 +1282,10 @@ def _parse_line_body(
             return [either]
     if line.text.lower().startswith(("to solve - ", "to solve -- ")):
         return _to_solve(line, result)
+    if "equal to the difference" in line.text and not line.chapters:
+        again = _said_again(line, is_permanent)
+        if again is not None:
+            return again
     if is_permanent and ("The same is true for " in line.text or "This effect doesn't remove " in line.text or line.text.startswith("All cards that aren't ")):
         again = _said_again(line, is_permanent)
         if again is not None:
@@ -2065,8 +2070,10 @@ def _unread_ability(ability: Ability) -> bool:
 def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> list[Ability]:
     if line.chapters:
         return _chapter(line, result)
+    from .asked_more import the_nth_time, what_was_asked
+
     stream = Stream.of(line.text)
-    trigger = parse_trigger(stream)
+    trigger = the_nth_time(parse_trigger(stream), stream)
     if trigger is None:
         result.failures.append(
             ParseFailure(
@@ -2120,6 +2127,12 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
     if effects is not None and trigger.subject is not None and trigger.subject.source_only:
         effects = _end_of_combat_it_is_source(effects)
     effects = _that_card_was_milled(_it_is_this(effects, line.text), line.text)
+    if effects is not None:
+        effects = what_was_asked(trigger, effects)
+    if effects is not None and trigger.batched:
+        from .asked import among_those_that_came
+
+        trigger, effects = among_those_that_came(trigger, effects)
     if effects is not None and trigger.alternatives:
         effects, it_read = _compound_it(trigger, effects)
         whole_trigger = whole_trigger and it_read
@@ -2243,10 +2256,12 @@ def _trigger_zones(trigger, effects):
 
     if trigger.functions_in != BATTLEFIELD_ONLY:
         return trigger
-    if trigger.intervening_if is not None and _from_the_graveyard(trigger.intervening_if):
+    said = _where_it_says(trigger.intervening_if)
+    if said is not None:
         # "At the beginning of your upkeep, if this card is in your
-        # graveyard, ...": it says where it functions (CR 113.6b).
-        return _replace(trigger, functions_in=GRAVEYARD_ONLY)
+        # graveyard, ...", "... if this is in the command zone or on the
+        # battlefield": it says where it functions (CR 113.6b).
+        return _replace(trigger, functions_in=said)
     subject = trigger.subject
     if subject is not None and subject.source_only:
         # "When this is put into a graveyard from anywhere" (Kozilek, Butcher
@@ -2288,6 +2303,7 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
 
         cost = Cost((CostComponent(CostKind.UNPARSED, text=cost_text.strip()),))
 
+    activators, effect_text = _who_may_activate(effect_text)
     stream = Stream.of(effect_text)
     # CR 606.3: loyalty abilities are sorcery-speed and once per turn per
     # permanent, regardless of what the ability itself says.
@@ -2316,6 +2332,8 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
     effects = _modal_effects(line, stream, result) if line.modes else parse_effects(stream)
     paid, _, body_text = line.text.partition(":")
     effects = _that_card_was_milled(_it_is_this(effects, body_text, paid), body_text)
+    if effects is not None:
+        effects = so_many_paid(cost, effects)
 
     def build(body) -> Ability:
         # Which zones the ability works in depends on the effects as well as
@@ -2336,10 +2354,29 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
             only_once=activation.only_once,
             functions_in=zones,
             activation_condition=activation.condition,
+            activators=activators,
             text=line.text,
         )
 
     return [_finish(line.text, stream, effects, result, rule="activated", build=build)]
+
+
+_ACTIVATORS = re.compile(r"\s*(Any player|Only your opponents) may activate this ability(?:,? (?:but|and) only ([^.]+))?\.$")
+#: When, as it is said of whoever activates it, and as it is said of you: "you" is whoever does (CR 602.2a, 109.5).
+_THEIR_WINDOW = {
+    None: "", "as a sorcery": " Activate only as a sorcery.", "during their turn": " Activate only during your turn.",
+    "during any upkeep step": " Activate only during any upkeep step.", "during their draw step": " Activate only during your draw step.",
+}
+
+
+def _who_may_activate(effect_text: str) -> tuple[str, str]:
+    """"Any player may activate this ability" (CR 602.2): who besides its controller, and the rest of the text with any
+    window said of them as it is said of you."""
+    found = _ACTIVATORS.search(effect_text)
+    if found is None or found.group(2) not in _THEIR_WINDOW:
+        return "", effect_text
+    who = "any player" if found.group(1) == "Any player" else "opponents"
+    return who, effect_text[: found.start()] + _THEIR_WINDOW[found.group(2)]
 
 
 GRAVEYARD_ONLY = frozenset({Zone.GRAVEYARD})
@@ -2547,6 +2584,8 @@ def _activation_condition(effect_text: str) -> _Activation:
                     text="only during your upkeep",
                 )
             )
+        elif lowered == "during your draw step":
+            conditions.append(step(Comparison.EQ, Step.DRAW, PlayerFilter(PlayerScope.YOU), "only during your draw step"))
         elif lowered in ("during your turn", "on your turn"):
             conditions.append(
                 Condition(
@@ -2853,7 +2892,7 @@ def _mode_upgrade(
             # Depth Defiler asks it from a cast trigger, which isn't
             # checked in either engine.
             return None
-        if any(t.lower in ("and", "or") for t in stream.tokens[start : stream.mark()]):
+        if condition.kind is not ConditionKind.AS_IT_WAS_CAST and any(t.lower in ("and", "or") for t in stream.tokens[start : stream.mark()]):
             return None
         if stream.at_phrase("as you cast this spell"):
             if not is_spell:
@@ -3122,6 +3161,19 @@ def _x_decides(gate) -> bool:
     return _names_in(gate, lambda node: getattr(node, "kind", None) is ValueKind.X)
 
 
+def _where_it_says(gate):
+    """The zones "if this card is in ..." names (CR 113.6b), or None."""
+    if gate is None:
+        return None
+    if gate.kind is ConditionKind.AND:
+        return next((zones for zones in map(_where_it_says, gate.operands) if zones is not None), None)
+    if gate.kind is ConditionKind.CARDS_ABOVE:
+        return GRAVEYARD_ONLY  # "if this card is in your graveyard with three or more creature cards above it"
+    spec = gate.filter
+    there = gate.kind is ConditionKind.OBJECT_COUNT and spec is not None and spec.source_only and gate.constraint == NumericConstraint.at_least(1)
+    return spec.zones if there and spec.zones and spec.zones != BATTLEFIELD_ONLY else None
+
+
 def _from_the_graveyard(gate) -> bool:
     """"As long as this card is in your graveyard, ..." (Anger, Wonder): the
     ability says where it functions, and that is the only place it does (CR
@@ -3386,7 +3438,10 @@ def _alternative_cost_line(text: str):
     # "you may cast this spell without paying its mana cost"
     look = stream.mark()
     if stream.accept("cast") and (
-        stream.accept_phrase("this spell") or stream.accept("this")
+        stream.accept_phrase("this spell")
+        or stream.accept("this")
+        # "If this spell is the first spell you've cast this game, you may cast *it* ..." (Once Upon a Time)
+        or condition is not None and text.lower().startswith("if this spell is") and stream.accept("it")
     ):
         if stream.accept_phrase("without paying its mana cost"):
             stream.skip_punct(".")
@@ -3531,7 +3586,10 @@ def parse_inner_ability(text: str) -> Ability | None:
     that gains an ability the engine cannot run is worse than one that never
     gained it: the text says it happened.
     """
-    text = text.strip().strip('"').strip()
+    text = text.strip()
+    if text.count('"') % 2 or text[:1] == '"':
+        # Its own quotation marks, not those of an ability quoted in it.
+        text = text.strip('"').strip()
     if not text:
         return None
 

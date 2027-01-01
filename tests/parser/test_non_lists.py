@@ -150,15 +150,12 @@ def test_copy_exceptions_with_abilities(card_db):
     assert [a.keyword.lower() for a in kiki.abilities] == ["haste"]
 
 
-def test_a_copy_exception_it_cannot_read_is_not_dropped(card_db):
-    """Spark Double "enters with an additional counter": unread, not a plain copy."""
-    assert not _copy_exception("Spark Double")
-    from mtgfish.data.db import CardDatabase
-    from mtgfish.parser.compile import parse_card
-    from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
-
-    kinds = [e.kind for a in parse_card(CardDatabase().lookup("Spark Double")).faces[0].abilities for t in a.effects for e in t.walk()]
-    assert EffectKind.COPY_PERMANENT not in kinds
+def test_a_copy_enters_with_what_its_exception_adds(card_db):
+    """Spark Double: a +1/+1 counter if it's a creature, a loyalty counter if it's a planeswalker, and not legendary."""
+    (exception,) = _copy_exception("Spark Double")
+    assert exception.nonlegendary
+    assert [each.counter_type for each in exception.enters_with] == ["+1/+1", "loyalty"]
+    assert [each.targets.types_all.name for each in exception.enters_with] == ["CREATURE", "PLANESWALKER"]
 
 
 @pytest.mark.parametrize("name, costs, most", [("Three Steps Ahead", 3, 3), ("Fire Magic", 3, 1), ("Restoration Magic", 3, 1)])

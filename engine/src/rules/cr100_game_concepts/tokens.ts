@@ -22,14 +22,15 @@ import { ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { emit } from "../emit";
+import { addCounters } from "./actions";
 import { flag, ir, irEqual, list, num, str, strs } from "../ir_read";
 import { enterAttacking } from "../cr500_turn_structure/combat";
 import { constantOf } from "../cr600_spells_and_abilities/effect_props";
-import { copiableCharacteristics, intrinsicAbilities, withCopyExceptions } from "../cr600_spells_and_abilities/layers";
+import { characteristicsOf, copiableCharacteristics, intrinsicAbilities, withCopyExceptions } from "../cr600_spells_and_abilities/layers";
 import { manaValue } from "../mana/ir_value";
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import { replacementHooks } from "../cr600_spells_and_abilities/replacement_hooks";
-import { removeFromZone } from "../zones";
+import { chooseProtector, enteringCounters, removeFromZone } from "../zones";
 import { extraTokensInstead } from "../dummies";
 
 const STATIC: number = ir("AbilityKind.STATIC");
@@ -212,7 +213,13 @@ export function createTokens(
   spec: TokenSpec,
   controller: PlayerId,
   count = 1,
-  options: { source?: ObjectId; card?: unknown; applied?: ReadonlySet<ObjectId>; defender?: PlayerId } = {},
+  options: {
+    source?: ObjectId; card?: unknown; applied?: ReadonlySet<ObjectId>; defender?: PlayerId;
+    /** Attaches an Aura token to what it was said to be attached to; false where it can't be (CR 303.4i). */
+    onto?: (token: GameObject) => boolean;
+    /** Done as each token enters: "except it enters with an additional +1/+1 counter on it" (CR 707.9e). */
+    asItEnters?: (token: GameObject) => void;
+  } = {},
 ): GameObject[] {
   const source = options.source ?? NO_OBJECT;
   if (count <= 0) return [];
@@ -247,7 +254,21 @@ export function createTokens(
       continue;
     }
 
+    if (options.onto !== undefined && !options.onto(obj)) {
+      logRecord(game, `${name} is not created (nothing it can be attached to)`, { kind: "restriction" }); // CR 303.4i
+      removeFromZone(game, obj);
+      game.objects.delete(obj.id);
+      invalidateAllCharacteristics(game);
+      continue;
+    }
+
     created.push(obj);
+    // A token enters like anything else (CR 111.1, 614.12): a copy of a planeswalker with
+    // its loyalty counters (CR 306.5b), a copy of Triskelion with its three +1/+1 counters.
+    chooseProtector(game, obj);
+    for (const [counter, amount] of enteringCounters(characteristicsOf(game, obj))) addCounters(game, obj, counter, amount, { source: obj.id });
+    replacementHooks().applySelfEntryReplacements(game, obj);
+    options.asItEnters?.(obj);
     // CR 508.4: put onto the battlefield attacking - what it attacks is
     // chosen as it enters. It never "attacked" (no ATTACKS event).
     // "attacking that player": `defender`, or NO_PLAYER when that one can't be attacked.
@@ -266,7 +287,7 @@ export function createTokens(
     // Part of the one instruction: "create a tapped Treasure token" makes the tokens that join it tapped too.
     const how = { enters_tapped: spec.enters_tapped, enters_attacking: spec.enters_attacking };
     for (const extra of extras) {
-      created.push(...createTokens(game, { ...extra.spec, ...how } as TokenSpec, controller, extra.count, { ...options, card: undefined, applied }));
+      created.push(...createTokens(game, { ...extra.spec, ...how } as TokenSpec, controller, extra.count, { ...options, card: undefined, onto: undefined, asItEnters: undefined, applied }));
     }
   }
   return created;

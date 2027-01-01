@@ -22,7 +22,9 @@ from ..rules.kernel.query import (
     Value,
     ValueKind,
 )
+from .counter_moves import removed_this_way
 from .tokens import Stream
+from .who_did import who_did, who_is
 
 THAT_PLAYER = PlayerFilter(PlayerScope.REFERRED_PLAYER)
 
@@ -64,7 +66,7 @@ _DEEDS: tuple[tuple[str, tuple[EventKind, ...], int], ...] = (
 def turn_tally(stream: Stream) -> Value | None:
     """What follows "the number of" or "for each", when it's about this turn."""
     mark = stream.mark()
-    for reader in (_players_who, _life, _plainly_counted, _described):
+    for reader in (removed_this_way, _players_who, _life, _plainly_counted, _described):
         found = reader(stream)
         if found is not None:
             return found
@@ -82,7 +84,7 @@ def _who(stream: Stream) -> PlayerFilter | None:
 def _players_who(stream: Stream) -> Value | None:
     """"Opponent who lost life", "of your opponents who were dealt combat
     damage": players, each once."""
-    if stream.accept_phrase("of your opponents") or stream.accept("opponent", "opponents"):
+    if stream.accept_phrase("of your opponents") or stream.accept_phrase("your opponents") or stream.accept("opponent", "opponents"):
         players = EACH_OPPONENT
     elif stream.accept("player", "players"):
         players = EACH_PLAYER
@@ -94,6 +96,14 @@ def _players_who(stream: Stream) -> Value | None:
         if not stream.accept_phrase("this turn") and not stream.done and not stream.at("."):
             return None
         return Value(kind=ValueKind.PLAYERS_ATTACKED_THIS_TURN, players=players)
+    which = who_did(stream)
+    if which:
+        # "You draw a card for each opponent who drew a card this way."
+        return Value(kind=ValueKind.PLAYER_COUNT, players=replace(players, this_way=which))
+    who = who_is(stream)
+    if who is not None and not stream.at("this"):
+        # "Draw a card for each opponent who controls fewer creatures than you."
+        return Value(kind=ValueKind.PLAYER_COUNT, players=replace(players, who=who))
     if not stream.accept("who", "that"):
         return None
     for words, kinds, least in _DEEDS:

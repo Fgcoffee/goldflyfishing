@@ -151,7 +151,8 @@
              "$set": [
               4
              ]
-            }
+            },
+            "targets_only": true
            },
            "players": {
             "$": "PlayerFilter"

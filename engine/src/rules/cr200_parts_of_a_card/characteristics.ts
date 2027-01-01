@@ -11,7 +11,7 @@ import { NON_CREATURE_SUBTYPES } from "./non_creature_subtypes";
 import type { Ability, ManaCost } from "../../ir";
 import { num, str } from "../ir_read";
 import { CardType, Color, Supertype } from "../../kernel/enums";
-import { manaValue, ZERO_COST } from "../cr100_game_concepts/mana_value";
+import { manaValue, manaValueWithX, ZERO_COST } from "../cr100_game_concepts/mana_value";
 import { EMPTY_TYPE_LINE, typeLineText, type TypeLine } from "./typeline";
 
 export interface Characteristics {
@@ -36,6 +36,8 @@ export interface Characteristics {
   readonly everyCreatureType?: boolean;
   /** CR 712.8c: a transformed permanent keeps its front face's mana value. */
   readonly manaValueFromFront: number | null;
+  /** CR 202.3e: the number chosen for {X}, of an object on the stack; no characteristic itself, but its mana value counts it. */
+  readonly chosenX?: number;
 }
 
 export const EMPTY_CHARACTERISTICS: Characteristics = Object.freeze({
@@ -106,9 +108,9 @@ export function isLegendary(c: Characteristics): boolean {
   return (c.typeLine.supertypes & Supertype.LEGENDARY) !== 0;
 }
 
-/** CR 202.3. Callers on the stack add the chosen X themselves. */
+/** CR 202.3; {X} is the number chosen for it while the object is on the stack, and 0 elsewhere (CR 202.3e). */
 export function charsManaValue(c: Characteristics): number {
-  return c.manaValueFromFront ?? manaValue(c.manaCost);
+  return c.manaValueFromFront ?? (c.chosenX ? manaValueWithX(c.manaCost, c.chosenX) : manaValue(c.manaCost));
 }
 
 export function abilityKeyword(ability: Ability): string {

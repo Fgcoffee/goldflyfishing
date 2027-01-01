@@ -256,7 +256,6 @@ MATCHES = [
         "several-target-players-each",
         "any number of target players other than that player each draw cards equal to the number of curses attached to that player",
     ),
-    ("maximum-hand-size-set", "your maximum hand size is twenty"),
     ("maximum-hand-size-set", "the chosen player's maximum hand size is four"),
     (
         "maximum-hand-size-set",

@@ -64,7 +64,7 @@
    "face": 0,
    "face_name": "Demonic Covenant",
    "card_hash": "278ce835db0110c89272fb89bf10a0fa",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -121,12 +121,90 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "keywords": [
-        "drawback"
+       "kind": 35,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "token": {
+        "$": "TokenSpec",
+        "subtypes": [
+         "Demon"
+        ],
+        "colors": 4,
+        "power": {
+         "$": "Value",
+         "constant": 5
+        },
+        "toughness": {
+         "$": "Value",
+         "constant": 5
+        },
+        "keywords": [
+         "flying"
+        ]
+       },
+       "text": "create token"
+      },
+      {
+       "$": "Effect",
+       "kind": 22,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 2
+       },
+       "text": "mill"
+      },
+      {
+       "$": "Effect",
+       "kind": 1,
+       "condition": {
+        "$": "Condition",
+        "kind": 2003,
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 2
+         }
+        },
+        "text": "two of them share all card types",
+        "value": {
+         "$": "Value",
+         "kind": 201002,
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "this_way": "milled",
+          "zones": {
+           "$set": []
+          }
+         },
+         "counter_type": "all card types"
+        }
+       },
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 31,
+         "targets": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "text": "sacrifice"
+        }
        ],
-       "rule": "unread-triggered-if-two-cards",
-       "text": "If two cards that share all their card types were milled this way , sacrifice this enchantment ."
+       "text": "if"
       }
      ],
      "text": "At the beginning of your end step, create a 5/5 black Demon creature token with flying, then mill two cards. If two cards that share all their card types were milled this way, sacrifice this enchantment.",
@@ -144,38 +222,8 @@
      }
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "At the beginning of your end step, create a 5/5 black Demon creature token with flying, then mill two cards. If two cards that share all their card types were milled this way, sacrifice this enchantment.",
-     "reason": "not fully consumed",
-     "consumed": 23,
-     "remaining": [
-      "If",
-      "two",
-      "cards",
-      "that",
-      "share",
-      "all",
-      "their",
-      "card",
-      "types",
-      "were",
-      "milled",
-      "this",
-      "way",
-      ",",
-      "sacrifice",
-      "this",
-      "enchantment",
-      "."
-     ],
-     "rule": "triggered"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

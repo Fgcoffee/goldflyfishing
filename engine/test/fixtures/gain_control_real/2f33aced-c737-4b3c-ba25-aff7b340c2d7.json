@@ -69,8 +69,8 @@
        "keywords": [
         "drawback"
        ],
-       "rule": "unread-triggered-if-you-cant",
-       "text": "If you can't , tap this creature , and an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield ."
+       "rule": "unread-triggered-an-opponent-may",
+       "text": "an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield ."
       }
      ],
      "text": "At the beginning of your upkeep, sacrifice two Swamps. If you can't, tap this creature, and an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield.",
@@ -121,17 +121,8 @@
      "$": "ParseFailure",
      "text": "At the beginning of your upkeep, sacrifice two Swamps. If you can't, tap this creature, and an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield.",
      "reason": "not fully consumed",
-     "consumed": 11,
+     "consumed": 20,
      "remaining": [
-      "If",
-      "you",
-      "can't",
-      ",",
-      "tap",
-      "this",
-      "creature",
-      ",",
-      "and",
       "an",
       "opponent",
       "may",

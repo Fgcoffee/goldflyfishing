@@ -1,0 +1,4409 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 11608,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Hideaway"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Collector's Cage",
+     "oracle_text": "Hideaway 5 (When this artifact enters, look at the top five cards of your library, exile one face down, then put the rest on the bottom in a random order.)\n{1}, {T}: Put a +1/+1 counter on target creature you control. Then if you control three or more creatures with different powers, you may play the exiled card without paying its mana cost.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Collector's Cage",
+   "oracle_id": "8f5b71fd-469f-4370-a806-9bfefbae03a2",
+   "scryfall_uri": "https://scryfall.com/card/big/1/collectors-cage?utm_source=api"
+  },
+  "card_hash": "5d612f812ba394feac8d3789352dd3e7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 5
+        },
+        "kind": 998,
+        "rule": "keyword-hideaway",
+        "text": "Hideaway 5"
+       }
+      ],
+      "keyword": "Hideaway",
+      "kind": 3,
+      "text": "Hideaway 5"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "is_targeted": true,
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 103,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "zones": {
+            "$set": [
+             5
+            ]
+           }
+          },
+          "text": "you may play it"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 3
+          }
+         },
+         "kind": 2003,
+         "text": "you control so many different ones",
+         "value": {
+          "$": "Value",
+          "filter": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "kind": 7102,
+          "operands": [
+           {
+            "$": "Value",
+            "kind": 3
+           }
+          ]
+         }
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, {T}: Put a +1/+1 counter on target creature you control. Then if you control three or more creatures with different powers, you may play the exiled card without paying its mana cost."
+     }
+    ],
+    "card_hash": "5d612f812ba394feac8d3789352dd3e7",
+    "face": 0,
+    "face_name": "Collector's Cage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Collector's Cage",
+    "oracle_id": "8f5b71fd-469f-4370-a806-9bfefbae03a2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Collector's Cage",
+  "oracle_id": "8f5b71fd-469f-4370-a806-9bfefbae03a2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 10603,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Colossal Dreadmaw",
+     "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dinosaur"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Colossal Dreadmaw",
+   "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+   "scryfall_uri": "https://scryfall.com/card/j25/646/colossal-dreadmaw?utm_source=api"
+  },
+  "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     }
+    ],
+    "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+    "face": 0,
+    "face_name": "Colossal Dreadmaw",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Colossal Dreadmaw",
+    "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Colossal Dreadmaw",
+  "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 10,
+   "commander_legal": true,
+   "edhrec_rank": 16141,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 10,
+     "has_mana_cost": true,
+     "keywords": [
+      "Manifest"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Cryptic Pursuit",
+     "oracle_text": "Whenever you cast an instant or sorcery spell from your hand, manifest the top card of your library. (Put that card onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)\nWhenever a face-down creature you control dies, exile it if it's an instant or sorcery card. You may cast that card until the end of your next turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Cryptic Pursuit",
+   "oracle_id": "214cfbc8-369e-4035-9b65-80d0e0024889",
+   "scryfall_uri": "https://scryfall.com/card/ncc/70/cryptic-pursuit?utm_source=api"
+  },
+  "card_hash": "00b53f1e81f33b763bb4c10dfc159e19",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "manifest"
+        ],
+        "kind": 240,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "from_top": 1,
+         "owner": 1,
+         "zones": {
+          "$set": [
+           0
+          ]
+         }
+        },
+        "text": "manifest"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast an instant or sorcery spell from your hand, manifest the top card of your library.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "cast_from": {
+         "$set": [
+          1
+         ]
+        },
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "exile"
+         },
+         {
+          "$": "Effect",
+          "duration": 4,
+          "kind": 151,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "restrictions": [
+           {
+            "$": "Restriction",
+            "act": 0,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "may play from elsewhere"
+           }
+          ],
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_any": 192,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if ..."
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a face-down creature you control dies, exile it if it's an instant or sorcery card. You may cast that card until the end of your next turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "face_down": true,
+        "types_all": 4
+       },
+       "text": "whenever something dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "00b53f1e81f33b763bb4c10dfc159e19",
+    "face": 0,
+    "face_name": "Cryptic Pursuit",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cryptic Pursuit",
+    "oracle_id": "214cfbc8-369e-4035-9b65-80d0e0024889"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cryptic Pursuit",
+  "oracle_id": "214cfbc8-369e-4035-9b65-80d0e0024889"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 2214,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Descendants' Path",
+     "oracle_text": "At the beginning of your upkeep, reveal the top card of your library. If it's a creature card that shares a creature type with a creature you control, you may cast it without paying its mana cost. If you don't cast it, put it on the bottom of your library.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Descendants' Path",
+   "oracle_id": "ba13cbdb-8043-4c1b-8a85-084c86886ac8",
+   "scryfall_uri": "https://scryfall.com/card/tle/167/descendants-path?utm_source=api"
+  },
+  "card_hash": "688e61975ec6f167a0dd49ced11cc726",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "reveal"
+        ],
+        "kind": 10001,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "reveal the top"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 103,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "you may play it"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "shares": "creature type",
+          "shares_with": [
+           {
+            "$": "ObjectFilter",
+            "controller": 1,
+            "types_all": 4
+           }
+          ],
+          "types_all": 4,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "bottom"
+          ],
+          "kind": 34,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put on library"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 22,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "kind": 2003,
+           "text": "you cast a spell this way",
+           "value": {
+            "$": "Value",
+            "event_kinds": [
+             20
+            ],
+            "kind": 7001
+           }
+          }
+         ],
+         "text": "not you cast a spell this way"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, reveal the top card of your library. If it's a creature card that shares a creature type with a creature you control, you may cast it without paying its mana cost. If you don't cast it, put it on the bottom of your library.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "688e61975ec6f167a0dd49ced11cc726",
+    "face": 0,
+    "face_name": "Descendants' Path",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Descendants' Path",
+    "oracle_id": "ba13cbdb-8043-4c1b-8a85-084c86886ac8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Descendants' Path",
+  "oracle_id": "ba13cbdb-8043-4c1b-8a85-084c86886ac8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6330,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Divination",
+     "oracle_text": "Draw two cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Divination",
+   "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+   "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+  },
+  "card_hash": "447c59487dc6c2e341d38d58da914c11",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw two cards."
+     }
+    ],
+    "card_hash": "447c59487dc6c2e341d38d58da914c11",
+    "face": 0,
+    "face_name": "Divination",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Divination",
+    "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Divination",
+  "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 28,
+   "commander_legal": true,
+   "edhrec_rank": 20532,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 28,
+     "has_mana_cost": true,
+     "keywords": [
+      "Fuse"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Flesh",
+     "oracle_text": "Exile target creature card from a graveyard. Put X +1/+1 counters on target creature, where X is the power of the card you exiled.\nFuse (You may cast one or both halves of this card from your hand.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    },
+    {
+     "$": "FaceDef",
+     "colors": 28,
+     "has_mana_cost": true,
+     "keywords": [
+      "Fuse"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Blood",
+     "oracle_text": "Target creature you control deals damage equal to its power to any target.\nFuse (You may cast one or both halves of this card from your hand.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 1,
+   "mana_value": 7,
+   "name": "Flesh // Blood",
+   "oracle_id": "0741151a-fec0-4ed3-9295-0d0f56d24165",
+   "scryfall_uri": "https://scryfall.com/card/dgm/128/flesh-blood?utm_source=api"
+  },
+  "card_hash": "4bbddedfde346a98fd12bba56839f646",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-plain-where-x-is",
+        "text": "where X is the power of the card you exiled ."
+       }
+      ],
+      "kind": 0,
+      "text": "Exile target creature card from a graveyard. Put X +1/+1 counters on target creature, where X is the power of the card you exiled."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Fuse"
+        ],
+        "kind": 151,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "you may cast both halves from your hand"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Fuse",
+      "kind": 3,
+      "text": "Fuse"
+     }
+    ],
+    "card_hash": "4bbddedfde346a98fd12bba56839f646",
+    "face": 0,
+    "face_name": "Flesh",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 16,
+      "reason": "not fully consumed",
+      "remaining": [
+       "where",
+       "X",
+       "is",
+       "the",
+       "power",
+       "of",
+       "the",
+       "card",
+       "you",
+       "exiled",
+       "."
+      ],
+      "rule": "plain",
+      "text": "Exile target creature card from a graveyard. Put X +1/+1 counters on target creature, where X is the power of the card you exiled."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Flesh // Blood",
+    "oracle_id": "0741151a-fec0-4ed3-9295-0d0f56d24165"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 59,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "choose a target"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "kind": 3
+          },
+          "damage_source": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "is_targeted": true,
+          "kind": 50,
+          "targets": {
+           "$": "ObjectFilter",
+           "includes_players": true,
+           "types_any": 38
+          },
+          "text": "deal damage to any target"
+         }
+        ],
+        "kind": 0,
+        "text": "deal damage"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature you control deals damage equal to its power to any target."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "Fuse"
+        ],
+        "kind": 151,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "you may cast both halves from your hand"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Fuse",
+      "kind": 3,
+      "text": "Fuse"
+     }
+    ],
+    "card_hash": "4bbddedfde346a98fd12bba56839f646",
+    "face": 1,
+    "face_name": "Blood",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Flesh // Blood",
+    "oracle_id": "0741151a-fec0-4ed3-9295-0d0f56d24165"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Flesh // Blood",
+  "oracle_id": "0741151a-fec0-4ed3-9295-0d0f56d24165"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 3297,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Giant Growth",
+     "oracle_text": "Target creature gets +3/+3 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Giant Growth",
+   "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+   "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+  },
+  "card_hash": "707fe58a268f2d468e70da8e364744ab",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 3
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets +3/+3"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gets +3/+3 until end of turn."
+     }
+    ],
+    "card_hash": "707fe58a268f2d468e70da8e364744ab",
+    "face": 0,
+    "face_name": "Giant Growth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Giant Growth",
+    "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Giant Growth",
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 6,
+   "commander_legal": true,
+   "edhrec_rank": 9374,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 6,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "King Narfi's Betrayal",
+     "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Each player mills four cards. Then you may exile a creature or planeswalker card from each graveyard.\nII, III — Until end of turn, you may cast spells from among cards exiled with this Saga, and you may spend mana as though it were mana of any color to cast those spells.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Saga"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 8,
+   "mana_value": 3,
+   "name": "King Narfi's Betrayal",
+   "oracle_id": "35c416c6-f522-4b4c-93db-75c4e01843d1",
+   "scryfall_uri": "https://scryfall.com/card/lcc/272/king-narfis-betrayal?utm_source=api"
+  },
+  "card_hash": "1a04af10128c6cf44bef38963b7faa65",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "chapter": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "mill"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 2,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 2
+           }
+          },
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 30,
+            "targets": {
+             "$": "ObjectFilter",
+             "count": {
+              "$": "Value",
+              "constant": 1
+             },
+             "owner": 4,
+             "types_any": 36,
+             "zones": {
+              "$set": [
+               3
+              ]
+             }
+            },
+            "text": "exile"
+           }
+          ],
+          "kind": 2,
+          "text": "for each ..."
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "Each player mills four cards. Then you may exile a creature or planeswalker card from each graveyard.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 1,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 1"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "any_mana": true,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "linked_to_source": true,
+           "zones": {
+            "$set": [
+             5
+            ]
+           }
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 2,
+      "text": "Until end of turn, you may cast spells from among cards exiled with this Saga, and you may spend mana as though it were mana of any color to cast those spells.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 2,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 2"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "any_mana": true,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "linked_to_source": true,
+           "zones": {
+            "$set": [
+             5
+            ]
+           }
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 2,
+      "text": "Until end of turn, you may cast spells from among cards exiled with this Saga, and you may spend mana as though it were mana of any color to cast those spells.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 3,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 3"
+      }
+     }
+    ],
+    "card_hash": "1a04af10128c6cf44bef38963b7faa65",
+    "face": 0,
+    "face_name": "King Narfi's Betrayal",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "King Narfi's Betrayal",
+    "oracle_id": "35c416c6-f522-4b4c-93db-75c4e01843d1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "King Narfi's Betrayal",
+  "oracle_id": "35c416c6-f522-4b4c-93db-75c4e01843d1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 18111,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lithomantic Barrage",
+     "oracle_text": "This spell can't be countered.\nLithomantic Barrage deals 1 damage to target creature or planeswalker. It deals 5 damage instead if that target is white and/or blue.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lithomantic Barrage",
+   "oracle_id": "5e414dc2-d0ff-43e5-9aa2-cd9d96de6d89",
+   "scryfall_uri": "https://scryfall.com/card/mom/152/lithomantic-barrage?utm_source=api"
+  },
+  "card_hash": "e907872012c74438ba52270e6ab5b0c0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 40,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't be_countered"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "kind": 3,
+      "text": "This spell can't be countered."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_any": 36
+        },
+        "text": "the target"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "kind": 50,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "deal damage"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "colors_any": 3,
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "that target is white and/or blue"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 50,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "deal damage"
+         }
+        ],
+        "text": "if ... instead"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 1 damage to target creature or planeswalker. It deals 5 damage instead if that target is white and/or blue."
+     }
+    ],
+    "card_hash": "e907872012c74438ba52270e6ab5b0c0",
+    "face": 0,
+    "face_name": "Lithomantic Barrage",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lithomantic Barrage",
+    "oracle_id": "5e414dc2-d0ff-43e5-9aa2-cd9d96de6d89"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lithomantic Barrage",
+  "oracle_id": "5e414dc2-d0ff-43e5-9aa2-cd9d96de6d89"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 25372,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Living History",
+     "oracle_text": "When this enchantment enters, create a 2/2 red and white Spirit creature token.\nWhenever you attack, if a card left your graveyard this turn, target attacking creature gets +2/+0 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Living History",
+   "oracle_id": "a76adc88-e7db-43e2-8fbf-bae95c0838ef",
+   "scryfall_uri": "https://scryfall.com/card/sos/121/living-history?utm_source=api"
+  },
+  "card_hash": "8c03ae2bdb1f8970109d69c666e8eb1e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 9,
+         "power": {
+          "$": "Value",
+          "constant": 2
+         },
+         "subtypes": [
+          "Spirit"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 2
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment enters, create a 2/2 red and white Spirit creature token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "types_all": 4
+        },
+        "text": "gets +2/+0"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you attack, if a card left your graveyard this turn, target attacking creature gets +2/+0 until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         100
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "kind": 2003,
+        "text": "one moved this turn",
+        "value": {
+         "$": "Value",
+         "counter_type": "GRAVEYARD",
+         "event_kinds": [
+          0
+         ],
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 22004,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "whenever a player attacks"
+      }
+     }
+    ],
+    "card_hash": "8c03ae2bdb1f8970109d69c666e8eb1e",
+    "face": 0,
+    "face_name": "Living History",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Living History",
+    "oracle_id": "a76adc88-e7db-43e2-8fbf-bae95c0838ef"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Living History",
+  "oracle_id": "a76adc88-e7db-43e2-8fbf-bae95c0838ef"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8888,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Once Upon a Time",
+     "oracle_text": "If this spell is the first spell you've cast this game, you may cast it without paying its mana cost.\nLook at the top five cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Once Upon a Time",
+   "oracle_id": "d00ade82-caab-43c6-9756-6e9e6edfc519",
+   "scryfall_uri": "https://scryfall.com/card/eld/169/once-upon-a-time?utm_source=api"
+  },
+  "card_hash": "35559320723003bdb162fe8a9fdf0f7f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "condition": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 0,
+         "value": {
+          "$": "Value"
+         }
+        },
+        "kind": 2003,
+        "text": "you've cast no spell this game",
+        "value": {
+         "$": "Value",
+         "kind": 601013,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        }
+       },
+       "cost": {
+        "$": "Cost"
+       },
+       "text": "cast without paying its mana cost"
+      },
+      "functions_in": {
+       "$set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "kind": 3,
+      "text": "If this spell is the first spell you've cast this game, you may cast it without paying its mana cost."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 5
+        },
+        "kind": 10001,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "look at the top"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "reveal"
+          ],
+          "kind": 28,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "from_pile": true,
+           "types_any": 20,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "reveal and put",
+          "zone": 1
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "keywords": [
+         "bottom",
+         "random"
+        ],
+        "kind": 34,
+        "targets": {
+         "$": "ObjectFilter",
+         "from_pile": true
+        },
+        "text": "put on the bottom of library"
+       }
+      ],
+      "kind": 0,
+      "text": "Look at the top five cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+     }
+    ],
+    "card_hash": "35559320723003bdb162fe8a9fdf0f7f",
+    "face": 0,
+    "face_name": "Once Upon a Time",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Once Upon a Time",
+    "oracle_id": "d00ade82-caab-43c6-9756-6e9e6edfc519"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Once Upon a Time",
+  "oracle_id": "d00ade82-caab-43c6-9756-6e9e6edfc519"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 18,
+   "commander_legal": false,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 18,
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Primo, the Indivisible",
+     "oracle_text": "",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Fractal"
+      ],
+      "supertypes": 34,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 15,
+   "mana_value": 0,
+   "name": "Primo, the Indivisible",
+   "oracle_id": "19d20151-ecb4-4627-aa80-3086ad77b4a5",
+   "scryfall_uri": "https://scryfall.com/card/tsoc/24/primo-the-indivisible?utm_source=api"
+  },
+  "card_hash": "8a7c85c3d6779c4dcd370f489b9bb7b8",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "8a7c85c3d6779c4dcd370f489b9bb7b8",
+    "face": 0,
+    "face_name": "Primo, the Indivisible",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Primo, the Indivisible",
+    "oracle_id": "19d20151-ecb4-4627-aa80-3086ad77b4a5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Primo, the Indivisible",
+  "oracle_id": "19d20151-ecb4-4627-aa80-3086ad77b4a5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 13722,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "keywords": [
+      "Menace"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Rulik Mons, Warren Chief",
+     "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever Rulik Mons attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped. If you didn't put a card onto the battlefield this way, create a 1/1 red Goblin creature token.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Rulik Mons, Warren Chief",
+   "oracle_id": "741dc9c3-1998-4f4c-9c07-6f34fea2bae4",
+   "scryfall_uri": "https://scryfall.com/card/dmu/217/rulik-mons-warren-chief?utm_source=api"
+  },
+  "card_hash": "39e188d9a9c578592e777b124f8c790b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Menace",
+      "kind": 3,
+      "text": "Menace"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 10001,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "look at the top"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "keywords": [
+             "tapped"
+            ],
+            "kind": 33,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "put onto the battlefield",
+            "zone": 2
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_all": 16,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "colors": 8,
+           "power": {
+            "$": "Value",
+            "constant": 1
+           },
+           "subtypes": [
+            "Goblin"
+           ],
+           "toughness": {
+            "$": "Value",
+            "constant": 1
+           }
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 22,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "kind": 2003,
+           "text": "a card was put onto the battlefield this way",
+           "value": {
+            "$": "Value",
+            "event_kinds": [
+             1
+            ],
+            "kind": 7001
+           }
+          }
+         ],
+         "text": "not a card was put onto the battlefield this way"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped. If you didn't put a card onto the battlefield this way, create a 1/1 red Goblin creature token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "39e188d9a9c578592e777b124f8c790b",
+    "face": 0,
+    "face_name": "Rulik Mons, Warren Chief",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rulik Mons, Warren Chief",
+    "oracle_id": "741dc9c3-1998-4f4c-9c07-6f34fea2bae4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rulik Mons, Warren Chief",
+  "oracle_id": "741dc9c3-1998-4f4c-9c07-6f34fea2bae4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9465,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Serra Angel",
+     "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Serra Angel",
+   "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+   "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+  },
+  "card_hash": "2db958bc2aacd123412190342a4f9774",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     }
+    ],
+    "card_hash": "2db958bc2aacd123412190342a4f9774",
+    "face": 0,
+    "face_name": "Serra Angel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Serra Angel",
+    "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Serra Angel",
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 5,
+   "commander_legal": true,
+   "edhrec_rank": 7641,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Shilgengar, Sire of Famine",
+     "oracle_text": "Flying\nSacrifice another creature: Create a Blood token. If you sacrificed an Angel this way, create a number of Blood tokens equal to its toughness instead.\n{W/B}{W/B}{W/B}, Sacrifice six Blood tokens: Return each creature card from your graveyard to the battlefield with a finality counter on it. Those creatures are Vampires in addition to their other types.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elder",
+       "Demon"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Shilgengar, Sire of Famine",
+   "oracle_id": "71ac4d8c-5b58-4ea8-996b-f0289717c4bb",
+   "scryfall_uri": "https://scryfall.com/card/mh3/109/shilgengar-sire-of-famine?utm_source=api"
+  },
+  "card_hash": "568fe7b671ea4c0a3e280d26a28eade7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "other_than_source": true,
+          "types_all": 4
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 30,
+           "operands": [
+            {
+             "$": "Value",
+             "kind": 4
+            }
+           ]
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Blood"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "subtypes_all": [
+           "Angel"
+          ],
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 60803,
+         "text": "one was sacrificed to pay for it"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Blood"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "text": "if ... instead"
+       }
+      ],
+      "kind": 1,
+      "text": "Sacrifice another creature: Create a Blood token. If you sacrificed an Angel this way, create a number of Blood tokens equal to its toughness instead."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 5,
+            "kind": 5,
+            "text": "{W/B}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 5,
+            "kind": 5,
+            "text": "{W/B}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 5,
+            "kind": 5,
+            "text": "{W/B}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 6
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 6
+          },
+          "is_token": true,
+          "subtypes_all": [
+           "Blood"
+          ]
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "finality",
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "keywords": [
+           "Vampire"
+          ],
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true,
+           "types_all": 4
+          },
+          "text": "becomes"
+         }
+        ],
+        "kind": 0,
+        "text": "becomes"
+       }
+      ],
+      "kind": 1,
+      "text": "{W/B}{W/B}{W/B}, Sacrifice six Blood tokens: Return each creature card from your graveyard to the battlefield with a finality counter on it. Those creatures are Vampires in addition to their other types."
+     }
+    ],
+    "card_hash": "568fe7b671ea4c0a3e280d26a28eade7",
+    "face": 0,
+    "face_name": "Shilgengar, Sire of Famine",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shilgengar, Sire of Famine",
+    "oracle_id": "71ac4d8c-5b58-4ea8-996b-f0289717c4bb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shilgengar, Sire of Famine",
+  "oracle_id": "71ac4d8c-5b58-4ea8-996b-f0289717c4bb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 706,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Bestow",
+      "Landfall"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Springheart Nantuko",
+     "oracle_text": "Bestow {1}{G}\nEnchanted creature gets +1/+1.\nLandfall — Whenever a land you control enters, you may pay {1}{G} if this permanent is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Insect",
+       "Monk"
+      ],
+      "types": 12
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Springheart Nantuko",
+   "oracle_id": "8a3ad2ef-8bcb-40c0-85de-f03328c2b644",
+   "scryfall_uri": "https://scryfall.com/card/mh3/171/springheart-nantuko?utm_source=api"
+  },
+  "card_hash": "d9089843ec34a11182e6f2762a0304dd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 1,
+             "kind": 0,
+             "text": "{1}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 16,
+             "kind": 2,
+             "text": "{G}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "keyword": "Bestow",
+       "text": "Bestow {1}{G}"
+      },
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "keyword": "Bestow",
+      "kind": 3,
+      "text": "Bestow {1}{G}"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature gets +1/+1."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 200,
+            "pay_cost": {
+             "$": "Cost",
+             "components": [
+              {
+               "$": "CostComponent",
+               "kind": 0,
+               "mana": {
+                "$": "ManaCost",
+                "symbols": [
+                 {
+                  "$": "ManaSymbol",
+                  "generic": 1,
+                  "kind": 0,
+                  "text": "{1}"
+                 },
+                 {
+                  "$": "ManaSymbol",
+                  "colors": 16,
+                  "kind": 2,
+                  "text": "{G}"
+                 }
+                ]
+               }
+              }
+             ]
+            },
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "pay {1}{G}"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "source_only": true
+         },
+         "kind": 5,
+         "text": "a state condition"
+        },
+        "kind": 1,
+        "text": "if ..."
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "create a token copy",
+          "token": {
+           "$": "TokenSpec",
+           "copy_of": {
+            "$": "ObjectFilter",
+            "remembered": true
+           }
+          }
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "colors": 16,
+           "power": {
+            "$": "Value",
+            "constant": 1
+           },
+           "subtypes": [
+            "Insect"
+           ],
+           "toughness": {
+            "$": "Value",
+            "constant": 1
+           }
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 22,
+         "operands": [
+          {
+           "$": "Condition",
+           "constraint": {
+            "$": "NumericConstraint",
+            "comparison": 5,
+            "value": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "kind": 2003,
+           "text": "you created a token this way",
+           "value": {
+            "$": "Value",
+            "event_kinds": [
+             8
+            ],
+            "kind": 7001
+           }
+          }
+         ],
+         "text": "not you created a token this way"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a land you control enters, you may pay {1}{G} if this permanent is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 16
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "d9089843ec34a11182e6f2762a0304dd",
+    "face": 0,
+    "face_name": "Springheart Nantuko",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Springheart Nantuko",
+    "oracle_id": "8a3ad2ef-8bcb-40c0-85de-f03328c2b644"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Springheart Nantuko",
+  "oracle_id": "8a3ad2ef-8bcb-40c0-85de-f03328c2b644"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 23250,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Sweep Away",
+     "oracle_text": "Return target creature to its owner's hand. If that creature is attacking, you may put it on top of its owner's library instead.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Sweep Away",
+   "oracle_id": "c6901a89-ac7d-4797-a027-97bb1cf42e60",
+   "scryfall_uri": "https://scryfall.com/card/jmp/180/sweep-away?utm_source=api"
+  },
+  "card_hash": "657143e4cb57de18f76823a397fafc3d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "the target"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 34,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "put on library"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 32,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "return to hand"
+           }
+          ],
+          "kind": 201,
+          "text": "if you don't"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "attacking": true,
+          "remembered": true,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "kind": 32,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "return to hand"
+         }
+        ],
+        "text": "if ... instead"
+       }
+      ],
+      "kind": 0,
+      "text": "Return target creature to its owner's hand. If that creature is attacking, you may put it on top of its owner's library instead."
+     }
+    ],
+    "card_hash": "657143e4cb57de18f76823a397fafc3d",
+    "face": 0,
+    "face_name": "Sweep Away",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sweep Away",
+    "oracle_id": "c6901a89-ac7d-4797-a027-97bb1cf42e60"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sweep Away",
+  "oracle_id": "c6901a89-ac7d-4797-a027-97bb1cf42e60"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 1929,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Fight"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "The Last Agni Kai",
+     "oracle_text": "Target creature you control fights target creature an opponent controls. If the creature the opponent controls is dealt excess damage this way, add that much {R}.\nUntil end of turn, you don't lose unspent red mana as steps and phases end.",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "The Last Agni Kai",
+   "oracle_id": "fd1998c0-c18e-4310-82de-b6320be5fe10",
+   "scryfall_uri": "https://scryfall.com/card/tla/144/the-last-agni-kai?utm_source=api"
+  },
+  "card_hash": "760685097433e27ee8780d8610be189d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 59,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "choose a target"
+         },
+         {
+          "$": "Effect",
+          "damage_source": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "is_targeted": true,
+          "kind": 58,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 2,
+           "types_all": 4
+          },
+          "text": "fight"
+         }
+        ],
+        "kind": 0,
+        "text": "fight"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "amount2": {
+           "$": "Value",
+           "event_kinds": [
+            120010
+           ],
+           "kind": 7001,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 3
+           }
+          },
+          "colors": 8,
+          "kind": 120,
+          "mana_produced": [
+           "{R}"
+          ],
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add {R}"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "kind": 2003,
+         "text": "an opponent's creature is dealt excess damage this way",
+         "value": {
+          "$": "Value",
+          "event_kinds": [
+           120010
+          ],
+          "kind": 7001,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          }
+         }
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature you control fights target creature an opponent controls. If the creature the opponent controls is dealt excess damage this way, add that much {R}."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "mana-doesnt-empty",
+        "text": "Until end of turn, you don't lose unspent red mana as steps and phases end."
+       }
+      ],
+      "kind": 3,
+      "text": "Until end of turn, you don't lose unspent red mana as steps and phases end."
+     }
+    ],
+    "card_hash": "760685097433e27ee8780d8610be189d",
+    "face": 0,
+    "face_name": "The Last Agni Kai",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "The Last Agni Kai",
+    "oracle_id": "fd1998c0-c18e-4310-82de-b6320be5fe10"
+   }
+  ],
+  "ir_version": 2,
+  "name": "The Last Agni Kai",
+  "oracle_id": "fd1998c0-c18e-4310-82de-b6320be5fe10"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 13075,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Clash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Whirlpool Whelm",
+     "oracle_text": "Clash with an opponent, then return target creature to its owner's hand. If you win, you may put that creature on top of its owner's library instead. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Whirlpool Whelm",
+   "oracle_id": "7f527852-bf7d-43a3-be0b-784c73ed88aa",
+   "scryfall_uri": "https://scryfall.com/card/cmd/69/whirlpool-whelm?utm_source=api"
+  },
+  "card_hash": "09fc0d7ff7ab30cbe81738ed567d558d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 70130,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 3
+        },
+        "text": "clash"
+       },
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "the target"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 34,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "put on library"
+           }
+          ],
+          "kind": 4,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 32,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "return to hand"
+           }
+          ],
+          "kind": 201,
+          "text": "if you don't"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 70130,
+         "text": "you won the clash"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "kind": 32,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "return to hand"
+         }
+        ],
+        "text": "if ... instead"
+       }
+      ],
+      "kind": 0,
+      "text": "Clash with an opponent, then return target creature to its owner's hand. If you win, you may put that creature on top of its owner's library instead."
+     }
+    ],
+    "card_hash": "09fc0d7ff7ab30cbe81738ed567d558d",
+    "face": 0,
+    "face_name": "Whirlpool Whelm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Whirlpool Whelm",
+    "oracle_id": "7f527852-bf7d-43a3-be0b-784c73ed88aa"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Whirlpool Whelm",
+  "oracle_id": "7f527852-bf7d-43a3-be0b-784c73ed88aa"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 18,
+   "commander_legal": true,
+   "edhrec_rank": 11891,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 18,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Zimone, All-Questioning",
+     "oracle_text": "At the beginning of your end step, if a land entered the battlefield under your control this turn and you control a prime number of lands, create Primo, the Indivisible, a legendary 0/0 green and blue Fractal creature token, then put that many +1/+1 counters on it. (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, and 31 are prime numbers.)",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Zimone, All-Questioning",
+   "oracle_id": "6c044dd1-8938-4d62-a7b2-e2298de08f70",
+   "scryfall_uri": "https://scryfall.com/card/soc/340/zimone-all-questioning?utm_source=api"
+  },
+  "card_hash": "980570617f14f9352fd42e6bb832a985",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 18,
+         "name": "Primo, the Indivisible",
+         "subtypes": [
+          "Fractal"
+         ],
+         "supertypes": 2
+        }
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 16
+         },
+         "kind": 2
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your end step, if a land entered the battlefield under your control this turn and you control a prime number of lands, create Primo, the Indivisible, a legendary 0/0 green and blue Fractal creature token, then put that many +1/+1 counters on it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "kind": 20,
+        "operands": [
+         {
+          "$": "Condition",
+          "constraint": {
+           "$": "NumericConstraint",
+           "comparison": 5,
+           "value": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "kind": 2003,
+          "text": "a land entered under your control this turn",
+          "value": {
+           "$": "Value",
+           "event_kinds": [
+            1
+           ],
+           "filter": {
+            "$": "ObjectFilter",
+            "types_all": 16,
+            "zones": {
+             "$set": []
+            }
+           },
+           "kind": 22004,
+           "players": {
+            "$": "PlayerFilter"
+           }
+          }
+         },
+         {
+          "$": "Condition",
+          "kind": 21,
+          "operands": [
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 2
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 2 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 3
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 3 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 5
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 5 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 7
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 7 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 11
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 11 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 13
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 13 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 17
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 17 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 19
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 19 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 23
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 23 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 29
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 29 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 31
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 31 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 37
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 37 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 41
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 41 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 43
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 43 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 47
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 47 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 53
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 53 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 59
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 59 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 61
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 61 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 67
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 67 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 71
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 71 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 73
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 73 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 79
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 79 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 83
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 83 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 89
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 89 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 97
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 97 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 101
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 101 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 103
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 103 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 107
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 107 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 109
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 109 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 113
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 113 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 127
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 127 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 131
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 131 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 137
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 137 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 139
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 139 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 149
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 149 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 151
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 151 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 157
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 157 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 163
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 163 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 167
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 167 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 173
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 173 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 179
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 179 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 181
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 181 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 191
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 191 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 193
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 193 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 197
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 197 lands"
+           },
+           {
+            "$": "Condition",
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 0,
+             "value": {
+              "$": "Value",
+              "constant": 199
+             }
+            },
+            "filter": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "types_all": 16
+            },
+            "kind": 2,
+            "text": "you control 199 lands"
+           }
+          ],
+          "text": "you control a prime number of lands"
+         }
+        ],
+        "text": "a land entered under your control this turn and you control a prime number of lands"
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of end step"
+      }
+     }
+    ],
+    "card_hash": "980570617f14f9352fd42e6bb832a985",
+    "face": 0,
+    "face_name": "Zimone, All-Questioning",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Zimone, All-Questioning",
+    "oracle_id": "6c044dd1-8938-4d62-a7b2-e2298de08f70"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Zimone, All-Questioning",
+  "oracle_id": "6c044dd1-8938-4d62-a7b2-e2298de08f70"
+ }
+]

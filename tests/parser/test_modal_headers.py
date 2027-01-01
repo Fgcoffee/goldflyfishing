@@ -96,15 +96,14 @@ def test_you_may_choose_both_instead_keeps_one_as_the_floor(card_db):
     parsed, node = _modal(card_db, "Jeska's Will")
     assert node is not None, [str(f) for f in parsed.failures]
     condition, budget, up_to, at_least = node.modes_instead
-    assert condition.filter is not None and condition.filter.is_commander
+    (asked,) = condition.operands  # "as you cast this spell"
+    assert condition.kind.name == "AS_IT_WAS_CAST" and asked.filter.is_commander
     assert (budget, up_to, at_least) == (2, True, 1)
 
 
 @pytest.mark.parametrize(
     "name",
     [
-        # the condition reader turns "an artifact and an enchantment" into "or"
-        "Soul Transfer",
         # "it was kicked" asked from a cast trigger
         "Depth Defiler",
         # a condition the condition grammar does not read

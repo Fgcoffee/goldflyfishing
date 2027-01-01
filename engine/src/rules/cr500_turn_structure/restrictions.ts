@@ -42,7 +42,8 @@ export const Act = ActValues as Readonly<Record<
   | "LIFE_TOTAL_CHANGE" | "LOOK_AT_TOP_CARD" | "DISCARD_TO_HAND_SIZE" | "PAY_LIFE_FOR_COST" | "PAY_LIFE_FOR_MANA_ABILITY"
   | "SACRIFICE_FOR_COST" | "SACRIFICE_FOR_MANA_ABILITY" | "GET_COUNTERS" | "TURN_FACE_UP" | "TRANSFORM"
   | "BE_BLOCKED_BY_MORE_THAN_ONE" | "DISCARD" | "CREW" | "ATTACK_DEFENDING_PLAYER" | "PREVENT_DAMAGE"
-  | "ASSIGN_COMBAT_DAMAGE" | "SADDLE" | "STATION" | "ATTACK_DESPITE_DEFENDER",
+  | "ASSIGN_COMBAT_DAMAGE" | "SADDLE" | "STATION" | "ATTACK_DESPITE_DEFENDER"
+  | "ATTACK_IF_ABLE" | "ATTACK_ANOTHER_IF_ABLE" | "BEGIN_EXTRA_TURN",
   number
 >>;
 export type Act = number;
@@ -68,6 +69,7 @@ export const PLAYER_ACTS: ReadonlySet<number> = new Set([
   Act.ACTIVATE_LOYALTY_ABILITY, Act.DRAW_CARD, Act.GAIN_LIFE, Act.LOSE_LIFE, Act.SEARCH_LIBRARY,
   Act.WIN_GAME, Act.LOSE_GAME, Act.SHUFFLE, Act.LIFE_TOTAL_CHANGE, Act.PAY_LIFE_FOR_COST, Act.PAY_LIFE_FOR_MANA_ABILITY,
   Act.SACRIFICE_FOR_COST, Act.SACRIFICE_FOR_MANA_ABILITY, Act.GET_COUNTERS, Act.DISCARD,
+  Act.BEGIN_EXTRA_TURN,
 ]);
 
 /** A restriction's text, for logs: "can't cast spell" when it has none. */
@@ -89,6 +91,8 @@ export function allowed(game: Game, act: Act, context: ActContext = {}): boolean
 }
 
 const conditionIsAlways = (r: Restriction): boolean => r.condition === undefined || num(r.condition.kind) === 0;
+
+const ACTS_OF_A_PLAYER: ReadonlySet<Act> = new Set([Act.CAST_SPELL, Act.ACTIVATE_ABILITY, Act.ACTIVATE_MANA_ABILITY, Act.ACTIVATE_LOYALTY_ABILITY]);
 
 /**
  * Whether one restriction covers `act` by `obj` / `player`. Split out so a
@@ -140,9 +144,12 @@ export function restrictionApplies(game: Game, restriction: Restriction, act: Ac
   return true;
 }
 
-/** The other side of the attack, "defending player" or "attacking player" in a restriction's condition (CR 508.5, 509.1a). */
+/**
+ * The other side of the attack, "defending player" or "attacking player" in a restriction's condition
+ * (CR 508.5, 509.1a); and the one who would cast the spell or activate the ability ("only during their own turns").
+ */
 function otherSide(act: Act, player: PlayerId, counterpart: GameObject | null): PlayerId {
-  if (act === Act.ATTACK_DEFENDING_PLAYER) return player;
+  if (act === Act.ATTACK_DEFENDING_PLAYER || ACTS_OF_A_PLAYER.has(act)) return player;
   return (act === Act.BE_BLOCKED || act === Act.BLOCK) && counterpart !== null ? counterpart.controller : NO_PLAYER;
 }
 
@@ -161,6 +168,29 @@ function causedAsSaid(restriction: Restriction, cause: PlayerId, player: PlayerI
   if (said === ControllerRelationValues.SPECIFIC) return cause === player; // "... can't cause *their controller* to search"
   const yours = cause === num(restriction.controller, NO_PLAYER);
   return said === ControllerRelationValues.YOU ? yours : !yours;
+}
+
+/**
+ * CR 508.1d: what this creature is required to attack: anyone (`attacks`),
+ * these players (`players`, none named when empty), and a player who isn't one
+ * of these (`butNot`). Requirements are kept beside the restrictions: both are
+ * rules about objects, and come and go alike (CR 611.2c).
+ */
+export function attackRequirements(game: Game, obj: GameObject): { attacks: boolean; players: ReadonlySet<PlayerId>; butNot: ReadonlySet<PlayerId> } {
+  const players = new Set<PlayerId>();
+  const butNot = new Set<PlayerId>();
+  let attacks = false;
+  for (const r of active(game)) {
+    const act = num(r.act);
+    if (act !== Act.ATTACK_IF_ABLE && act !== Act.ATTACK_ANOTHER_IF_ABLE) continue;
+    if (!restrictionApplies(game, { ...r, players: null } as unknown as Restriction, act, { obj })) continue;
+    const named = r.players == null ? [] : restrictedPlayers(game, r);
+    if (act === Act.ATTACK_IF_ABLE) {
+      attacks = true;
+      for (const p of named) players.add(p);
+    } else for (const p of named) butNot.add(p);
+  }
+  return { attacks, players, butNot };
 }
 
 /** CR 701.21a, 101.2: whether this permanent can be sacrificed, and by whose spell or ability if by one. */

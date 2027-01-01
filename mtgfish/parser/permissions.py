@@ -182,6 +182,9 @@ def _read(stream: Stream) -> Effect | None:
         # something else that isn't read here.
         return None
 
+    apart = one and uses == 0 and duration is Duration.PERMANENT and len(entries) == 2
+    if apart:
+        uses = 1  # "During each of your turns, you may play *a* land and cast *a* spell" (Coram)
     if one and duration is not Duration.PERMANENT:
         # "Until end of turn, you may cast a creature spell from among cards
         # exiled with this artifact" (Idol of Endurance): that one.
@@ -208,6 +211,10 @@ def _read(stream: Stream) -> Effect | None:
         restrictions=restrictions,
         text=text,
     )
+    if apart:
+        # One of each: every permission counts its own uses.
+        each = tuple(replace(effect, restrictions=(r,)) for r in restrictions)
+        effect = Effect(EffectKind.SEQUENCE, children=each, text=text)
     if window is None:
         return effect
     return Effect(
@@ -519,7 +526,7 @@ def _allowed(stream: Stream):
     if stream.accept("among"):
         if any(stream.accept_phrase(words) for words in AMONG_THOSE):
             return True, [(act, replace(spec, zones=frozenset())) for act, spec in wanted]
-        kept = exiled_with_this(stream)
+        kept = exiled_with_this(stream) or cards_somewhere(stream)
         return None if kept is None else (False, [(act, _from(spec, kept)) for act, spec in wanted])
     place = _place(stream)
     if place is None:
@@ -530,8 +537,33 @@ def _allowed(stream: Stream):
 
 def _from(spec: ObjectFilter, place: ObjectFilter) -> ObjectFilter:
     return replace(
-        spec, zones=place.zones, from_top=place.from_top, owner=place.owner, linked_to_source=place.linked_to_source
+        spec,
+        zones=place.zones,
+        from_top=place.from_top,
+        owner=place.owner,
+        linked_to_source=place.linked_to_source,
+        designated=place.designated or spec.designated,
+        has_counter=place.has_counter or spec.has_counter,
+        counter_constraint=place.counter_constraint if place.has_counter else spec.counter_constraint,
     )
+
+
+def cards_somewhere(stream: Stream) -> ObjectFilter | None:
+    """"(from among) cards in your graveyard that were milled this turn",
+    "cards you own in exile with croak counters on them": a graveyard's or
+    exile's cards, and no more said of them than the place carries."""
+    mark = stream.mark()
+    stream.accept("the")
+    if stream.at("cards"):
+        kept = parse_object_filter(stream)
+        if kept is not None and kept.zones in ({Zone.GRAVEYARD}, {Zone.EXILE}) and (kept.designated or kept.has_counter):
+            if kept == ObjectFilter(
+                zones=kept.zones, owner=kept.owner, designated=kept.designated, has_counter=kept.has_counter,
+                counter_constraint=kept.counter_constraint,
+            ):
+                return kept
+    stream.reset(mark)
+    return None
 
 
 def exiled_with_this(stream: Stream) -> ObjectFilter | None:

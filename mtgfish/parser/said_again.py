@@ -34,8 +34,37 @@ _KEYWORDS = (
 )
 
 
+#: "If you have fewer than seven cards in hand, draw cards equal to the
+#: difference": the two numbers just compared, the greater less the smaller.
+_DIFFERENCES = (
+    (
+        re.compile(r"(?P<asked>\bif you have fewer than (?P<n>\w+) cards in hand, [^.\"]*\bequal to )the difference\b", re.IGNORECASE),
+        r"\g<asked>\g<n> minus the number of cards in your hand",
+    ),
+    (
+        re.compile(r"(?P<asked>\bif (?:that player|target opponent) has more cards in hand than you, [^.\"]*\bequal to )the difference\b", re.IGNORECASE),
+        r"\g<asked>the number of cards in that player's hand minus the number of cards in your hand",
+    ),
+    (
+        re.compile(r"(?P<asked>\bif they control fewer (?P<what>\w+) than you, [^.\"]*\bequal to )the difference\b", re.IGNORECASE),
+        r"\g<asked>the number of \g<what> you control minus the number of \g<what> they control",
+    ),
+)
+
+
+def _spelled_out(text: str, read):
+    """A line with its "the difference" said as the subtraction it is."""
+    for pattern, said in _DIFFERENCES:
+        spelled = pattern.sub(said, text)
+        if spelled != text and "the difference" not in spelled:
+            return read([spelled])
+    return None
+
+
 def said_again(text: str, read):
     """The abilities of a line that goes on to say the same of more."""
+    if "the difference" in text:
+        return _spelled_out(text, read)
     everywhere = _EVERYWHERE.fullmatch(text)
     if everywhere is not None:
         text = f"All permanents {everywhere['are']} The same is true for spells and cards that aren't on the battlefield."

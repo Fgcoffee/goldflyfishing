@@ -441,12 +441,11 @@ DUMMIES = (
     # -- Hand size, conditional replacements of one's own instruction ------------------
     Dummy(
         "maximum-hand-size-set",
-        "the named player's maximum hand size is set to the stated number (eight to twenty, a count, or"
+        "the named player's maximum hand size is set to the stated number (a chosen player's, a count, or"
         " seven minus a count) while this applies"
         " (related: maximum-hand-size-change)",
         "402.2",
         whole=(
-            r"your maximum hand size is (?:six|seven|eight|nine|ten|eleven|twelve|thirteen|fifteen|twenty)\.",
             r"the chosen player's maximum hand size is (?:one|two|three|four|five|six|eight|ten)\.",
             r"your maximum hand size is equal to the number of [^.,]+\.",
             r"as long as [^.,]+, each opponent's maximum hand size is equal to seven minus the number of [^.,]+\.",

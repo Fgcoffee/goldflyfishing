@@ -109,17 +109,12 @@
         "$": "Value",
         "constant": 1
        },
+       "duration": 1,
        "mana_produced": [
         "{R}"
        ],
        "colors": 8,
        "text": "add {R}"
-      },
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "mana-not-lost",
-       "text": "Until end of turn, you don't lose this mana as steps and phases end."
       }
      ],
      "text": "Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.",

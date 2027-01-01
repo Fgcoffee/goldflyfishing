@@ -10,11 +10,12 @@
  * read with its default (`num`, `numSet`, `str`, `list` from ../ir_read).
  */
 
-import type { Ability, NumericConstraint, ObjectFilter, PlayerFilter, Value } from "../../ir";
+import type { Ability, Condition, NumericConstraint, ObjectFilter, PlayerFilter, Value } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { EventKind } from "../../kernel/events";
 import { apnapOrder, BoardRead, noteBoardRead, objectDamagedKey, player as playerOf, zoneList, type Game } from "../../kernel/game";
 import { counterCount, enteredThisTurn, isLive, isToken, ObjectKind, type GameObject } from "../../kernel/gameobject";
+import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
 import {
   basePower,
@@ -228,7 +229,7 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     return false;
   }
 
-  if (spec.designated && !isDesignated(game, obj, spec.designated)) return false;
+  if (spec.designated && !isDesignated(game, obj, spec.designated, source)) return false;
 
   if (spec.ring_bearer !== undefined && spec.ring_bearer !== null) {
     // Read-only: matching runs inside the layer system.
@@ -316,9 +317,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
 
   if (spec.has_attached) {
     const hasAttached = spec.has_attached;
-    const any = obj.attachments.some((a) => {
+    const gone = obj.attachments.length === 0 && obj.hadAttached !== undefined && !isLive(obj);
+    const any = (gone ? obj.hadAttached! : obj.attachments).some((a) => {
       const attached = game.objects.get(a);
-      return attached !== undefined && matches(game, attached, hasAttached, { source, controller });
+      return attached !== undefined && matches(game, attached, hasAttached, { source, controller, allowStale: gone });
     });
     if (!any) return false;
   }
@@ -335,6 +337,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   const notCastFrom = numSet(spec.not_cast_from);
   if (notCastFrom.size > 0 && (obj.castFrom === null || castFromAny(obj, notCastFrom))) return false;
 
+  const enteredFrom = numSet(spec.entered_from);
+  if (enteredFrom.size > 0 && !castFromAny(obj, enteredFrom) && !(obj.enteredFrom !== null && enteredFrom.has(obj.enteredFrom))) return false;
+  if (spec.cast_for && obj.alternativeCostPaid.toLowerCase() !== spec.cast_for) return false;
+
   // "a spell they don't own" (CR 108.3; a spell's controller is who cast it, CR 601.2a).
   if (spec.owned_by_controller != null && (obj.owner === obj.controller) !== spec.owned_by_controller) return false;
   // "with the same name as a card in their graveyard" (CR 201.2a): its controller's.
@@ -349,7 +355,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     if (!obj.targets.flat().some((t) => t < 0 && wanted.has(targetPlayer(t)))) return false;
   }
 
-  if (spec.targets_matching && spec.targets_only) {
+  if (spec.targets_only && !spec.targets_matching) {
+    // CR 115.9a: "with a single target" counts each time something became a target of it.
+    if (obj.targets.flat().length !== 1) return false;
+  } else if (spec.targets_matching && spec.targets_only) {
     // CR 115.9c: "targets only [something]" - one different object or player was
     // chosen as its targets, and it is that; CR 115.9b: an object no longer in
     // the zone it was in is ignored (not live, so it doesn't match).
@@ -471,11 +480,42 @@ function wasDealtDamage(game: Game, obj: GameObject, what: string): boolean {
 }
 
 /** A designation permanents have (CR 701.15b, 701.60b, 702.112b): `ObjectFilter.designated`. */
-function isDesignated(game: Game, obj: GameObject, what: string): boolean {
+function isDesignated(game: Game, obj: GameObject, what: string, source: ObjectId): boolean {
+  if (what === "put there by this") return obj.arrivedBy === `put there by ${source}`;
   // One that left still says what it was (CR 608.2h); the card it became is a new object without it.
   if (what === "suspected") return obj.suspected;
+  const least = /^dealt (\d+) damage this turn$/.exec(what);
+  if (least !== null) {
+    const dealt = [EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT].map((kind) => game.turnHistory.get(objectDamagedKey(kind, obj.id)) ?? 0);
+    return dealt[0]! + dealt[1]! >= Number(least[1]);
+  }
   if (what.startsWith("dealt ")) return wasDealtDamage(game, obj, what);
+  // "If it wasn't sacrificed" (Urza's Miter): the permanent, or the card it became.
+  if (what === "sacrificed") return game.turnObjects.some((past) => past.kind === EventKind.SACRIFICED && [obj.id, obj.previousId].includes(past.objectId));
+  if (what === "off its base power") {
+    const chars = (isLive(obj) ? null : obj.lastKnownCharacteristics) ?? characteristicsOf(game, obj);
+    return (chars.power ?? 0) !== (basePower(chars) ?? chars.power ?? 0); // CR 613.4b
+  }
+  if (what === "died") return hasDied(game, obj);
+  const arrived = /^(milled|discarded|put there)(?: from (the battlefield|library|elsewhere))? this turn$/.exec(what);
+  if (arrived !== null) return arrivedThisTurn(game, obj, arrived[1]!, arrived[2]);
   return what === "goaded" ? goadersOf(game, obj).size > 0 : what === "renowned" && obj.renowned;
+}
+
+/** CR 700.4: whether it was put into a graveyard from the battlefield, asked of what it was there or the card it became. */
+function hasDied(game: Game, obj: GameObject): boolean {
+  if (obj.kind === ObjectKind.TOKEN) return !isLive(obj) && obj.zone === Zone.GRAVEYARD; // CR 111.7
+  const [was, is] = obj.zone === Zone.GRAVEYARD ? [game.objects.get(obj.previousId), obj] : [obj, game.objects.get(obj.supersededBy)];
+  return was?.zone === Zone.BATTLEFIELD && is?.zone === Zone.GRAVEYARD;
+}
+
+/** "A card in your graveyard that was put there from the battlefield this turn", "... that was milled this turn". */
+function arrivedThisTurn(game: Game, obj: GameObject, how: string, from: string | undefined): boolean {
+  if (how === "discarded") return obj.discardedOnTurn === game.turn;
+  if (obj.arrivedTurn !== game.turn || (how === "milled" && obj.arrivedBy !== "milled")) return false;
+  const origin = game.objects.get(obj.previousId)?.zone;
+  if (from === undefined) return true;
+  return from === "library" ? origin === Zone.LIBRARY : (origin === Zone.BATTLEFIELD) === (from === "the battlefield");
 }
 
 /** Whether it attacks this player, or also a planeswalker of theirs (CR 508.6): `ObjectFilter.attacks`. */
@@ -836,12 +876,25 @@ function* objectsInZone(game: Game, zone: Zone): Generator<GameObject> {
 
 // -- players ---------------------------------------------------------------------
 
+/** "Each player who does", "who can't" (CR 608.2c): nobody, where who did it isn't known. */
+export function didAsSaid(which: string, pid: PlayerId, whoDid: ReadonlySet<PlayerId> | null): boolean {
+  return which === "" || (whoDid !== null && whoDid.has(pid) === (which === "did"));
+}
+
 /** Which players a PlayerFilter names, in APNAP order (CR 101.4). */
 export function resolvePlayers(
   game: Game,
   spec: PlayerFilter,
-  options: { controller?: PlayerId; source?: ObjectId } = {},
+  options: { controller?: PlayerId; source?: ObjectId; whoDid?: ReadonlySet<PlayerId> | null; remembered?: readonly ObjectId[] } = {},
 ): PlayerId[] {
+  const who = spec.who as Condition | null | undefined;
+  if (who != null) {
+    // "Each player who controls a creature with power 4 or greater": asked of each.
+    const { controller = NO_PLAYER, source = NO_OBJECT, remembered = [] } = options;
+    return resolvePlayers(game, { ...spec, who: null }, options).filter((pid) => matchHooks().holds(game, who, { controller, source, remembered, thatPlayer: pid }));
+  }
+  const which = str(spec.this_way);
+  if (which !== "") return resolvePlayers(game, { ...spec, this_way: "" }, options).filter((pid) => didAsSaid(which, pid, options.whoDid ?? null));
   const controller = options.controller ?? NO_PLAYER;
   const scope = num(spec.scope);
   if (scope === PlayerScope.SPECIFIC && spec.specific !== undefined && spec.specific !== null) return [spec.specific];

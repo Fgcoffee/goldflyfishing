@@ -66,13 +66,20 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "mill-described-amount",
-       "text": "Each opponent mills fourteen cards."
+       "kind": 22,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 3
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 14
+       },
+       "text": "mill"
       }
      ],
      "text": "Each opponent mills fourteen cards."

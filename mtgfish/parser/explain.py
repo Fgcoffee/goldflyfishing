@@ -259,6 +259,7 @@ _PLAYER_VERBS = {
     EffectKind.VOTE: "each player votes",
     EffectKind.PROCESS: "do the following",
     EffectKind.CHOOSE_PLAYER: "choose a player",
+    EffectKind.EXILE_AS_IT_RESOLVES: "as it resolves, exile",
     EffectKind.REPEAT_PROCESS: "do that again",
     EffectKind.FOR_EACH_VOTE: "for each vote for that",
     EffectKind.EXTRA_VOTE: "get an additional vote",
@@ -313,6 +314,7 @@ _OBJECT_VERBS = {
     EffectKind.BECOME_RENOWNED: "make renowned",
     EffectKind.REMOVE_FROM_COMBAT: "remove from combat",
     EffectKind.AMASS: "amass",
+    EffectKind.KEEP_SOME: "keep some of",
     EffectKind.REVEAL: "reveal",
 }
 
