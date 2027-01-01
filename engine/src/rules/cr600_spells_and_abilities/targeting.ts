@@ -24,6 +24,7 @@ import { allShare, differentNames } from "../match/matching";
 import { flag, ir, list, num, str } from "../ir_read";
 import { CastError } from "./cast_error";
 import { constantOf, dividesAmongTargets, includesPlayers, isTargeted, playerFilter, targetOptional, targetsAPlayer, targetsItsPlayer } from "./effect_props";
+import { measuredAgainstIt } from "./about";
 import { characteristicsOf } from "./layers";
 
 const CHOOSE_MODE: number = ir("EffectKind.CHOOSE_MODE");
@@ -221,7 +222,7 @@ export function candidatesFor(game: Game, source: GameObject, effect: Effect, pl
   // stack), passed in by the trigger code or read off a stack object.
   const thatPlayer = boundPlayer !== NO_PLAYER ? boundPlayer : playerNamedBy(source.triggerEvent as GameEvent | null);
   const out = matchHooks()
-    .find(game, effect.targets!, { source: source.id, controller: playerId, thatPlayer })
+    .find(game, measuredAgainstIt(game, source, effect).targets!, { source: source.id, controller: playerId, thatPlayer })
     // CR 115.5: a spell on the stack is an illegal target for itself.
     .filter((c) => !(c.id === source.id && source.zone === Zone.STACK) && !hasProtectionFrom(game, c, source))
     .map((c) => c.id);
@@ -326,9 +327,14 @@ export function abilityTargetingEffects(ability: Ability, chosenModes: readonly 
 const required = (effect: Effect): boolean => !targetOptional(effect);
 
 /** Targets for a list of targeting nodes, one group each (CR 601.2c), via the agent. */
-export function chooseTargets(game: Game, source: GameObject, effects: readonly Effect[], playerId: PlayerId): number[][] {
+export function chooseTargets(game: Game, source: GameObject, effects: readonly Effect[], playerId: PlayerId, within?: (target: number) => boolean): number[][] {
   if (effects.length === 0) return [];
-  const candidates = candidatesForEach(game, source, effects, playerId);
+  const all = candidatesForEach(game, source, effects, playerId);
+  // Those the player can pay for, when the price turns on the target; all of them if none is.
+  const candidates = within === undefined ? all : all.map((group) => {
+    const payable = group.filter(within);
+    return payable.length > 0 ? payable : group;
+  });
   const agent = agentFor(game, playerId) as Partial<Agent> | null;
   const picked: Targets =
     agent?.chooseTargets === undefined
@@ -659,7 +665,7 @@ export function targetStillLegal(game: Game, onStack: GameObject, effect: Effect
   // "Target creature that player controls": the trigger event's player, as when it was chosen.
   const thatPlayer = playerNamedBy(onStack.triggerEvent as GameEvent | null);
   const scope = { source: onStack.source || onStack.id, controller: onStack.controller, thatPlayer };
-  if (effect.targets != null && !matchHooks().matches(game, candidate, effect.targets, scope)) return false;
+  if (effect.targets != null && !matchHooks().matches(game, candidate, measuredAgainstIt(game, onStack, effect).targets!, scope)) return false;
   return !hasProtectionFrom(game, candidate, source, onStack.controller);
 }
 

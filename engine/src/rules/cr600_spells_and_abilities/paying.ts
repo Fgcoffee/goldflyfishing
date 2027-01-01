@@ -16,7 +16,7 @@ import type { Ability, Cost, CostComponent } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import { agentFor, BoardRead, boardStateChanged, invalidateAllCharacteristics, permanents, player, type Game } from "../../kernel/game";
-import { addCounters as putObjectCounters, ANY_COUNTER, counterCount, enteredThisTurn, isLive, removeCounters as takeObjectCounters, type GameObject } from "../../kernel/gameobject";
+import { addCounters as putObjectCounters, ANY_COUNTER, counterCount, isLive, removeCounters as takeObjectCounters, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { addCounters, bounce, detach, discard, exert, exile, mill, removeCounters, sacrifice } from "../cr100_game_concepts/actions";
@@ -36,23 +36,21 @@ import {
 import { loseLife } from "../cr100_game_concepts/player";
 import { charsManaValue, hasKeyword, hasType, isCreature } from "../cr200_parts_of_a_card/characteristics";
 import { emit } from "../emit";
-import { activationCostChange, manaSpentOn } from "../dummies";
+import { manaSpentOn } from "../dummies";
 import { flag, ir, list, num, numSet } from "../ir_read";
 import {
-  fromIR as fromIRCost,
   increasedBy,
   isEmpty,
   manaValue,
   ManaSymbolKind,
   reducedBy,
-  reducedByMana,
-  substituteX,
   type ManaCost,
 } from "../mana/cost";
 import { findPayment, paymentTotalMana } from "../mana/payment";
 import { addMana, manaKind, poolSnapshot, poolTotal, removeMana } from "../mana/pool";
 import { endWhileSourceTapped } from "./durations";
 import { moveObject } from "../zones";
+import { activationManaCost, possibleActivationCosts } from "./activation_costs";
 import { CastError } from "./cast_error";
 import {
   checkPayable,
@@ -722,24 +720,6 @@ export function recordActivation(source: GameObject, ability: Ability, index: nu
   if (flag(ability.is_loyalty_ability)) thisTurn.set(LOYALTY_ACTIVATIONS, (thisTurn.get(LOYALTY_ACTIVATIONS) ?? 0) + 1);
 }
 
-/** The mana an activation costs after its own reductions: power-up (CR 702.193a-b, 118.7). */
-export function activationManaCost(game: Game, source: GameObject, ability: Ability): ManaCost {
-  return withCostChange(game, source, ability, poweredUp(game, source, ability, manaComponent(ability.cost)));
-}
-
-function poweredUp(game: Game, source: GameObject, ability: Ability, mana: ManaCost): ManaCost {
-  if (isEmpty(mana) || !flag(ability.reduced_by_own_mana_cost_on_entry) || source.zone !== Zone.BATTLEFIELD || !enteredThisTurn(source, game.turn)) {
-    return mana;
-  }
-  const own = substituteX(fromIRCost(chars(game, source).manaCost), 0);
-  return isEmpty(own) ? mana : reducedByMana(mana, own);
-}
-
-/** The activation's own "costs {1} less to activate for each ..." (rules/dummies.ts), on the generic part. */
-function withCostChange(game: Game, source: GameObject, ability: Ability, mana: ManaCost): ManaCost {
-  return activationCostChange(game, source, ability, mana);
-}
-
 /**
  * CR 302.6: a creature's {T}/{Q} ability can't be activated unless it has
  * been under its controller's control continuously since their most recent
@@ -752,8 +732,8 @@ export function tapSick(game: Game, obj: GameObject): boolean {
   return isCreature(c) && !hasKeyword(c, "Haste") && !activatesAsThoughHaste(game, obj);
 }
 
-/** Whether an ability's cost could be paid now, for an announced X (CR 107.3a). */
-export function canPayActivation(game: Game, source: GameObject, ability: Ability, xValue = 0): boolean {
+/** Whether an ability's cost could be paid now, for an announced X (CR 107.3a), and these targets if they are chosen. */
+export function canPayActivation(game: Game, source: GameObject, ability: Ability, xValue = 0, targets?: readonly (readonly number[])[]): boolean {
   const cost = ability.cost;
   if (costIsUnparsed(cost)) return false;
   const p = player(game, source.controller);
@@ -794,13 +774,14 @@ export function canPayActivation(game: Game, source: GameObject, ability: Abilit
       }
     }
   }
-  const manaCost = substituteX(activationManaCost(game, source, ability), xValue);
-  if (isEmpty(manaCost)) return true;
   const paying: PayingFor = { source, ability };
-  if (findPayment(p.manaPool, manaCost, { lifeAvailable: p.life, context: paymentContextOf(game, p.id, paying) }) !== null) return true;
-  // A mana ability's own cost is left to the planner's search rather than recursing.
-  if (flag(ability.is_mana_ability)) return couldProduce(game, source.controller, manaCost);
-  return canProduceFor(game, source.controller, manaCost, paying);
+  return possibleActivationCosts(game, source, ability, xValue, targets).some((manaCost) => {
+    if (isEmpty(manaCost)) return true;
+    if (findPayment(p.manaPool, manaCost, { lifeAvailable: p.life, context: paymentContextOf(game, p.id, paying) }) !== null) return true;
+    // A mana ability's own cost is left to the planner's search rather than recursing.
+    if (flag(ability.is_mana_ability)) return couldProduce(game, source.controller, manaCost);
+    return canProduceFor(game, source.controller, manaCost, paying);
+  });
 }
 
 /** A cheap upper bound on whether untapped sources could cover a cost: never too low. */
@@ -820,14 +801,14 @@ function couldProduce(game: Game, playerId: PlayerId, cost: ManaCost): boolean {
  * is paid by setting it tapped and emitting TAPPED, as Python does (not
  * through `actions.tap`). Throws CastError if it can't be paid.
  */
-export function payActivation(game: Game, source: GameObject, ability: Ability, xValue = 0): void {
+export function payActivation(game: Game, source: GameObject, ability: Ability, xValue = 0, targets: readonly (readonly number[])[] = []): void {
   const cost = ability.cost;
   const p = player(game, source.controller);
   if (requiresTapping(cost)) {
     source.tapped = true;
     emit(game, event(EventKind.TAPPED, { objectId: source.id, player: source.controller }));
   }
-  const manaCost = substituteX(activationManaCost(game, source, ability), xValue);
+  const manaCost = activationManaCost(game, source, ability, xValue, targets);
   if (!isEmpty(manaCost)) {
     const paying: PayingFor = { source, ability };
     const find = () => findPayment(p.manaPool, manaCost, { lifeAvailable: p.life, context: paymentContextOf(game, p.id, paying) });

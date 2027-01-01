@@ -624,14 +624,6 @@ DUMMIES = (
         "305.7",
         whole=(r"enchanted land is an? (?:plains|island|swamp|mountain|forest)\.",),
     ),
-    Dummy(
-        "cast-not-in-first-turns",
-        "this can't be cast during its caster's first, second or third turns of the game",
-        "601.3",
-        whole=(
-            r"you can't cast this (?:spell )?during your first, second, or third turns of the game\.",
-        ),
-    ),
     # -- Libraries, abilities on the stack, mana, text changes -------------------
     Dummy(
         "owner-puts-top-or-bottom",
@@ -1037,15 +1029,6 @@ DUMMIES = (
             r" (?:sacrifices|exiles|returns) (?!an? (?:creature|permanent|land|artifact|enchantment|"
             r"nonland permanent|planeswalker)(?: of their choice)?\.)"
             r"(?:(?!\binstead\b|\bunless\b|\band (?:loses|gains|gets|draws|discards|puts|creates)\b|, then\b)[^.])+\.",
-        ),
-    ),
-    Dummy(
-        "enters-tapped-unless-early-turn",
-        "this land enters tapped unless it's its controller's first, second or third turn of the"
-        " game: a replacement on how it enters, checked as it enters",
-        "614.1c",
-        whole=(
-            r"this(?: land)? enters tapped unless it's your first, second, or third turn of the game\.",
         ),
     ),
     Dummy(

@@ -99,6 +99,7 @@ import { endWhileSourcePersists } from "./durations";
 import { moveObject, removeFromZone } from "../zones";
 import { linkedObjects } from "../cr100_game_concepts/actions";
 import { chooseNewTargets, copyPermanent, copySpell, MAY_CHOOSE_NEW_TARGETS, transform } from "../cr700_additional_rules/faces";
+import { DO_THIS_ONCE, doneOnceKey } from "./about";
 import { canPayCost, payCost } from "./paying";
 import { animationOf, quotedAnimationOf, requireAttackThisTurn, COPY_THE_SPELL_CAST, ITS_SPELL_IS_SAFE, makeTokenCopies, manaProductionFactor, nextTimeShieldOf, protectionColour, searchingForbidden, protectionGrant, resolveDummy, tagMana, withColourLimit } from "../dummies";
 import { Act, registerStandingRequirement, requirement } from "../cr500_turn_structure/restrictions";
@@ -404,6 +405,25 @@ function tallyEvents(game: Game): Map<number, number> {
   return totals;
 }
 
+/**
+ * "You may draw that many cards. Do this only once each turn." (CR 603.2h):
+ * once its controller has taken it up, the ability doesn't trigger again that
+ * turn (`collectTriggers`), and one that was already on the stack does nothing.
+ */
+function doOnceEachTurn(resolution: Resolution, effect: Effect): void {
+  const ability = resolution.stackObject?.ability;
+  const key = ability == null ? null : doneOnceKey(resolution.source, resolution.controller, ability);
+  if (key !== null && resolution.game.turnHistory.has(key)) {
+    resolution.didIt = false;
+    skipTargets(resolution, [effect]);
+    return;
+  }
+  const before = eventsEmitted;
+  executeOne(resolution, { ...effect, keywords: list(effect.keywords).filter((word) => word !== DO_THIS_ONCE) });
+  const taken = num(effect.kind) === ir("EffectKind.OPTIONAL") ? resolution.didIt === true : eventsEmitted !== before;
+  if (taken && key !== null) resolution.game.turnHistory.set(key, 1);
+}
+
 /** Instructions whose objects a later "that many" can count. */
 const ACTS_ON_OBJECTS: ReadonlySet<number> = new Set(
   [
@@ -446,6 +466,10 @@ function actsOnHowMany(effect: Effect): boolean {
  * permanents you control, then draw that many cards" (Pitiless Carnage).
  */
 export function executeOne(resolution: Resolution, effect: Effect): void {
+  if (list(effect.keywords).includes(DO_THIS_ONCE)) {
+    doOnceEachTurn(resolution, effect);
+    return;
+  }
   if (actsOnHowMany(effect)) {
     const before = resolution.remembered;
     resolution.remembered = before.slice();
@@ -629,8 +653,13 @@ function executeOneInner(resolution: Resolution, asWritten: Effect): void {
     const actedOn = objectsOf(resolution, effect).map((o) => o.id);
     resolution.targetIndex = cursor;
     // CR 608.2b: an illegal chosen target is still what a following "it" names.
-    const chosenObjects = isTargeted(effect) && targetsFor(resolution, effect).some((id) => id >= 0);
+    const chosen = isTargeted(effect) ? targetsFor(resolution, effect) : null;
+    const chosenObjects = chosen !== null && chosen.some((id) => id >= 0);
+    // "Exile up to one target creature, then return it" with none chosen (CR 115.6), "exile all
+    // Zombies, then return them" with none there: "it" is nothing, not what the trigger was about.
+    const none = chosen !== null ? chosen.length === 0 && !targetsItsPlayer(effect) : kind === EXILE_KIND && actedOn.length === 0 && !flag(effect.targets.source_only) && !flag(effect.targets.remembered);
     resolution.targetIndex = cursor;
+    if (none && !isOneMoreTarget(effect)) resolution.remembered = [];
     const earlier = resolution.remembered;
     executor(resolution, effect);
     if (flag(effect.targets.from_pile)) {
@@ -657,6 +686,7 @@ const isTheRest = (effect: Effect): boolean => irEqual(complete(effect.targets),
 const THE_REST = complete({ $: "ObjectFilter", from_pile: true });
 
 const CREATE_TOKEN: number = ir("EffectKind.CREATE_TOKEN");
+const EXILE_KIND: number = ir("EffectKind.EXILE");
 /** Kinds whose subject a following sentence can call "it". */
 const REMEMBERING: ReadonlySet<number> = new Set(
   [
@@ -813,9 +843,16 @@ const MOVES_THE_CARD: ReadonlySet<number> = new Set(
  * this same resolution (CR 400.7j).
  */
 function whatTheSourceBecame(resolution: Resolution): GameObject | undefined {
+  const game = resolution.game;
+  // "Exile this, then return it to the battlefield" (CR 400.7j): the card this
+  // same resolution moved, or the one the resolution that set this up did (CR 603.7c).
+  const moved = latestObject(game.objects, resolution.source);
+  if (moved !== undefined && moved.id !== resolution.source && isLive(moved)) {
+    const movedItself = moved.previousId === resolution.source && [...resolution.doneThisWay.values()].some((ids) => ids.includes(resolution.source));
+    if (movedItself || resolution.remembered.includes(moved.id)) return moved;
+  }
   const e = triggerEventOf(resolution);
   if (e === null || !looksBackInTime(e) || e.data[0] !== resolution.source) return undefined;
-  const game = resolution.game;
   const card = latestObject(game.objects, e.objectId as ObjectId);
   if (card === undefined || !isLive(card) || card.zone === Zone.HAND || card.zone === Zone.LIBRARY) return undefined;
   return card.id === e.objectId || resolution.remembered.includes(card.id) || resolution.remembered.includes(e.objectId) ? card : undefined;
@@ -3834,6 +3871,8 @@ registerExecutor(ir("EffectKind.PUT_ONTO_BATTLEFIELD"), (resolution, effect) => 
   const keywords = list(effect.keywords);
   const tapped = keywords.includes("tapped");
   const attacking = keywords.includes("attacking");
+  // "... tapped and attacking that opponent" (CR 508.4), or a planeswalker of theirs; nobody it can attack, and it isn't attacking.
+  const named = keywords.includes("attacking that player") ? { defender: boundPlayer(resolution), orTheirPlaneswalker: keywords.includes("or their planeswalker") } : null;
   const paid = resolution.stackObject !== null ? resolution.stackObject.costPaidObjects.slice() : [];
   const objects = objectsOf(resolution, effect);
   // CR 110.2a: under the control of the player who put it there ("that player puts that card onto the battlefield").
@@ -3853,7 +3892,8 @@ registerExecutor(ir("EffectKind.PUT_ONTO_BATTLEFIELD"), (resolution, effect) => 
     if (permanent !== obj) recordLink(game, resolution.source, permanent.id, linkOf(resolution)); // CR 607.2c
     invalidateAllCharacteristics(game);
     if (!isPermanent(permanent)) continue; // a replacement sent it elsewhere
-    if (attacking) enterAttacking(game, permanent, { like: paid, beside: resolution.source });
+    if (attacking && named === null) enterAttacking(game, permanent, { like: paid, beside: resolution.source });
+    else if (attacking && named!.defender !== NO_PLAYER) enterAttacking(game, permanent, named!);
   }
 });
 

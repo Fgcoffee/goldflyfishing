@@ -38,7 +38,7 @@ import {
   slotNaming,
   targetingEffects,
 } from "./cr600_spells_and_abilities/targeting";
-import { applyCostChanges, asItWouldBeCast, cheapestModeCost, payableAlternatives, recordedPayments } from "./cr600_spells_and_abilities/total_cost";
+import { applyCostChanges, asItWouldBeCast, castPriceTurnsOnTargets, cheapestModeCost, payableAlternatives, recordedPayments } from "./cr600_spells_and_abilities/total_cost";
 import { castableFaceIndices, playableLandFaceIndices } from "./cr700_additional_rules/faces";
 import { emergeDiscount } from "./cr700_additional_rules/paid_costs";
 import { flag, ir, num, str } from "./ir_read";
@@ -283,17 +283,20 @@ function affordableAlternative(
     cost = plus(fromIR(chars.manaCost), cost);
   }
   // CR 903.8 with 118.9d: the tax is an increase, charged on an alternative cost too.
-  const total = newTotalCost({
-    base: cost,
-    increase: zone === Zone.COMMAND && obj.isCommander ? commanderTax(p, commanderIdentity(game, obj.id)) : 0,
-    reduction: emergeDiscount(game, playerId, alternative), // CR 702.119a
-  });
   // CR 118.9d: increases and reductions apply to an alternative cost too. A
   // face-down spell isn't what the card is (CR 708.4): left out here.
-  if (!["Morph", "Megamorph", "Disguise"].includes(str(alternative.keyword))) applyCostChanges(game, obj, playerId, total);
-  cost = finalMana(total);
-  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(game, playerId, { spell: obj }) }) !== null) return true;
-  return canProduceFor(game, playerId, cost, { spell: obj });
+  const faceDown = ["Morph", "Megamorph", "Disguise"].includes(str(alternative.keyword));
+  return (faceDown ? [obj] : withEachTarget(game, obj, playerId)).some((spell) => {
+    const total = newTotalCost({
+      base: cost,
+      increase: zone === Zone.COMMAND && obj.isCommander ? commanderTax(p, commanderIdentity(game, obj.id)) : 0,
+      reduction: emergeDiscount(game, playerId, alternative), // CR 702.119a
+    });
+    if (!faceDown) applyCostChanges(game, spell, playerId, total);
+    const mana = finalMana(total);
+    if (findPayment(p.manaPool, mana, { lifeAvailable: p.life, context: paymentContextOf(game, playerId, { spell: obj }) }) !== null) return true;
+    return canProduceFor(game, playerId, mana, { spell: obj });
+  });
 }
 
 /** CR 307.1: instants and flash can be cast any time (granted timing is asked separately). */
@@ -374,12 +377,27 @@ function affordable(
     totals = [...new Map(totals.map((t) => [costKey(t), t])).values()];
   }
   const tax = zone === Zone.COMMAND && obj.isCommander ? commanderTax(p, commanderIdentity(game, obj.id)) : 0;
-  return totals.some((each) => {
+  return withEachTarget(game, obj, playerId).some((spell) => totals.some((each) => {
     const changed = newTotalCost({ base: each, increase: tax });
-    applyCostChanges(game, obj, playerId, changed);
+    applyCostChanges(game, spell, playerId, changed);
     const total = finalMana(changed);
     return manaPayable(game, playerId, manaIs === "any type" ? ofAnyType(total) : total, obj); // CR 609.4b
-  });
+  }));
+}
+
+/**
+ * The card as the spell it would be with each target it could have, when what
+ * it costs turns on that ("costs {3} less to cast if it targets a tapped
+ * creature"): they are chosen before the cost is worked out (CR 601.2c, f).
+ * Otherwise, and when it may have none, the card as it is.
+ */
+function withEachTarget(game: Game, obj: GameObject, playerId: PlayerId): GameObject[] {
+  if (!castPriceTurnsOnTargets(game, obj)) return [obj];
+  const effects = spellEffects(game, obj);
+  const nodes = modalEffect(effects) === null ? targetingEffects(game, obj) : targetedNodes(effects, [], { game, controller: playerId, source: obj });
+  const each = [...new Set(candidatesForEach(game, obj, nodes, playerId).flat())];
+  const spells = each.map((id) => ({ ...obj, targets: [[id]] }));
+  return spells.length === 0 || nodes.every(targetOptional) ? [obj, ...spells] : spells;
 }
 
 /** CR 601.2c: a spell needing a target needs a legal one; a charm needs one legal mode (CR 700.2a). */

@@ -12,7 +12,8 @@
 
 import type { Ability, NumericConstraint, ObjectFilter, PlayerFilter, Value } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
-import { apnapOrder, BoardRead, noteBoardRead, player as playerOf, zoneList, type Game } from "../../kernel/game";
+import { EventKind } from "../../kernel/events";
+import { apnapOrder, BoardRead, noteBoardRead, objectDamagedKey, player as playerOf, zoneList, type Game } from "../../kernel/game";
 import { counterCount, enteredThisTurn, isLive, isToken, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
 import {
@@ -389,7 +390,10 @@ function isThatAbility(game: Game, obj: GameObject, spec: ObjectFilter, options:
   if (spec.mana_ability != null && flag(ability.is_mana_ability) !== spec.mana_ability) return false;
   if (spec.ability_keyword) {
     const word = spec.ability_keyword.toLowerCase();
-    if (str(ability.keyword).toLowerCase() !== word && !str(ability.text).toLowerCase().startsWith(word)) return false;
+    const keyword = str(ability.keyword).toLowerCase();
+    // CR 702.29f, 702.49d: a typecycling ability is a cycling ability, and commander ninjutsu is ninjutsu.
+    const variant = word === "cycling" ? keyword.endsWith("cycling") : keyword.endsWith(` ${word}`);
+    if (keyword !== word && !variant && !str(ability.text).toLowerCase().startsWith(word)) return false;
   }
   if (spec.from_source) {
     const from = game.objects.get(obj.source);
@@ -457,10 +461,18 @@ export function setGoadersOf(read: typeof goadersOf): void {
   goadersOf = read;
 }
 
+/** "Creature that was dealt damage this turn" (CR 120.3): that object, whatever its damage is now. */
+function wasDealtDamage(game: Game, obj: GameObject, what: string): boolean {
+  noteBoardRead(game, BoardRead.ANYTHING);
+  const kinds = what.startsWith("dealt noncombat") ? [EventKind.DAMAGE_DEALT] : what.startsWith("dealt combat") ? [EventKind.COMBAT_DAMAGE_DEALT] : [EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT];
+  return kinds.some((kind) => (game.turnHistory.get(objectDamagedKey(kind, obj.id)) ?? 0) > 0);
+}
+
 /** A designation permanents have (CR 701.15b, 701.60b, 702.112b): `ObjectFilter.designated`. */
 function isDesignated(game: Game, obj: GameObject, what: string): boolean {
   // One that left still says what it was (CR 608.2h); the card it became is a new object without it.
   if (what === "suspected") return obj.suspected;
+  if (what.startsWith("dealt ")) return wasDealtDamage(game, obj, what);
   return what === "goaded" ? goadersOf(game, obj).size > 0 : what === "renowned" && obj.renowned;
 }
 

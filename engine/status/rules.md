@@ -2131,9 +2131,6 @@ things, which I haven't started (for the auditor to decide):
     of these texts are still `unread-*` or sit inside quoted abilities
     (`group-has-quoted-ability`, `attached-object-static`), so most of
     the work is on the parser side.
-  - `enters-tapped-unless-early-turn` (Starting Town): the kernel has
-    only the game's turn number; it needs a count of each player's own
-    turns (CR 500.1 / 103.8 for who starts).
   - `protection-from-chosen-or-each`: Commander's Plate's text overlaps
     attached-object-static; Order of the Stars needs the colour chosen as
     it enters (as-enters-do).
@@ -2200,9 +2197,7 @@ things, which I haven't started (for the auditor to decide):
   needs the countered spell's mana value kept for the delayed trigger),
   `protection-from-chosen-or-each` (Commander's Plate's text overlaps
   attached-object-static, which another builder holds), `adds-mana-described`,
-  `as-enters-do`, `unless-name-is-shared`, `enters-tapped-unless-early-turn`
-  (needs a count of each player's own turns; the kernel has only the game
-  turn number), `stated-replacement-effect`.
+  `as-enters-do`, `unless-name-is-shared`, `stated-replacement-effect`.
 - **Built: `discards-counted-cards`** (25 Dec). Windfall, Whispering
   Madness ("Each player discards their hand, then draws cards equal to the
   greatest number of cards a player discarded this way") and Dark Deal

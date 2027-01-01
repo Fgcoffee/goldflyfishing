@@ -10,7 +10,7 @@
  */
 
 import { event, EventKind, eventText, type GameEvent } from "../kernel/events";
-import { attackedPlayerKey, BoardRead, boardStateChanged, logRecord, player, playerDamagedKey, targetedCountKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../kernel/game";
+import { attackedPlayerKey, BoardRead, boardStateChanged, logRecord, player, objectDamagedKey, playerDamagedKey, targetedCountKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../kernel/game";
 import { NO_OBJECT, NO_PLAYER } from "../kernel/ids";
 import { increaseSpeed } from "./cr100_game_concepts/player";
 import { GENERAL_TERM_EVENTS, note } from "./cr700_additional_rules/general";
@@ -63,10 +63,10 @@ function recordThisTurn(game: Game, e: GameEvent): void {
   history.set(key, (history.get(key) ?? 0) + Math.max(1, Math.trunc(e.amount || 0)));
   const counted = turnHistoryCountKey(e.kind, e.player);
   history.set(counted, (history.get(counted) ?? 0) + 1);
-  if ((e.kind === EventKind.DAMAGE_DEALT || e.kind === EventKind.COMBAT_DAMAGE_DEALT) && e.objectId === NO_OBJECT) {
-    // Damage to a creature is filed under its controller: this is the player's own.
-    const dealt = playerDamagedKey(e.kind, e.player);
-    history.set(dealt, (history.get(dealt) ?? 0) + 1);
+  if (e.kind === EventKind.DAMAGE_DEALT || e.kind === EventKind.COMBAT_DAMAGE_DEALT) {
+    // Damage to a creature is filed under its controller too: this is whose it was.
+    const dealt = e.objectId === NO_OBJECT ? playerDamagedKey(e.kind, e.player) : objectDamagedKey(e.kind, e.objectId);
+    history.set(dealt, (history.get(dealt) ?? 0) + Math.max(0, e.amount));
   }
   if (e.kind === EventKind.ATTACKS && e.data[0] === NO_OBJECT) history.set(attackedPlayerKey(e.player, e.amount), 1);
   if (e.kind === EventKind.TARGETED) {

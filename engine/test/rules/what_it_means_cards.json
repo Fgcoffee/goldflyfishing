@@ -1,0 +1,2392 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 5,
+   "commander_legal": true,
+   "edhrec_rank": 5331,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 5,
+     "has_mana_cost": true,
+     "keywords": [
+      "Ward"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Minthara, Merciless Soul",
+     "oracle_text": "Minthara has ward {X}, where X is the number of experience counters you have.\nAt the beginning of your end step, if a permanent you controlled left the battlefield this turn, you get an experience counter.\nCreatures you control get +1/+0 for each experience counter you have.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Cleric"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Minthara, Merciless Soul",
+   "oracle_id": "fad0c174-4c4a-4662-bd1f-224886e826e1",
+   "scryfall_uri": "https://scryfall.com/card/clb/286/minthara-merciless-soul?utm_source=api"
+  },
+  "card_hash": "94d9c0be881efd1d77c37fb7d79cd307",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "children": [
+             {
+              "$": "Effect",
+              "kind": 100,
+              "targets": {
+               "$": "ObjectFilter",
+               "trigger_source": true,
+               "zones": {
+                "$set": [
+                 4
+                ]
+               }
+              },
+              "text": "counter that spell or ability"
+             }
+            ],
+            "kind": 6,
+            "pay_cost": {
+             "$": "Cost",
+             "components": [
+              {
+               "$": "CostComponent",
+               "kind": 0,
+               "mana": {
+                "$": "ManaCost",
+                "symbols": [
+                 {
+                  "$": "ManaSymbol",
+                  "generic": 1,
+                  "kind": 0,
+                  "text": "{1}"
+                 }
+                ]
+               },
+               "scale": {
+                "$": "Value",
+                "kind": 22071,
+                "players": {
+                 "$": "PlayerFilter"
+                }
+               }
+              }
+             ]
+            },
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 4001
+            },
+            "text": "unless that player pays the ward cost"
+           }
+          ],
+          "keyword": "Ward",
+          "kind": 2,
+          "text": "Ward",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             27
+            ]
+           },
+           "source": {
+            "$": "ObjectFilter",
+            "controller": 2,
+            "zones": {
+             "$set": [
+              4
+             ]
+            }
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "whenever this becomes the target of a spell or ability an opponent controls"
+          }
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains Ward"
+       }
+      ],
+      "kind": 3,
+      "text": "this has ward {X}, where X is the number of experience counters you have."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 195,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "get counters"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your end step, if a permanent you controlled left the battlefield this turn, you get an experience counter.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "kind": 2003,
+        "text": "it happened this turn",
+        "value": {
+         "$": "Value",
+         "event_kinds": [
+          2
+         ],
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 22004,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of end step"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 22071,
+         "players": {
+          "$": "PlayerFilter"
+         }
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +1/+0"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control get +1/+0 for each experience counter you have."
+     }
+    ],
+    "card_hash": "94d9c0be881efd1d77c37fb7d79cd307",
+    "face": 0,
+    "face_name": "Minthara, Merciless Soul",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Minthara, Merciless Soul",
+    "oracle_id": "fad0c174-4c4a-4662-bd1f-224886e826e1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Minthara, Merciless Soul",
+  "oracle_id": "fad0c174-4c4a-4662-bd1f-224886e826e1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 2490,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Ilharg, the Raze-Boar",
+     "oracle_text": "Trample\nWhenever Ilharg attacks, you may put a creature card from your hand onto the battlefield tapped and attacking. Return that creature to your hand at the beginning of the next end step.\nWhen Ilharg dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Boar",
+       "God"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Ilharg, the Raze-Boar",
+   "oracle_id": "8d571129-9030-47e0-9624-a49fb63e5a1b",
+   "scryfall_uri": "https://scryfall.com/card/rvr/113/ilharg-the-raze-boar?utm_source=api"
+  },
+  "card_hash": "5e3087cd26bdf103fec74410d86a5e94",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "keywords": [
+           "tapped",
+           "attacking"
+          ],
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "owner": 1,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             1
+            ]
+           }
+          },
+          "text": "put onto the battlefield",
+          "zone": 2
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 32,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "return to hand"
+         }
+        ],
+        "kind": 213,
+        "text": "later",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           129
+          ]
+         },
+         "text": "at the next end step"
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, you may put a creature card from your hand onto the battlefield tapped and attacking. Return that creature to your hand at the beginning of the next end step.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount2": {
+           "$": "Value",
+           "constant": 3
+          },
+          "kind": 34,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put into library nth from the top"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When this dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         2
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever something leaves the battlefield for exile/graveyard",
+       "to_zones": {
+        "$set": [
+         3,
+         5
+        ]
+       },
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "5e3087cd26bdf103fec74410d86a5e94",
+    "face": 0,
+    "face_name": "Ilharg, the Raze-Boar",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ilharg, the Raze-Boar",
+    "oracle_id": "8d571129-9030-47e0-9624-a49fb63e5a1b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ilharg, the Raze-Boar",
+  "oracle_id": "8d571129-9030-47e0-9624-a49fb63e5a1b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 9,
+   "commander_legal": true,
+   "edhrec_rank": 18239,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 9,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Alliance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "The Neutrinos",
+     "oracle_text": "Flying\nAlliance — Whenever another creature you control enters, The Neutrinos get +1/+0 until end of turn.\nWhenever The Neutrinos attack, exile up to one target creature you own, then return it to the battlefield under your control tapped and attacking.",
+     "power": "2",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Rebel"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "The Neutrinos",
+   "oracle_id": "b1462c82-7702-451b-b612-990353a79ac4",
+   "scryfall_uri": "https://scryfall.com/card/tmt/160/the-neutrinos?utm_source=api"
+  },
+  "card_hash": "6d19a79b46dc39896bcdc3a9385dffdd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +1/+0"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever another creature you control enters, this get +1/+0 until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "other_than_source": true,
+        "types_all": 4
+       },
+       "text": "whenever something enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "owner": 1,
+         "types_all": 4,
+         "up_to": true
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "keywords": [
+         "tapped",
+         "attacking"
+        ],
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return",
+        "zone": 2
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attack, exile up to one target creature you own, then return it to the battlefield under your control tapped and attacking.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "6d19a79b46dc39896bcdc3a9385dffdd",
+    "face": 0,
+    "face_name": "The Neutrinos",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "The Neutrinos",
+    "oracle_id": "b1462c82-7702-451b-b612-990353a79ac4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "The Neutrinos",
+  "oracle_id": "b1462c82-7702-451b-b612-990353a79ac4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 5077,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Surveil",
+      "Transform",
+      "Flashback"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Esper Origins",
+     "oracle_text": "Surveil 2. You gain 2 life. If this spell was cast from a graveyard, exile it, then put it onto the battlefield transformed under its owner's control with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)\nFlashback {3}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    },
+    {
+     "$": "FaceDef",
+     "color_indicator": 16,
+     "colors": 16,
+     "has_mana_cost": false,
+     "keywords": [
+      "Surveil",
+      "Transform",
+      "Flashback"
+     ],
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Summon: Esper Maduin",
+     "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Reveal the top card of your library. If it's a permanent card, put it into your hand.\nII — Add {G}{G}.\nIII — Other creatures you control get +2/+2 and gain trample until end of turn.",
+     "power": "4",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Saga",
+       "Elemental"
+      ],
+      "types": 12
+     }
+    }
+   ],
+   "layout": 3,
+   "mana_value": 2,
+   "name": "Esper Origins // Summon: Esper Maduin",
+   "oracle_id": "947b40a2-e272-4ef6-85fb-3d767a21bc7a",
+   "scryfall_uri": "https://scryfall.com/card/fin/185/esper-origins-summon:-esper-maduin?utm_source=api"
+  },
+  "card_hash": "b9e5ed8f8c30530bacb0176558df72f4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 27,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "scry/surveil"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 30,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "exile"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "finality",
+          "keywords": [
+           "transformed"
+          ],
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "put onto the battlefield",
+          "under_owners_control": true,
+          "zone": 2
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "keyword": "graveyard",
+         "kind": 22004,
+         "text": "cast from graveyard"
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 0,
+      "text": "Surveil 2. You gain 2 life. If this spell was cast from a graveyard, exile it, then put it onto the battlefield transformed under its owner's control with a finality counter on it."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 3,
+             "kind": 0,
+             "text": "{3}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 16,
+             "kind": 2,
+             "text": "{G}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Flashback",
+       "text": "Flashback {3}{G}"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Flashback",
+      "kind": 3,
+      "text": "Flashback {3}{G}"
+     }
+    ],
+    "card_hash": "b9e5ed8f8c30530bacb0176558df72f4",
+    "face": 0,
+    "face_name": "Esper Origins",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Esper Origins // Summon: Esper Maduin",
+    "oracle_id": "947b40a2-e272-4ef6-85fb-3d767a21bc7a"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "chapter": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "keywords": [
+         "reveal"
+        ],
+        "kind": 10001,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "reveal the top"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 28,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "put into a zone",
+          "zone": 1
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "filter": {
+          "$": "ObjectFilter",
+          "remembered": true,
+          "types_any": 63,
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 18,
+         "text": "it is ..."
+        },
+        "kind": 1,
+        "text": "if"
+       }
+      ],
+      "kind": 2,
+      "text": "Reveal the top card of your library. If it's a permanent card, put it into your hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 1,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 1"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}",
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}{G}"
+       }
+      ],
+      "kind": 2,
+      "text": "Add {G}{G}.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 2,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 2"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 2
+          },
+          "duration": 1,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "other_than_source": true,
+           "types_all": 4
+          },
+          "text": "gets +2/+2"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "trample",
+            "kind": 3,
+            "text": "trample"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "other_than_source": true,
+           "types_all": 4
+          },
+          "text": "and has trample"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 2,
+      "text": "Other creatures you control get +2/+2 and gain trample until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 3,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 3"
+      }
+     }
+    ],
+    "card_hash": "b9e5ed8f8c30530bacb0176558df72f4",
+    "face": 1,
+    "face_name": "Summon: Esper Maduin",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Esper Origins // Summon: Esper Maduin",
+    "oracle_id": "947b40a2-e272-4ef6-85fb-3d767a21bc7a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Esper Origins // Summon: Esper Maduin",
+  "oracle_id": "947b40a2-e272-4ef6-85fb-3d767a21bc7a"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8672,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill"
+     ],
+     "loyalty": "4",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Vivien on the Hunt",
+     "oracle_text": "+2: You may sacrifice a creature. If you do, search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put it onto the battlefield, then shuffle.\n+1: Mill five cards, then put any number of creature cards milled this way into your hand.\n−1: Create a 4/4 green Rhino Warrior creature token.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Vivien"
+      ],
+      "supertypes": 2,
+      "types": 32
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Vivien on the Hunt",
+   "oracle_id": "f6f927f3-dc3f-446c-aa7b-81048eb73243",
+   "scryfall_uri": "https://scryfall.com/card/snc/162/vivien-on-the-hunt?utm_source=api"
+  },
+  "card_hash": "76a2a5d1b4e5eba19c6489701bb9f1cd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 2
+         },
+         "kind": 34,
+         "text": "+2"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 31,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "types_all": 4
+          },
+          "text": "sacrifice"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 23,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "mana_value": {
+            "$": "NumericConstraint",
+            "comparison": 0,
+            "value": {
+             "$": "Value",
+             "kind": 11,
+             "operands": [
+              {
+               "$": "Value",
+               "constant": 1
+              },
+              {
+               "$": "Value",
+               "filter": {
+                "$": "ObjectFilter",
+                "remembered": true
+               },
+               "kind": 5
+              }
+             ]
+            }
+           },
+           "types_all": 4,
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "search library",
+          "zone": 2
+         }
+        ],
+        "kind": 204,
+        "text": "if you do"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "+2: You may sacrifice a creature. If you do, search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put it onto the battlefield, then shuffle.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "kind": 34,
+         "text": "+1"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 5
+        },
+        "kind": 22,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "mill"
+       },
+       {
+        "$": "Effect",
+        "kind": 28,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true,
+         "this_way": "milled",
+         "types_all": 4,
+         "up_to": true,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "put into a zone",
+        "zone": 1
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "+1: Mill five cards, then put any number of creature cards milled this way into your hand.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -1
+         },
+         "kind": 34,
+         "text": "-1"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 16,
+         "power": {
+          "$": "Value",
+          "constant": 4
+         },
+         "subtypes": [
+          "Rhino",
+          "Warrior"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 4
+         }
+        }
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-1: Create a 4/4 green Rhino Warrior creature token.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "76a2a5d1b4e5eba19c6489701bb9f1cd",
+    "face": 0,
+    "face_name": "Vivien on the Hunt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vivien on the Hunt",
+    "oracle_id": "f6f927f3-dc3f-446c-aa7b-81048eb73243"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vivien on the Hunt",
+  "oracle_id": "f6f927f3-dc3f-446c-aa7b-81048eb73243"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 11324,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Double Overdrive",
+      "Transform",
+      "Equip",
+      "Double"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Sidequest: Play Blitzball",
+     "oracle_text": "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn.\nAt the end of combat on your turn, if a player was dealt 6 or more combat damage this turn, transform this enchantment, then attach it to a creature you control.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    },
+    {
+     "$": "FaceDef",
+     "color_indicator": 8,
+     "colors": 8,
+     "has_mana_cost": false,
+     "keywords": [
+      "Double Overdrive",
+      "Transform",
+      "Equip",
+      "Double"
+     ],
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "World Champion, Celestial Weapon",
+     "oracle_text": "Double Overdrive — Equipped creature gets +2/+0 and has double strike.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 3,
+   "mana_value": 3,
+   "name": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+   "oracle_id": "9c0255ff-6579-4ce4-810d-01df9922ab33",
+   "scryfall_uri": "https://scryfall.com/card/fin/158/sidequest:-play-blitzball-world-champion-celestial-weapon?utm_source=api"
+  },
+  "card_hash": "7d1bc903e02942d268b532efa6bd7faa",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "duration": 1,
+          "is_targeted": true,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "gets +2/+0"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 6,
+         "text": "during your turn"
+        },
+        "kind": 1,
+        "text": "during your turn"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         121
+        ]
+       },
+       "phases": {
+        "$set": [
+         {
+          "$int": 2
+         }
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of combat"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 79,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "transform"
+       },
+       {
+        "$": "Effect",
+        "attached_to": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "types_all": 4
+        },
+        "text": "attach it to something"
+       }
+      ],
+      "kind": 2,
+      "text": "At the end of combat on your turn, if a player was dealt 6 or more combat damage this turn, transform this enchantment, then attach it to a creature you control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         122
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "kind": 2003,
+        "text": "a player was dealt damage this turn",
+        "value": {
+         "$": "Value",
+         "constant": 6,
+         "event_kinds": [
+          61
+         ],
+         "kind": 18002,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 2
+         }
+        }
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "steps": {
+        "$set": [
+         9
+        ]
+       },
+       "text": "at end of combat"
+      }
+     }
+    ],
+    "card_hash": "7d1bc903e02942d268b532efa6bd7faa",
+    "face": 0,
+    "face_name": "Sidequest: Play Blitzball",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+    "oracle_id": "9c0255ff-6579-4ce4-810d-01df9922ab33"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "duration": 0,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "gets +2/+0"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "double strike",
+            "kind": 3,
+            "text": "double strike"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "and has double strike"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +2/+0 and has double strike."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {3}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "7d1bc903e02942d268b532efa6bd7faa",
+    "face": 1,
+    "face_name": "World Champion, Celestial Weapon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+    "oracle_id": "9c0255ff-6579-4ce4-810d-01df9922ab33"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+  "oracle_id": "9c0255ff-6579-4ce4-810d-01df9922ab33"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 2717,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Unsummon",
+     "oracle_text": "Return target creature to its owner's hand.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Unsummon",
+   "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+   "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+  },
+  "card_hash": "7211b786c5b243113a54cd333b38bdc3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 0,
+      "text": "Return target creature to its owner's hand."
+     }
+    ],
+    "card_hash": "7211b786c5b243113a54cd333b38bdc3",
+    "face": 0,
+    "face_name": "Unsummon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Unsummon",
+    "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Unsummon",
+  "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 549,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Avoidance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Displacer Kitten",
+     "oracle_text": "Avoidance — Whenever you cast a noncreature spell, exile up to one target nonland permanent you control, then return that card to the battlefield under its owner's control.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Cat",
+       "Beast"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Displacer Kitten",
+   "oracle_id": "09ef446c-a13d-49d9-a94c-cd5f5a2d440b",
+   "scryfall_uri": "https://scryfall.com/card/clb/63/displacer-kitten?utm_source=api"
+  },
+  "card_hash": "40c4d111b9b9f61c635af9a5701a4d3d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "types_none": 16,
+         "up_to": true
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return",
+        "under_owners_control": true,
+        "zone": 2
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a noncreature spell, exile up to one target nonland permanent you control, then return that card to the battlefield under its owner's control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "types_none": 4,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "40c4d111b9b9f61c635af9a5701a4d3d",
+    "face": 0,
+    "face_name": "Displacer Kitten",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Displacer Kitten",
+    "oracle_id": "09ef446c-a13d-49d9-a94c-cd5f5a2d440b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Displacer Kitten",
+  "oracle_id": "09ef446c-a13d-49d9-a94c-cd5f5a2d440b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 1322,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Indestructible"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Thassa, Deep-Dwelling",
+     "oracle_text": "Indestructible\nAs long as your devotion to blue is less than five, Thassa isn't a creature.\nAt the beginning of your end step, exile up to one other target creature you control, then return that card to the battlefield under your control.\n{3}{U}: Tap another target creature.",
+     "power": "6",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "God"
+      ],
+      "supertypes": 2,
+      "types": 12
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Thassa, Deep-Dwelling",
+   "oracle_id": "2396299a-c031-4020-b13e-1f9bf9d64511",
+   "scryfall_uri": "https://scryfall.com/card/thb/71/thassa-deep-dwelling?utm_source=api"
+  },
+  "card_hash": "3d63df0645b737236b36350d7857aaa9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Indestructible",
+      "kind": 3,
+      "text": "Indestructible"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 147,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "isn't a all creature",
+        "types": 4
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 2,
+        "value": {
+         "$": "Value",
+         "constant": 5
+        }
+       },
+       "kind": 2003,
+       "text": "a value comparison",
+       "value": {
+        "$": "Value",
+        "colors": 2,
+        "kind": 22
+       }
+      },
+      "text": "As long as your devotion to blue is less than five, this isn't a creature."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "other_than_source": true,
+         "types_all": 4,
+         "up_to": true
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return",
+        "zone": 2
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your end step, exile up to one other target creature you control, then return that card to the battlefield under your control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of end step"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "other_than_source": true,
+         "types_all": 4
+        },
+        "text": "tap/untap"
+       }
+      ],
+      "kind": 1,
+      "text": "{3}{U}: Tap another target creature."
+     }
+    ],
+    "card_hash": "3d63df0645b737236b36350d7857aaa9",
+    "face": 0,
+    "face_name": "Thassa, Deep-Dwelling",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thassa, Deep-Dwelling",
+    "oracle_id": "2396299a-c031-4020-b13e-1f9bf9d64511"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Thassa, Deep-Dwelling",
+  "oracle_id": "2396299a-c031-4020-b13e-1f9bf9d64511"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 13744,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "keywords": [
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 3,
+        "kind": 5,
+        "text": "{W/U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 3,
+        "kind": 5,
+        "text": "{W/U}"
+       }
+      ]
+     },
+     "name": "Don & Leo, Problem Solvers",
+     "oracle_text": "Vigilance\nAt the beginning of your end step, exile up to one target artifact you control and up to one target creature you control. Then return them to the battlefield under their owners' control.",
+     "power": "4",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mutant",
+       "Ninja",
+       "Turtle"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Don & Leo, Problem Solvers",
+   "oracle_id": "a4ae71c8-ea1b-4fa4-9e47-cf00ab60c5ee",
+   "scryfall_uri": "https://scryfall.com/card/tmt/143/don-&-leo-problem-solvers?utm_source=api"
+  },
+  "card_hash": "31ce88cd855b7ecef899cbf74afac31b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "types_all": 1,
+         "up_to": true
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "keywords": [
+         "and target"
+        ],
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "types_all": 4,
+         "up_to": true
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return",
+        "under_owners_control": true,
+        "zone": 2
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your end step, exile up to one target artifact you control and up to one target creature you control. Then return them to the battlefield under their owners' control.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         129
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of end step"
+      }
+     }
+    ],
+    "card_hash": "31ce88cd855b7ecef899cbf74afac31b",
+    "face": 0,
+    "face_name": "Don & Leo, Problem Solvers",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Don & Leo, Problem Solvers",
+    "oracle_id": "a4ae71c8-ea1b-4fa4-9e47-cf00ab60c5ee"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Don & Leo, Problem Solvers",
+  "oracle_id": "a4ae71c8-ea1b-4fa4-9e47-cf00ab60c5ee"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 20469,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Centaur Courser",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Centaur",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Centaur Courser",
+   "oracle_id": "2f5bf099-2e01-4e1c-9ebf-0ce0ac66939e",
+   "scryfall_uri": "https://scryfall.com/card/m20/168/centaur-courser?utm_source=api"
+  },
+  "card_hash": "e39cdd56e08c513e3efc8c97b9c47e8a",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "e39cdd56e08c513e3efc8c97b9c47e8a",
+    "face": 0,
+    "face_name": "Centaur Courser",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Centaur Courser",
+    "oracle_id": "2f5bf099-2e01-4e1c-9ebf-0ce0ac66939e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Centaur Courser",
+  "oracle_id": "2f5bf099-2e01-4e1c-9ebf-0ce0ac66939e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Sol Ring",
+     "oracle_text": "{T}: Add {C}{C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Sol Ring",
+   "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+   "scryfall_uri": "https://scryfall.com/card/trc/499/sol-ring?utm_source=api"
+  },
+  "card_hash": "aa4762effaf477444dbc92fe0079debf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "card_hash": "aa4762effaf477444dbc92fe0079debf",
+    "face": 0,
+    "face_name": "Sol Ring",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sol Ring",
+    "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sol Ring",
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+ }
+]

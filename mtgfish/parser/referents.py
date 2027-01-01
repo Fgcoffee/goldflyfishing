@@ -329,7 +329,16 @@ def _of_their_own(effect: Effect, text: str, asked: bool = False) -> Effect:
         return replace(effect, targets=replace(spec, owner=ControllerRelation.YOU))
     if who is not None and not another:
         return replace(effect, targets=replace(spec, owner=ControllerRelation.SPECIFIC))
+    if who is None and effect.kind is EffectKind.PUT_ONTO_BATTLEFIELD and _MILLED_FIRST.match(text):
+        # "Target opponent mills three cards. Put a land card from their
+        # graveyard onto the battlefield ..." (Realmbreaker): you choose it,
+        # and it's from the graveyard of the player who milled.
+        return replace(effect, targets=replace(spec, owner=ControllerRelation.SPECIFIC))
     raise Unbound("whose hand or graveyard")
+
+
+#: One target player and nobody else before "their graveyard".
+_MILLED_FIRST = re.compile(r"(?:[^:.]*: )?target (?:player|opponent) mills [^.]*\. put [^.]* from their graveyard", re.IGNORECASE)
 
 
 #: Players a condition can be about because the trigger's own event says who

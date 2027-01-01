@@ -34,6 +34,8 @@ export interface Player {
   energy: number;
   experience: number;
   speed: number;
+  /** Turns of theirs that have begun this game ("your first, second, or third turn"). */
+  turnsBegun: number;
   speedIncreasedThisTurn: boolean;
   dungeon: ObjectId;
   ventureRoom: number;
@@ -83,6 +85,7 @@ export function newPlayer(id: PlayerId, fields: Partial<Player> = {}): Player {
     energy: 0,
     experience: 0,
     speed: 0,
+    turnsBegun: 0,
     speedIncreasedThisTurn: false,
     dungeon: NO_OBJECT,
     ventureRoom: 0,

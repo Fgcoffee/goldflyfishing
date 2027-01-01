@@ -28,7 +28,8 @@ import {
 } from "../mana/plan";
 import { manaKind, type ManaKind, type ManaPool, type PaymentContext } from "../mana/pool";
 import { CastError } from "./cast_error";
-import { activationManaCost, canPayActivation, payActivation } from "./paying";
+import { activationManaCost } from "./activation_costs";
+import { canPayActivation, payActivation } from "./paying";
 import { characteristicsOf } from "./layers";
 import { chooseModes, legalModes, modalEffect } from "./modes";
 import {

@@ -199,6 +199,7 @@ def take_turn(game: Game, options: TurnOptions | None = None) -> None:
     options = options or TurnOptions()
     game.turn += 1
     player = game.player(game.active_player)
+    player.turns_begun += 1
     # "This turn" means the current turn for everyone, not just the active
     # player - an opponent who draws during your turn has drawn a card this
     # turn. Resetting only the active player left the opening hand counted as

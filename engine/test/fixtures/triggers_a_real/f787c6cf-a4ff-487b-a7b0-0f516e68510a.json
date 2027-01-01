@@ -129,9 +129,37 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "spell-cost-reduction",
-       "text": "Instant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+       "kind": 152,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_any": 192,
+        "zones": {
+         "$set": [
+          4
+         ]
+        },
+        "controller": 1,
+        "is_ability": false
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 12,
+        "operands": [
+         {
+          "$": "Value",
+          "constant": -1
+         },
+         {
+          "$": "Value",
+          "kind": 22071,
+          "players": {
+           "$": "PlayerFilter"
+          }
+         }
+        ]
+       },
+       "duration": 0,
+       "text": "costs less to cast"
       }
      ],
      "text": "Instant and sorcery spells you cast cost {1} less to cast for each experience counter you have."

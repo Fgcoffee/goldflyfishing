@@ -15,7 +15,7 @@ import { realCard, RealBoard } from "./real_cards";
 import type { Ability } from "../../src/ir";
 import { createObject } from "../../src/kernel/game";
 import { draw } from "../../src/rules/cr100_game_concepts/actions";
-import { activationManaCost } from "../../src/rules/cr600_spells_and_abilities/paying";
+import { activationManaCost } from "../../src/rules/cr600_spells_and_abilities/activation_costs";
 import { costText } from "../../src/rules/mana/cost";
 
 function untapStepOf(b: RealBoard, active: number): void {

@@ -149,6 +149,11 @@ class Unsettled(Exception):
 #: no instruction of its own sacrificed one.
 _PAID: ContextVar[bool] = ContextVar("_PAID", default=False)
 
+#: Whether the ability triggers on something its own source does ("whenever
+#: this creature attacks"): what it is measured against is the source, as the
+#: event had it.
+_ABOUT_ITSELF: ContextVar[bool] = ContextVar("_ABOUT_ITSELF", default=False)
+
 #: Cost components that consume an object the text can go on to describe.
 _CONSUMING_COSTS = frozenset(
     {
@@ -203,9 +208,15 @@ def settle_referents(ability: Ability, *, spell_paid: bool = False) -> Ability |
             return None
         return ability
     state = _NOTHING
+    about_itself = False
     if ability.kind is AbilityKind.TRIGGERED and ability.trigger is not None:
         subject = ability.trigger.subject
         cause = ability.trigger.source
+        if any(spec is not None and _bound_points_back(spec) for spec in (subject, cause)):
+            # "Whenever a creature becomes blocked by a creature with lesser
+            # power": which of the two the bound is about isn't kept.
+            return None
+        about_itself = subject is not None and subject.source_only
         if ability.trigger.event_kinds == {EventKind.DISCARDED} and subject is not None and subject.source_only:
             # "When a spell or ability an opponent controls causes you to
             # discard this card, it deals 4 damage": this card, not the spell.
@@ -229,12 +240,14 @@ def settle_referents(ability: Ability, *, spell_paid: bool = False) -> Ability |
         # consumed, which only its power can be read off.
         state = _COST
     token = _PAID.set(_may_have_paid(ability, spell_paid))
+    itself = _ABOUT_ITSELF.set(about_itself)
     try:
         effects, _ = _settle_all(ability.effects, state)
     except Unsettled:
         return None
     finally:
         _PAID.reset(token)
+        _ABOUT_ITSELF.reset(itself)
     return ability if effects == ability.effects else replace(ability, effects=effects)
 
 
@@ -310,11 +323,16 @@ def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Eff
         # are evaluated without the resolution's memory, so a value about a
         # remembered object would be read as nothing.
         raise Unsettled
-    if effect.targets is not None and _bound_points_back(effect.targets):
+    if effect.targets is not None and _bound_points_back(effect.targets) and not _bound_is_known(effect, state):
         # "A card with mana value equal to that card's mana value": a filter
-        # is matched without the resolution's memory - even a continuous
-        # effect's, whose set is fixed as it begins (CR 611.2c).
+        # is matched without the resolution's memory.
         raise Unsettled
+    if effect.targets is not None and not _PAID.get():
+        spec = _bound_by_what_was_consumed(effect.targets)
+        if spec is not effect.targets:
+            if state != _ACTED_ON:
+                raise Unsettled
+            changes["targets"] = spec
     if effect.kind not in CONTINUOUS_KINDS and not effect.children:
         changes.update(_settle_leaf(effect, state, it_is_source))
     elif not effect.children:
@@ -353,6 +371,11 @@ def _settle(effect: Effect, state: int, it_is_source: bool = False) -> tuple[Eff
 
 def _settle_leaf(effect: Effect, state: int, it_is_source: bool = False) -> dict:
     changes: dict = {}
+    if state == _ACTED_ON and effect.targets is not None and effect.targets.remembered and _among_those(effect.amount):
+        # "Create an Insect token, then put a number of counters on *it* equal
+        # to the greatest mana value among *those cards*" (Amzu): two
+        # references to two things, and only the last is remembered.
+        raise Unsettled
     dealer = effect.damage_source
     if effect.kind is EffectKind.DAMAGE and dealer is not None and dealer.remembered:
         # "It deals damage", "that creature deals damage": the dealer is a
@@ -407,6 +430,46 @@ def _plural(effect: Effect) -> bool:
     return not (count.is_constant and count.constant <= 1)
 
 
+def _bound_is_known(effect: Effect, state: int) -> bool:
+    """Whether the engine can work the bound out before it looks for objects.
+
+    "Return target creature card with lesser mana value": a target is chosen
+    as the ability goes on the stack (CR 603.3d), when only the object the
+    trigger was about is known. Anything else is found as the instruction is
+    carried out, and by then what an earlier one acted on is known too.
+    """
+    if any(_bound_points_back(either) for either in effect.targets.any_of):
+        return False
+    of_the_event = state == _TRIGGER or state == _NOTHING and _ABOUT_ITSELF.get()
+    return of_the_event or not effect.is_targeted and state == _ACTED_ON
+
+
+def _bound_by_what_was_consumed(spec: ObjectFilter) -> ObjectFilter:
+    """"You may sacrifice a creature. If you do, search your library for a
+    creature card with mana value equal to 1 plus the sacrificed creature's"
+    (Vivien on the Hunt): no cost consumed it, an instruction did, and that
+    is the object the resolution remembers."""
+    from dataclasses import fields
+
+    from ..rules.kernel.query import NumericConstraint
+
+    changes = {}
+    for field in fields(spec):
+        bound = getattr(spec, field.name)
+        if isinstance(bound, NumericConstraint) and bound.value is not None:
+            value = _as_remembered(bound.value)
+            if value is not bound.value:
+                changes[field.name] = replace(bound, value=value)
+    return replace(spec, **changes) if changes else spec
+
+
+def _as_remembered(value: Value) -> Value:
+    if value.kind in _CONSUMED:
+        return Value(kind=ValueKind.POWER if value.kind is ValueKind.COST_PAID_POWER else value.operands[0].kind, filter=REMEMBERED)
+    operands = tuple(_as_remembered(op) for op in value.operands)
+    return value if all(a is b for a, b in zip(operands, value.operands)) else replace(value, operands=operands)
+
+
 def _bound_points_back(spec: ObjectFilter) -> bool:
     """Whether a numeric bound in the filter is about a remembered object."""
     from dataclasses import fields
@@ -417,7 +480,7 @@ def _bound_points_back(spec: ObjectFilter) -> bool:
         bound = getattr(spec, field.name)
         if isinstance(bound, NumericConstraint) and _mentions_remembered(bound.value):
             return True
-    return False
+    return any(_bound_points_back(either) for either in spec.any_of)
 
 
 def _condition_points_back(condition) -> bool:
@@ -442,6 +505,14 @@ def _mentions_remembered(value: Value) -> bool:
         # no cost there is no record to read instead.
         return True
     return any(_mentions_remembered(op) for op in value.operands)
+
+
+def _among_those(value: Value | None) -> bool:
+    if value is None:
+        return False
+    if value.kind in (ValueKind.GREATEST_AMONG, ValueKind.LEAST_AMONG) and value.filter is not None and value.filter.remembered:
+        return True
+    return any(_among_those(op) for op in value.operands)
 
 
 def _mentions_cost(value: Value) -> bool:

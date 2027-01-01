@@ -179,8 +179,8 @@ def parse_effect(stream: Stream) -> Effect | None:
     return best
 
 
-#: "The target of", "becomes a target", "each target": the word, but not one chosen.
-_NOT_A_CHOICE_BEFORE = frozenset({"the", "a", "single", "each", "every", "new", "another's", "same", "legal"})
+#: "The target of", "becomes a target", "each target", "abilities that target it": the word, but not one chosen.
+_NOT_A_CHOICE_BEFORE = frozenset({"that", "the", "a", "single", "each", "every", "new", "another's", "same", "legal"})
 
 
 def targets_said(tokens) -> list[int]:
@@ -404,7 +404,7 @@ def _parse_effects(stream: Stream) -> list[Effect] | None:
     effects = _effect_run(stream, allow_or=False)
     if effects is not None:
         effects = _the_spell_copied(_as_they_are_copied(effects), stream.tokens[start : stream.pos])
-        return _that_target_players(stream, start, _all_that_was_revealed(_into_the_offer(effects)))
+        return _that_target_players(stream, start, _all_that_was_revealed(_into_the_offer(_it_is_this_card(effects))))
 
     # "Sacrifice an artifact *or* discard a card." A sentence whose effects
     # are joined by "or" is a choice between them, not a sequence of them -
@@ -780,6 +780,13 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
             effects[-1] = replace(effects[-1], children=(*effects[-1].children, last))
             if joins is not None:
                 joins.pop()
+        if same_sentence and len(effects) > 1 and _follows_the_later_exile(effects[-2], effects[-1]):
+            # "Exile it at end of combat, *then* return it to the battlefield
+            # transformed" (Conqueror's Galleon): both happen then.
+            last = effects.pop()
+            effects[-1] = replace(effects[-1], children=(*effects[-1].children, last))
+            if joins is not None:
+                joins.pop()
         effects[-1:] = _questions_apart(effects[-1])
         if joins is not None:
             joins.extend(["seq"] * (len(effects) - len(joins)))
@@ -789,6 +796,52 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
         # Nothing changed, so let the caller keep the ordinary reading.
         return None
     return _bind_x(_attach_mana_restriction(effects))
+
+
+def _it_is_this_card(effects: list[Effect]) -> list[Effect]:
+    """"Transform this enchantment, then attach it to a creature you control"
+    (Sidequest: Play Blitzball), "if this spell was cast from a graveyard,
+    exile it, then put it onto the battlefield transformed" (Esper Origins):
+    "it" is what was just said to be this card, whatever a trigger was about."""
+    it, this = ObjectFilter(remembered=True), ObjectFilter(source_only=True)
+    settled: list[Effect] = []
+    for effect in effects:
+        before = settled[-1] if settled else None
+        if (
+            effect.kind is EffectKind.ATTACH
+            and effect.attached_to == it
+            and before is not None
+            and before.kind is EffectKind.TRANSFORM
+            and before.targets == this
+        ):
+            effect = replace(effect, attached_to=this)
+        elif (
+            effect.kind is EffectKind.CONDITIONAL
+            and effect.condition is not None
+            and effect.condition.kind is ConditionKind.CAST_FROM
+            and effect.children[0].kind is EffectKind.EXILE
+        ):
+            children = (
+                replace(child, targets=this)
+                if child.targets == it and child.kind in (EffectKind.EXILE, EffectKind.PUT_ONTO_BATTLEFIELD)
+                else child
+                for child in effect.children
+            )
+            effect = replace(effect, children=tuple(children))
+        settled.append(effect)
+    return settled
+
+
+def _follows_the_later_exile(before: Effect, effect: Effect) -> bool:
+    """Whether an instruction puts back what a delayed one before it exiles."""
+    return (
+        before.kind is EffectKind.DELAYED_TRIGGER
+        and bool(before.children)
+        and before.children[-1].kind is EffectKind.EXILE
+        and effect.kind is EffectKind.PUT_ONTO_BATTLEFIELD
+        and effect.targets is not None
+        and effect.targets.remembered
+    )
 
 
 #: What an "and" or "then" after "you may ..." starts afresh rather than adds
@@ -1795,6 +1848,16 @@ def _bind_combat_tax_x(effect: Effect, value: Value) -> Effect:
         )
         component = dataclasses.replace(component, mana=ManaCost.generic(1), scale=scale)
         return dataclasses.replace(effect, pay_cost=Cost((component,)))
+    if effect.kind is EffectKind.GRANT_ABILITY and any(a.keyword == "Ward" for a in effect.granted_abilities):
+        # "This has ward {X}, where X is the number of experience counters
+        # you have" (Minthara): counted as the ward trigger resolves.
+        abilities = tuple(
+            dataclasses.replace(a, effects=tuple(_bind_combat_tax_x(e, value) for e in a.effects))
+            if a.keyword == "Ward"
+            else a
+            for a in effect.granted_abilities
+        )
+        return dataclasses.replace(effect, granted_abilities=abilities)
     if effect.kind in (EffectKind.CONDITIONAL, EffectKind.OPTIONAL) and effect.children:
         children = tuple(_bind_combat_tax_x(child, value) for child in effect.children)
         if any(a is not b for a, b in zip(children, effect.children)):
@@ -3912,6 +3975,8 @@ def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
 
     # "create two tapped 2/2 black Zombie creature tokens"
     tapped = stream.peek(1).kind is TokenKind.PT and bool(stream.accept("tapped"))
+    # "create a tapped and attacking 1/1 red Devil creature token"
+    attacking = stream.peek(3).kind is TokenKind.PT and stream.accept_phrase("tapped and attacking")
     token = stream.peek()
     power = toughness = None
     if token.kind is TokenKind.PT:
@@ -3924,6 +3989,8 @@ def _token_effect(stream: Stream, maker, amount: Value) -> Effect | None:
         return None
     if tapped:
         spec = replace(spec, tapped=True)
+    if attacking:
+        spec = replace(spec, tapped=True, attacking=True)
     if not stream.accept("token", "tokens") and not spec.is_token:
         # "create a Treasure token" puts the word before the noun sometimes;
         # if it is absent this was not a token clause at all. The noun reader
@@ -4559,6 +4626,24 @@ def _scaled(stream: Stream, amount: Value) -> Value:
     return Value(kind=ValueKind.PRODUCT, operands=(amount, count))
 
 
+#: On a permanent put onto the battlefield attacking: whom (CR 508.4), when
+#: the card says - else its controller chooses.
+ATTACKING_THAT_PLAYER = "attacking that player"
+OR_THEIR_PLANESWALKER = "or their planeswalker"
+
+
+def _and_attacking(stream: Stream) -> tuple[str, ...]:
+    """"... tapped *and attacking [that player [or a planeswalker they
+    control]]*", for something put onto the battlefield."""
+    if not stream.accept_phrase("and attacking"):
+        return ()
+    if not (stream.accept_phrase("that player") or stream.accept_phrase("that opponent")):
+        return ("attacking",)
+    if stream.accept_phrase("or a planeswalker they control"):
+        return ("attacking", ATTACKING_THAT_PLAYER, OR_THEIR_PLANESWALKER)
+    return ("attacking", ATTACKING_THAT_PLAYER)
+
+
 def _arrives_tapped_tail(stream: Stream, effect: Effect) -> Effect | None:
     """A trailing "tapped", "tapped and attacking", "tapped and transformed".
 
@@ -4567,6 +4652,10 @@ def _arrives_tapped_tail(stream: Stream, effect: Effect) -> Effect | None:
     effects that actually move something onto the battlefield: "tapped" after
     a draw would be a different word entirely.
     """
+    if effect.kind is EffectKind.OPTIONAL and len(effect.children) == 1:
+        # "You may return target creature card ... to the battlefield *tapped*."
+        inner = _arrives_tapped_tail(stream, effect.children[0])
+        return None if inner is None else replace(effect, children=(inner,))
     if effect.kind not in (EffectKind.PUT_ONTO_BATTLEFIELD, EffectKind.MOVE_ZONE):
         return None
     if effect.zone is not Zone.BATTLEFIELD:
@@ -4575,17 +4664,19 @@ def _arrives_tapped_tail(stream: Stream, effect: Effect) -> Effect | None:
         return None
 
     mark = stream.mark()
+    if "transformed" not in effect.keywords and stream.accept("transformed", "converted"):
+        # CR 712.14a: it enters with its back face up. It isn't put there and
+        # then transformed (CR 712.18): the front face never entered.
+        return replace(effect, keywords=(*effect.keywords, "transformed"))
     if not stream.accept("tapped"):
         return None
 
-    extra = ["tapped"]
+    extra = ["tapped", *_and_attacking(stream)]
     while True:
         look = stream.mark()
         if not stream.accept("and"):
             break
-        if stream.accept("attacking"):
-            extra.append("attacking")
-        elif stream.accept("transformed"):
+        if stream.accept("transformed", "converted"):
             extra.append("transformed")
         else:
             stream.reset(look)
@@ -5396,6 +5487,36 @@ _ACT_WORDS = ("block", "attack", "untap", "be")
 def _starts_an_act(stream: Stream) -> bool:
     """Whether the next token begins another prohibited act."""
     return stream.peek().lower in _ACT_WORDS
+
+
+#: The text the engine knows a read condition by (CONDITION_READ in dummies.ts).
+CAST_ONLY_IF = "cast this only if (condition)"
+
+
+@clause("cast-only-if")
+def _cast_only_if(stream: Stream) -> Effect | None:
+    """"Cast this spell only if you control two or more Vampires" (Feast of
+    Blood), "You can't cast this if you've played a land this turn" (Rock
+    Jockey), "... during your first, second, or third turns of the game"
+    (Serra Avenger): asked as it would be cast (CR 601.3)."""
+    from ..rules.kernel.query import Condition, ConditionKind
+    from .conditions import early_turn, first_three_turns
+
+    if stream.accept_phrase("cast this spell only if") or stream.accept_phrase("cast this only if"):
+        if stream.at_phrase("you've cast another spell") or stream.at_phrase("you've been attacked"):
+            return None  # the timing words read them ("cast-only-restriction" in dummies.ts)
+        allowed = _condition(stream)
+    elif stream.accept_phrase("you can't cast this spell") or stream.accept_phrase("you can't cast this"):
+        if stream.accept_phrase("during your first"):
+            forbidden = early_turn() if first_three_turns(stream) else None
+        else:
+            forbidden = _condition(stream) if stream.accept("if") else None
+        allowed = None if forbidden is None else Condition(kind=ConditionKind.NOT, operands=(forbidden,), text="not that")
+    else:
+        return None
+    if allowed is None or not (stream.done or stream.at(".")):
+        return None
+    return Effect(EffectKind.DUMMY, rule="cast-only-restriction", condition=allowed, text=CAST_ONLY_IF)
 
 
 @clause("attack-only-if-defender-controls")
@@ -6869,7 +6990,7 @@ def _return_from_graveyard(stream: Stream) -> Effect | None:
     # "Return all land cards from your graveyard to the battlefield *tapped*."
     # The put-onto-the-battlefield clause already read this tail and this one
     # did not, so mass reanimation arrived untapped and ready to attack.
-    tapped = stream.accept("tapped")
+    tapped = ("tapped", *_and_attacking(stream)) if stream.accept("tapped") else ()
     owners = _under_control(stream) == "owner"
     if targets.source_only:
         # "Return this card from your graveyard to your hand" looks for the
@@ -6883,7 +7004,7 @@ def _return_from_graveyard(stream: Stream) -> Effect | None:
         from_zone=origin,
         zone=destination,
         is_targeted=targeted,
-        keywords=("tapped",) if tapped else (),
+        keywords=tapped,
         under_owners_control=owners and destination is Zone.BATTLEFIELD,
         text="return from a zone",
     )
@@ -6910,8 +7031,11 @@ def _put_onto_battlefield(stream: Stream) -> Effect | None:
             return None
     if not stream.accept_phrase("onto the battlefield"):
         return None
-    tapped = stream.accept("tapped")
+    tapped = ("tapped", *_and_attacking(stream)) if stream.accept("tapped") else ()
     owners = _under_control(stream) == "owner"
+    if not tapped and stream.accept("tapped"):
+        # "... under your control tapped and attacking" (Chorale of the Void)
+        tapped = ("tapped", *_and_attacking(stream))
     return Effect(
         EffectKind.PUT_ONTO_BATTLEFIELD,
         targets=targets,
@@ -6920,7 +7044,7 @@ def _put_onto_battlefield(stream: Stream) -> Effect | None:
         zone=Zone.BATTLEFIELD,
         is_targeted=targeted,
         under_owners_control=owners,
-        keywords=("tapped",) if tapped else (),
+        keywords=tapped,
         text="put onto the battlefield",
     )
 
@@ -7040,6 +7164,39 @@ def _dies_this_turn_exiled(stream: Stream) -> Effect | None:
         zone=Zone.EXILE,
         duration=Duration.END_OF_TURN,
         text="if it would die this turn, exile it instead",
+    )
+
+
+@clause("leaves-exiled")
+def _leaves_exiled(stream: Stream) -> Effect | None:
+    """"If it would leave the battlefield, exile it instead of putting it
+    anywhere else." (Whip of Erebos; CR 614.1a, as unearth's, CR 702.84a), and
+    as an ability something gains, "If this land would leave the battlefield,
+    ..." (Realmbreaker). It lasts as long as the permanent does: once it has
+    left, it is a new object (CR 400.7)."""
+    from ..rules.cr600_spells_and_abilities.cr614_replacement import ReplacementKind
+
+    if not stream.accept("if"):
+        return None
+    if any(stream.accept_phrase(words) for words in ("this creature", "this permanent", "this land", "this")):
+        spec = ObjectFilter(source_only=True)
+    elif any(stream.accept_phrase(words) for words in ("that creature", "that permanent", "the creature", "it")):
+        spec = ObjectFilter(remembered=True)
+    else:
+        return None
+    if not stream.accept_phrase("would leave the battlefield"):
+        return None
+    stream.skip_punct(",")
+    if not stream.accept_phrase("exile it instead of putting it anywhere else"):
+        return None
+    return Effect(
+        EffectKind.REPLACEMENT,
+        replacement_kind=int(ReplacementKind.REDIRECT_ZONE_CHANGE),
+        targets=spec,
+        from_zone=Zone.BATTLEFIELD,
+        zone=Zone.EXILE,
+        duration=Duration.PERMANENT,
+        text="if it would leave the battlefield, exile it instead",
     )
 
 
@@ -10644,59 +10801,89 @@ def _ability_cost_change(stream: Stream) -> Effect | None:
         stream.reset(mark)
         return None
 
-    symbols = _mana_run(stream)
-    if not symbols:
-        stream.reset(mark)
-        return None
-    from ..rules.cr100_game_concepts.cr106_mana import ManaCost, UnknownManaSymbol
+    from .activation_costs import if_it_targets, of_the_target, price_change
 
-    try:
-        cost = ManaCost.parse("".join(symbols))
-    except UnknownManaSymbol:
+    change = price_change(stream)
+    if change is None:
         stream.reset(mark)
         return None
-
-    if stream.accept("less"):
-        sign = -1
-    elif stream.accept("more"):
-        sign = 1
-    else:
-        stream.reset(mark)
-        return None
+    amount, mana = change
     stream.accept_phrase("to activate")
     stream.accept_phrase("to cast")
 
     # "for each legendary creature you control" scales the reduction.
     from .nouns import parse_for_each
 
-    per = parse_for_each(stream)
-    mana = () if own_ability else _more_than_generic(symbols)
-    amount = Value.of(sign if mana else sign * cost.mana_value)
+    look = stream.mark()
+    per = of_the_target(stream) if stream.accept_phrase("for each") else None
+    if per is None:
+        stream.reset(look)
+        per = parse_for_each(stream)
+    look = stream.mark()
+    if per is None and stream.accept(",") and stream.accept_phrase("where X is"):
+        # "... where X is the power of the creature it targets"; any other X
+        # is filled in as everywhere else (``_bind_x``).
+        theirs = of_the_target(stream)
+        if theirs is None:
+            stream.reset(look)
+        else:
+            amount = _replace_x(amount, theirs)
+    else:
+        stream.reset(look)
     if per is not None:
         amount = Value(
             kind=ValueKind.PRODUCT,
             operands=(amount, per),
         )
+    if_target = if_it_targets(stream)
     if own_ability:
         # It changes the cost of activating the ability it sits in (CR
-        # 601.2f via 602.2b), which the engine has no way to do yet. As an
-        # effect it ran on resolution, after the cost was paid, and made the
+        # 601.2f via 602.2b): asked as the cost is worked out, and nothing on
+        # resolution, when a MODIFY_COST of the card itself would make the
         # card cheaper to *cast* (readings_queue.md: the channel lands).
-        # Recognised, not implemented: the ability works at full cost.
-        return Effect(
+        return _if_its_target(if_target, Effect(
             EffectKind.DUMMY,
             rule="activation-cost-change",
             amount=amount,
+            mana_produced=mana,
             text=" ".join(t.text for t in stream.tokens[mark : stream.mark()]),
-        )
-    return Effect(
+        ))
+    return _if_its_target(if_target, Effect(
         EffectKind.MODIFY_COST,
         targets=SELF,
         amount=amount,
         mana_produced=mana,
         duration=Duration.PERMANENT,
         text="this ability costs less",
-    )
+    ))
+
+
+def _if_its_target(condition, effect: Effect) -> Effect:
+    if condition is None:
+        return effect
+    return Effect(EffectKind.CONDITIONAL, condition=condition, children=(effect,), text="if it targets ...")
+
+
+@clause("abilities-cost")
+def _abilities_cost(stream: Stream) -> Effect | None:
+    """"Activated abilities of creatures you control cost {2} less to activate"."""
+    from .activation_costs import ability_costs
+
+    return ability_costs(stream)
+
+
+@clause("abilities-cost-floor")
+def _abilities_cost_floor(stream: Stream) -> Effect | None:
+    """"This effect can't reduce the mana in that cost to less than one mana"."""
+    from .activation_costs import floor
+
+    return floor(stream)
+
+
+def _fold_cost_floor(effects: list[Effect]) -> bool:
+    from .activation_costs import fold_floor
+
+    return fold_floor(effects)
 
 
 @clause("enter-as-copy")
@@ -10872,6 +11059,8 @@ def _trigger_rider(stream: Stream) -> Effect | None:
     marker.
     """
     mark = stream.mark()
+    if stream.accept_phrase("do this only once each turn"):
+        return Effect(EffectKind.NOTHING, text=DO_THIS_ONCE_MARK)
     if not stream.accept_phrase("this ability triggers only"):
         stream.reset(mark)
         return None
@@ -10887,6 +11076,11 @@ def _trigger_rider(stream: Stream) -> Effect | None:
 #: Marks the effect that carries a "triggers only once each turn" rider, so
 #: the compiler can lift it onto the trigger where it belongs.
 ONCE_EACH_TURN_MARK = "once each turn"
+
+#: "Do this only once each turn." (CR 603.2h): about what the ability has just
+#: offered, not about how often it triggers. The compiler puts it on that
+#: instruction, as this keyword.
+DO_THIS_ONCE_MARK = "do this once each turn"
 
 
 @clause("exile-cards-of-a-target-player")
@@ -12004,6 +12198,8 @@ _THE_REST = (
     "all the other cards revealed this way",
     "all cards revealed this way that weren't put onto the battlefield",
     "the rest of the cards revealed this way",
+    "the rest of the cards",
+    "the rest of those cards",
     "the rest of the revealed cards",
     "the rest of them",
     "the rest",
@@ -12096,15 +12292,17 @@ def _pile_destination(stream: Stream, spec: ObjectFilter) -> Effect | None:
         keywords: tuple[str, ...] = ()
         look = stream.mark()
         if stream.accept("tapped"):
+            attacking = _and_attacking(stream)
             if stream.at("and"):
-                # "tapped and attacking" - what it attacks is not said here.
                 stream.reset(look)
                 return None
-            keywords = ("tapped",)
+            keywords = ("tapped", *attacking)
         # CR 110.2a: a permanent is controlled by the player who put it onto
         # the battlefield, which is what the executor does - so "under your
         # control" is that default said aloud, unless another player puts it.
         yours = stream.accept_phrase("under your control")
+        if yours and not keywords and stream.accept("tapped"):
+            keywords = ("tapped", *_and_attacking(stream))
         return Effect(
             EffectKind.PUT_ONTO_BATTLEFIELD,
             targets=spec,
@@ -12976,8 +13174,11 @@ def _attach(stream: Stream) -> Effect | None:
     if not stream.accept("to"):
         stream.reset(mark)
         return None
+    to_the_token = stream.at_phrase("the token")
     recipient, targeted = parse_target(stream)
-    if recipient is None:
+    if recipient is None or to_the_token and what.remembered:
+        # "You may attach it to the token" (Ajani's Chosen): two objects, and
+        # only one of them is "it" to the resolution.
         stream.reset(mark)
         return None
 
@@ -14122,7 +14323,7 @@ def _copy_permanent(stream: Stream) -> Effect | None:
     targets, targeted = parse_target(stream)
     if targets is None:
         return None
-    if stream.accept_phrase("and that's tapped and attacking") or stream.accept_phrase("tapped and attacking"):
+    if any(stream.accept_phrase(words) for words in ("and that's tapped and attacking", "and that are tapped and attacking", "tapped and attacking")):
         tapped = attacking = True
     attacked, or_walker = None, False
     if attacking and (stream.accept_phrase("that player") or stream.accept_phrase("that opponent")):
@@ -14169,41 +14370,56 @@ _TOKEN_ENTERS = "the token enters"
 @clause("the-token-enters")
 def _the_token_enters(stream: Stream) -> Effect | None:
     """"Create a token that's a copy of ... . The token enters tapped and
-    attacking [that player]." """
-    if not (stream.accept_phrase("the token enters") or stream.accept_phrase("the tokens enter")):
-        return None
+    attacking [that player]." "Put a creature card from your hand onto the
+    battlefield. It enters tapped and attacking." "Create Ragavan, a ...
+    token. Ragavan enters tapped and attacking." """
+    named = ""
+    if not any(stream.accept_phrase(words) for words in ("the token enters", "the tokens enter", "it enters", "they enter")):
+        at = next((n for n in range(1, 4) if stream.peek(n).lower == "enters"), 0)
+        if not at or not stream.peek().text[:1].isupper():
+            return None
+        named = " ".join(stream.next().text for _ in range(at))
+        stream.next()
     if not stream.accept("tapped"):
         return None
-    attacking = bool(stream.accept_phrase("and attacking"))
-    attacked = None
-    if attacking and (stream.accept_phrase("that player") or stream.accept_phrase("that opponent")):
-        attacked = PlayerFilter(PlayerScope.REFERRED_PLAYER)
+    how = _and_attacking(stream)
+    if stream.at("and"):
+        return None
     return Effect(
         EffectKind.NOTHING,
-        keywords=(_TOKEN_ENTERS,),
-        token=TokenSpec(enters_tapped=True, enters_attacking=attacking, attacking_player=attacked),
+        keywords=(_TOKEN_ENTERS, "tapped", *how),
+        token=TokenSpec(name=named),
         text="the token enters tapped",
     )
 
 
 def _fold_token_enters(effects: list[Effect]) -> bool:
-    """Say it of the token the instruction before makes; False when that
-    isn't one plain token instruction."""
-    if len(effects) < 2 or effects[-2].kind is not EffectKind.CREATE_TOKEN or effects[-2].token is None:
+    """Say it of the token the instruction before makes, or of the card it
+    puts onto the battlefield; False when that isn't one such instruction."""
+    if len(effects) < 2:
         return False
-    how = effects[-1].token
+    said = effects[-1]
     before = effects[-2]
-    effects[-2:] = [
-        replace(
-            before,
+    entering = before.children[0] if before.kind is EffectKind.OPTIONAL and len(before.children) == 1 else before
+    how = said.keywords[1:]
+    if entering.kind is EffectKind.CREATE_TOKEN and entering.token is not None:
+        if said.token.name and entering.token.name != said.token.name:
+            return False
+        entering = replace(
+            entering,
             token=replace(
-                before.token,
+                entering.token,
                 enters_tapped=True,
-                enters_attacking=how.enters_attacking,
-                attacking_player=how.attacking_player,
+                enters_attacking="attacking" in how,
+                attacking_player=PlayerFilter(PlayerScope.REFERRED_PLAYER) if ATTACKING_THAT_PLAYER in how else None,
+                or_their_planeswalker=OR_THEIR_PLANESWALKER in how,
             ),
         )
-    ]
+    elif entering.kind is EffectKind.PUT_ONTO_BATTLEFIELD and not said.token.name and "tapped" not in entering.keywords:
+        entering = replace(entering, keywords=(*entering.keywords, *how))
+    else:
+        return False
+    effects[-2:] = [replace(before, children=(entering,)) if before.kind is EffectKind.OPTIONAL else entering]
     return True
 
 
@@ -14462,7 +14678,7 @@ def _fight(stream: Stream) -> Effect | None:
 
 #: The keyword actions whose count may be X (``_keyword_action``), and
 #: the count they're built with so the one amount carrying it can be found.
-_X_ACTIONS = frozenset({"monstrosity", "earthbend", "connive", "endure"})
+_X_ACTIONS = frozenset({"monstrosity", "earthbend", "connive", "endure", "discover"})
 _X_MARKER = 7919
 
 
@@ -14667,6 +14883,10 @@ def _keyword_action(stream: Stream) -> Effect | None:
             break
         words.pop()
 
+    if matched is not None and words[0].lower().endswith("ed") and not matched.lower().startswith(words[0].lower()):
+        # "Whenever a permanent you control enters *transformed*, ...": what
+        # was done to something, not an instruction to do it.
+        matched = None
     if matched is None or matched == "fight":
         # Fights are read by ``_fight``, which keeps the creature told to
         # fight; read here, the subject was dropped and the fight had one
@@ -15567,4 +15787,5 @@ _FOLDED = {
     _STILL: _fold_still,
     _COUNTERED_TO: _fold_countered,
     _TOKEN_ENTERS: _fold_token_enters,
+    "not below one mana": _fold_cost_floor,
 }

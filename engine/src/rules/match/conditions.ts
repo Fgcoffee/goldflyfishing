@@ -221,7 +221,7 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
         if (players.length === 0) return false;
         return compare(constraint.comparison, turnObjectCount(game, list(condition.value.event_kinds).map(num), condition.value.filter, players, { source, controller }), expectedValue());
       }
-      return compare(constraint.comparison, evaluate(game, condition.value, { ...options.numbers, source, controller }), expectedValue());
+      return compare(constraint.comparison, evaluate(game, condition.value, { remembered, ...options.numbers, source, controller }), expectedValue());
     }
     case ConditionKind.ALWAYS:
       return true;

@@ -116,7 +116,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "coin-flips-come-up-heads": (e) => /^the first time you flip one or more coins each turn, those coins come up heads and you win those flips\.$/i.test(String(e.text ?? "")),
   "becomes-creature-until-end-of-turn": (e) => animationOf(String(e.text ?? "")) !== null,
   "becomes-creature-with-quoted-ability": (e) => quotedAnimationOf(String(e.text ?? "")) !== null,
-  "cast-only-restriction": (e) => castRestrictionOf(String(e.text ?? "")) !== null,
+  "cast-only-restriction": (e) => String(e.text ?? "") === CONDITION_READ || castRestrictionOf(String(e.text ?? "")) !== null,
   "next-time-this-turn": (e) => nextTimeShieldOf(String(e.text ?? "")) !== null,
   "extra-tokens-instead": (e) => extraTokensOf(String(e.text ?? "")) !== null,
   "action-amount-replacement": (e) => actionAmountTokensOf(String(e.text ?? "")) !== null,
@@ -1465,9 +1465,16 @@ export function castRestrictionOf(text: string): CastTest | null {
   return (game, caster) => alternatives.some((tests) => tests.every((t) => t(game, caster)));
 }
 
+/** What the parser writes for "cast this spell only if you control two or more Vampires": the words are in `condition`, not timing words. */
+const CONDITION_READ = "cast this only if (condition)";
+
 /** Whether every "cast this spell only ..." on this card allows casting it now. */
 export function castRestrictionsAllow(game: Game, obj: GameObject, caster: PlayerId): boolean {
-  return dummiesOf(game, obj, CAST_ONLY).every((e) => castRestrictionOf(String(e.text ?? ""))?.(game, caster) ?? false);
+  return dummiesOf(game, obj, CAST_ONLY).every((e) =>
+    String(e.text ?? "") === CONDITION_READ
+      ? matchHooks().holds(game, e.condition!, { source: obj.id, controller: caster })
+      : (castRestrictionOf(String(e.text ?? ""))?.(game, caster) ?? false),
+  );
 }
 const CAST_ONLY: ReadonlySet<string> = new Set(["cast-only-restriction"]);
 
@@ -3300,44 +3307,6 @@ export function untapDuringOthersUntapStep(game: Game, active: PlayerId): void {
       }
     }
   }
-}
-
-/**
- * CR 601.2f, 602.2b: "This ability costs {1} less to activate for each
- * legendary creature you control" (the channel lands): the generic mana an
- * activation's own dummy rider takes off (negative) or adds (positive),
- * evaluated for the source and its controller.
- */
-export function activationCostChange(game: Game, source: GameObject, ability: Ability, mana: ManaCost): ManaCost {
-  const scope = { source: source.id, controller: source.controller };
-  let out = mana;
-  // F73: a conditional reduction (Esquire of the King, Kami of Jealous Thirst) sits in a CONDITIONAL.
-  const walk = (effects: readonly Effect[]): void => {
-    for (const effect of effects) {
-      const kind = num(effect.kind);
-      if (kind === CONDITIONAL) {
-        if (effect.condition == null || matchHooks().holds(game, effect.condition, scope)) walk(list(effect.children));
-        continue;
-      }
-      if (kind === SEQUENCE) {
-        walk(list(effect.children));
-        continue;
-      }
-      if (kind !== DUMMY || effect.rule !== "activation-cost-change" || effect.amount == null) continue;
-      const amount = matchHooks().evaluate(game, effect.amount, scope);
-      // "costs {4}{B} less": coloured symbols come off as mana, not as generic (F73, Kami).
-      const symbols = /costs ((?:\{[^}]+\}\s*)+)less/i.exec(String(effect.text ?? ""))?.[1]?.match(/\{[^}]+\}/g) ?? [];
-      if (amount < 0 && symbols.some((sym) => !/^\{\d+\}$/.test(sym))) {
-        out = reducedByMana(out, parseCost(symbols.join("")));
-      } else if (amount < 0) {
-        out = reducedBy(out, -amount);
-      } else if (amount > 0) {
-        out = increasedBy(out, amount);
-      }
-    }
-  };
-  walk(list(ability.effects));
-  return out;
 }
 
 /** An agent that may decline a Leyline (CR 103.6 says "may"); without one, yes. */

@@ -459,10 +459,6 @@ MATCHES = [
     ("play-with-revealed", "players play with their hands revealed"),
     ("play-with-revealed", "players play with the top card of their libraries revealed"),
     ("enchanted-land-is-basic-type", "enchanted land is an Island"),
-    (
-        "cast-not-in-first-turns",
-        "you can't cast this during your first, second, or third turns of the game",
-    ),
     ("becomes-prepared", "target creature becomes prepared"),
     (
         "owner-puts-top-or-bottom",
@@ -713,10 +709,6 @@ MATCHES = [
     (
         "damage-to-described-recipients",
         "Target creature you control deals damage equal to its power to each other creature and each opponent.",
-    ),
-    (
-        "enters-tapped-unless-early-turn",
-        "This land enters tapped unless it's your first, second, or third turn of the game.",
     ),
     (
         "control-searching-opponents",

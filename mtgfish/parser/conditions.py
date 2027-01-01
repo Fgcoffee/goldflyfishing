@@ -61,6 +61,10 @@ def more_conditions(stream: Stream) -> Condition | None:
         _hands_compared,
         _against_starting_life,
         _top_card,
+        _dealt_damage,
+        _opponents_control,
+        _differently_named,
+        _early_turn,
         _entered_or_attacked,
     ):
         mark = stream.mark()
@@ -480,6 +484,104 @@ def _cast_from_where(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
     return None if stream.at("from") else spec
 
 
+def _dealt_damage(stream: Stream) -> Condition | None:
+    """"An opponent was dealt 7 or more damage this turn" (Spinerock Knoll),
+    "you were dealt damage this turn", "it was dealt noncombat damage this
+    turn"."""
+    from .clauses import _about_one_object
+    from .nouns import dealt_damage_this_turn
+
+    for who, players in (("an opponent", EACH_OPPONENT), ("a player", EACH_PLAYER), ("you", YOU)):
+        if not stream.accept_phrase(who):
+            continue
+        if not any(stream.accept_phrase(verb) for verb in ("was dealt", "were dealt", "has been dealt", "have been dealt")):
+            return None
+        least = stream.accept_number()
+        if least is not None and not stream.accept_phrase("or more"):
+            return None
+        kinds = (
+            (EventKind.COMBAT_DAMAGE_DEALT,)
+            if stream.accept("combat")
+            else (EventKind.DAMAGE_DEALT,)
+            if stream.accept("noncombat")
+            else (EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT)
+        )
+        if not stream.accept_phrase("damage this turn"):
+            return None
+        value = Value(
+            kind=ValueKind.PLAYER_COUNT, players=players, event_kinds=tuple(int(k) for k in kinds), constant=least or 1
+        )
+        return _compare(value, NumericConstraint.at_least(1), f"{who} was dealt damage this turn")
+    subject = parse_object_filter(stream)
+    if subject is None or not (subject.source_only or subject.remembered) or subject.designated:
+        return None
+    damaged = dealt_damage_this_turn(stream, that=False)
+    if not damaged:
+        return None
+    return _about_one_object(subject, replace(subject, designated=damaged), "it was dealt damage this turn")
+
+
+def _opponents_control(stream: Stream) -> Condition | None:
+    """"Your opponents control eight or more lands" (Turbulent Springs): all
+    of theirs together, not some one opponent's."""
+    from .clauses import _condition_quantity
+
+    if not stream.accept_phrase("your opponents control"):
+        return None
+    constraint = _condition_quantity(stream)
+    spec = parse_object_filter(stream) if constraint is not None else None
+    if spec is None or spec.count is not None or spec.up_to or spec.controller is not ControllerRelation.ANY:
+        return None
+    return Condition(
+        kind=ConditionKind.CONTROLS_MATCHING,
+        filter=replace(spec, controller=ControllerRelation.OPPONENT),
+        constraint=constraint,
+        text="your opponents control ...",
+    )
+
+
+def _differently_named(stream: Stream) -> Condition | None:
+    """"You control five or more differently named lands"."""
+    from .clauses import _condition_quantity
+
+    if not stream.accept_phrase("you control"):
+        return None
+    constraint = _condition_quantity(stream)
+    if constraint is None or not stream.accept_phrase("differently named"):
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or spec.count is not None or spec.up_to or spec.controller is not ControllerRelation.ANY:
+        return None
+    value = Value(kind=ValueKind.DISTINCT_NAMES_AMONG, filter=replace(spec, controller=ControllerRelation.YOU))
+    return _compare(value, constraint, "you control ... differently named ...")
+
+
+def first_three_turns(stream: Stream) -> bool:
+    """"[your first], second, or third turn(s) of the game", after "first"."""
+    stream.skip_punct(",")
+    if not stream.accept("second"):
+        return False
+    stream.skip_punct(",")
+    return bool(stream.accept_phrase("or third turn of the game") or stream.accept_phrase("or third turns of the game"))
+
+
+def _early_turn(stream: Stream) -> Condition | None:
+    """"It's your first, second, or third turn of the game" (Starting Town)."""
+    if not stream.accept_phrase("it's your first") or not first_three_turns(stream):
+        return None
+    return early_turn()
+
+
+def early_turn() -> Condition:
+    """One of your first three turns: your turn, and you have begun no more."""
+    few = _compare(Value(kind=ValueKind.TURNS_BEGUN, players=YOU), NumericConstraint(Comparison.LE, Value.of(3)), "your third turn or earlier")
+    return Condition(
+        kind=ConditionKind.AND,
+        operands=(Condition(kind=ConditionKind.IS_YOUR_TURN, text="it's your turn"), few),
+        text="it's one of your first three turns",
+    )
+
+
 def _entered_or_attacked(stream: Stream) -> Condition | None:
     """"This creature entered this turn", "it attacked this turn"."""
     from .clauses import _about_one_object
@@ -523,6 +625,8 @@ def _among(stream: Stream) -> Condition | None:
         kind, each = ValueKind.DISTINCT_AMONG, (Value(kind=ValueKind.MANA_VALUE),)
     elif stream.accept("colors"):
         kind = ValueKind.COLOURS_AMONG
+    elif stream.accept_phrase("basic land types"):
+        kind = ValueKind.BASIC_LAND_TYPES_AMONG
     else:
         return None
     if not stream.accept("among"):

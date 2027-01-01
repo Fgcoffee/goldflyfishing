@@ -159,6 +159,11 @@ class ValueKind(IntEnum):
     COIN_FLIPS_LOST = 705002
     COINS_HEADS = 705003
     COINS_TAILS = 705004
+    #: How many turns the player has begun this game, this one included.
+    TURNS_BEGUN = 705005
+    #: Domain: how many of the five basic land types there are among the
+    #: objects matching ``filter`` (CR 305.6, 207.2c).
+    BASIC_LAND_TYPES_AMONG = 705006
     #: CR 608.2c: "the life lost this way", "the damage dealt this way" - how
     #: much of something the resolving spell or ability has itself done so
     #: far. ``event_kinds`` names the events whose amounts are totalled. Not a
@@ -315,6 +320,8 @@ class Value:
             return f"the most {self.filter} sharing a creature type"
         if self.kind is ValueKind.CARD_TYPES_AMONG:
             return f"the number of card types among {self.filter}"
+        if self.kind is ValueKind.BASIC_LAND_TYPES_AMONG:
+            return f"the number of basic land types among {self.filter}"
         if self.kind is ValueKind.STARTING_LIFE:
             return "the starting life total"
         if self.kind is ValueKind.OBJECT_EVENTS_THIS_TURN:
@@ -376,6 +383,7 @@ class Value:
             ValueKind.POISON_COUNTERS: f"{player} poison counters",
             ValueKind.ENERGY: f"{player} energy",
             ValueKind.EXPERIENCE: f"{player} experience counters",
+            ValueKind.TURNS_BEGUN: f"the number of {player} turns so far",
             ValueKind.COMMANDER_CASTS: f"the times {player} cast their commander from the command zone",
         }.get(self.kind)
         if player_value is not None:

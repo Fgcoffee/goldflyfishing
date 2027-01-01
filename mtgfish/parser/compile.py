@@ -1185,6 +1185,9 @@ def _parse_line_body(
         return _to_solve(line, result)
     if line.kind is LineKind.KEYWORD:
         return _keyword(line, result, is_permanent=is_permanent)
+    priced = _EQUIP_AND_ITS_PRICE.fullmatch(line.text)
+    if priced is not None:
+        return _equip_and_its_price(line, priced, result)
     exerting = _EXERT_AS_IT_ATTACKS.fullmatch(line.text)
     if exerting is not None and is_permanent:
         return _exert_as_it_attacks(line, exerting, result)
@@ -1195,6 +1198,24 @@ def _parse_line_body(
     if line.kind is LineKind.MODAL:
         return _modal(line, result)
     return _plain(line, result, is_permanent=is_permanent)
+
+
+#: "Equip {4}. This ability costs {1} less to activate for each ...".
+_EQUIP_AND_ITS_PRICE = re.compile(r"(Equip [^.\"]+)\. (This ability costs [^.\"]+\.)", re.IGNORECASE)
+
+
+def _equip_and_its_price(line: Line, said: re.Match, result: ParsedFace) -> list[Ability]:
+    """The equip ability, with what the line says of its own cost in it (CR
+    602.2b, 601.2f), as an activated ability written out says it."""
+    from dataclasses import replace
+
+    from .clauses import parse_effects
+
+    equip = _keyword(Line(text=said.group(1), kind=LineKind.KEYWORD), result)
+    change = parse_effects(Stream.of(said.group(2)))
+    if len(equip) != 1 or equip[0].unparsed or not change or any(e.kind not in (EffectKind.DUMMY, EffectKind.CONDITIONAL) for e in change):
+        return _plain(line, result, is_permanent=True)
+    return [replace(equip[0], effects=(*equip[0].effects, *change), text=line.text)]
 
 
 _EXERT_AS_IT_ATTACKS = re.compile(
@@ -1976,6 +1997,8 @@ def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True
     if effects is not None and trigger.alternatives:
         effects, it_read = _compound_it(trigger, effects)
         whole_trigger = whole_trigger and it_read
+    if effects is not None:
+        effects = _done_only_once(effects)
     if effects is not None and _has_once_each_turn(effects):
         # CR 603.2f: the limit belongs to the trigger, not to the effect that
         # carried the words.
@@ -2871,6 +2894,8 @@ def _about_this_spell(effects) -> bool:
             return not effect.otherwise and _about_this_spell(effect.children)
         if effect.duration or effect.is_targeted:
             return False
+        if effect.kind is EffectKind.DUMMY and effect.rule == "cast-only-restriction":
+            return True  # "Cast this spell only if you control two or more Vampires."
         if effect.kind is EffectKind.PERMISSION:
             return _flash_permission(effect)
         return (
@@ -3301,6 +3326,27 @@ def _flash_for_more(stream: Stream):
             return AlternativeCost(cost=cost, pays_mana_cost=True, instant_speed=True, text="cast as though it had flash for more")
         stream.reset(look)
     return None
+
+
+def _done_only_once(effects):
+    """"You may draw that many cards. Do this only once each turn." (CR
+    603.2h): the offer before it, marked; None when it follows no offer."""
+    from .clauses import DO_THIS_ONCE_MARK
+
+    at = next((i for i, effect in enumerate(effects) if effect.text == DO_THIS_ONCE_MARK), None)
+    if at is None:
+        said = any(node.text == DO_THIS_ONCE_MARK for effect in effects for node in effect.walk())
+        return None if said else effects
+    offers = [i for i in range(at) if effects[i].kind in _OFFERS]
+    if not offers:
+        return None
+    first = offers[0]
+    marked = _dc_replace(effects[first], keywords=(*effects[first].keywords, DO_THIS_ONCE_MARK))
+    return tuple(marked if i == first else effect for i, effect in enumerate(effects) if i != at)
+
+
+#: Instructions that are a "you may": taking them up is taking the action.
+_OFFERS = frozenset({EffectKind.OPTIONAL, EffectKind.CAST_WITHOUT_PAYING})
 
 
 def _has_once_each_turn(effects) -> bool:
@@ -3865,7 +3911,10 @@ def _other_than_earlier_targets(effects):
     from dataclasses import replace
 
     if not any(
-        node.kind is EffectKind.CHOOSE_MODE or node.kind is EffectKind.CONDITIONAL
+        node.kind is EffectKind.CHOOSE_MODE
+        or node.kind is EffectKind.CONDITIONAL
+        # "This ability costs {2} less to activate if it targets ...": nothing is chosen there.
+        and any(child.rule != "activation-cost-change" for child in node.children)
         for effect in effects
         for node in effect.walk()
     ):

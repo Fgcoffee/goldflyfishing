@@ -56,6 +56,8 @@ class Player:
     poison: int = 0
     energy: int = 0
     experience: int = 0
+    #: Turns of theirs that have begun this game ("your first, second, or third turn").
+    turns_begun: int = 0
     #: CR 702.183 / 106.13: speed, from Aetherdrift. Zero means the player has
     #: not started their engines; once started it runs 1..4 and never
     #: decreases. "Max speed" abilities function only at 4.

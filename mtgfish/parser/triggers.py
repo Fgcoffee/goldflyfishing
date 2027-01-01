@@ -433,11 +433,31 @@ def _deals_damage(stream: Stream, source, text: str) -> TriggerCondition:
     )
 
 
+#: What a permanent named for several people does ("Whenever The Neutrinos
+#: attack"), as it is written of one.
+_OF_ONE = {"enter": "enters", "attack": "attacks", "block": "blocks", "die": "dies", "deal": "deals", "leave": "leaves", "become": "becomes"}
+
+
+def _one_of_several(stream: Stream) -> None:
+    """"When Bebop & Rocksteady attack or block, ...": the name stands for one
+    permanent (CR 201.5), so the verbs are read as if it said "this attacks or
+    blocks". Only the words of the trigger itself, up to its comma."""
+    if not stream.at("this"):
+        return
+    at = stream.pos + 1
+    while at < len(stream.tokens) and stream.tokens[at].lower in _OF_ONE:
+        stream.tokens[at] = replace(stream.tokens[at], text=_OF_ONE[stream.tokens[at].lower])
+        at += 1
+        if at < len(stream.tokens) and stream.tokens[at].lower in ("or", "and"):
+            at += 1
+
+
 def parse_trigger(stream: Stream) -> TriggerCondition | None:
     """The condition half of a triggered ability, up to and including its comma."""
     start = stream.mark()
     if not stream.accept("at", "when", "whenever"):
         return None
+    _one_of_several(stream)
 
     condition = _step_trigger(stream) or _event_trigger(stream)
     if condition is None and stream.tokens[start].lower == "when":

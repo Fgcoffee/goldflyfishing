@@ -211,8 +211,8 @@ def test_a_colour_test_reads_and_evaluates(box):
     ],
 )
 def test_the_condition_reads(card_db, text):
-    """(Damage to a player is not in the list: see
-    ``test_damage_to_a_player_this_turn_is_not_read``.)"""
+    """(Damage to a player is another shape: see
+    ``test_damage_to_a_player_this_turn_is_asked_of_each_player``.)"""
     from mtgfish.parser.clauses import parse_condition_text
     from mtgfish.parser.tokens import Stream
 
@@ -222,14 +222,17 @@ def test_the_condition_reads(card_db, text):
     assert condition is not None and stream.done
 
 
-def test_damage_to_a_player_this_turn_is_not_read(card_db):
+def test_damage_to_a_player_this_turn_is_asked_of_each_player(card_db):
     """The turn tally files damage to a creature under its controller, so
-    "an opponent was dealt 7 or more damage this turn" cannot be told apart
-    from "an opponent's creatures were". Declined rather than answered wrong."""
+    "an opponent was dealt 7 or more damage this turn" isn't a tally of events:
+    it counts the opponents who were themselves dealt that much (playerDamagedKey in the engine)."""
     from mtgfish.parser.clauses import parse_condition_text
     from mtgfish.parser.tokens import Stream
+    from mtgfish.rules.kernel.query import ConditionKind, ValueKind
 
     card_db.registry()
     stream = Stream.of("an opponent was dealt 7 or more damage this turn")
     condition = parse_condition_text(stream)
-    assert condition is None or not stream.done or condition.is_unparsed
+    assert condition is not None and stream.done
+    assert condition.kind is ConditionKind.VALUE_COMPARE
+    assert condition.value.kind is ValueKind.PLAYER_COUNT and condition.value.constant == 7

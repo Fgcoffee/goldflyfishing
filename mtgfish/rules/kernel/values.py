@@ -236,6 +236,12 @@ def evaluate(
         names.discard("")
         return len(names)
 
+    if kind is ValueKind.BASIC_LAND_TYPES_AMONG:
+        if value.filter is None:
+            return 0
+        lands = [game.characteristics(obj).type_line.subtypes for obj in _among(game, value.filter, source, controller, remembered)]
+        return sum(any(basic in subtypes for subtypes in lands) for basic in ("Plains", "Island", "Swamp", "Mountain", "Forest"))
+
     if kind is ValueKind.MOST_SHARING_A_CREATURE_TYPE:
         if value.filter is None:
             return 0
@@ -247,6 +253,7 @@ def evaluate(
         ValueKind.POISON_COUNTERS,
         ValueKind.ENERGY,
         ValueKind.EXPERIENCE,
+        ValueKind.TURNS_BEGUN,
         ValueKind.COMMANDER_CASTS,
     ):
         return _player_value(game, value, kind, controller)
@@ -533,6 +540,8 @@ def _player_value(game: Game, value: Value, kind: ValueKind, controller: PlayerI
             total += sum(player.commander_casts.values())
         elif kind is ValueKind.EXPERIENCE:
             amounts.append(player.experience)
+        elif kind is ValueKind.TURNS_BEGUN:
+            amounts.append(player.turns_begun)
         else:
             amounts.append(player.energy)
     return max(amounts)

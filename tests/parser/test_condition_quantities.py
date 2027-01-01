@@ -139,8 +139,15 @@ def test_a_qualified_noun_is_counted_among_the_objects_the_events_were_about():
     assert condition.constraint.value.constant == 1
 
 
-def test_damage_dealt_this_turn_the_tally_cannot_see_is_declined():
-    assert unread("an opponent was dealt 3 or more damage this turn")
+def test_damage_dealt_to_a_player_this_turn_counts_the_players_it_was_dealt_to():
+    """Both damage events, asked of each opponent alone: how many of them were dealt three or more."""
+    condition = read("an opponent was dealt 3 or more damage this turn")
+    assert condition.kind is ConditionKind.VALUE_COMPARE
+    assert condition.constraint.value.constant == 1
+    counted = condition.value
+    assert counted.kind is ValueKind.PLAYER_COUNT and counted.constant == 3
+    assert counted.players.scope is PlayerScope.EACH_OPPONENT
+    assert set(counted.event_kinds) == {int(EventKind.DAMAGE_DEALT), int(EventKind.COMBAT_DAMAGE_DEALT)}
 
 
 # -- one object -------------------------------------------------------------------

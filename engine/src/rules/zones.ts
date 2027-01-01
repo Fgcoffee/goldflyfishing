@@ -103,6 +103,17 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   const enteringAtNight = toZoneIn === Zone.BATTLEFIELD && game.dayNight === false && options.faceDown === undefined && !obj.faceDown;
   const transformed = options.transformed ?? (enteringAtNight && obj.faceIndex === 0 && canEnterTransformed(obj) && hasKeyword(characteristicsOf(game, obj), "Daybound"));
 
+  // CR 712.14a: it enters with its back face up, so how it enters - as what,
+  // with which counters, as an Aura or not - is that face's to say (CR 614.12).
+  const frontFace = obj.faceIndex;
+  const enteringOnItsBack = transformed && toZoneIn === Zone.BATTLEFIELD && canEnterTransformed(obj);
+  const showFace = (index: number): void => {
+    if (!enteringOnItsBack || obj.faceIndex === index) return;
+    obj.faceIndex = index;
+    invalidateAllCharacteristics(game);
+  };
+  showFace(1);
+
   // CR 614: replacements apply before the move, so nothing is undone.
   let prospective: GameEvent = event(EventKind.ZONE_CHANGE, { objectId: obj.id, player: owner, fromZone, toZone });
   prospective = hooks.commanderZoneReplacement(game, prospective);
@@ -120,7 +131,10 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   }
   if (hooks.hasReplacements(game)) {
     const result = hooks.replace(game, prospective);
-    if (result === null) return obj; // The move was prevented.
+    if (result === null) {
+      showFace(frontFace);
+      return obj; // The move was prevented.
+    }
     prospective = result;
   }
   // CR 717.6: after the other replacements, whatever they produced.
@@ -136,14 +150,20 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   const arrivesFaceDown = faceDown !== undefined;
 
   // CR 304.4, 307.4: an instant or sorcery stays where it is.
-  if (toZone === Zone.BATTLEFIELD && !arrivesFaceDown && !mayEnterTheBattlefield(game, obj)) return obj;
+  if (toZone === Zone.BATTLEFIELD && !arrivesFaceDown && !mayEnterTheBattlefield(game, obj)) {
+    showFace(frontFace);
+    return obj;
+  }
   // CR 712.14a: a card that isn't double-faced, told to enter transformed, stays.
   if (transformed && toZone === Zone.BATTLEFIELD && !canEnterTransformed(obj)) return obj;
 
   // CR 303.4f-g: an Aura entering other than as a resolving Aura spell.
   const auraEntersUnattached =
     toZone === Zone.BATTLEFIELD && fromZone !== Zone.STACK && !arrivesFaceDown && hooks.auraGovernsEntry(game, obj);
-  if (auraEntersUnattached && hooks.auraLegalHosts(game, obj, toPlayer ?? owner).length === 0) return obj;
+  if (auraEntersUnattached && hooks.auraLegalHosts(game, obj, toPlayer ?? owner).length === 0) {
+    showFace(frontFace);
+    return obj;
+  }
 
   // CR 306.5b, 310.4b: loyalty and defense counters, read before the move.
   let entering: [string, number][] = [];
@@ -158,6 +178,8 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   }
 
   if (toZone === Zone.BATTLEFIELD) entering.push(...(options.counters ?? []).map(([kind, amount]): [string, number] => [kind, amount]));
+
+  showFace(frontFace);
 
   const destinationPlayer = toPlayer ?? owner;
   forgetDesignations(game, obj.id);

@@ -443,7 +443,12 @@ export function turnHistoryCountKey(kind: number, player: PlayerId): string {
   return `${kind}|${player}|count`;
 }
 
-/** How many times this turn a player was dealt damage (`kind`: combat damage or other), not their creatures. */
+/** That this object was dealt damage this turn (`kind`: combat damage or other). */
+export function objectDamagedKey(kind: number, obj: ObjectId): string {
+  return `${kind}|dealt to|${obj}`;
+}
+
+/** How much damage a player was dealt this turn (`kind`: combat damage or other), not their creatures. */
 export function playerDamagedKey(kind: number, player: PlayerId): string {
   return `${kind}|${player}|to them`;
 }

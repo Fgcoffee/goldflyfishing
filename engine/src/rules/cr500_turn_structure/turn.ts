@@ -168,6 +168,7 @@ export function clearTurnActivations(game: Game): void {
 export function takeTurn(game: Game, options: TurnOptions = DEFAULT_TURN_OPTIONS): void {
   game.turn += 1;
   const active = player(game, game.activePlayer);
+  active.turnsBegun += 1;
   game.lastTurnHistory = new Map(game.turnHistory);
   game.turnHistory.clear();
   game.turnObjects = [];

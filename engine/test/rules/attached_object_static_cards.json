@@ -3639,9 +3639,31 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "ability-cost-reduction",
-        "text": "Equip abilities you activate that target enchanted creature cost {3} less to activate."
+        "amount": {
+         "$": "Value",
+         "constant": -3
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "ability_keyword": "equip",
+         "controller": 1,
+         "is_ability": true,
+         "targets_matching": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "abilities cost less or more to activate"
        }
       ],
       "kind": 3,
@@ -5247,9 +5269,34 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets +1/+1 for each basic land type among lands you control."
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 16
+         },
+         "kind": 705006
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 16
+         },
+         "kind": 705006
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
        }
       ],
       "kind": 3,

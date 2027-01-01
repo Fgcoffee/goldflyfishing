@@ -31,6 +31,7 @@ import { additionalCosts, alternativeCosts, charsManaValue, replaceCharacteristi
 import { flag, ir, list, num, numSet, str } from "../ir_read";
 import { fromIR, manaValue, type ManaCost } from "../mana/cost";
 import { commanderIdentity } from "../zones";
+import { speaksOfTargets } from "./activation_costs";
 import { CastError } from "./cast_error";
 import { checkPayable, choosePermanents } from "./cost_checks";
 import { characteristicsOf, printedCharacteristics } from "./layers";
@@ -228,10 +229,10 @@ function matchesBeingCast(game: Game, spell: GameObject, effect: Effect, obj: Ga
   return matchHooks().matches(game, spell, spec, { source: obj.id, controller: obj.controller });
 }
 
-function staticConditionHolds(game: Game, ability: Ability, obj: GameObject): boolean {
+export function staticConditionHolds(game: Game, ability: Ability, obj: GameObject, remembered: readonly ObjectId[] = []): boolean {
   const condition = ability.static_condition;
   if (condition === undefined || num(condition.kind) === 0) return true;
-  return matchHooks().holds(game, condition, { source: obj.id, controller: obj.controller });
+  return matchHooks().holds(game, condition, { source: obj.id, controller: obj.controller, remembered });
 }
 
 /**
@@ -242,9 +243,11 @@ function staticConditionHolds(game: Game, ability: Ability, obj: GameObject): bo
 interface CastingStatics {
   readonly grants: readonly (readonly [Ability, Effect])[];
   readonly costs: readonly (readonly [Ability, Effect])[];
+  /** Whether one of those costs turns on what is targeted. */
+  readonly byTarget: boolean;
 }
 
-const NO_STATICS: CastingStatics = { grants: [], costs: [] };
+const NO_STATICS: CastingStatics = { grants: [], costs: [], byTarget: false };
 const castingStaticsCache = new WeakMap<Game, { epoch: number; byObject: Map<ObjectId, CastingStatics> }>();
 
 /**
@@ -253,7 +256,7 @@ const castingStaticsCache = new WeakMap<Game, { epoch: number; byObject: Map<Obj
  * permanent each time the legal actions are listed, and almost no permanent
  * has such an ability. Same answers, in the same order, as scanning.
  */
-function castingStatics(game: Game, obj: GameObject): CastingStatics {
+export function castingStatics(game: Game, obj: GameObject): CastingStatics {
   let cache = castingStaticsCache.get(game);
   if (cache === undefined || cache.epoch !== game.epoch) {
     cache = { epoch: game.epoch, byObject: new Map() };
@@ -273,7 +276,7 @@ function castingStatics(game: Game, obj: GameObject): CastingStatics {
         }
       }
     }
-    found = grants.length === 0 && costs.length === 0 ? NO_STATICS : { grants, costs };
+    found = grants.length === 0 && costs.length === 0 ? NO_STATICS : { grants, costs, byTarget: costs.some(([ability, effect]) => turnsOnTargets(ability, effect)) };
     cache.byObject.set(obj.id, found);
   }
   return found;
@@ -309,6 +312,15 @@ export function asItWouldBeCast(game: Game, card: GameObject, chars: Characteris
   return granted.length === 0 ? chars : replaceCharacteristics(chars, { abilities: [...chars.abilities, ...granted] });
 }
 
+function turnsOnTargets(ability: Ability, effect: Effect): boolean {
+  return effect.targets?.targets_matching != null || effect.targets?.targets_player != null || speaksOfTargets(ability.static_condition) || speaksOfTargets(effect.amount);
+}
+
+/** Whether what this spell costs may depend on what it targets: its own words, or a permanent's. */
+export function castPriceTurnsOnTargets(game: Game, spell: GameObject): boolean {
+  return castingStatics(game, spell).byTarget || permanents(game).some((obj) => castingStatics(game, obj).byTarget);
+}
+
 /** One "costs {N} less/more to cast": `times` is signed (negative cheaper), of `mana` or of {1}. */
 interface CostChange {
   readonly times: number;
@@ -331,8 +343,10 @@ function costChanges(game: Game, card: GameObject, playerId: PlayerId): CostChan
   for (const obj of [...permanents(game), spell]) {
     for (const [ability, effect] of castingStatics(game, obj).costs) {
       if (!matchesBeingCast(game, spell, effect, obj)) continue;
-      if (!staticConditionHolds(game, ability, obj)) continue; // CR 611.3a
-      const times = effect.amount == null ? 0 : matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller });
+      // CR 601.2c: its own price may speak of its targets, chosen by now ("if it targets a tapped creature").
+      const remembered = obj === spell ? (spell.targets.flat().filter((id) => id > 0) as ObjectId[]) : [];
+      if (!staticConditionHolds(game, ability, obj, remembered)) continue; // CR 611.3a
+      const times = effect.amount == null ? 0 : matchHooks().evaluate(game, effect.amount, { source: obj.id, controller: obj.controller, remembered });
       if (!times) continue;
       const symbols = list(effect.mana_produced) as readonly string[];
       out.push({

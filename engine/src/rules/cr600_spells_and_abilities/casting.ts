@@ -16,7 +16,7 @@ import { invalidateAllCharacteristics, logRecord, player, type Game } from "../.
 import { invalidateCharacteristics, objectText, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
 import type { Action } from "../cr100_game_concepts/priority";
-import { asksForX, isPayable, requiresTapping } from "../cr100_game_concepts/costs";
+import { asksForX, finalMana, isPayable, requiresTapping } from "../cr100_game_concepts/costs";
 import { recordCommanderCast } from "../cr100_game_concepts/player";
 import { castModeForFace } from "../cr300_card_types/card_types";
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
@@ -32,6 +32,7 @@ import {
   activationLimitReached,
   activationRefusal,
   canPayActivation,
+  manaPayable,
   manaCheckpoint,
   pay,
   payActivation,
@@ -52,7 +53,8 @@ import {
   validateAbilityTargets,
   validateTargets,
 } from "./targeting";
-import { chosenAlternativeCost, computeTotalCost, recordAlternativeCost, recordedPayments } from "./total_cost";
+import { castPriceTurnsOnTargets, chosenAlternativeCost, computeTotalCost, recordAlternativeCost, recordedPayments } from "./total_cost";
+import { priceTurnsOnTargets } from "./activation_costs";
 import { targetOptional } from "./effect_props";
 import { noteManaAbility, pendingTrigger, resolveManaTriggers } from "./triggers";
 import { putStormTriggers, spliceOnto, takeSpellRiders } from "../dummies";
@@ -64,7 +66,8 @@ import { fromIR } from "../mana/cost";
 import { payCost } from "./paying";
 
 export { CastError } from "./cast_error";
-export { activationManaCost, canPayActivation, payActivation } from "./paying";
+export { activationManaCost } from "./activation_costs";
+export { canPayActivation, payActivation } from "./paying";
 export { chooseModes, legalModes, modalEffect } from "./modes";
 
 const ACTIVATED: number = ir("AbilityKind.ACTIVATED");
@@ -196,7 +199,8 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
     // CR 601.2b-c: which cost was chosen comes first; some targets are there only for it (CR 702.113b).
     spell.alternativeCostPaid = nameOfCost(chosenAlternativeCost(game, spell, act));
     // CR 601.2c-d: targets, chosen now if the action didn't bring them.
-    const chosen = act.targets.length > 0 ? act.targets : chooseTargets(game, spell, targetingEffects(game, spell), playerId);
+    const within = castPriceTurnsOnTargets(game, spell) ? (id: number) => payableFor(game, spell, playerId, announced, fromCommandZone, id) : undefined;
+    const chosen = act.targets.length > 0 ? act.targets : chooseTargets(game, spell, targetingEffects(game, spell), playerId, within);
     validateTargets(game, spell, chosen);
     spell.targets = chosen.map((g) => g.slice());
     // CR 601.2d: the division of anything divided among those targets, announced now.
@@ -250,6 +254,18 @@ function putRiderCascade(game: Game, spell: GameObject): void {
   game.pendingTriggers.push(pendingTrigger(spell.id, ability, event(EventKind.CAST_SPELL, { objectId: spell.id, player: spell.controller }), spell.controller));
 }
 
+/** Whether this spell could be paid for with that target (CR 601.2c, 601.2f), when its price turns on it. */
+function payableFor(game: Game, spell: GameObject, playerId: PlayerId, act: Action, fromCommandZone: boolean, target: number): boolean {
+  const before = spell.targets;
+  spell.targets = [[target]];
+  try {
+    const total = computeTotalCost(game, spell, playerId, act, fromCommandZone);
+    return isPayable(total) && manaPayable(game, playerId, finalMana(total), spell);
+  } finally {
+    spell.targets = before;
+  }
+}
+
 /** Activate an ability (CR 602.2); a mana ability resolves at once (CR 605.3). */
 export function activateAbility(game: Game, playerId: PlayerId, act: Action): GameObject | null {
   const source = game.objects.get(act.source);
@@ -296,7 +312,9 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
   if (abilityIsTargeted(ability)) {
     if (targets.length === 0) {
       const nodes = targetedNodes(effects, chosenModes.length > 0 ? chosenModes : null, { game, controller: playerId, source });
-      targets = chooseTargets(game, source, nodes, playerId);
+      // CR 601.2c before 601.2f: of the targets that make the price, only those it can be paid for.
+      const within = priceTurnsOnTargets(game, ability) ? (id: number) => canPayActivation(game, source, ability, xValue, [[id]]) : undefined;
+      targets = chooseTargets(game, source, nodes, playerId, within);
       nodes.forEach((node, i) => {
         // CR 601.2c: unless the text's number of targets is 0 ("X targets", X = 0).
         if ((targets[i]?.length ?? 0) === 0 && !targetOptional(node) && targetBounds(game, node, playerId, xValue, source.id)[1] !== 0) throw new CastError("no legal target for this ability");
@@ -308,7 +326,7 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
   const division = announceDivision(game, source, targetedNodes(effects, chosenModes.length > 0 ? chosenModes : null, { game, controller: playerId, source }), targets, playerId);
   // A fresh record per activation.
   source.costPaidObjects = [];
-  payActivation(game, source, ability, xValue);
+  payActivation(game, source, ability, xValue, targets);
   recordActivation(source, ability, act.abilityIndex);
   noteChosenModes(game, source.id, effects, chosenModes);
 

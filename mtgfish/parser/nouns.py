@@ -588,6 +588,15 @@ def _self_or_attached(stream: Stream) -> ObjectFilter | None:
         return ObjectFilter(remembered=True, zones=frozenset({Zone.STACK}))
     if stream.accept_phrase("that token") or stream.accept_phrase("those tokens"):
         return ObjectFilter(remembered=True)
+    if stream.at("the") and stream.peek(1).lower in ("token", "tokens") and any(
+        token.lower in ("token", "tokens") for token in stream.tokens[: stream.pos]
+    ):
+        # "Create a token ... . Exile *the token* at end of combat." With none
+        # made before it in this ability it's one another ability made (Dance
+        # of Many), which isn't read here.
+        stream.next()
+        stream.next()
+        return ObjectFilter(remembered=True)
     if getattr(stream, "pair_context", False) and (
         stream.accept_phrase("both creatures") or stream.accept_phrase("each of those creatures")
     ):
@@ -1802,6 +1811,12 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             spec = replace(spec, mana_value=constraint)
             continue
 
+        lesser = _lesser(stream)
+        if lesser is not None and all(getattr(spec, field) is None for field in lesser):
+            spec = replace(spec, **lesser)
+            continue
+        stream.reset(mark)
+
         # "creatures with flying", "a creature with deathtouch". Expressible
         # for power and mana value already; keywords were the obvious gap.
         look = stream.mark()
@@ -1912,6 +1927,10 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             continue
         if stream.accept_phrase("that attacked this turn"):
             spec = replace(spec, attacked_this_turn=True)
+            continue
+        damaged = dealt_damage_this_turn(stream) if not spec.designated else ""
+        if damaged:
+            spec = replace(spec, designated=damaged)
             continue
 
         # "permanents they control *that are one or more colors*" - coloured
@@ -2846,6 +2865,48 @@ def _an_extreme_ahead(stream: Stream) -> bool:
     return 0 < at < 6 and words[at + 1] == "the" and stream.peek(at + 3).lower in ("greatest", "least", "highest", "lowest")
 
 
+def dealt_damage_this_turn(stream: Stream, that: bool = True) -> str:
+    """"[creature] that was dealt damage this turn": the ``designated`` word
+    for it, or "" with the stream where it was."""
+    mark = stream.mark()
+    if (not that or stream.accept("that")) and any(
+        stream.accept_phrase(verb) for verb in ("was dealt", "were dealt", "has been dealt", "have been dealt")
+    ):
+        which = "combat " if stream.accept("combat") else "noncombat " if stream.accept("noncombat") else ""
+        if stream.accept_phrase("damage this turn"):
+            return f"dealt {which}damage this turn"
+    stream.reset(mark)
+    return ""
+
+
+def _lesser(stream: Stream) -> dict | None:
+    """"... with lesser mana value", "with equal or lesser power", "with
+    lesser mana value than the creature that died": less than the object the
+    ability was talking about (``object_referents`` settles which)."""
+    if not stream.accept("with"):
+        return None
+    equal = stream.accept_phrase("equal or lesser")
+    if not equal and not stream.accept("lesser"):
+        return None
+    if stream.accept_phrase("mana value"):
+        field, kind = "mana_value", ValueKind.MANA_VALUE
+    elif stream.accept("power"):
+        field, kind = "power", ValueKind.POWER
+    elif stream.accept("toughness"):
+        field, kind = "toughness", ValueKind.TOUGHNESS
+    else:
+        return None
+    if stream.accept("than"):
+        if not (
+            stream.accept("it")
+            or stream.accept_phrase("the creature that died")
+            or (stream.accept("that") and stream.accept("spell", "creature", "permanent", "card", "artifact"))
+        ):
+            return None
+    bound = Value(kind=kind, filter=ObjectFilter(remembered=True))
+    return {field: NumericConstraint(Comparison.LE if equal else Comparison.LT, bound)}
+
+
 def _extreme(stream: Stream, spec: ObjectFilter) -> dict | None:
     """"... with the greatest power among creatures they control", "the
     artifact with the greatest mana value or tied for the greatest mana
@@ -3379,6 +3440,26 @@ def coin_tally(stream: Stream) -> Value | None:
     return None
 
 
+#: Counters a player has (CR 122.1), and whose. "Poison counters your
+#: opponents have" are all of theirs together ("in all"), where
+#: POISON_COUNTERS of several players is otherwise the most any one has.
+_PLAYERS_COUNTERS: tuple[tuple[str, Value], ...] = (
+    ("experience {} you have", Value(kind=ValueKind.EXPERIENCE, players=PlayerFilter(PlayerScope.YOU))),
+    ("poison {} you have", Value(kind=ValueKind.POISON_COUNTERS, players=PlayerFilter(PlayerScope.YOU))),
+    (
+        "poison {} your opponents have",
+        Value(kind=ValueKind.POISON_COUNTERS, players=PlayerFilter(PlayerScope.EACH_OPPONENT), counter_type="in all"),
+    ),
+)
+
+
+def _players_counters(stream: Stream) -> Value | None:
+    for words, value in _PLAYERS_COUNTERS:
+        if stream.accept_phrase(words.format("counters")) or stream.accept_phrase(words.format("counter")):
+            return value
+    return None
+
+
 def _counted_noun(stream: Stream) -> Value | None:
     """What is counted without being an object: "opponents you have", "card
     types among cards in your graveyard" (CR 205.2a), "creatures in your
@@ -3390,7 +3471,7 @@ def _counted_noun(stream: Stream) -> Value | None:
 
     from .mana_spent import spent_for_each
 
-    this_turn = turn_tally(stream) or paid_this_way(stream) or vote_tally(stream) or spent_for_each(stream)
+    this_turn = _players_counters(stream) or turn_tally(stream) or paid_this_way(stream) or vote_tally(stream) or spent_for_each(stream)
     if this_turn is not None:
         return this_turn
     mark = stream.mark()
@@ -3412,7 +3493,30 @@ def _counted_noun(stream: Stream) -> Value | None:
         if spec is not None and spec.count is None and not stream.at("and"):
             return Value(kind=ValueKind.CARD_TYPES_AMONG, filter=spec)
     stream.reset(mark)
+    different = _different_ones(stream)
+    if different is not None:
+        return different
+    stream.reset(mark)
     return None
+
+
+def _different_ones(stream: Stream) -> Value | None:
+    """"Basic land types among lands you control" (domain), "differently
+    named lands you control", "mana values among cards in your graveyard":
+    how many different ones there are, not how many objects."""
+    each: tuple[Value, ...] = ()
+    if stream.accept_phrase("basic land types among") or stream.accept_phrase("basic land type among"):
+        kind = ValueKind.BASIC_LAND_TYPES_AMONG
+    elif stream.accept_phrase("differently named"):
+        kind = ValueKind.DISTINCT_NAMES_AMONG
+    elif any(stream.accept_phrase(w) for w in ("different mana values among", "mana values among", "different mana value among", "mana value among")):
+        kind, each = ValueKind.DISTINCT_AMONG, (Value(kind=ValueKind.MANA_VALUE),)
+    else:
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or spec.count is not None or spec.up_to or spec.remembered or stream.at("and"):
+        return None
+    return Value(kind=kind, filter=spec, operands=each)
 
 
 def parse_for_each(stream: Stream) -> Value | None:
@@ -3430,6 +3534,9 @@ def parse_for_each(stream: Stream) -> Value | None:
     # same count over the same set.
     stream.accept("of")
 
+    theirs = _players_counters(stream)
+    if theirs is not None:
+        return theirs
     look = stream.mark()
     token = stream.peek()
     # A counter kind is a word ("charge") or a P/T ("+1/+1"), and only the

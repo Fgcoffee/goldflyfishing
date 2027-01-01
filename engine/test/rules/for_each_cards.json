@@ -2373,6 +2373,9 @@
        },
        {
         "$": "Effect",
+        "keywords": [
+         "transformed"
+        ],
         "kind": 33,
         "targets": {
          "$": "ObjectFilter",
@@ -2380,15 +2383,6 @@
         },
         "text": "return",
         "zone": 2
-       },
-       {
-        "$": "Effect",
-        "amount": {
-         "$": "Value",
-         "constant": 1
-        },
-        "kind": 79,
-        "text": "transformed"
        }
       ],
       "kind": 2,

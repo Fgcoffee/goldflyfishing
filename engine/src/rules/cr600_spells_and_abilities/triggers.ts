@@ -34,6 +34,7 @@ import { greatestPayable, readsX, type XChooser } from "../cr100_game_concepts/x
 import { canPayCost } from "./paying";
 import { CastError } from "./cast_error";
 import { TURN_OBJECT_EVENTS, turnObjectCount } from "../turn_objects";
+import { doneThisTurn, measuredAgainstIt } from "./about";
 import { abilityIsTargeted, announceDivision, announceTargets, candidatesFor, candidatesForEach, settleTargetChoices, targetablePlayers, targetBounds, targetedNodes } from "./targeting";
 
 const TRIGGERED: number = ir("AbilityKind.TRIGGERED");
@@ -190,6 +191,7 @@ export function collectTriggers(game: Game, e: GameEvent): void {
   for (const [obj, ability] of found) {
     const trigger = ability.trigger ?? null;
     if (trigger !== null && (flag(trigger.batched) || damagedAtOnce(trigger, e) || dealtAtOnce(trigger, e)) && foldIntoBatch(game, obj, ability, e)) continue;
+    if (doneThisTurn(game, obj.id, obj.controller, ability)) continue;
     if (trigger !== null && flag(trigger.once_each_turn)) {
       // "This ability triggers only once each turn" (CR 603.2).
       const key = `${obj.id}|${abilityKey(ability)}`;
@@ -991,7 +993,7 @@ function chooseTriggerTargets(game: Game, stackObject: GameObject, controller: P
     game,
     controller,
     source: game.objects.get(stackObject.source) ?? stackObject,
-  });
+  }).map((effect) => measuredAgainstIt(game, stackObject, effect));
   if (effects.length === 0) return [];
   const source = game.objects.get(stackObject.source);
   const hooks = matchHooks();

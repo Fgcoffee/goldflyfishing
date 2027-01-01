@@ -227,6 +227,12 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     names.delete("");
     return names.size;
   }
+  if (kind === ValueKind.BASIC_LAND_TYPES_AMONG) {
+    // CR 305.6: Plains, Island, Swamp, Mountain, Forest; each once, however many lands have it.
+    if (!value.filter) return 0;
+    const types = new Set(among(game, value.filter, source, controller, remembered).flatMap((obj) => characteristicsOf(game, obj).typeLine.subtypes));
+    return BASIC_LAND_TYPES.filter((t) => types.has(t)).length;
+  }
   if (kind === ValueKind.MOST_SHARING_A_CREATURE_TYPE) {
     if (!value.filter) return 0;
     return mostSharingACreatureType(game, among(game, value.filter, source, controller, remembered));
@@ -243,6 +249,7 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     kind === ValueKind.POISON_COUNTERS ||
     kind === ValueKind.ENERGY ||
     kind === ValueKind.EXPERIENCE ||
+    kind === ValueKind.TURNS_BEGUN ||
     kind === ValueKind.COMMANDER_CASTS
   ) {
     return playerValue(game, value, kind, controller);
@@ -350,7 +357,7 @@ export function among(
 }
 
 /** How many times (or, with `amounts`, how much) an event happened this turn, for the named players. */
-/** How often this turn any of these happened to one player; damage, only what was dealt to them. */
+/** How often this turn any of these happened to one player; of damage, how much was dealt to them. */
 function timesThisTurn(game: Game, kinds: readonly number[], p: PlayerId): number {
   return kinds.reduce((total, kind) => {
     const damage = kind === EventKind.DAMAGE_DEALT || kind === EventKind.COMBAT_DAMAGE_DEALT;
@@ -391,6 +398,8 @@ function devotion(game: Game, value: Value, controller: PlayerId, source: Object
   }
   return total;
 }
+
+const BASIC_LAND_TYPES = ["Plains", "Island", "Swamp", "Mountain", "Forest"] as const;
 
 /** "The greatest mana value among permanents you control": the inner value per object, as its source. */
 function superlative(
@@ -438,10 +447,13 @@ function playerValue(game: Game, value: Value, kind: number, controller: PlayerI
     if (kind === ValueKind.CARDS_IN_HAND) return p.hand.length;
     if (kind === ValueKind.POISON_COUNTERS) return p.poison;
     if (kind === ValueKind.EXPERIENCE) return p.experience;
+    if (kind === ValueKind.TURNS_BEGUN) return p.turnsBegun;
     // CR 903.8: cast from the command zone; two commanders' casts count together.
     if (kind === ValueKind.COMMANDER_CASTS) return [...p.commanderCasts.values()].reduce((a, b) => a + b, 0);
     return p.energy;
   });
+  // "For each poison counter your opponents have": theirs together.
+  if (value.counter_type === "in all") return amounts.reduce((a, b) => a + b, 0);
   return Math.max(...amounts);
 }
 

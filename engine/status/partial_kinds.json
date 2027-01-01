@@ -45,7 +45,6 @@
    "Enchanted creature gets +1/+1 and can't be blocked except by creatures with flying.",
    "Enchanted creature gets +1/+1 for each Aura and Equipment attached to it.",
    "Enchanted creature gets +1/+1 for each Aura you control that's attached to a creature.",
-   "Enchanted creature gets +1/+1 for each basic land type among lands you control.",
    "Enchanted creature gets +1/+1 for each of its colors.",
    "Enchanted creature gets +1/+2 as long as it's white. Otherwise, it gets -2/-1.",
    "Enchanted creature gets +2/+1 as long as it's black. Otherwise, it gets -1/-2.",
@@ -66,7 +65,6 @@
    "Enchanted creature gets +4/+4 and has first strike, and all creatures able to block it do so.",
    "Enchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up.",
    "Enchanted creature gets -1/-1 and is a black Zombie in addition to its other colors and types.",
-   "Enchanted creature gets -1/-1 for each basic land type among lands you control.",
    "Enchanted creature gets -1/-1, and its activated abilities can't be activated.",
    "Enchanted creature gets -4/-0, can't block, and is a Salamander.",
    "Enchanted creature has base power 0 and has \"At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.\"",
@@ -97,7 +95,6 @@
    "Equipped creature gets +1/+0 for each of its colors.",
    "Equipped creature gets +1/+1 and can't be blocked by more than one creature.",
    "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}.",
-   "Equipped creature gets +1/+1 for each basic land type among lands you control.",
    "Equipped creature gets +1/+1 for each counter on it.",
    "Equipped creature gets +1/+1 for each counter on this Equipment.",
    "Equipped creature gets +1/+2, has reach, and can't be blocked by more than one creature.",
@@ -332,18 +329,12 @@
    "Cast this spell only during your end step.",
    "Cast this spell only during your turn.",
    "Cast this spell only if a creature is attacking you.",
-   "Cast this spell only if you've cast another spell this turn."
+   "Cast this spell only if you've cast another spell this turn.",
+   "cast this only if (condition)"
   ],
   "rejected": [
-   "Cast this spell only if a creature died this turn.",
-   "Cast this spell only if an opponent cast a creature spell this turn.",
    "Cast this spell only if no permanents named this are on the battlefield.",
-   "Cast this spell only if you control a snow land.",
-   "Cast this spell only if you control fewer creatures than each opponent.",
-   "Cast this spell only if you control two or more Doctors.",
-   "Cast this spell only if you control two or more Vampires.",
-   "Cast this spell only if you were dealt damage this turn by a red instant or sorcery spell.",
-   "Cast this spell only if you've cast another green spell this turn."
+   "Cast this spell only if you were dealt damage this turn by a red instant or sorcery spell."
   ]
  },
  "chosen-name-cant-be-activated": {
@@ -473,7 +464,6 @@
    "this deals X damage divided evenly, rounded down, among all creatures target opponent controls.",
    "this deals X damage divided evenly, rounded down, among any number of targets.",
    "this deals X damage to any target and you gain X life, where X is the number of cards with a cycling ability in your graveyard.",
-   "this deals X damage to any target, where X is the number of basic land types among lands you control.",
    "this deals X damage to each creature and each planeswalker, where X is the number of Caves you control plus the number of Cave cards in your graveyard.",
    "this deals X damage to each creature with flying and 1 additional damage to each blue creature.",
    "this deals X damage to target creature and 5 minus X damage to that creature's controller, where X is the chosen number.",
@@ -481,7 +471,6 @@
    "this deals X damage to target creature, where X is 2 plus the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure.",
    "this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.",
    "this deals X damage to target opponent or planeswalker and half X damage, rounded up, to you, where X is the number of Mountains you control.",
-   "this deals X damage to target tapped creature, where X is 1 plus the number of basic land types among lands you control.",
    "this deals X plus 2 damage to each creature that didn't enter this turn.",
    "this enchantment deals 1 damage to the player or planeswalker that creature is attacking."
   ]
@@ -961,7 +950,6 @@
    "its power and toughness are each equal to the number of Elves you control plus the number of Elf cards in your graveyard.",
    "its power and toughness are each equal to the number of Forests you control plus the number of Treefolk you control.",
    "its power and toughness are each equal to the number of Zombies on the battlefield plus the number of Zombie cards in all graveyards.",
-   "its power and toughness are each equal to the number of basic land types among lands you control.",
    "its power and toughness are each equal to the number of cards in the hand of the opponent with the most cards in hand.",
    "its power and toughness are each equal to the number of cards in your opponents' graveyards.",
    "its power and toughness are each equal to the number of creatures you control that are Fungi and/or Saprolings.",
@@ -969,9 +957,7 @@
    "its power and toughness are each equal to the number of nonbasic land cards in your opponents' graveyards.",
    "its power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.",
    "its power and toughness are each equal to the total number of cards in all players' hands.",
-   "its power and toughness are each equal to twice the number of basic land types among lands you control.",
    "its power is equal to 1 plus the number of card types among cards in your opponents' graveyards.",
-   "its power is equal to the number of basic land types among lands you control.",
    "its power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",
    "its power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.",
    "its power is equal to the number of cards you own in exile and its toughness is equal to that number plus 1.",
@@ -999,7 +985,6 @@
    "its power and toughness are each equal to the number of cards in the chosen player's graveyard.",
    "its power and toughness are each equal to the number of cards in the chosen player's hand.",
    "its power and toughness are each equal to the number of colors among the exiled cards used to craft it.",
-   "its power and toughness are each equal to the number of differently named lands you control.",
    "its power and toughness are each equal to the number of nonbasic lands the chosen player controls.",
    "its power and toughness are each equal to the number of permanents of the chosen color your opponents control.",
    "its power and toughness are each equal to the total power of the exiled cards used to craft it.",
@@ -1007,7 +992,6 @@
    "its power is equal to 1 plus the number of green creature cards in the chosen player's graveyard.",
    "its power is equal to the greatest number noted for it this turn.",
    "its power is equal to the last chosen number and its toughness is equal to 7 minus that number.",
-   "its power is equal to the number of differently named lands you control.",
    "its power is equal to the number of permanents you control with an art sticker plus the number of cards in your graveyard with an art sticker.",
    "its power is equal to the number of spells you've cast this game that weren't from your starting deck and its toughness is equal to that number plus 1.",
    "its power is equal to the number of tapped lands the chosen player controls.",
