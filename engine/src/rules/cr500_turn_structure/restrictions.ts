@@ -12,10 +12,11 @@
  */
 
 import { hasPlaceholder, isLured } from "../dummies";
-import { ActValues, PlayerScopeValues } from "../../ir";
+import { ActValues, ControllerRelationValues, PlayerScopeValues } from "../../ir";
 import type { Ability, Condition, Effect, ObjectFilter, Restriction } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
 import type { CardDef } from "../../kernel/card";
+import { EventKind } from "../../kernel/events";
 import type { Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
@@ -24,6 +25,7 @@ import * as combatModule from "./combat";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { ir, list, num, numSet } from "../ir_read";
 import { functionsHere, openedEffects } from "../static_effects";
+import { turnObjectCount } from "../turn_objects";
 
 const STATIC: number = ir("AbilityKind.STATIC");
 const RESTRICTION: number = ir("EffectKind.RESTRICTION");
@@ -37,7 +39,9 @@ export const Act = ActValues as Readonly<Record<
   | "BE_REGENERATED" | "ENTER_BATTLEFIELD" | "LEAVE_BATTLEFIELD" | "HAVE_COUNTERS_PLACED" | "BE_EXILED"
   | "CHANGE_CONTROL" | "PHASE_OUT" | "DRAW_CARD" | "GAIN_LIFE" | "LOSE_LIFE" | "SEARCH_LIBRARY" | "WIN_GAME"
   | "LOSE_GAME" | "BE_DEALT_DAMAGE" | "SHUFFLE" | "CAST_MORE_THAN_ONE_SPELL" | "UNTAP_DURING_UNTAP_STEP"
-  | "LIFE_TOTAL_CHANGE" | "LOOK_AT_TOP_CARD" | "DISCARD_TO_HAND_SIZE",
+  | "LIFE_TOTAL_CHANGE" | "LOOK_AT_TOP_CARD" | "DISCARD_TO_HAND_SIZE" | "PAY_LIFE_FOR_COST" | "PAY_LIFE_FOR_MANA_ABILITY"
+  | "SACRIFICE_FOR_COST" | "SACRIFICE_FOR_MANA_ABILITY" | "GET_COUNTERS" | "TURN_FACE_UP" | "TRANSFORM"
+  | "BE_BLOCKED_BY_MORE_THAN_ONE" | "DISCARD" | "CREW" | "ATTACK_DEFENDING_PLAYER" | "PREVENT_DAMAGE",
   number
 >>;
 export type Act = number;
@@ -46,6 +50,12 @@ export interface ActContext {
   readonly obj?: GameObject | null;
   readonly player?: PlayerId;
   readonly counterpart?: GameObject | null;
+  /** The kind of counter, where that is what can't be put or got. */
+  readonly counter?: string;
+  /** Whose spell or ability would do it; none for a player's own doing (a cost, a rule). */
+  readonly cause?: PlayerId;
+  /** Of a targeting: whether it is an ability's; else a spell's. */
+  readonly byAbility?: boolean;
 }
 
 /**
@@ -55,7 +65,8 @@ export interface ActContext {
 export const PLAYER_ACTS: ReadonlySet<number> = new Set([
   Act.CAST_SPELL, Act.PLAY_LAND, Act.ACTIVATE_ABILITY, Act.ACTIVATE_MANA_ABILITY,
   Act.ACTIVATE_LOYALTY_ABILITY, Act.DRAW_CARD, Act.GAIN_LIFE, Act.LOSE_LIFE, Act.SEARCH_LIBRARY,
-  Act.WIN_GAME, Act.LOSE_GAME, Act.SHUFFLE, Act.LIFE_TOTAL_CHANGE,
+  Act.WIN_GAME, Act.LOSE_GAME, Act.SHUFFLE, Act.LIFE_TOTAL_CHANGE, Act.PAY_LIFE_FOR_COST, Act.PAY_LIFE_FOR_MANA_ABILITY,
+  Act.SACRIFICE_FOR_COST, Act.SACRIFICE_FOR_MANA_ABILITY, Act.GET_COUNTERS, Act.DISCARD,
 ]);
 
 /** A restriction's text, for logs: "can't cast spell" when it has none. */
@@ -86,6 +97,10 @@ const conditionIsAlways = (r: Restriction): boolean => r.condition === undefined
 export function restrictionApplies(game: Game, restriction: Restriction, act: Act, context: ActContext = {}): boolean {
   const { obj = null, player = NO_PLAYER, counterpart = null } = context;
   if (num(restriction.act) !== act) return false;
+  if (restriction.counter && restriction.counter !== context.counter) return false;
+  if (!causedAsSaid(restriction, context.cause ?? NO_PLAYER, player)) return false;
+  // "Can't untap more than one land": not a land that can't untap (`untapLimits`).
+  if (act === Act.UNTAP_DURING_UNTAP_STEP && num(restriction.per_turn) > 0) return false;
   const hooks = matchHooks();
   const source = num(restriction.source, NO_OBJECT);
   const controller = num(restriction.controller, NO_PLAYER);
@@ -94,7 +109,7 @@ export function restrictionApplies(game: Game, restriction: Restriction, act: Ac
   const playerScoped = PLAYER_ACTS.has(act) && restriction.players != null;
   if (restriction.subject != null) {
     if (obj === null) return false;
-    if (!hooks.matches(game, obj, asProposed(act, restriction.subject), scope)) return false;
+    if (!hooks.matches(game, obj, asProposed(act, restriction.subject), act === Act.CAST_SPELL ? { ...scope, thatPlayer: player } : scope)) return false;
   } else if (source !== NO_OBJECT && obj !== null && !playerScoped) {
     // No subject: the restriction's own source ("this spell can't be
     // countered") - unless it names players ("players can't cast spells").
@@ -110,11 +125,83 @@ export function restrictionApplies(game: Game, restriction: Restriction, act: Ac
 
   if (restriction.counterpart != null) {
     if (counterpart === null) return false;
-    if (!hooks.matches(game, counterpart, restriction.counterpart, scope)) return false;
+    if (act === Act.BE_TARGETED) {
+      if (!targetedByThat(game, restriction.counterpart, counterpart, context.byAbility === true, scope)) return false;
+    } else if (!hooks.matches(game, counterpart, restriction.counterpart, scope)) return false;
   }
 
-  if (!conditionIsAlways(restriction) && !hooks.holds(game, restriction.condition!, scope)) return false;
+  // "... unless defending player is poisoned": the player it would attack is "that player".
+  if (!conditionIsAlways(restriction) && !hooks.holds(game, restriction.condition!, { ...scope, thatPlayer: otherSide(act, player, counterpart) })) return false;
+  // "Each player can't cast more than one noncreature spell each turn" (CR 601.3): this one would be one too many.
+  if (act === Act.CAST_SPELL && num(restriction.per_turn) > 0) {
+    return turnObjectCount(game, [EventKind.CAST_SPELL], restriction.subject ?? null, [player], scope) >= num(restriction.per_turn);
+  }
   return true;
+}
+
+/** The other side of the attack, "defending player" or "attacking player" in a restriction's condition (CR 508.5, 509.1a). */
+function otherSide(act: Act, player: PlayerId, counterpart: GameObject | null): PlayerId {
+  if (act === Act.ATTACK_DEFENDING_PLAYER) return player;
+  return (act === Act.BE_BLOCKED || act === Act.BLOCK) && counterpart !== null ? counterpart.controller : NO_PLAYER;
+}
+
+/** "... red spells or abilities from red sources": the spell, or what the ability is of (CR 109.1, 113.7), is so. */
+function targetedByThat(game: Game, described: ObjectFilter, source: GameObject, byAbility: boolean, scope: { source: ObjectId; controller: PlayerId }): boolean {
+  if (described.is_ability != null && described.is_ability !== byAbility) return false;
+  const which = byAbility ? described.from_source ?? null : ({ ...described, is_ability: null, zones: { $set: [] } } as ObjectFilter);
+  return which === null || matchHooks().matches(game, source, which, { ...scope, allowStale: true } as never);
+}
+
+/** "Spells and abilities your opponents control can't cause ...": whether what is happening is one of those's doing. */
+function causedAsSaid(restriction: Restriction, cause: PlayerId, player: PlayerId): boolean {
+  const said = num(restriction.cause);
+  if (said === ControllerRelationValues.ANY) return true;
+  if (cause === NO_PLAYER) return false;
+  if (said === ControllerRelationValues.SPECIFIC) return cause === player; // "... can't cause *their controller* to search"
+  const yours = cause === num(restriction.controller, NO_PLAYER);
+  return said === ControllerRelationValues.YOU ? yours : !yours;
+}
+
+/** CR 701.21a, 101.2: whether this permanent can be sacrificed, and by whose spell or ability if by one. */
+export function canBeSacrificed(game: Game, obj: GameObject, cause: PlayerId = NO_PLAYER): boolean {
+  return prohibited(game, Act.BE_SACRIFICED, { obj, player: obj.controller, cause }) === null;
+}
+
+/** CR 122.1, 122.6: whether a counter of this kind can be put on it. */
+export function canHaveCounter(game: Game, obj: GameObject, counter: string): boolean {
+  return prohibited(game, Act.HAVE_COUNTERS_PLACED, { obj, counter }) === null;
+}
+
+/** CR 122.1: whether a player can get a counter of this kind. */
+export function canGetCounter(game: Game, player: PlayerId, counter: string): boolean {
+  return prohibited(game, Act.GET_COUNTERS, { player, counter }) === null;
+}
+
+/** "Can't be the target of spells or abilities your opponents control" (CR 115.1, 601.2c): `source` is the spell, or what the ability is of. */
+export function canBeTargeted(game: Game, obj: GameObject, source: GameObject, controller: PlayerId, byAbility: boolean): boolean {
+  return prohibited(game, Act.BE_TARGETED, { obj, player: controller, counterpart: source, byAbility }) === null;
+}
+
+/** CR 701.9, 101.2: whether this player can discard, and by whose spell or ability if by one (Tamiyo, Collector of Tales). */
+export function canDiscard(game: Game, player: PlayerId, cause: PlayerId = NO_PLAYER): boolean {
+  return prohibited(game, Act.DISCARD, { player, cause }) === null;
+}
+
+/**
+ * "Players can't untap more than one land during their untap steps" (Winter
+ * Orb; CR 502.3): what each such effect in force lets this player untap. A
+ * permanent untaps only if every one of them that is about it has room.
+ */
+export function untapLimits(game: Game, player: PlayerId): { most: number; covers: (obj: GameObject) => boolean }[] {
+  const out: { most: number; covers: (obj: GameObject) => boolean }[] = [];
+  for (const r of active(game)) {
+    if (num(r.act) !== Act.UNTAP_DURING_UNTAP_STEP || num(r.per_turn) <= 0) continue;
+    const scope = { source: num(r.source, NO_OBJECT), controller: num(r.controller, NO_PLAYER) };
+    if (r.players != null && !restrictedPlayers(game, r).includes(player)) continue;
+    if (!conditionIsAlways(r) && !matchHooks().holds(game, r.condition!, scope)) continue;
+    out.push({ most: num(r.per_turn), covers: (obj) => r.subject == null || matchHooks().matches(game, obj, r.subject, scope) });
+  }
+  return out;
 }
 
 /**
@@ -137,7 +224,11 @@ function restrictedPlayers(game: Game, restriction: Restriction): PlayerId[] {
   const players = restriction.players!;
   const source = num(restriction.source, NO_OBJECT);
   if (num(players.scope) === PlayerScopeValues.DEFENDING_PLAYER) return hooks.defendingPlayers(game, source);
-  return hooks.resolvePlayers(game, players, { controller: num(restriction.controller, NO_PLAYER) });
+  if (num(players.scope) === PlayerScopeValues.OWNER_OF && num(players.reference, NO_OBJECT) === NO_OBJECT) {
+    const obj = game.objects.get(source); // "can't attack its owner" (Xantcha; CR 108.3)
+    return obj === undefined ? [] : [obj.owner];
+  }
+  return hooks.resolvePlayers(game, players, { controller: num(restriction.controller, NO_PLAYER), source });
 }
 
 /**
@@ -167,7 +258,7 @@ function collect(game: Game, kind: number, standing: readonly unknown[], elsewhe
             players: r.players ?? effect.players ?? null,
             source: obj.id,
             controller: obj.controller,
-            condition: ability.static_condition ?? { $: "Condition" },
+            condition: bothConditions(ability.static_condition, r.condition),
             counterpart: r.counterpart ?? null,
             text: r.text || effect.text || "",
             key: `${obj.id}|${index}|${nth}`,
@@ -177,6 +268,14 @@ function collect(game: Game, kind: number, standing: readonly unknown[], elsewhe
     }
   }
   return out;
+}
+
+/** The ability's own "as long as", and one the restriction carries ("unless defending player ..."). */
+function bothConditions(whole: Condition | undefined, own: Condition | undefined): Condition {
+  const always = (c: Condition | undefined): boolean => c === undefined || num(c.kind) === 0;
+  if (always(own)) return whole ?? { $: "Condition" };
+  if (always(whole)) return own!;
+  return { $: "Condition", kind: ir("ConditionKind.AND") as never, operands: [whole!, own!] };
 }
 
 function active(game: Game): Restriction[] {

@@ -1285,9 +1285,19 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "activated-abilities-cant-be-activated",
-        "text": "Enchanted player can't activate abilities that aren't mana abilities or loyalty abilities."
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 2,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 14001
+          },
+          "text": "can't activate ability"
+         }
+        ],
+        "text": "Enchanted player can't activate abilities that aren't mana abilities or loyalty abilities"
        }
       ],
       "kind": 3,

@@ -46,6 +46,7 @@ import {
 } from "./resolve";
 import { resolveManaTriggers, noteManaAbility } from "./triggers";
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
+import { lifeToPayWith } from "./cost_checks";
 import { constantOf } from "./effect_props";
 import { withColourLimit } from "../dummies";
 
@@ -263,7 +264,7 @@ export function planPaymentFor(
   const p = player(game, playerId);
   const pool = options.pool ?? p.manaPool;
   const paymentContext = paymentContextOf(game, playerId, paying);
-  if (findPayment(pool, cost, { lifeAvailable: p.life - 1, context: paymentContext }) !== null) return [];
+  if (findPayment(pool, cost, { lifeAvailable: Math.max(0, lifeToPayWith(game, p.id, "cost") - 1), context: paymentContext }) !== null) return [];
   const sources = options.sources ?? manaOptions(game, playerId);
   if (sources.length === 0) return null;
   return planPayment({ pool, life: p.life, cost, sources, context: paymentContext });

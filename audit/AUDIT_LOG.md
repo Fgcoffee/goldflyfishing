@@ -1557,3 +1557,14 @@ A star marks a fault that was in cards **already counted as working**.
 - New: what changes the cost of **activating** an ability (CR 602.2b, 601.2f): whose, of which permanents, which keyword (typecycling is cycling, CR 702.29f; commander ninjutsu is ninjutsu, CR 702.49d), mana abilities or not, and "can't reduce the mana in that cost to less than one mana". Increases come first, then reductions.
 - New: a price that turns on the target, for spells ("costs {2} less to cast if it targets a legendary creature") and abilities ("for each color of the creature it targets"). Targets are chosen before the cost is worked out (CR 601.2c, 601.2f), so a spell is offered when it can be paid for with some target, and only the targets that can be paid for are offered.
 - New: counts of different things: basic land types (CR 305.6), names, mana values. "Your first, second, or third turn of the game". "Do this only once each turn". "Cast this spell only if ...". Damage a player or object was dealt this turn. "If that creature would leave the battlefield, exile it instead".
+
+## 1 Jan 2027: what can't happen
+
+Each newly working ability was read against its card, and 84 cards are played in `bans_real.test.ts`. A star marks a fault that was in cards **already counted as working**.
+
+- F274* (fixed): an effect that makes an object lose hexproof left it "hexproof from [quality]" (CR 702.11e).
+- F275* (fixed): "**You** have hexproof" (and shroud, protection) also gave it to the permanent that says it, where it means only the player (CR 702.11c): Leyline of Sanctity, Shalai, Voice of Plenty, Aegis of the Gods, Witchbane Orb.
+- F276* (fixed): "creatures with **no counters** on them" matched nothing: Damning Verdict destroyed no creature, and Hazardous Conditions shrank none.
+- New: one reading for "can't" (CR 101.2), in place of a dozen named kinds: who or what can't, what it can't do (attack, block, be blocked, be countered, be sacrificed, be copied, transform, be turned face up, become untapped, crew, enter the battlefield, search, draw, gain life, play lands, cast, activate, discard, have counters put on it, have or gain a keyword), whose doing it would be ("spells and abilities **your opponents control** can't cause you to ..."), by what ("the target of **red spells** or abilities from red sources"), and how often ("can't cast more than one noncreature spell each turn").
+- New: "can't ... unless/if/as long as ..." asked of the player it would happen to or who would do it: "unless defending player is poisoned" of each player it could attack (CR 508.1c, 508.5), "if that player controls more lands than you".
+- Still named kinds: "spells with the chosen name can't be cast", "activated abilities of sources with the chosen name can't be activated".

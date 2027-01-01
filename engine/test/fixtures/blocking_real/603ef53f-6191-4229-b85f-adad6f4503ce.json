@@ -59,9 +59,34 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "blocker-filter-restriction",
-       "text": "Equipped creature can't be blocked except by Walls."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 24,
+         "subject": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "not_matching": [
+           {
+            "$": "ObjectFilter",
+            "subtypes_all": [
+             "Wall"
+            ]
+           }
+          ]
+         },
+         "text": "can't be blocked"
+        }
+       ],
+       "text": "Equipped creature can't be blocked except by Walls"
       }
      ],
      "text": "Equipped creature can't be blocked except by Walls."

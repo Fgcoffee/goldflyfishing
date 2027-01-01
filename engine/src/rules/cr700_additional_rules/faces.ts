@@ -25,6 +25,7 @@ import { emit } from "../emit";
 import { ir } from "../ir_read";
 import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
 import { hasPrototypeLine } from "../cr300_card_types/card_types";
+import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import { characteristicsOf, copiableCharacteristics, layerFor, withCopyExceptions, type CopyEffect } from "../cr600_spells_and_abilities/layers";
 import {
   abilityTargetingEffects,
@@ -115,7 +116,7 @@ export function canEnterTransformed(obj: GameObject): boolean {
  * effects carry straight over.
  */
 export function transform(game: Game, obj: GameObject, options: { bound?: boolean } = {}): boolean {
-  if (!canTransform(game, obj)) return false;
+  if (!canTransform(game, obj) || prohibited(game, Act.TRANSFORM, { obj }) !== null) return false; // Immerwolf (CR 101.2)
   // CR 702.145b, 702.145e: such a permanent transforms only due to that ability.
   if (options.bound !== true && ["Daybound", "Nightbound"].some((k) => hasKeyword(characteristicsOf(game, obj), k))) return false;
   obj.faceIndex = 1 - obj.faceIndex;
@@ -185,6 +186,7 @@ export function copySpell(
   options: { controller?: PlayerId | null; mayChooseNewTargets?: boolean; except?: CopyExceptions | null } = {},
 ): GameObject | null {
   if (original.zone !== Zone.STACK) return null;
+  if (original.ability === null && prohibited(game, Act.COPY, { obj: original }) !== null) return null; // "This spell can't be copied" (CR 101.2)
   // CR 707.10, 112.2: owned as well as controlled by whoever puts it on the stack.
   const owner = options.controller ?? original.controller;
   const copy = newGameObject(allocateObjectId(game.ids), {

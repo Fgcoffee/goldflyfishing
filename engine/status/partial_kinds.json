@@ -40,9 +40,7 @@
    "Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types.",
    "Enchanted creature can't attack or block, and its activated abilities can't be activated.",
    "Enchanted creature can't block, and its activated abilities can't be activated.",
-   "Enchanted creature gets +0/+2 and can't be blocked by more than one creature.",
    "Enchanted creature gets +0/+2 as long as it's a Pirate. Otherwise, it gets -2/-0.",
-   "Enchanted creature gets +1/+1 and can't be blocked except by creatures with flying.",
    "Enchanted creature gets +1/+1 for each Aura and Equipment attached to it.",
    "Enchanted creature gets +1/+1 for each Aura you control that's attached to a creature.",
    "Enchanted creature gets +1/+1 for each of its colors.",
@@ -70,7 +68,6 @@
    "Enchanted creature has base power 0 and has \"At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.\"",
    "Enchanted creature has base power and toughness 0/2, has defender, and loses all other abilities.",
    "Enchanted creature has base power and toughness 0/4, has defender, loses all other abilities, and is a blue Wall in addition to its other colors and types.",
-   "Enchanted creature has hexproof and can't be blocked by more than one creature.",
    "Enchanted creature is a Demon Spirit.",
    "Enchanted creature is a Flagbearer.",
    "Enchanted creature is a Spirit and can't attack or block.",
@@ -78,7 +75,6 @@
    "Enchanted creature is a black Dragon with base power and toughness 4/2, has flying and deathtouch, and is goaded.",
    "Enchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, and it loses all other abilities, card types, and creature types.",
    "Enchanted creature is legendary, gets +1/+1, and has flying, vigilance, and lifelink.",
-   "Enchanted creature loses all abilities and can't become untapped.",
    "Enchanted creature loses all abilities and is a Toy artifact creature with base power and toughness 0/2 in addition to its other types.",
    "Enchanted land is a 5/6 green Treefolk creature that's still a land.",
    "Enchanted land is a Mountain, Forest, and Plains.",
@@ -93,26 +89,19 @@
    "Equipped creature gets +0/+3 and can block an additional creature each combat.",
    "Equipped creature gets +1/+0 for each Equipment attached to it.",
    "Equipped creature gets +1/+0 for each of its colors.",
-   "Equipped creature gets +1/+1 and can't be blocked by more than one creature.",
    "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}.",
    "Equipped creature gets +1/+1 for each counter on it.",
    "Equipped creature gets +1/+1 for each counter on this Equipment.",
-   "Equipped creature gets +1/+2, has reach, and can't be blocked by more than one creature.",
    "Equipped creature gets +2/+2, has flying, and is a white Angel in addition to its other colors and types.",
    "Equipped creature gets +2/+2, has intimidate, and is a black Zombie.",
    "Equipped creature has base power and toughness 5/5, has menace, and is a black Demon in addition to its other colors and types.",
-   "Equipped creature has trample and can't be blocked by more than one creature.",
    "Equipped creatures you control have flying and haste."
   ],
   "rejected": [
    "Enchanted artifact has \"At the beginning of your upkeep, sacrifice this artifact unless you pay its mana cost.\"",
    "Enchanted creature can't attack or block and has \"{7}: its controller sacrifices it and draws a card. Activate only as a sorcery.\"",
    "Enchanted creature can't attack or block, and its activated abilities with {T} in their costs can't be activated.",
-   "Enchanted creature can't attack, block, or crew Vehicles.",
-   "Enchanted creature can't attack, block, or transform.",
-   "Enchanted creature can't be blocked as long as it's attacking alone.",
    "Enchanted creature can't be blocked unless defending player pays {3} for each creature they control that's blocking it.",
-   "Enchanted creature can't become untapped and can't have counters put on it.",
    "Enchanted creature can't block creatures with power equal to or greater than the enchanted creature's toughness.",
    "Enchanted creature deals 1 damage to target creature with flying.",
    "Enchanted creature gets +0/+2 and assigns combat damage equal to its toughness rather than its power.",
@@ -133,10 +122,8 @@
    "Enchanted creature has \"Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.\"",
    "Enchanted creature has \"{2}{U}: Target creature becomes the color of your choice until end of turn.\"",
    "Enchanted creature has \"{T}: The next time a source of your choice would deal damage to target creature this turn, prevent that damage.\"",
-   "Enchanted creature has flying, lifelink, and protection from Vampires, and it gets +X/+X, where X is the number of permanents you control that are Spirits and/or enchantments.",
    "Enchanted creature has intimidate as long as its controller controls no other creatures.",
    "Enchanted creature has landwalk of the chosen type.",
-   "Enchanted creature has phasing and can't be blocked except by Walls.",
    "Enchanted creature has shroud as long as its controller controls another creature.",
    "Enchanted creature loses all abilities and is a Citizen with base power and toughness 1/1 and \"{T}: Add {C}\" named Humble Merchant.",
    "Enchanted creature loses all abilities and is a green and white Citizen creature with base power and toughness 1/1 named Legitimate Businessperson.",
@@ -148,7 +135,6 @@
    "Enchanted land is the chosen color.",
    "Enchanted land is the chosen type.",
    "Enchanted land loses all land types and abilities and has \"{T}: Add {C}\" and \"{T}, Pay 1 life: Add one mana of any color.\"",
-   "Enchanted permanent can't attack, block, or crew Vehicles, and its activated abilities can't be activated unless they're mana abilities.",
    "Enchanted permanent has \"{T}: Target player adds two mana of any one color. The next spell they cast this turn has cascade.\"",
    "Enchanted permanent is a Vehicle artifact with crew 5 and it loses all other card types.",
    "Enchanted permanent is a colorless Forest land.",
@@ -163,7 +149,6 @@
    "Equipped creature gets +2/+0 and has artifact landwalk.",
    "Equipped creature gets +2/+0 and has protection from the last chosen color.",
    "Equipped creature gets +2/+1 and has \"{T}, Unattach this: Destroy target creature.\"",
-   "Equipped creature gets +2/+2, has haste, can't attack you or planeswalkers you control, and can't be sacrificed.",
    "Equipped creature gets +3/+0 and is every creature type.",
    "Equipped creature gets +3/+1 and must be blocked by an Eldrazi if able.",
    "Equipped creature gets +X/+X, where X is this Equipment's intensity.",
@@ -272,37 +257,16 @@
    "Black creatures you control can't be blocked this turn except by black creatures.",
    "Creatures with power greater than this creature's power can't block it.",
    "Creatures with power less than this creature's power can't block it.",
-   "Creatures you control can't be blocked except by legendary creatures.",
-   "Enchanted creature can't be blocked except by Walls.",
-   "Enchanted creature can't be blocked except by artifact creatures and/or white creatures.",
-   "Enchanted creature can't be blocked except by creatures with flying or reach.",
-   "Equipped creature can't be blocked except by Walls.",
-   "Slivers can't be blocked except by Slivers.",
-   "This Vehicle can't be blocked except by Vehicles.",
    "This creature can't be blocked by Oxen.",
    "This creature can't be blocked by black and/or red creatures.",
    "This creature can't be blocked by creatures with greater power.",
    "This creature can't be blocked by enchanted creatures or enchantment creatures.",
-   "This creature can't be blocked except by Rogues.",
-   "This creature can't be blocked except by Spirits.",
-   "This creature can't be blocked except by Walls and/or creatures with flying.",
-   "This creature can't be blocked except by Walls.",
-   "This creature can't be blocked except by artifact creatures and/or red creatures.",
-   "This creature can't be blocked except by artifact creatures and/or white creatures.",
-   "This creature can't be blocked except by black creatures.",
-   "This creature can't be blocked except by blue creatures.",
-   "This creature can't be blocked except by creatures with defender.",
-   "This creature can't be blocked except by creatures with flying or reach.",
-   "This creature can't be blocked except by creatures with flying.",
-   "this can't be blocked by creatures with greater power.",
-   "this can't be blocked except by artifact creatures.",
-   "this can't be blocked except by legendary creatures."
+   "this can't be blocked by creatures with greater power."
   ],
   "rejected": [
    "Creatures you control with no abilities can't be blocked by creatures with abilities.",
    "This creature can't be blocked by creatures that don't have a name.",
-   "This creature can't be blocked by creatures the monarch controls.",
-   "This creature can't be blocked by creatures with power 2 or greater as long as defending player controls a snow land."
+   "This creature can't be blocked by creatures the monarch controls."
   ]
  },
  "cast-only-restriction": {
@@ -467,7 +431,6 @@
    "this deals X damage to each creature and each planeswalker, where X is the number of Caves you control plus the number of Cave cards in your graveyard.",
    "this deals X damage to each creature with flying and 1 additional damage to each blue creature.",
    "this deals X damage to target creature and 5 minus X damage to that creature's controller, where X is the chosen number.",
-   "this deals X damage to target creature without flying you don't control.",
    "this deals X damage to target creature, where X is 2 plus the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure.",
    "this deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.",
    "this deals X damage to target opponent or planeswalker and half X damage, rounded up, to you, where X is the number of Mountains you control.",
@@ -857,8 +820,7 @@
  },
  "players-cant-search-libraries": {
   "accepted": [
-   "Players can't search libraries this turn.",
-   "Players can't search libraries."
+   "Players can't search libraries this turn."
   ],
   "rejected": []
  },
@@ -883,7 +845,6 @@
    "Prevent all combat damage blue creatures and black creatures would deal this turn.",
    "Prevent all combat damage target creature would deal this turn.",
    "Prevent all combat damage that would be dealt by creatures other than target creature this turn.",
-   "Prevent all combat damage that would be dealt this turn by creatures with no +1/+1 counters on them.",
    "Prevent all combat damage that would be dealt to this creature by enchanted creatures.",
    "Prevent all damage a red source of your choice would deal this turn.",
    "Prevent all damage a source of your choice would deal this turn.",
@@ -955,7 +916,6 @@
    "its power and toughness are each equal to the number of creatures you control that are Fungi and/or Saprolings.",
    "its power and toughness are each equal to the number of face-down creatures on the battlefield.",
    "its power and toughness are each equal to the number of nonbasic land cards in your opponents' graveyards.",
-   "its power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.",
    "its power and toughness are each equal to the total number of cards in all players' hands.",
    "its power is equal to 1 plus the number of card types among cards in your opponents' graveyards.",
    "its power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",
@@ -986,7 +946,6 @@
    "its power and toughness are each equal to the number of cards in the chosen player's hand.",
    "its power and toughness are each equal to the number of colors among the exiled cards used to craft it.",
    "its power and toughness are each equal to the number of nonbasic lands the chosen player controls.",
-   "its power and toughness are each equal to the number of permanents of the chosen color your opponents control.",
    "its power and toughness are each equal to the total power of the exiled cards used to craft it.",
    "its power and toughness are each equal to your life total minus the life total of an opponent with the most life.",
    "its power is equal to 1 plus the number of green creature cards in the chosen player's graveyard.",
@@ -1040,13 +999,8 @@
   ]
  },
  "spell-count-limit": {
-  "accepted": [
-   "Each player can't cast more than one spell each turn.",
-   "You can't cast more than one spell each turn."
-  ],
+  "accepted": [],
   "rejected": [
-   "Each player can't cast more than one non-Phyrexian spell each turn.",
-   "Each player can't cast more than one noncreature spell each turn.",
    "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells."
   ]
  },
@@ -1142,8 +1096,7 @@
   ],
   "rejected": [
    "As long as this is equipped, if a triggered ability of this or an Equipment attached to it triggers, that ability triggers an additional time.",
-   "If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
-   "If a triggered ability of a permanent you control but don't own triggers, that ability triggers an additional time."
+   "If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
   ]
  },
  "would-die-instead": {

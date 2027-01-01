@@ -21,7 +21,7 @@ import { shuffle } from "../../kernel/random";
 import { emit } from "../emit";
 import { replacementHooks } from "../cr600_spells_and_abilities/replacement_hooks";
 import { printedCharacteristics } from "../cr600_spells_and_abilities/layers";
-import { Act, prohibited, restrictionText } from "../cr500_turn_structure/restrictions";
+import { Act, canBeSacrificed, canGetCounter, canHaveCounter, prohibited, restrictionText } from "../cr500_turn_structure/restrictions";
 import { CardType } from "../../kernel/enums";
 import { gainLife as gainLifeRaw, loseLife as loseLifeRaw, takeCommanderDamage } from "./player";
 import { lifeChangeProhibited } from "../cr600_spells_and_abilities/cost_checks";
@@ -50,6 +50,7 @@ export function addCounters(
   options: { source?: ObjectId } = {},
 ): number {
   if (amount <= 0) return 0;
+  if (!canHaveCounter(game, obj, kind)) return 0; // CR 101.2, 614.17c: before anything could replace it
   const source = options.source ?? NO_OBJECT;
   let count = amount;
   const hooks = replacementHooks();
@@ -256,8 +257,9 @@ export function untap(game: Game, obj: GameObject, options: { source?: ObjectId 
 }
 
 /** Sacrifice a permanent (CR 701.17): not destroying, so indestructible doesn't stop it. */
-export function sacrifice(game: Game, obj: GameObject, options: { source?: ObjectId } = {}): boolean {
+export function sacrifice(game: Game, obj: GameObject, options: { source?: ObjectId; cause?: PlayerId } = {}): boolean {
   if (!isPermanent(obj)) return false; // CR 110.1
+  if (!canBeSacrificed(game, obj, options.cause)) return false; // CR 101.2
   emit(game, event(EventKind.SACRIFICED, { objectId: obj.id, player: obj.controller, source: options.source ?? NO_OBJECT }));
   moveObject(game, obj, Zone.GRAVEYARD, { toPlayer: obj.owner });
   return true;
@@ -618,7 +620,7 @@ export function loseLife(game: Game, playerId: PlayerId, amount: number, options
 
 /** Give a player poison counters (CR 122.1, 104.3c); never negative (CR 107.1b). */
 export function addPoison(game: Game, playerId: PlayerId, amount: number): number {
-  if (amount <= 0) return 0;
+  if (amount <= 0 || !canGetCounter(game, playerId, "poison")) return 0; // Melira (CR 101.2)
   player(game, playerId).poison += amount;
   emit(game, event(EventKind.POISON_ADDED, { player: playerId, amount }));
   return amount;

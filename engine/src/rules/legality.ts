@@ -18,7 +18,7 @@ import { asAction, available as specialAvailable } from "./cr100_game_concepts/s
 import { additionalCosts, alternativeCosts, hasKeyword, hasType, isLand, type Characteristics } from "./cr200_parts_of_a_card/characteristics";
 import { Act, permitted, prohibited } from "./cr500_turn_structure/restrictions";
 import { CastError } from "./cr600_spells_and_abilities/cast_error";
-import { checkPayable } from "./cr600_spells_and_abilities/cost_checks";
+import { checkPayable, lifeToPayWith } from "./cr600_spells_and_abilities/cost_checks";
 import { includesPlayers, targetOptional, targetsAPlayer } from "./cr600_spells_and_abilities/effect_props";
 import { characteristicsOf, faceCharacteristics, faceDownCharacteristics } from "./cr600_spells_and_abilities/layers";
 import { canProduceFor, paymentContextOf } from "./cr600_spells_and_abilities/mana_host";
@@ -294,7 +294,7 @@ function affordableAlternative(
     });
     if (!faceDown) applyCostChanges(game, spell, playerId, total);
     const mana = finalMana(total);
-    if (findPayment(p.manaPool, mana, { lifeAvailable: p.life, context: paymentContextOf(game, playerId, { spell: obj }) }) !== null) return true;
+    if (findPayment(p.manaPool, mana, { lifeAvailable: lifeToPayWith(game, playerId, "cost"), context: paymentContextOf(game, playerId, { spell: obj }) }) !== null) return true;
     return canProduceFor(game, playerId, mana, { spell: obj });
   });
 }
@@ -319,7 +319,7 @@ export function couldBeginToCast(game: Game, playerId: PlayerId, obj: GameObject
 export function canAfford(game: Game, playerId: PlayerId, cost: ManaCost | null, named: readonly string[] = []): boolean {
   const p = player(game, playerId);
   if (cost === null || manaValue(cost) === 0) return true;
-  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(game, playerId, { named }) }) !== null) return true;
+  if (findPayment(p.manaPool, cost, { lifeAvailable: lifeToPayWith(game, playerId, "cost"), context: paymentContextOf(game, playerId, { named }) }) !== null) return true;
   return canProduceFor(game, playerId, cost, { named });
 }
 

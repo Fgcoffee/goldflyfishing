@@ -506,6 +506,8 @@ const unpreventableOf = (text: string): UnpreventableRule | "this turn" | null =
 export function damageUnpreventable(game: Game, source: ObjectId, combat: boolean): boolean {
   if ((game.turnHistory.get(UNPREVENTABLE_KEY) ?? 0) > 0) return true;
   const src = game.objects.get(source);
+  // "The damage can't be prevented" (Combust), of this spell's damage.
+  if (src !== undefined && prohibited(game, Act.PREVENT_DAMAGE, { obj: src }) !== null) return true;
   return permanents(game).some((p) =>
     dummiesOf(game, p, UNPREVENTABLE).some((d) => {
       const rule = unpreventableOf(String(d.text ?? ""));
@@ -4828,8 +4830,7 @@ export function minimumBlockers(game: Game, attacker: GameObject): number {
  */
 export function attackConditionHolds(game: Game, obj: GameObject, defending?: PlayerId): boolean {
   const effects = dummiesOf(game, obj, new Set(["attack-only-if-defender-controls"]));
-  if (effects.length === 0) return true;
-  const mayAttack = (pid: PlayerId): boolean => effects.every((effect) => {
+  const mayAttack = (pid: PlayerId): boolean => prohibited(game, Act.ATTACK_DEFENDING_PLAYER, { obj, player: pid }) === null && effects.every((effect) => {
     const controls = defenderControls(game, obj, effect, pid);
     if (controls === null) return false;
     return strs(effect.keywords).includes("if") ? !controls : controls;

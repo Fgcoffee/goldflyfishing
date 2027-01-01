@@ -192,6 +192,11 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
             # Read but for one sentence ("If this land would enter, sacrifice
             # a Plains instead. If you do, ..."): a kind that names it whole says more.
             ability = [_dummy(line, is_permanent=is_permanent) or ability[0]]
+        if is_permanent and len(ability) == 1 and not line.chapters and ability[0].kind is AbilityKind.STATIC and not working(ability[0]):
+            several = _several_statics(line)
+            if several is not None:
+                del result.failures[failed:]
+                ability = several
         read_spell = (
             line.kind is LineKind.SPELL
             and len(ability) == 1
@@ -211,6 +216,23 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
         abilities = [_sets_up_a_delayed_trigger(ability, result) for ability in abilities]
     result.abilities = tuple(_refuse_borrowed_kicker(abilities, result))
     return result
+
+
+def _several_statics(line: Line) -> list[Ability] | None:
+    """The static abilities one sentence stands for (``compound_statics``),
+    if every one of them is read and works."""
+    from .compound_statics import sentences
+
+    out: list[Ability] = []
+    for said in sentences(line.text) or ():
+        alone = ParsedFace()
+        for read in _parse_line(Line(said, line.kind), alone, is_permanent=True):
+            if read.kind is not AbilityKind.STATIC or read.unparsed or not working(_static_that_acts(_inert_to_placeholders(read))):
+                return None
+            out.append(_dc_replace(read, text=line.text))
+        if alone.failures:
+            return None
+    return out or None
 
 
 #: "Whenever you cast a creature spell this turn, ...": when, then what.
@@ -390,6 +412,12 @@ def _anchored_line(line: Line, anchors: set[str], result: ParsedFace, *, is_perm
     ]
 
 
+#: What a static ability of a spell says of it while it is on the stack.
+_SAID_OF_THE_SPELL = re.compile(
+    r"(?:this spell can't be (?:countered|copied)(?: and the damage can't be prevented)?|the damage can't be prevented)$"
+)
+
+
 def _on_the_stack(ability: Ability) -> Ability:
     """"This spell can't be countered." (Dovin's Veto, Carnage Tyrant): a
     static ability of the spell, working while it's on the stack (CR
@@ -398,11 +426,12 @@ def _on_the_stack(ability: Ability) -> Ability:
     from dataclasses import replace as _replace
 
     words = ability.text.strip().lower().rstrip(".")
-    if ability.unparsed or not words.endswith("this spell can't be countered"):
+    said = _SAID_OF_THE_SPELL.search(words)
+    if ability.unparsed or said is None:
         return ability
     if ability.kind not in (AbilityKind.SPELL, AbilityKind.STATIC):
         return ability
-    if words == "this spell can't be countered":
+    if said.start() == 0:
         return _replace(ability, kind=AbilityKind.STATIC, functions_in=STACK_ONLY)
     # "If there are two or more instant and/or sorcery cards in your
     # graveyard, this spell can't be countered" (Exquisite Firecraft): the
@@ -413,7 +442,7 @@ def _on_the_stack(ability: Ability) -> Ability:
         or more
         or only.kind is not EffectKind.CONDITIONAL
         or only.otherwise
-        or [child.kind for child in only.children] != [EffectKind.RESTRICTION]
+        or any(child.kind is not EffectKind.RESTRICTION for child in only.children)
         or ability.static_condition.kind is not ConditionKind.ALWAYS
     ):
         return ability
@@ -1183,6 +1212,11 @@ def _parse_line_body(
             return [either]
     if line.text.lower().startswith(("to solve - ", "to solve -- ")):
         return _to_solve(line, result)
+    if not is_permanent and line.kind is LineKind.SPELL and line.text.endswith(_UNPREVENTABLE):
+        # CR 615.12: true of the damage as it is dealt, so said while the spell is on the stack.
+        deals = _parse_line_body(Line(line.text.removesuffix(_UNPREVENTABLE), line.kind), result, is_permanent=False)
+        never = _plain(Line(_UNPREVENTABLE.strip(), LineKind.STATIC), result, is_permanent=False)
+        return [_dc_replace(ability, text=line.text) for ability in deals] + never
     if line.kind is LineKind.KEYWORD:
         return _keyword(line, result, is_permanent=is_permanent)
     priced = _EQUIP_AND_ITS_PRICE.fullmatch(line.text)
@@ -1199,6 +1233,8 @@ def _parse_line_body(
         return _modal(line, result)
     return _plain(line, result, is_permanent=is_permanent)
 
+
+_UNPREVENTABLE = " The damage can't be prevented."
 
 #: "Equip {4}. This ability costs {1} less to activate for each ...".
 _EQUIP_AND_ITS_PRICE = re.compile(r"(Equip [^.\"]+)\. (This ability costs [^.\"]+\.)", re.IGNORECASE)

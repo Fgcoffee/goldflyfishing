@@ -886,9 +886,14 @@ def test_cant_block_or_be_blocked_by_covers_both_acts(card_db):
 
 
 def test_cant_be_blocked_by_more_than_one_is_not_a_filter():
+    from mtgfish.rules.cr500_turn_structure.restrictions import Act
+
     stream = Stream.of("this can't be blocked by more than one creature")
-    found = parse_effects(stream)
-    assert not (found and stream.done)
+    (effect,) = parse_effects(stream)
+    (restriction,) = effect.restrictions
+    assert stream.done
+    assert restriction.act is Act.BE_BLOCKED_BY_MORE_THAN_ONE
+    assert restriction.counterpart is None
 
 
 def test_static_it_refusal_keeps_an_outline_and_stays_unread(card_db):
@@ -936,8 +941,6 @@ def test_take_an_extra_turn_after_this_one():
 @pytest.mark.parametrize(
     "name, rule",
     [
-        ("Dandân", "attack-only-if-defender-controls"),
-        ("Hungering Hydra", "max-one-blocker"),
         ("Tears of Rage", "cast-only-during-declare-attackers"),
         ("Daretti, Scrap Savant", "can-be-your-commander"),
     ],

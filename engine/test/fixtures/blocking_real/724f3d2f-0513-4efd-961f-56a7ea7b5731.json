@@ -99,9 +99,43 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "blocker-filter-restriction",
-       "text": "This creature can't be blocked except by creatures with flying or reach."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 24,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "not_matching": [
+           {
+            "$": "ObjectFilter",
+            "types_all": 4,
+            "any_of": [
+             {
+              "$": "ObjectFilter",
+              "has_keyword": [
+               "flying"
+              ]
+             },
+             {
+              "$": "ObjectFilter",
+              "has_keyword": [
+               "reach"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         "text": "can't be blocked"
+        }
+       ],
+       "text": "This creature can't be blocked except by creatures with flying or reach"
       }
      ],
      "text": "This creature can't be blocked except by creatures with flying or reach."

@@ -19,7 +19,7 @@ export const DEFAULTS: Record<string, Record<string, unknown>> = {
   ManaCost: {"symbols": []},
   ManaSymbol: {"colors": 0, "generic": 0, "text": ""},
   SpendOnlyOn: {"filter": null, "abilities": null, "purposes": [], "forbids": false},
-  Restriction: {"subject": null, "players": null, "source": 0, "controller": -1, "condition": {"$": "Condition"}, "counterpart": null, "text": "", "duration": 0, "created_turn": 0, "per_turn": 0, "without_paying": false, "any_mana": false, "exile_after": false, "cost": null, "cost_change": 0, "as_flash": false, "enters_with": "", "enters_tapped": false},
+  Restriction: {"subject": null, "players": null, "source": 0, "controller": -1, "condition": {"$": "Condition"}, "counterpart": null, "text": "", "duration": 0, "created_turn": 0, "per_turn": 0, "without_paying": false, "any_mana": false, "exile_after": false, "cost": null, "cost_change": 0, "as_flash": false, "enters_with": "", "enters_tapped": false, "counter": "", "cause": 0},
   ParseFailure: {"consumed": 0, "remaining": [], "rule": ""},
   CardDef: {"edhrec_rank": null, "scryfall_uri": "", "attraction_lights": []},
   FaceDef: {"power": null, "toughness": null, "loyalty": null, "defense": null, "colors": 0, "color_indicator": null, "keywords": [], "produced_mana": []},

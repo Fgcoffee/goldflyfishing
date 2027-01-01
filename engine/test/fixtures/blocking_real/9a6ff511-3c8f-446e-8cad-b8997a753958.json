@@ -71,9 +71,49 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "blocker-filter-restriction",
-       "text": "This creature can't be blocked except by Walls and/or creatures with flying."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 24,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "not_matching": [
+           {
+            "$": "ObjectFilter",
+            "any_of": [
+             {
+              "$": "ObjectFilter",
+              "subtypes_all": [
+               "Wall"
+              ],
+              "zones": {
+               "$set": []
+              }
+             },
+             {
+              "$": "ObjectFilter",
+              "types_all": 4,
+              "zones": {
+               "$set": []
+              },
+              "has_keyword": [
+               "flying"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         "text": "can't be blocked"
+        }
+       ],
+       "text": "This creature can't be blocked except by Walls and or creatures with flying"
       }
      ],
      "text": "This creature can't be blocked except by Walls and/or creatures with flying."

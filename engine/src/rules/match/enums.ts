@@ -169,5 +169,7 @@ export const Comparison = {
   LE: 3,
   GT: 4,
   GE: 5,
+  EVEN: 6,
+  ODD: 7,
 } as const;
 

@@ -30,6 +30,7 @@ import { allocateObjectId, allocateTimestamp, NO_OBJECT, NO_PLAYER, type ObjectI
 import { addCounters } from "./cr100_game_concepts/actions";
 import { hasKeyword, hasSubtype, hasType, type Characteristics } from "./cr200_parts_of_a_card/characteristics";
 import { isPermanentType } from "./cr200_parts_of_a_card/typeline";
+import { Act, prohibited } from "./cr500_turn_structure/restrictions";
 import { characteristicsOf, printedCharacteristics } from "./cr600_spells_and_abilities/layers";
 import { replacementHooks } from "./cr600_spells_and_abilities/replacement_hooks";
 import { endWhileSourcePersists } from "./cr600_spells_and_abilities/durations";
@@ -156,6 +157,12 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   }
   // CR 712.14a: a card that isn't double-faced, told to enter transformed, stays.
   if (transformed && toZone === Zone.BATTLEFIELD && !canEnterTransformed(obj)) return obj;
+  // CR 614.17d: "Creature cards in graveyards and libraries can't enter the battlefield" (Grafdigger's Cage).
+  if (toZone === Zone.BATTLEFIELD && fromZone !== Zone.BATTLEFIELD && prohibited(game, Act.ENTER_BATTLEFIELD, { obj }) !== null) {
+    showFace(frontFace);
+    logRecord(game, `${characteristicsOf(game, obj).name || "a card"} can't enter the battlefield`, { kind: "restriction", player: owner });
+    return obj;
+  }
 
   // CR 303.4f-g: an Aura entering other than as a resolving Aura spell.
   const auraEntersUnattached =

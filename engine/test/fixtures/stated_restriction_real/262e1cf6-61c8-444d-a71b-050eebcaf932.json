@@ -74,16 +74,50 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "targets": {
-        "$": "ObjectFilter",
-        "types_all": 4,
-        "has_keyword": [
-         "flying"
-        ]
-       },
-       "rule": "attack-only-if-defender-controls",
-       "text": "this creature can't attack unless defending player controls the described permanent"
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 113,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "condition": {
+          "$": "Condition",
+          "kind": 22,
+          "operands": [
+           {
+            "$": "Condition",
+            "kind": 19,
+            "filter": {
+             "$": "ObjectFilter",
+             "types_all": 4,
+             "has_keyword": [
+              "flying"
+             ]
+            },
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 12
+            },
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 5,
+             "value": {
+              "$": "Value",
+              "constant": 1
+             }
+            },
+            "text": "a player controls ..."
+           }
+          ],
+          "text": "unless ..."
+         },
+         "text": "can't attack"
+        }
+       ],
+       "text": "This creature can't attack unless defending player controls a creature with flying"
       }
      ],
      "text": "This creature can't attack unless defending player controls a creature with flying."

@@ -57,6 +57,7 @@ import {
   chooseCounterBearer,
   chooseExiled,
   choosePayment,
+  activationUse,
   choosePermanents,
   componentAmount,
   costPermanents,
@@ -69,11 +70,13 @@ import {
   evidenceFor,
   forageWith,
   isThisCard,
+  lifeToPayWith,
   materialCandidates,
   PAYABLE_KINDS,
   pickDiscard,
   shownFor,
   type CostPermanentChooser,
+  type CostUse,
 } from "./cost_checks";
 import { walk } from "./effect_props";
 import { characteristicsOf } from "./layers";
@@ -95,11 +98,11 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
   // CR 118.3, 601.2h: every non-mana component is checked before any mana is spent.
   // As in Python, a null context is passed on to the component checks; no
   // caller with a null context (the companion's {3}) has non-mana components.
-  for (const component of total.additional) checkPayable(game, playerId, component, context!);
+  for (const component of total.additional) checkPayable(game, playerId, component, context!, { forCost: "cost" });
 
   if (!isEmpty(manaCost)) {
     const paymentContext = paymentContextOf(game, playerId, paying);
-    const find = () => findPayment(p.manaPool, manaCost, { lifeAvailable: p.life, context: paymentContext });
+    const find = () => findPayment(p.manaPool, manaCost, { lifeAvailable: lifeToPayWith(game, playerId, "cost"), context: paymentContext });
     let payment = find();
     if (payment === null) {
       tapForMana(game, playerId, manaCost, paying);
@@ -145,14 +148,14 @@ export function pay(game: Game, playerId: PlayerId, total: TotalCost, context: G
     }
     emit(game, event(EventKind.MANA_SPENT, { player: playerId, amount: paymentTotalMana(payment) }));
   }
-  for (const component of total.additional) payComponent(game, playerId, component, context!);
+  for (const component of total.additional) payComponent(game, playerId, component, context!, { forCost: "cost" });
 }
 
 /** Whether this mana could be paid for this spell now, convoke and its kin included. */
 export function manaPayable(game: Game, playerId: PlayerId, cost: ManaCost, spell: GameObject): boolean {
   const p = player(game, playerId);
   // The spell is the context "spend this mana only on creature spells" asks about.
-  if (findPayment(p.manaPool, cost, { lifeAvailable: p.life, context: paymentContextOf(game, playerId, { spell }) }) !== null) return true;
+  if (findPayment(p.manaPool, cost, { lifeAvailable: lifeToPayWith(game, playerId, "cost"), context: paymentContextOf(game, playerId, { spell }) }) !== null) return true;
   // CR 702.51a and friends: what helpers can stand in for comes off what sources must make.
   const left = helperCapacity(game, spell, playerId) ? costLeftForSources(game, spell, playerId, cost) : cost;
   return canProduceFor(game, playerId, left, { spell });
@@ -343,7 +346,7 @@ function payWithCounters(game: Game, playerId: PlayerId, component: CostComponen
 }
 
 /** Pay one non-mana component, checking first (CR 118.3); throws CastError rather than paying part. */
-export function payComponent(game: Game, playerId: PlayerId, component: CostComponent, context: GameObject): void {
+export function payComponent(game: Game, playerId: PlayerId, component: CostComponent, context: GameObject, use: CostUse = {}): void {
   const p = player(game, playerId);
   // A spell's own X (F37); an ability's X isn't on its source, so none there.
   const amount = componentAmount(game, component, playerId, context.ability === null ? context.id : undefined);
@@ -377,7 +380,7 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
     let chosen: GameObject[];
     if (flag(component.total_power) && tapping) {
       candidates = candidates.filter((obj) => obj.id !== context.id); // CR 702.122a, 702.171a
-      const picked = creaturesWithTotalPower(game, candidates, amount);
+      const picked = creaturesWithTotalPower(game, candidates, amount, context);
       if (picked === null) throw new CastError(`not enough total power to tap (${amount})`);
       chosen = picked;
     } else if (candidates.length < wanted) {
@@ -391,7 +394,7 @@ export function payComponent(game: Game, playerId: PlayerId, component: CostComp
       emit(game, event(tapping ? EventKind.TAPPED : EventKind.UNTAPPED, { objectId: obj.id, player: playerId }));
     }
   } else if (kind === CostKind.SACRIFICE || kind === CostKind.RETURN_TO_HAND || kind === CostKind.UNATTACH) {
-    for (const obj of choosePermanents(game, playerId, component, amount, context)) {
+    for (const obj of choosePermanents(game, playerId, component, amount, context, use)) {
       if (kind === CostKind.SACRIFICE) {
         recordPaid(game, context, obj); // "the sacrificed creature's power" (CR 608.2h)
         sacrifice(game, obj, { source: context.id });
@@ -549,7 +552,7 @@ export function canPayCost(game: Game, playerId: PlayerId, cost: Cost, options: 
       throw e;
     }
     if (kind === CostKind.PAY_LIFE) {
-      if (p.life <= amount) return false; // CR 119.4 allows paying down to 0; that this never does is a policy
+      if (amount > 0 && lifeToPayWith(game, playerId, undefined) <= amount) return false; // CR 119.4 allows paying down to 0; that this never does is a policy
     } else if (kind === CostKind.PAY_ENERGY) {
       if (p.energy < amount) return false; // CR 107.14
     } else if (kind === CostKind.PUT_COUNTERS) {
@@ -557,12 +560,12 @@ export function canPayCost(game: Game, playerId: PlayerId, cost: Cost, options: 
     } else if (kind === CostKind.DISCARD || kind === CostKind.DISCARD_AT_RANDOM) {
       if (discardCandidates(game, playerId, component).length < amount) return false;
     } else if (kind === CostKind.SACRIFICE || kind === CostKind.RETURN_TO_HAND) {
-      if (component.filter == null || costPermanents(game, playerId, component, source).length < amount) return false;
+      if (component.filter == null || costPermanents(game, playerId, component, source, { cause: game.objects.get(source)?.controller }).length < amount) return false;
     }
   }
   const manaCost = scaledMana(game, playerId, cost);
   if (isEmpty(manaCost)) return true;
-  if (findPayment(p.manaPool, manaCost, { lifeAvailable: p.life }) !== null) return true;
+  if (findPayment(p.manaPool, manaCost, { lifeAvailable: lifeToPayWith(game, playerId, undefined) }) !== null) return true;
   return canProduceFor(game, playerId, manaCost);
 }
 
@@ -591,7 +594,7 @@ export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { s
   const p = player(game, playerId);
   const manaCost = scaledMana(game, playerId, cost);
   if (!isEmpty(manaCost)) {
-    let payment = findPayment(p.manaPool, manaCost, { lifeAvailable: p.life });
+    let payment = findPayment(p.manaPool, manaCost, { lifeAvailable: lifeToPayWith(game, playerId, undefined) });
     if (payment === null) {
       // No cast to rewind during a resolution: undo the tapping and the player simply didn't pay.
       const checkpoint = manaCheckpoint(game, playerId);
@@ -602,7 +605,7 @@ export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { s
         restoreManaCheckpoint(game, playerId, checkpoint);
         return false;
       }
-      payment = findPayment(p.manaPool, manaCost, { lifeAvailable: p.life });
+      payment = findPayment(p.manaPool, manaCost, { lifeAvailable: lifeToPayWith(game, playerId, undefined) });
       if (payment === null) {
         restoreManaCheckpoint(game, playerId, checkpoint);
         return false;
@@ -633,7 +636,7 @@ export function payCost(game: Game, playerId: PlayerId, cost: Cost, options: { s
         discard(game, obj, { source }); // a real discard (CR 701.8)
       }
     } else if ((kind === CostKind.SACRIFICE || kind === CostKind.RETURN_TO_HAND) && component.filter != null) {
-      const candidates = costPermanents(game, playerId, component, source);
+      const candidates = costPermanents(game, playerId, component, source, { cause: game.objects.get(source)?.controller });
       const cheapestFirst = [...candidates].sort((a, b) => charsManaValue(chars(game, a)) - charsManaValue(chars(game, b)) || a.id - b.id);
       const picked = choosePayment(game, playerId, cheapestFirst, amount);
       for (const obj of picked) {
@@ -747,7 +750,8 @@ export function canPayActivation(game: Game, source: GameObject, ability: Abilit
   for (const component of nonManaComponents(cost)) {
     const kind = componentKind(component);
     if (kind === CostKind.PAY_LIFE) {
-      if (p.life < evalAmount(component)) return false;
+      const life = evalAmount(component);
+      if (life > 0 && lifeToPayWith(game, p.id, activationUse(ability).forCost) < life) return false; // CR 119.4, 119.8, 614.17b
     } else if (kind === CostKind.LOYALTY) {
       // CR 606.4, 606.6: a minus ability needs the counters; [-X] no more than it has.
       const change = evalAmount(component, xValue);
@@ -758,7 +762,7 @@ export function canPayActivation(game: Game, source: GameObject, ability: Abilit
       let available = hooks.find(game, component.filter!, { source: source.id, controller: p.id }).filter((o) => o.tapped !== tapping);
       if (flag(component.total_power) && tapping) {
         available = available.filter((o) => o.id !== source.id); // CR 702.122a
-        if (creaturesWithTotalPower(game, available, evalAmount(component)) === null) return false;
+        if (creaturesWithTotalPower(game, available, evalAmount(component), source) === null) return false;
       } else if (available.length < wanted) {
         return false;
       }
@@ -767,7 +771,7 @@ export function canPayActivation(game: Game, source: GameObject, ability: Abilit
     } else {
       // The same dry run payment uses, so legality and payment can't disagree.
       try {
-        checkPayable(game, p.id, component, source);
+        checkPayable(game, p.id, component, source, activationUse(ability));
       } catch (e) {
         if (e instanceof CastError) return false;
         throw e;
@@ -777,7 +781,7 @@ export function canPayActivation(game: Game, source: GameObject, ability: Abilit
   const paying: PayingFor = { source, ability };
   return possibleActivationCosts(game, source, ability, xValue, targets).some((manaCost) => {
     if (isEmpty(manaCost)) return true;
-    if (findPayment(p.manaPool, manaCost, { lifeAvailable: p.life, context: paymentContextOf(game, p.id, paying) }) !== null) return true;
+    if (findPayment(p.manaPool, manaCost, { lifeAvailable: lifeToPayWith(game, p.id, activationUse(ability).forCost), context: paymentContextOf(game, p.id, paying) }) !== null) return true;
     // A mana ability's own cost is left to the planner's search rather than recursing.
     if (flag(ability.is_mana_ability)) return couldProduce(game, source.controller, manaCost);
     return canProduceFor(game, source.controller, manaCost, paying);
@@ -811,7 +815,7 @@ export function payActivation(game: Game, source: GameObject, ability: Ability, 
   const manaCost = activationManaCost(game, source, ability, xValue, targets);
   if (!isEmpty(manaCost)) {
     const paying: PayingFor = { source, ability };
-    const find = () => findPayment(p.manaPool, manaCost, { lifeAvailable: p.life, context: paymentContextOf(game, p.id, paying) });
+    const find = () => findPayment(p.manaPool, manaCost, { lifeAvailable: lifeToPayWith(game, p.id, activationUse(ability).forCost), context: paymentContextOf(game, p.id, paying) });
     let payment = find();
     if (payment === null) {
       tapForMana(game, source.controller, manaCost, paying);
@@ -834,7 +838,7 @@ export function payActivation(game: Game, source: GameObject, ability: Ability, 
       continue;
     }
     const cycler = source.controller;
-    payComponent(game, cycler, component, source);
+    payComponent(game, cycler, component, source, activationUse(ability));
     if (kind === CostKind.DISCARD && isThisCard(component) && isCyclingAbility(ability)) {
       // CR 702.29c-f: cycled - the card as it is now (it triggers from where it went).
       const now = game.objects.get(source.supersededBy) ?? source;

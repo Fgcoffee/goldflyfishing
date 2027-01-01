@@ -43,7 +43,7 @@ import { catalogCard, conjure, conjureDuplicate, conjuredName, PERPETUAL_KINDS, 
 import { enterAttacking } from "../cr500_turn_structure/combat";
 import { copyTokenCard, createEmblem, createTokens } from "../cr100_game_concepts/tokens";
 import { registerOverride, Rule } from "../cr100_game_concepts/rule_overrides";
-import { prohibited, registerStanding } from "../cr500_turn_structure/restrictions";
+import { canBeSacrificed, canDiscard, canGetCounter, prohibited, registerStanding } from "../cr500_turn_structure/restrictions";
 import { event, EventKind, looksBackInTime, playerNamedBy, type GameEvent } from "../../kernel/events";
 import {
   agentFor,
@@ -2031,7 +2031,7 @@ registerExecutor(ir("EffectKind.ROLL_TO_VISIT"), (resolution, effect) => {
 registerExecutor(EK.SACRIFICE, (resolution, effect) => {
   const game = resolution.game;
   if (!isPerPlayerSacrifice(effect)) {
-    for (const obj of objectsOf(resolution, effect)) sacrifice(game, obj, { source: resolution.source });
+    for (const obj of objectsOf(resolution, effect)) sacrifice(game, obj, { source: resolution.source, cause: resolution.controller });
     return;
   }
   // CR 701.21a, 608.2d: each player sacrifices their own, their choice.
@@ -2041,10 +2041,13 @@ registerExecutor(EK.SACRIFICE, (resolution, effect) => {
   const sacrificed: ObjectId[] = [];
   for (const pid of playersOf(resolution, effect)) {
     // "Each player sacrifices all permanents they control": "they" is each in turn.
-    const theirs = (perPlayer ? matchHooks().find(game, effect.targets!, { ...scope, thatPlayer: pid }) : everything).filter((o) => o.controller === pid);
+    const theirs = (perPlayer ? matchHooks().find(game, effect.targets!, { ...scope, thatPlayer: pid }) : everything).filter(
+      // CR 701.21a, 101.2: one that can't be sacrificed can't be the one chosen.
+      (o) => o.controller === pid && canBeSacrificed(game, o, resolution.controller),
+    );
     for (const obj of sacrificeChoice(resolution, effect, theirs, pid)) {
       sacrificed.push(obj.id);
-      sacrifice(game, obj, { source: resolution.source });
+      sacrifice(game, obj, { source: resolution.source, cause: resolution.controller });
     }
   }
   if (sacrificed.length > 0) resolution.remembered = sacrificed;
@@ -2179,6 +2182,7 @@ function discardCards(resolution: Resolution, pid: PlayerId, count: number, atRa
   const hand = player(game, pid).hand;
   const agent = agentOf(game, pid);
   const cards: GameObject[] = [];
+  if (!canDiscard(game, pid, resolution.controller)) return cards;
   for (let i = 0; i < count && hand.length > 0; i += 1) {
     const last = hand[hand.length - 1]!;
     const choice = atRandom
@@ -2215,6 +2219,7 @@ registerExecutor(ir("EffectKind.DISCARD"), (resolution, effect) => {
   const atRandom = list(effect.keywords).includes("at random");
   const discarded: ObjectId[] = [];
   for (const pid of playersOf(resolution, effect)) {
+    if (!canDiscard(game, pid, resolution.controller)) continue; // "can't cause you to discard cards" (CR 101.2)
     if (effect.targets != null) {
       for (const obj of describedDiscard(resolution, effect, pid)) {
         discarded.push(obj.id);
@@ -2830,6 +2835,7 @@ function givePlayerCounters(game: Game, pid: PlayerId, kind: string, amount: num
     addPoison(game, pid, amount);
     return;
   }
+  if (!canGetCounter(game, pid, kind)) return; // Solemnity (CR 101.2)
   addPlayerCounters(player(game, pid), kind, amount);
   if (kind === "energy") emit(game, event(EventKind.ENERGY_GAINED, { player: pid, amount }));
 }
@@ -2841,7 +2847,10 @@ function givePlayerCounters(game: Game, pid: PlayerId, kind: string, amount: num
  */
 registerExecutor(ir("EffectKind.ATTACH"), (resolution, effect) => {
   const game = resolution.game;
-  const [host] = objectsOf(resolution, effect);
+  // "Return this card ..., then attach it to that creature" (Sword of the Meek): "it" is what was returned, "that creature" the trigger's.
+  const bothReferred = flag(effect.targets?.remembered) && flag(effect.attached_to?.remembered);
+  const e = bothReferred ? triggerEventOf(resolution) : null;
+  const [host] = e !== null ? [latestObject(game.objects, e.objectId)] : objectsOf(resolution, effect);
   const [named] = list(effect.children);
   const source = game.objects.get(resolution.source);
   let moving = source === undefined ? [] : [source];
@@ -3173,6 +3182,7 @@ function chooseDiscardFromHand(resolution: Resolution, effect: Effect): void {
   const picked = agent?.chooseDiscardFrom?.(game, resolution.controller, victim, options);
   const best = [...options].sort((a, b) => charsManaValue(characteristicsOf(game, b)) - charsManaValue(characteristicsOf(game, a)) || a.id - b.id)[0]!;
   const obj = options.find((o) => o.id === picked) ?? best;
+  if (!canDiscard(game, victim, resolution.controller)) return;
   discard(game, obj, { source: resolution.source });
   resolution.remembered = [obj.id];
 }
@@ -3636,12 +3646,14 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
   // "Search target opponent's graveyard, hand, and library": you do, and the text says who shuffles.
   const youSearch = keywords.includes("you search");
   // Mindlock Orb, Shadow of Doubt (rules/dummies.ts): the search finds nothing (CR 101.2-3).
-  const forbidden = searchingForbidden(game);
+  const banned = searchingForbidden(game);
   const allFound: ObjectId[] = [];
   const before = resolution.remembered.slice();
   for (const pid of playersOf(resolution, effect)) {
     const p = player(game, pid);
     const searcher = youSearch ? resolution.controller : pid;
+    // ... and Stranglehold, Ashiok: this player can't, or not by this (CR 101.2).
+    const forbidden = banned || prohibited(game, Act.SEARCH_LIBRARY, { player: searcher, cause: resolution.controller }) !== null;
     const elsewhere = [Zone.GRAVEYARD, Zone.HAND].filter((zone) => list((spec?.zones as { $set?: number[] } | undefined)?.$set ?? []).includes(zone));
     // "Your graveyard, hand, and/or library": the player says which; those whose cards they know cost nothing to search.
     const inLibrary = !keywords.includes("and/or library") || (!forbidden && searchesTheLibraryToo(game, searcher, effect));

@@ -5,8 +5,8 @@
   blocker-filter-restriction kind; "... unless you pay {1}" (Hipparion) stays
   unread.
 - "This creature can't attack unless/if defending player controls <a
-  described permanent>": the built kind behind Dandan, with the permanent
-  read into ``targets`` and "if" as a keyword (CR 508.1c, 802.2a).
+  described permanent>": a restriction asked of each player it could attack
+  (CR 508.1c, 802.2a).
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from mtgfish.parser.compile import parse_card
 from mtgfish.rules.cr500_turn_structure.restrictions import Act
 from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
 from mtgfish.rules.kernel.enums import CardType
-from mtgfish.rules.kernel.query import Comparison
+from mtgfish.rules.kernel.query import Comparison, ConditionKind, PlayerScope
 
 
 def _effects(card_db, name, key):
@@ -81,31 +81,36 @@ def test_hipparion_pays_to_block_and_stays_unread(card_db):
 
 
 @pytest.mark.parametrize(
-    ("name", "keywords"),
+    ("name", "unless"),
     [
-        ("Whimwader", ()),
-        ("Lurking Green Dragon", ()),
-        ("Ronom Serpent", ()),
-        ("Dandân", ()),
-        ("Mogg Jailer", ("if",)),
-        ("Goblin Mutant", ("if",)),
-        ("Orgg", ("if",)),
-        ("Veteran Brawlers", ("if",)),
-        ("Branded Brawlers", ("if",)),
+        ("Whimwader", True),
+        ("Lurking Green Dragon", True),
+        ("Ronom Serpent", True),
+        ("Dandân", True),
+        ("Mogg Jailer", False),
+        ("Goblin Mutant", False),
+        ("Orgg", False),
+        ("Veteran Brawlers", False),
+        ("Branded Brawlers", False),
     ],
 )
-def test_attack_only_if_defender_controls(card_db, name, keywords):
+def test_cant_attack_a_player_who_controls_or_doesnt(card_db, name, unless):
     (effect,) = _effects(card_db, name, "can't attack")
-    assert effect.kind is EffectKind.DUMMY
-    assert effect.rule == "attack-only-if-defender-controls"
-    assert effect.targets is not None
-    assert tuple(effect.keywords) == keywords
+    assert effect.kind is EffectKind.RESTRICTION
+    (r,) = effect.restrictions
+    assert r.act is Act.ATTACK_DEFENDING_PLAYER
+    assert r.subject.source_only
+    assert (r.condition.kind is ConditionKind.NOT) is unless
+    asked = r.condition.operands[0] if unless else r.condition
+    assert asked.kind is ConditionKind.COMPARE_COUNTS
+    assert asked.players.scope is PlayerScope.THAT_PLAYER
 
 
 def test_veteran_brawlers_untapped_land(card_db):
     (effect,) = _effects(card_db, "Veteran Brawlers", "can't attack")
-    assert effect.targets.types_all == CardType.LAND
-    assert effect.targets.tapped is False
+    described = effect.restrictions[0].condition.filter
+    assert described.types_all == CardType.LAND
+    assert described.tapped is False
 
 
 @pytest.mark.parametrize(

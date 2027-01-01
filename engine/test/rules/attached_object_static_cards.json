@@ -3263,9 +3263,43 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Equipped creature has trample and can't be blocked by more than one creature."
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "trample",
+          "kind": 3,
+          "text": "trample"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gains trample"
+       },
+       {
+        "$": "Effect",
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 110,
+          "subject": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "can't be blocked by more than one"
+         }
+        ],
+        "text": "Equipped creature can't be blocked by more than one creature"
        }
       ],
       "kind": 3,
@@ -4441,9 +4475,38 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature loses all abilities and can't become untapped."
+        "duration": 0,
+        "keywords": [
+         "*"
+        ],
+        "kind": 144,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "loses all abilities"
+       },
+       {
+        "$": "Effect",
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 60,
+          "subject": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "can't untap"
+         }
+        ],
+        "text": "Enchanted creature can't become untapped"
        }
       ],
       "kind": 3,
@@ -6479,9 +6542,56 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets +1/+1 and can't be blocked except by creatures with flying."
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
+       },
+       {
+        "$": "Effect",
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 24,
+          "counterpart": {
+           "$": "ObjectFilter",
+           "not_matching": [
+            {
+             "$": "ObjectFilter",
+             "has_keyword": [
+              "flying"
+             ],
+             "types_all": 4
+            }
+           ],
+           "types_all": 4
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "can't be blocked"
+         }
+        ],
+        "text": "Enchanted creature can't be blocked except by creatures with flying"
        }
       ],
       "kind": 3,

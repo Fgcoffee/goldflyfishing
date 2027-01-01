@@ -890,7 +890,8 @@ function enforceMenace(game: Game, combat: Combat): void {
 function enforceMaxOneBlocker(game: Game, combat: Combat): void {
   for (const [attackerId, blockers] of [...combat.blockers]) {
     const attacker = game.objects.get(attackerId);
-    if (attacker === undefined || blockers.length < 2 || !hasPlaceholder(game, attacker, "max-one-blocker")) continue;
+    if (attacker === undefined || blockers.length < 2) continue;
+    if (!hasPlaceholder(game, attacker, "max-one-blocker") && prohibited(game, Act.BE_BLOCKED_BY_MORE_THAN_ONE, { obj: attacker }) === null) continue;
     for (const blockerId of blockers.slice(1)) {
       const blocked = combat.blocking.get(blockerId) ?? [];
       removeFirst(blocked, attackerId);

@@ -73,9 +73,30 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "blocker-filter-restriction",
-       "text": "This creature can't be blocked except by black creatures."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 24,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "not_matching": [
+           {
+            "$": "ObjectFilter",
+            "types_all": 4,
+            "colors_any": 4
+           }
+          ]
+         },
+         "text": "can't be blocked"
+        }
+       ],
+       "text": "This creature can't be blocked except by black creatures"
       }
      ],
      "text": "This creature can't be blocked except by black creatures."

@@ -680,12 +680,23 @@
       "effects": [
        {
         "$": "Effect",
-        "duration": 0,
         "kind": 150,
         "restrictions": [
          {
           "$": "Restriction",
           "act": 20,
+          "condition": {
+           "$": "Condition",
+           "kind": 22,
+           "operands": [
+            {
+             "$": "Condition",
+             "kind": 22001,
+             "text": "you have the city's blessing"
+            }
+           ],
+           "text": "unless ..."
+          },
           "subject": {
            "$": "ObjectFilter",
            "source_only": true
@@ -695,6 +706,18 @@
          {
           "$": "Restriction",
           "act": 23,
+          "condition": {
+           "$": "Condition",
+           "kind": 22,
+           "operands": [
+            {
+             "$": "Condition",
+             "kind": 22001,
+             "text": "you have the city's blessing"
+            }
+           ],
+           "text": "unless ..."
+          },
           "subject": {
            "$": "ObjectFilter",
            "source_only": true
@@ -702,26 +725,10 @@
           "text": "can't block"
          }
         ],
-        "targets": {
-         "$": "ObjectFilter",
-         "source_only": true
-        },
-        "text": "can't"
+        "text": "This creature can't attack or block unless you have the city's blessing"
        }
       ],
       "kind": 3,
-      "static_condition": {
-       "$": "Condition",
-       "kind": 22,
-       "operands": [
-        {
-         "$": "Condition",
-         "kind": 22001,
-         "text": "you have the city's blessing"
-        }
-       ],
-       "text": "unless ..."
-      },
       "text": "This creature can't attack or block unless you have the city's blessing."
      }
     ],
@@ -4541,9 +4548,42 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "spells-cant-be-cast",
-        "text": "Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls."
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "is_ability": false,
+           "mana_value": {
+            "$": "NumericConstraint",
+            "comparison": 4,
+            "value": {
+             "$": "Value",
+             "filter": {
+              "$": "ObjectFilter",
+              "controller": 4,
+              "types_all": 16
+             },
+             "kind": 2
+            }
+           },
+           "types_none": 4,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "can't cast spell"
+         }
+        ],
+        "text": "Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls"
        }
       ],
       "kind": 3,

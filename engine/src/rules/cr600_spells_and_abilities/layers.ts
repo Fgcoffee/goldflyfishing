@@ -59,6 +59,9 @@ const EK = {
 } as const;
 const AK = { SPELL: 0, ACTIVATED: 1, TRIGGERED: 2, STATIC: 3 } as const;
 
+/** REMOVE_ABILITIES' rule for "can't have" (CR 113.11). */
+const CANT_HAVE = "cant-have";
+
 /** Which layer each continuous effect kind applies in (CR 613.1). */
 export const EFFECT_LAYERS: ReadonlyMap<number, Layer> = new Map([
   [EK.COPY_PERMANENT, Layer.COPY],
@@ -402,6 +405,12 @@ function computeOn(game: Game, scope: readonly GameObject[]): LayerRun {
           if (fresh.length === 0) break;
           for (const ce of fresh) applied.add(ce.effect as Effect);
           applyLayer(game, Layer.ABILITY, state, byId, fresh, grants, false);
+          second = liveEffects(game, state, byId, grants);
+        }
+        // CR 113.11: "can't have or gain flying": nothing adds it either, whenever it would have.
+        const never = second.filter((ce) => kindOf(ce.effect as Effect) === EK.REMOVE_ABILITIES && (ce.effect as Effect).rule === CANT_HAVE);
+        if (never.length > 0) {
+          applyLayer(game, Layer.ABILITY, state, byId, never, null, false);
           second = liveEffects(game, state, byId, grants);
         }
         byLayer = groupByLayer(second);
@@ -808,7 +817,8 @@ function staticConditionHolds(game: Game, obj: GameObject, ability: Ability): bo
 function affects(game: Game, ce: ContinuousEffect, obj: GameObject, chars: Characteristics): boolean {
   const effect = ce.effect as Effect;
   const spec = effect.targets;
-  if (spec === undefined || spec === null) return obj.id === ce.source;
+  // "You have hexproof" is the player's (CR 702.11c), not the permanent's that says it.
+  if (spec === undefined || spec === null) return obj.id === ce.source && !(kindOf(effect) === EK.GRANT_ABILITY && effect.players != null);
   if (obj.phasedOut || !EFFECT_LAYERS.has(kindOf(effect))) return false;
   return matchHooks().matches(game, obj, spec, { source: ce.source, controller: ce.controller, override: chars });
 }
@@ -1166,7 +1176,12 @@ export function applyEffect(game: Game, obj: GameObject, current: Characteristic
     case EK.REMOVE_ABILITIES: {
       const names = new Set(strs(effect.keywords).map((n) => n.toLowerCase()));
       if (names.size > 0 && !names.has("*")) {
-        return replaceCharacteristics(current, { abilities: current.abilities.filter((a) => !names.has(abilityKeyword(a).toLowerCase())) });
+        // CR 702.11e: losing hexproof is losing every "hexproof from [quality]" too.
+        const lost = (a: Ability): boolean => {
+          const keyword = abilityKeyword(a).toLowerCase();
+          return names.has(keyword) || (names.has("hexproof") && keyword.startsWith("hexproof from"));
+        };
+        return replaceCharacteristics(current, { abilities: current.abilities.filter((a) => !lost(a)) });
       }
       return replaceCharacteristics(current, { abilities: [] });
     }

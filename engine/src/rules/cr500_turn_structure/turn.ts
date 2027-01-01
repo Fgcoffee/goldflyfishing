@@ -10,7 +10,7 @@
 
 import { manaKeptAtStepEnd, maximumHandSize } from "../dummies";
 import { staticDummies, untapDuringOthersUntapStep } from "../dummies";
-import type { Effect } from "../../ir";
+import type { Ability, Effect } from "../../ir";
 import { Phase, Step } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
 import {
@@ -29,12 +29,12 @@ import {
   type Game,
 } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
-import type { PlayerId } from "../../kernel/ids";
+import type { ObjectId, PlayerId } from "../../kernel/ids";
 import { clearPool } from "../cr100_game_concepts/mana_pool";
 import { beginPlayerTurn } from "../cr100_game_concepts/player";
 import { discard, draw } from "../cr100_game_concepts/actions";
 import { runPriority, settle, type Agent } from "../cr100_game_concepts/priority";
-import { hasKeyword } from "../cr200_parts_of_a_card/characteristics";
+import { charsManaValue, hasKeyword } from "../cr200_parts_of_a_card/characteristics";
 import { sagaLoreCounters } from "../cr300_card_types/card_types";
 import { ir, num } from "../ir_read";
 import { isAbout, staticEffects } from "../static_effects";
@@ -54,7 +54,7 @@ import { randrange } from "../../kernel/random";
 import { setUpGame, type SetupDeck } from "../cr100_game_concepts/setup";
 import { cardCatalog, setCardCatalog } from "../cr700_additional_rules/digital_mechanics";
 import { attackers, dealCombatDamage, declareAttackers, declareBlockers, endCombat } from "./combat";
-import { Act, permitted, prohibited } from "./restrictions";
+import { Act, permitted, prohibited, untapLimits } from "./restrictions";
 
 export const TURN_SEQUENCE: readonly (readonly [Phase, Step])[] = [
   [Phase.BEGINNING, Step.UNTAP],
@@ -332,7 +332,40 @@ export function turnBasedActions(game: Game, step: Step, options: TurnOptions): 
 
 /** CR 502: phasing, then untapping. */
 /** What agents may implement to keep a permanent tapped in their untap step. */
+/**
+ * Which permanents untap where a player "can't untap more than one land
+ * during their untap step" (Winter Orb, Static Orb, Smoke; CR 502.3): the
+ * active player's choice, among those nothing else keeps tapped, so that
+ * each limit holds. With no agent: the creatures and lands worth most first.
+ */
+function withinUntapLimits(game: Game, active: PlayerId): (obj: GameObject) => boolean {
+  const limits = untapLimits(game, active);
+  if (limits.length === 0) return () => true;
+  const room = limits.map((l) => l.most);
+  const covering = (obj: GameObject): number[] => limits.flatMap((l, i) => (l.covers(obj) ? [i] : []));
+  const tapped = permanents(game, active).filter((obj) => obj.tapped && !obj.skipsNextUntap
+    && prohibited(game, Act.UNTAP_DURING_UNTAP_STEP, { obj }) === null && prohibited(game, Act.UNTAP, { obj }) === null);
+  const held = tapped.filter((obj) => covering(obj).length > 0);
+  const agent = agentFor(game, active) as UntapChooser | undefined;
+  const wanted = agent?.chooseToUntap?.(game, active, held) ?? [];
+  const worth = (obj: GameObject): number => {
+    const chars = characteristicsOf(game, obj);
+    return (chars.abilities as readonly Ability[]).filter((a) => a.is_mana_ability === true).length + charsManaValue(chars);
+  };
+  const order = [...wanted.filter((o) => held.includes(o)), ...held.filter((o) => !wanted.includes(o)).sort((a, b) => worth(b) - worth(a) || a.id - b.id)];
+  const untaps = new Set<ObjectId>();
+  for (const obj of order) {
+    const under = covering(obj);
+    if (!under.every((i) => room[i]! > 0)) continue;
+    for (const i of under) room[i]! -= 1;
+    untaps.add(obj.id);
+  }
+  return (obj) => covering(obj).length === 0 || untaps.has(obj.id);
+}
+
 interface UntapChooser {
+  /** Which of these to untap first, where only so many of them can be (Winter Orb). */
+  chooseToUntap?(game: Game, player: PlayerId, among: GameObject[]): GameObject[];
   chooseNotToUntap?(game: Game, player: PlayerId, permanent: GameObject): boolean;
 }
 
@@ -370,6 +403,7 @@ function untapStep(game: Game): void {
     }
   }
   invalidateAllCharacteristics(game);
+  const limited = withinUntapLimits(game, active);
   const mayStay = new Set(staticDummies(game, "may-choose-not-to-untap", active).map(([source]) => source.id));
   for (const obj of permanents(game, active)) {
     // CR 502.3: "effects can keep one or more of a player's permanents from
@@ -385,6 +419,10 @@ function untapStep(game: Game): void {
     const blocked = prohibited(game, Act.UNTAP_DURING_UNTAP_STEP, { obj }) ?? prohibited(game, Act.UNTAP, { obj });
     if (blocked !== null) {
       logRecord(game, `${characteristicsOf(game, obj).name} does not untap (${String(blocked)})`, { kind: "restriction" });
+      continue;
+    }
+    if (!limited(obj)) {
+      logRecord(game, `${characteristicsOf(game, obj).name} does not untap (its controller untaps others)`, { kind: "restriction" });
       continue;
     }
     if (mayStay.has(obj.id) && staysTapped(game, active, obj)) {

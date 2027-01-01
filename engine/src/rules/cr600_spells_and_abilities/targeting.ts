@@ -9,7 +9,7 @@
 
 import { PlayerScopeValues } from "../../ir";
 import type { Ability, Effect, ObjectFilter, PlayerFilter } from "../../ir";
-import { Zone } from "../../kernel/enums";
+import { CardType, Zone } from "../../kernel/enums";
 import { EventKind, event, playerNamedBy, type GameEvent } from "../../kernel/events";
 import { agentFor, livingPlayers, player, type Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
@@ -17,8 +17,8 @@ import { matchHooks } from "../../kernel/hooks";
 import { isPlayerTarget, NO_PLAYER, playerTarget, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
 import type { Agent } from "../cr100_game_concepts/priority";
 import { playerShieldedFrom, protectedFrom } from "../cr100_game_concepts/protection";
-import { targetableDespiteHexproof } from "../cr500_turn_structure/restrictions";
-import { abilityKeyword, charsManaValue, hasKeyword, hasSubtype, keywordAbilities, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
+import { canBeTargeted, targetableDespiteHexproof } from "../cr500_turn_structure/restrictions";
+import { abilityKeyword, charsManaValue, hasKeyword, hasSubtype, hasType, keywordAbilities, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { emit } from "../emit";
 import { allShare, differentNames } from "../match/matching";
 import { flag, ir, list, num, str } from "../ir_read";
@@ -224,7 +224,7 @@ export function candidatesFor(game: Game, source: GameObject, effect: Effect, pl
   const out = matchHooks()
     .find(game, measuredAgainstIt(game, source, effect).targets!, { source: source.id, controller: playerId, thatPlayer })
     // CR 115.5: a spell on the stack is an illegal target for itself.
-    .filter((c) => !(c.id === source.id && source.zone === Zone.STACK) && !hasProtectionFrom(game, c, source))
+    .filter((c) => !(c.id === source.id && source.zone === Zone.STACK) && !hasProtectionFrom(game, c, source, playerId))
     .map((c) => c.id);
   if (includesPlayers(effect.targets)) {
     for (const p of livingPlayers(game)) {
@@ -630,11 +630,23 @@ export function announceTargets(game: Game, spell: GameObject, controller: Playe
 }
 
 /**
+ * Whether what targets is an ability of `source` rather than `source` as a
+ * spell, where only the source is known: a permanent's is, and so is that of
+ * a permanent card anywhere else, Auras apart (CR 303.4a).
+ */
+function targetsByAbility(game: Game, source: GameObject): boolean {
+  if (source.ability !== null || source.zone === Zone.BATTLEFIELD) return true;
+  if (source.zone === Zone.STACK) return false;
+  const chars = characteristicsOf(game, source);
+  return !hasType(chars, CardType.INSTANT) && !hasType(chars, CardType.SORCERY) && !hasSubtype(chars, "Aura");
+}
+
+/**
  * Shroud, hexproof, "hexproof from", protection, as they apply to targeting
  * (CR 702.11, 702.16, 702.18). `controller` is whose spell or ability it is:
  * an ability on the stack may have another controller than its source.
  */
-export function hasProtectionFrom(game: Game, target: GameObject, source: GameObject, controller: PlayerId = source.controller): boolean {
+export function hasProtectionFrom(game: Game, target: GameObject, source: GameObject, controller: PlayerId = source.controller, byAbility: boolean = targetsByAbility(game, source)): boolean {
   const chars = characteristicsOf(game, target);
   if (hasKeyword(chars, "Shroud")) return true;
   // CR 702.11e: "as though it didn't have hexproof" covers "hexproof from".
@@ -645,6 +657,8 @@ export function hasProtectionFrom(game: Game, target: GameObject, source: GameOb
     if (quality == null) return true;
     if (quality.$ === "ObjectFilter" && matchHooks().matches(game, source, ability.quality as never, {})) return true;
   }
+  // "Can't be the target of spells or abilities your opponents control" (Shielding Plax; CR 101.2), in any zone (Ground Seal).
+  if (!canBeTargeted(game, target, source, controller, byAbility)) return true;
   return protectedFrom(game, target, source);
 }
 
@@ -666,7 +680,7 @@ export function targetStillLegal(game: Game, onStack: GameObject, effect: Effect
   const thatPlayer = playerNamedBy(onStack.triggerEvent as GameEvent | null);
   const scope = { source: onStack.source || onStack.id, controller: onStack.controller, thatPlayer };
   if (effect.targets != null && !matchHooks().matches(game, candidate, measuredAgainstIt(game, onStack, effect).targets!, scope)) return false;
-  return !hasProtectionFrom(game, candidate, source, onStack.controller);
+  return !hasProtectionFrom(game, candidate, source, onStack.controller, onStack.ability !== null);
 }
 
 /** The illegal ones among the chosen targets, as "slot:target"; none for something that targets nothing. */

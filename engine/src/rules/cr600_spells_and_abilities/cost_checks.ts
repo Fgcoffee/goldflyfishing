@@ -12,7 +12,7 @@
  */
 
 import { ControllerRelationValues } from "../../ir";
-import type { CostComponent, ObjectFilter } from "../../ir";
+import type { Ability, CostComponent, ObjectFilter } from "../../ir";
 import { Zone } from "../../kernel/enums";
 import { agentFor, player, zoneList, type Game } from "../../kernel/game";
 import { counterCount, isLive, type GameObject } from "../../kernel/gameobject";
@@ -20,8 +20,8 @@ import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { choice } from "../../kernel/random";
 import { CostKind, EXILE_ZONES, componentKind, requiredAmount } from "../cr100_game_concepts/costs";
-import { Act, prohibited } from "../cr500_turn_structure/restrictions";
-import { charsManaValue, isCreature } from "../cr200_parts_of_a_card/characteristics";
+import { Act, canBeSacrificed, prohibited } from "../cr500_turn_structure/restrictions";
+import { charsManaValue, hasSubtype, isCreature } from "../cr200_parts_of_a_card/characteristics";
 import { flag } from "../ir_read";
 import { CastError } from "./cast_error";
 import { characteristicsOf } from "./layers";
@@ -76,9 +76,10 @@ export function checkPayable(
   playerId: PlayerId,
   component: CostComponent,
   context: GameObject,
-  options: { spell?: GameObject | null } = {},
+  options: { spell?: GameObject | null } & CostUse = {},
 ): void {
   const spell = options.spell ?? null;
+  const use = options.forCost ?? (spell !== null ? "cost" : undefined);
   const p = player(game, playerId);
   // A spell's own X (F37); an ability's X isn't on its source, so none there.
   const amount = componentAmount(game, component, playerId, context.ability === null ? context.id : undefined);
@@ -92,6 +93,7 @@ export function checkPayable(
   if (kind === CostKind.PAY_LIFE && amount > 0 && lifeChangeProhibited(game, playerId, false)) {
     throw new CastError("that player's life total can't change");
   }
+  if (kind === CostKind.PAY_LIFE && amount > 0 && lifeForCostProhibited(game, playerId, use)) throw new CastError("life can't be paid for that");
   if (kind === CostKind.PAY_ENERGY && p.energy < amount) throw new CastError("not enough energy");
   if (kind === CostKind.DISCARD && isThisCard(component)) {
     if (context.zone !== Zone.HAND) throw new CastError("this card is not in its owner's hand");
@@ -128,7 +130,12 @@ export function checkPayable(
     if (costPermanents(game, playerId, component, context.id).length < 1) throw new CastError("no permanent to put the counters on");
   }
   if ((kind === CostKind.SACRIFICE || kind === CostKind.RETURN_TO_HAND) && component.filter != null) {
-    if (costPermanents(game, playerId, component, context.id).length < amount) throw new CastError("not enough permanents to pay the cost");
+    if (costPermanents(game, playerId, component, context.id, { forCost: use, cause: options.cause }).length < amount) throw new CastError("not enough permanents to pay the cost");
+  }
+  if (kind === CostKind.SACRIFICE && component.filter == null) {
+    // "Sacrifice this creature": not if it can't be (CR 614.17b).
+    const obj = subject();
+    if (obj !== undefined && (!canBeSacrificed(game, obj) || sacrificeForCostProhibited(game, playerId, obj, use))) throw new CastError("that permanent can't be sacrificed");
   }
   if (kind === CostKind.EXERT_SELF && subject()?.zone !== Zone.BATTLEFIELD) throw new CastError("cannot exert"); // CR 701.43c
   if (kind === CostKind.TAP_SELF) {
@@ -142,7 +149,7 @@ export function checkPayable(
       .find(game, component.filter, { source: context.id, controller: playerId })
       .filter((obj) => obj.tapped !== tapping && obj.id !== context.id);
     if (flag(component.total_power) && tapping) {
-      if (creaturesWithTotalPower(game, available, amount) === null) throw new CastError(`not enough total power to tap (${amount})`);
+      if (creaturesWithTotalPower(game, available, amount, context) === null) throw new CastError(`not enough total power to tap (${amount})`);
     } else if (available.length < Math.max(1, amount)) {
       throw new CastError("not enough permanents to tap");
     }
@@ -153,8 +160,11 @@ export function checkPayable(
  * Untapped creatures whose total power is at least `needed` (crew, saddle),
  * or null: the smallest single one that suffices, else strongest first.
  */
-export function creaturesWithTotalPower(game: Game, candidates: readonly GameObject[], needed: number): GameObject[] | null {
+export function creaturesWithTotalPower(game: Game, untapped: readonly GameObject[], needed: number, crewing: GameObject | null = null): GameObject[] | null {
   if (needed <= 0) return [];
+  // "Can't attack, block, or crew Vehicles" (Bound in Gold; CR 702.122a).
+  const vehicle = crewing !== null && hasSubtype(characteristicsOf(game, crewing), "Vehicle");
+  const candidates = untapped.filter((obj) => !vehicle || prohibited(game, Act.CREW, { obj }) === null);
   const power = new Map(candidates.map((o) => [o.id, powerOf(game, o)]));
   const sum = [...power.values()].reduce((a, b) => a + b, 0);
   if (sum < needed) return null;
@@ -174,12 +184,12 @@ export function creaturesWithTotalPower(game: Game, candidates: readonly GameObj
  * Pick permanents to pay a sacrifice-style cost (CR 118.10). Without a
  * filter, the source. Default: cheapest first, then id, so replays match.
  */
-export function choosePermanents(game: Game, playerId: PlayerId, component: CostComponent, amount: number, context: GameObject): GameObject[] {
+export function choosePermanents(game: Game, playerId: PlayerId, component: CostComponent, amount: number, context: GameObject, use: CostUse = {}): GameObject[] {
   if (component.filter == null) {
     const obj = game.objects.get(costSubjectId(context));
     return obj !== undefined ? [obj] : [];
   }
-  const candidates = costPermanents(game, playerId, component, context.id);
+  const candidates = costPermanents(game, playerId, component, context.id, use);
   if (candidates.length < amount) throw new CastError("not enough permanents to pay the cost");
   return choosePayment(game, playerId, [...candidates].sort(byManaValueThenId(game)), amount);
 }
@@ -236,9 +246,38 @@ export function choosePayment(game: Game, playerId: PlayerId, candidates: GameOb
 }
 
 /** Permanents that could pay a sacrifice or return cost; you sacrifice only your own (CR 701.21a). */
-export function costPermanents(game: Game, playerId: PlayerId, component: CostComponent, source: ObjectId): GameObject[] {
+export function costPermanents(game: Game, playerId: PlayerId, component: CostComponent, source: ObjectId, options: CostUse = {}): GameObject[] {
   const found = matchHooks().find(game, component.filter!, { source, controller: playerId });
-  return componentKind(component) === CostKind.SACRIFICE ? found.filter((o) => o.controller === playerId) : found;
+  if (componentKind(component) !== CostKind.SACRIFICE) return found;
+  // CR 614.17b: one that can't be sacrificed can't pay, nor by a spell or ability that can't cause it.
+  return found.filter((o) => o.controller === playerId && canBeSacrificed(game, o, options.cause) && !sacrificeForCostProhibited(game, playerId, o, options.forCost));
+}
+
+/** What a cost is paid for: a spell or ability being cast or activated (a mana ability apart), or something a resolving one asks. */
+export interface CostUse {
+  readonly forCost?: "cost" | "mana ability" | undefined;
+  /** The controller of the spell or ability that asks for it as it resolves. */
+  readonly cause?: PlayerId | undefined;
+}
+
+/** "Players can't sacrifice creatures to cast spells or activate abilities" (Angel of Jubilation, Yasharn; CR 614.17b). */
+function sacrificeForCostProhibited(game: Game, playerId: PlayerId, obj: GameObject, use: CostUse["forCost"]): boolean {
+  if (use === undefined) return false;
+  return prohibited(game, use === "mana ability" ? Act.SACRIFICE_FOR_MANA_ABILITY : Act.SACRIFICE_FOR_COST, { obj, player: playerId }) !== null;
+}
+
+/** "Players can't pay life to cast spells or to activate abilities that aren't mana abilities" (Karn's Sylex). */
+export function lifeForCostProhibited(game: Game, playerId: PlayerId, use: CostUse["forCost"]): boolean {
+  if (use === undefined) return false;
+  return prohibited(game, use === "mana ability" ? Act.PAY_LIFE_FOR_MANA_ABILITY : Act.PAY_LIFE_FOR_COST, { player: playerId }) !== null;
+}
+
+/** What an activation cost is paid for (CR 605.1a). */
+export const activationUse = (ability: Ability): CostUse => ({ forCost: flag(ability.is_mana_ability) ? "mana ability" : "cost" });
+
+/** The life this player could pay with, for Phyrexian mana and the like (CR 107.4f, 119.4): none if an effect says they can't. */
+export function lifeToPayWith(game: Game, playerId: PlayerId, use: CostUse["forCost"]): number {
+  return lifeChangeProhibited(game, playerId, false) || lifeForCostProhibited(game, playerId, use) ? 0 : player(game, playerId).life;
 }
 
 /**

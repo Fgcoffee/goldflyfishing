@@ -24,6 +24,7 @@ control" turns a board wipe into a one-sided one.
 
 from __future__ import annotations
 
+import re
 from contextvars import ContextVar
 from dataclasses import replace
 
@@ -39,6 +40,7 @@ from ..rules.kernel.query import (
     Value,
     ValueKind,
 )
+from .noun_clauses import more_said
 from .tokens import Stream, TokenKind
 
 #: Card types by the word oracle text uses. Plural and singular both appear -
@@ -1092,6 +1094,11 @@ def _another_negation(stream: Stream) -> bool:
     )
 
 
+def _asks_what_it_is(stream: Stream) -> bool:
+    """Whether a printed "1/1" here describes what is looked for, and not what something becomes or is made."""
+    return stream.peek(-1).lower in ("a", "another") and stream.peek(-2).lower in ("control", "controls", "whenever", "when")
+
+
 def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
     """Supertypes, colours and token-ness, in any order and any number."""
     start = stream.mark()
@@ -1187,6 +1194,12 @@ def _qualifiers(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         if base in ("token", "tokens"):
             stream.next()
             spec = replace(spec, is_token=not negated)
+            continue
+        if token.kind is TokenKind.PT and re.fullmatch(r"\d+/\d+", token.text) and spec.power is None and _asks_what_it_is(stream):
+            # "unless you control a 1/1 creature" (Lovestruck Beast): what it is now.
+            stream.next()
+            power, toughness = (Value.of(int(n)) for n in token.text.split("/"))
+            spec = replace(spec, power=NumericConstraint(Comparison.EQ, power), toughness=NumericConstraint(Comparison.EQ, toughness))
             continue
         if base == "tapped":
             stream.next()
@@ -1787,6 +1800,11 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
                 spec = replace(spec, **extreme)
                 continue
             stream.reset(mark)
+
+        said = more_said(stream, spec)
+        if said is not None:
+            spec = said
+            continue
 
         if stream.accept_phrase("with power") or stream.accept_phrase("with toughness"):
             stream.reset(mark)

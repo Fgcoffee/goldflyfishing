@@ -32,6 +32,8 @@ export interface HoldsOptions {
   readonly event?: GameEvent | null;
   /** The resolution's own numbers, for a value it measures ("if you win the flip"). */
   readonly numbers?: EvaluateOptions;
+  /** Who "that player" is, where the asker knows (the player a creature would attack). */
+  readonly thatPlayer?: PlayerId;
 }
 
 const YOU: PlayerFilter = { $: "PlayerFilter", scope: PlayerScope.YOU } as unknown as PlayerFilter;
@@ -94,6 +96,9 @@ function playersAsked(game: Game, spec: PlayerFilter, options: HoldsOptions): Pl
       return one(objectOfEvent(game, event)?.controller);
     case PlayerScope.ATTACKED_PLAYER:
       return one(event?.kind === EventKind.ATTACKS ? (event.amount as PlayerId) : undefined);
+    case PlayerScope.THAT_PLAYER:
+      if (options.thatPlayer !== undefined) return one(options.thatPlayer);
+      return resolvePlayers(game, spec, { controller: options.controller ?? NO_PLAYER });
     case PlayerScope.DEFENDING_PLAYER:
       // CR 508.5: the player it attacked, though it may have left combat.
       if (event?.kind === EventKind.ATTACKS) return one(event.amount as PlayerId);
@@ -221,7 +226,7 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
         if (players.length === 0) return false;
         return compare(constraint.comparison, turnObjectCount(game, list(condition.value.event_kinds).map(num), condition.value.filter, players, { source, controller }), expectedValue());
       }
-      return compare(constraint.comparison, evaluate(game, condition.value, { remembered, ...options.numbers, source, controller }), expectedValue());
+      return compare(constraint.comparison, evaluate(game, condition.value, { remembered, ...(options.thatPlayer === undefined ? {} : { thatPlayer: options.thatPlayer }), ...options.numbers, source, controller }), expectedValue());
     }
     case ConditionKind.ALWAYS:
       return true;

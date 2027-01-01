@@ -26,8 +26,16 @@ class Comparison(IntEnum):
     LE = 3
     GT = 4
     GE = 5
+    #: "With even mana values" (Void Winnower), "an odd number of": nothing to
+    #: compare with. Zero is even (CR 202.3a, and the card's own reminder).
+    EVEN = 6
+    ODD = 7
 
     def holds(self, left: int, right: int) -> bool:
+        if self is Comparison.EVEN:
+            return left % 2 == 0
+        if self is Comparison.ODD:
+            return left % 2 != 0
         if self is Comparison.EQ:
             return left == right
         if self is Comparison.NE:
@@ -48,6 +56,8 @@ class Comparison(IntEnum):
             Comparison.LE: "or less",
             Comparison.GT: "greater than",
             Comparison.GE: "or greater",
+            Comparison.EVEN: "even, whatever",
+            Comparison.ODD: "odd, whatever",
         }[self]
 
 

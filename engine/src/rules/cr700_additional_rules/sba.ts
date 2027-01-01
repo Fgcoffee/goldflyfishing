@@ -42,7 +42,7 @@ import {
   isCreature,
   type Characteristics,
 } from "../cr200_parts_of_a_card/characteristics";
-import { Act, prohibited } from "../cr500_turn_structure/restrictions";
+import { Act, canBeSacrificed, prohibited } from "../cr500_turn_structure/restrictions";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { enchantableScope } from "../cr600_spells_and_abilities/targeting";
 import { PlayerScope } from "../match/enums";
@@ -305,7 +305,7 @@ function checkPermanents(
     }
 
     // CR 704.5s: a finished Saga with no chapter ability waiting.
-    if (hasSubtype(chars, "Saga") && sagaIsFinished(game, obj, chars)) toSacrifice.push(obj);
+    if (hasSubtype(chars, "Saga") && sagaIsFinished(game, obj, chars) && canBeSacrificed(game, obj)) toSacrifice.push(obj);
   }
 }
 

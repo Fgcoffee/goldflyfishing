@@ -5453,6 +5453,14 @@ def _cant(stream: Stream) -> Effect | None:
     )
 
 
+@clause("bans")
+def _bans(stream: Stream) -> Effect | None:
+    """The rest of what a static ability forbids (``bans``)."""
+    from .bans import bans
+
+    return bans(stream)
+
+
 def _cant_restriction(act, subject, protected_by_act):
     """One act of a "can't" sentence, carrying whom an attack may not be
     made against: the attacked player for ``ATTACK_PLAYER`` (asked with the
@@ -8825,6 +8833,9 @@ def _state_condition(stream: Stream):
     elif stream.accept("goaded"):  # CR 701.15b
         narrowed = replace(subject, designated="goaded")
     elif stream.accept("attacking"):
+        if stream.at("alone"):  # CR 506.5 (``conditions._attacking_alone``)
+            stream.reset(mark)
+            return None
         narrowed = replace(subject, attacking=True)
     elif stream.accept("blocking"):
         narrowed = replace(subject, blocking=True)

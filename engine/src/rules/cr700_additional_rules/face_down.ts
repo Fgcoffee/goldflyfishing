@@ -15,6 +15,7 @@ import { allocateTimestamp, type PlayerId } from "../../kernel/ids";
 import { hasType } from "../cr200_parts_of_a_card/characteristics";
 import { printedCharacteristics, characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { addCounters } from "../cr100_game_concepts/actions";
+import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import { emit } from "../emit";
 import type { Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { layoutOf } from "./faces";
@@ -49,7 +50,7 @@ export function reveal(game: Game, obj: GameObject, why: string): void {
  * +1/+1 counter (CR 702.37b).
  */
 export function turnFaceUp(game: Game, obj: GameObject, options: { megamorph?: boolean } = {}): boolean {
-  if (!obj.faceDown || obj.zone !== Zone.BATTLEFIELD) return false;
+  if (!obj.faceDown || obj.zone !== Zone.BATTLEFIELD || prohibited(game, Act.TURN_FACE_UP, { obj }) !== null) return false; // CR 101.2
   if (cannotTurnFaceUp(game, obj)) {
     reveal(game, obj, "it can't be turned face up");
     return false;

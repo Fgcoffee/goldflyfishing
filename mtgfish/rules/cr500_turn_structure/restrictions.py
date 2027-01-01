@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING
 
 from ..kernel.enums import CardType
 from ..kernel.ids import NO_OBJECT, NO_PLAYER, ObjectId, PlayerId
-from ..kernel.query import ALWAYS, Condition, ObjectFilter, PlayerFilter
+from ..kernel.query import ALWAYS, Condition, ControllerRelation, ObjectFilter, PlayerFilter
 
 if TYPE_CHECKING:
     from ..kernel.game import Game
@@ -113,6 +113,29 @@ class Act(IntEnum):
     #: Expressed as something a player may be *permitted* to skip, because
     #: "you have no maximum hand size" is a permission, not a prohibition.
     DISCARD_TO_HAND_SIZE = 100
+    #: CR 614.17b: "Players can't pay life or sacrifice creatures to cast
+    #: spells or activate abilities" (Angel of Jubilation); the second of each
+    #: pair is for a mana ability's cost, which Karn's Sylex leaves alone.
+    PAY_LIFE_FOR_COST = 103
+    PAY_LIFE_FOR_MANA_ABILITY = 104
+    SACRIFICE_FOR_COST = 105
+    SACRIFICE_FOR_MANA_ABILITY = 106
+    #: CR 122.1: a player getting counters ("You can't get poison counters").
+    GET_COUNTERS = 107
+    TURN_FACE_UP = 108
+    TRANSFORM = 109
+    #: CR 509.1b: "can't be blocked by more than one creature".
+    BE_BLOCKED_BY_MORE_THAN_ONE = 110
+    #: CR 701.9: "can't cause you to discard cards" (Tamiyo), with ``cause``.
+    DISCARD = 111
+    #: CR 606, 702.122: "can't crew Vehicles".
+    CREW = 112
+    #: CR 508.1c, 508.5: attacking this player or a planeswalker they control,
+    #: for "can't attack unless defending player is poisoned" (the condition's
+    #: "that player").
+    ATTACK_DEFENDING_PLAYER = 113
+    #: CR 615.12: "the damage can't be prevented", of what this deals.
+    PREVENT_DAMAGE = 114
 
 
 @dataclass(frozen=True, slots=True)
@@ -165,6 +188,14 @@ class Restriction:
     #: ("finality"), tapped (CR 614.1c).
     enters_with: str = ""
     enters_tapped: bool = False
+    #: The one kind of counter a prohibition on counters is about ("+1/+1"),
+    #: or any.
+    counter: str = ""
+    #: Whose spells and abilities can't make it happen: "Spells and abilities
+    #: your opponents control can't cause you to sacrifice permanents";
+    #: ``SPECIFIC``: those of the player it would happen to ("can't cause
+    #: their controller to search their library", Ashiok).
+    cause: ControllerRelation = ControllerRelation.ANY
 
     def __str__(self) -> str:
         return self.text or f"can't {self.act.name.lower().replace('_', ' ')}"
@@ -247,6 +278,10 @@ def restriction_applies(
 
     if restriction.act is not act:
         return False
+    if restriction.counter or restriction.cause is not ControllerRelation.ANY or restriction.per_turn:
+        # Counters of one kind, what a spell can't cause, "more than one each
+        # turn": asked by the engine in TypeScript only (restrictions.ts).
+        return False
 
     player_scoped = act in PLAYER_ACTS and restriction.players is not None
     if restriction.subject is not None:
@@ -319,6 +354,12 @@ PLAYER_ACTS = frozenset(
         Act.WIN_GAME,
         Act.LOSE_GAME,
         Act.SHUFFLE,
+        Act.PAY_LIFE_FOR_COST,
+        Act.PAY_LIFE_FOR_MANA_ABILITY,
+        Act.SACRIFICE_FOR_COST,
+        Act.SACRIFICE_FOR_MANA_ABILITY,
+        Act.GET_COUNTERS,
+        Act.DISCARD,
         Act.LIFE_TOTAL_CHANGE,
     }
 )

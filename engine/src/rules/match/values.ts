@@ -438,7 +438,7 @@ function mostSharingACreatureType(game: Game, found: readonly GameObject[]): num
 
 /** A player-scoped value; several players give the largest. */
 function playerValue(game: Game, value: Value, kind: number, controller: PlayerId): number {
-  const players = resolvePlayers(game, value.players ?? YOU, { controller });
+  const players = num(value.players?.scope) === PlayerScope.THAT_PLAYER && (boundThatPlayer ?? NO_PLAYER) !== NO_PLAYER ? [boundThatPlayer as PlayerId] : resolvePlayers(game, value.players ?? YOU, { controller });
   if (players.length === 0) return 0;
   if (kind !== ValueKind.CARDS_IN_HAND) noteBoardRead(game, kind === ValueKind.LIFE_TOTAL ? BoardRead.LIFE : BoardRead.ANYTHING);
   const amounts = players.map((id) => {

@@ -67,9 +67,169 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "stated-restriction",
-       "text": "During combat, players can't cast spells or activate abilities that aren't mana abilities."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 0,
+         "subject": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            4
+           ]
+          },
+          "is_ability": false
+         },
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 2
+         },
+         "condition": {
+          "$": "Condition",
+          "kind": 20,
+          "operands": [
+           {
+            "$": "Condition",
+            "kind": 13,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 6
+            },
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 5,
+             "value": {
+              "$": "Value",
+              "constant": 4
+             }
+            },
+            "text": "during combat"
+           },
+           {
+            "$": "Condition",
+            "kind": 13,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 6
+            },
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 3,
+             "value": {
+              "$": "Value",
+              "constant": 9
+             }
+            },
+            "text": "during combat"
+           }
+          ],
+          "text": "during combat"
+         },
+         "text": "can't cast spell"
+        },
+        {
+         "$": "Restriction",
+         "act": 2,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 2
+         },
+         "condition": {
+          "$": "Condition",
+          "kind": 20,
+          "operands": [
+           {
+            "$": "Condition",
+            "kind": 13,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 6
+            },
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 5,
+             "value": {
+              "$": "Value",
+              "constant": 4
+             }
+            },
+            "text": "during combat"
+           },
+           {
+            "$": "Condition",
+            "kind": 13,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 6
+            },
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 3,
+             "value": {
+              "$": "Value",
+              "constant": 9
+             }
+            },
+            "text": "during combat"
+           }
+          ],
+          "text": "during combat"
+         },
+         "text": "can't activate ability"
+        },
+        {
+         "$": "Restriction",
+         "act": 4,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 2
+         },
+         "condition": {
+          "$": "Condition",
+          "kind": 20,
+          "operands": [
+           {
+            "$": "Condition",
+            "kind": 13,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 6
+            },
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 5,
+             "value": {
+              "$": "Value",
+              "constant": 4
+             }
+            },
+            "text": "during combat"
+           },
+           {
+            "$": "Condition",
+            "kind": 13,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 6
+            },
+            "constraint": {
+             "$": "NumericConstraint",
+             "comparison": 3,
+             "value": {
+              "$": "Value",
+              "constant": 9
+             }
+            },
+            "text": "during combat"
+           }
+          ],
+          "text": "during combat"
+         },
+         "text": "can't activate loyalty ability"
+        }
+       ],
+       "text": "During combat, players can't cast spells or activate abilities that aren't mana abilities"
       }
      ],
      "text": "During combat, players can't cast spells or activate abilities that aren't mana abilities."

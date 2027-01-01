@@ -82,9 +82,46 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "blocker-filter-restriction",
-       "text": "Enchanted creature can't be blocked except by creatures with flying or reach."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 24,
+         "subject": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "types_all": 4,
+          "not_matching": [
+           {
+            "$": "ObjectFilter",
+            "types_all": 4,
+            "any_of": [
+             {
+              "$": "ObjectFilter",
+              "has_keyword": [
+               "flying"
+              ]
+             },
+             {
+              "$": "ObjectFilter",
+              "has_keyword": [
+               "reach"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         "text": "can't be blocked"
+        }
+       ],
+       "text": "Enchanted creature can't be blocked except by creatures with flying or reach"
       }
      ],
      "text": "Enchanted creature can't be blocked except by creatures with flying or reach."
@@ -95,9 +132,60 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "cant-be-targeted-by-quality",
-       "text": "Enchanted creature can't be the target of spells or abilities your opponents control."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 41,
+         "subject": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            4
+           ]
+          },
+          "is_ability": false
+         },
+         "text": "can't be targeted"
+        },
+        {
+         "$": "Restriction",
+         "act": 41,
+         "subject": {
+          "$": "ObjectFilter",
+          "has_attached": {
+           "$": "ObjectFilter",
+           "source_only": true
+          }
+         },
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 3
+         },
+         "counterpart": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            4
+           ]
+          },
+          "is_ability": true
+         },
+         "text": "can't be targeted"
+        }
+       ],
+       "text": "Enchanted creature can't be the target of spells or abilities your opponents control"
       }
      ],
      "text": "Enchanted creature can't be the target of spells or abilities your opponents control."

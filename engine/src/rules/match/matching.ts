@@ -267,10 +267,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     [spec.mana_value, charsManaValue(chars)],
   ];
   for (const [constraint, actual] of numeric) {
-    if (constraint && !numericHolds(game, actual, constraint, obj, source, controller)) return false;
+    if (constraint && !numericHolds(game, actual, constraint, obj, source, controller, options.thatPlayer)) return false;
   }
   // CR 306.5c: loyalty on the battlefield is the board's, not the printing's.
-  if (spec.loyalty && !numericHolds(game, currentLoyalty(obj, chars), spec.loyalty, obj, source, controller)) {
+  if (spec.loyalty && !numericHolds(game, currentLoyalty(obj, chars), spec.loyalty, obj, source, controller, options.thatPlayer)) {
     return false;
   }
 
@@ -296,7 +296,7 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   if (counter) {
     const count = counterCount(obj, counter);
     if (spec.counter_constraint) {
-      if (!numericHolds(game, count, spec.counter_constraint, obj, source, controller)) return false;
+      if (!numericHolds(game, count, spec.counter_constraint, obj, source, controller, options.thatPlayer)) return false;
     } else if (count <= 0) {
       return false;
     }
@@ -677,7 +677,7 @@ const ARITHMETIC_VALUES = new Set<number>([
   ValueKind.MINIMUM,
 ]);
 
-/** Python Comparison.holds: EQ, NE, LT, LE, GT, GE. */
+/** Python Comparison.holds: EQ, NE, LT, LE, GT, GE, EVEN, ODD. */
 export function compare(comparison: unknown, left: number, right: number): boolean {
   switch (num(comparison)) {
     case 0:
@@ -690,6 +690,10 @@ export function compare(comparison: unknown, left: number, right: number): boole
       return left <= right;
     case 4:
       return left > right;
+    case 6: // "with even mana values": 0 is even
+      return left % 2 === 0;
+    case 7:
+      return left % 2 !== 0;
     default:
       return left >= right;
   }
@@ -708,6 +712,7 @@ function numericHolds(
   obj: GameObject,
   source: ObjectId,
   controller: PlayerId,
+  thatPlayer?: PlayerId,
 ): boolean {
   if (actual === null) return false;
   const value = constraint.value;
@@ -727,7 +732,7 @@ function numericHolds(
   else if (contextual && source === NO_OBJECT) return false;
   else subject = source;
   const asker = controller !== NO_PLAYER ? controller : obj.controller;
-  return compare(constraint.comparison, actual, evaluate(game, value, { source: subject, controller: asker }));
+  return compare(constraint.comparison, actual, evaluate(game, value, { source: subject, controller: asker, thatPlayer }));
 }
 
 /** What a bound reads: the tested object, the ability's source, anything at all. */

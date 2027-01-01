@@ -77,8 +77,8 @@ def test_disciples_of_the_inferno_creature_battle_or_opponent(card_db):
     "Fated Firepower",
     # "plus X, where X is its power": each source's own.
     "Hawkeye, Young Avenger",
-    # "with an odd mana value"; "the chosen player"; "target permanent".
-    "Obosh, the Preypiercer", "Sawhorn Nemesis", "Overblaze",
+    # "the chosen player"; "target permanent".
+    "Sawhorn Nemesis", "Overblaze",
     # Two kinds of source; "that player" from the trigger, for a lasting effect.
     "Pyromancer's Gauntlet", "Lightning, Army of One",
 ])

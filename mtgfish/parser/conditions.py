@@ -66,6 +66,10 @@ def more_conditions(stream: Stream) -> Condition | None:
         _differently_named,
         _early_turn,
         _entered_or_attacked,
+        _on_the_battlefield,
+        _attacking_alone,
+        _parity_of_counters,
+        _who_controls_it,
     ):
         mark = stream.mark()
         found = reader(stream)
@@ -898,3 +902,91 @@ def _top_card(stream: Stream) -> Condition | None:
 
 
 __all__ = ["more_conditions"]
+
+
+# ---------------------------------------------------------------------------
+# What is there, and about this or the permanent it is attached to
+# ---------------------------------------------------------------------------
+
+
+def _on_the_battlefield(stream: Stream) -> Condition | None:
+    """"There's another creature on the battlefield" (Shauku), "an
+    enchantment is on the battlefield" (Wirecat), "there are no creatures on
+    the battlefield"."""
+    least = NumericConstraint.at_least(1)
+    opened = False
+    if stream.accept("there's") or stream.accept_phrase("there is"):
+        opened = True
+    elif stream.accept_phrase("there are no"):
+        opened, least = True, NumericConstraint.exactly(0)
+    elif not stream.at("a", "an", "another"):
+        return None
+    spec = parse_object_filter(stream)
+    if spec is None or spec.remembered or spec.up_to or (spec.count is not None and spec.count != Value.of(1)):
+        return None
+    words = [token.lower for token in stream.tokens[max(0, stream.mark() - 3) : stream.mark()]]
+    if opened and words != ["on", "the", "battlefield"]:
+        return None
+    if not opened and not stream.accept_phrase("is on the battlefield"):
+        return None
+    if spec.zones != frozenset({Zone.BATTLEFIELD}):
+        return None
+    return Condition(kind=ConditionKind.OBJECT_COUNT, filter=replace(spec, count=None), constraint=least, text="there is ... on the battlefield")
+
+
+def _one_known_object(stream: Stream) -> ObjectFilter | None:
+    """"this", "this creature", "enchanted creature", "equipped creature"."""
+    if not stream.at("this", "enchanted", "equipped"):
+        return None
+    spec = parse_object_filter(stream)
+    return None if spec is None or not (spec.source_only or spec.has_attached is not None) else spec
+
+
+def _attacking_alone(stream: Stream) -> Condition | None:
+    """"It's attacking alone" (CR 506.5): it attacks, and nothing else does."""
+    spec = _one_known_object(stream)
+    if spec is None or not stream.accept_phrase("is attacking alone"):
+        return None
+    it = Condition(
+        kind=ConditionKind.CONTROLS_MATCHING, filter=replace(spec, attacking=True), constraint=NumericConstraint.at_least(1), text="it is attacking"
+    )
+    alone = Condition(
+        kind=ConditionKind.OBJECT_COUNT, filter=ObjectFilter(attacking=True), constraint=NumericConstraint.exactly(1), text="nothing else is attacking"
+    )
+    return Condition(kind=ConditionKind.AND, operands=(it, alone), text="it is attacking alone")
+
+
+def _parity_of_counters(stream: Stream) -> Condition | None:
+    """"It has an even number of counters on it" (Sab-Sunen): none is even."""
+    spec = ObjectFilter(remembered=True) if stream.accept("it") else _one_known_object(stream)
+    if spec is None or not (spec.source_only or spec.remembered) or not stream.accept_phrase("has an"):
+        return None
+    comparison = Comparison.EVEN if stream.accept("even") else Comparison.ODD if stream.accept("odd") else None
+    if comparison is None or not stream.accept_phrase("number of counters on it"):
+        return None
+    return Condition(
+        kind=ConditionKind.COUNTER_COUNT,
+        filter=spec,
+        counter_type=GameObject.ANY_COUNTER,
+        constraint=NumericConstraint(comparison, Value.of(0)),
+        text="how many counters are on it",
+    )
+
+
+def _who_controls_it(stream: Stream) -> Condition | None:
+    """"Another player controls enchanted creature" (Dog Umbra), "you control
+    enchanted creature" (Mishra's Domination)."""
+    if stream.accept_phrase("another player controls") or stream.accept_phrase("an opponent controls"):
+        whose = ControllerRelation.OPPONENT
+    elif stream.accept_phrase("you control"):
+        whose = ControllerRelation.YOU
+    else:
+        return None
+    if not stream.at("enchanted", "equipped"):
+        return None
+    spec = _one_known_object(stream)
+    if spec is None or spec.controller is not ControllerRelation.ANY:
+        return None
+    return Condition(
+        kind=ConditionKind.CONTROLS_MATCHING, filter=replace(spec, controller=whose), constraint=NumericConstraint.at_least(1), text="who controls it"
+    )
