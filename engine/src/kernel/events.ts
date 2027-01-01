@@ -166,6 +166,8 @@ export interface GameEvent {
   readonly source: ObjectId;
   /** The source's controller at the time, captured before it can change. */
   readonly sourceController: PlayerId;
+  /** The other events a "one or more" trigger triggered on with this one (CR 603.2c): "those creatures". */
+  readonly batch?: readonly GameEvent[];
   readonly amount: number;
   readonly fromZone: Zone | null;
   readonly toZone: Zone | null;

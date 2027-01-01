@@ -69,8 +69,14 @@ function otherThanIt(game: Game, onStack: GameObject, effect: Effect): Effect {
 const NOTHING_IS_LESS = -1_000_000;
 const namesIt = (value: Value): boolean => flag(value.filter?.remembered) || list(value.operands).some(namesIt);
 
-/** What "it" means in a triggered ability: the object its event was about (CR 603.2, 608.2h). */
+/** What "it" means in a triggered ability, or "they" after "whenever one or more ...": each object of the batch once (CR 603.2c). */
 function triggerSubject(game: Game, ability: Ability, e: GameEvent | null, source: ObjectId, controller: PlayerId): ObjectId[] {
+  const batch = flag(ability.trigger?.batched) ? (e?.batch ?? []) : [];
+  return [...new Set([e, ...batch].flatMap((one) => subjectOfOne(game, ability, one, source, controller)))];
+}
+
+/** The object one event was about (CR 603.2, 608.2h). */
+function subjectOfOne(game: Game, ability: Ability, e: GameEvent | null, source: ObjectId, controller: PlayerId): ObjectId[] {
   if (num(ability.kind) !== TRIGGERED || e === null) return [];
   // CR 603.12: a reflexive ability is about what its creator had just acted on.
   if (e.kind === ABILITY_TRIGGERED_EVENT && e.data.length > 0) return e.data.filter((d): d is number => typeof d === "number");

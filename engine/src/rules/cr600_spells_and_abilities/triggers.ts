@@ -324,7 +324,7 @@ function foldIntoBatch(game: Game, obj: GameObject, ability: Ability, e: GameEve
         if (p.event.amount === e.amount) folded = true;
         return;
       }
-      pending[index] = { ...p, event: withAmount(p.event, p.event.amount + Math.max(1, e.amount)) };
+      pending[index] = { ...p, event: { ...withAmount(p.event, p.event.amount + Math.max(1, e.amount)), batch: [...(p.event.batch ?? []), e] } };
       folded = true;
     }
   });

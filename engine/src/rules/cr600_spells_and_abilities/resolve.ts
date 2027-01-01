@@ -1670,8 +1670,17 @@ registerExecutor(EK.REPEAT, (resolution, effect) => {
     for (const [way, done] of ways) resolution.doneThisWay.set(way, done);
   } else {
     const each = countedOneByOne(resolution, effect);
+    // "For each of them, create a token that's a copy of it" is one instruction: they enter at once (CR 603.2c, 608.2c).
+    const atOnce = children.length === 1 && num(children[0]!.kind) === ir("EffectKind.CREATE_TOKEN");
+    const batch = game.eventBatch;
     onTheSameTargets(resolution, children, (again) => {
-      if (each !== null) for (const obj of each) noting([obj.id], again);
+      if (each !== null)
+        for (const obj of each) {
+          const latest = game.eventBatch;
+          if (atOnce) game.eventBatch = batch;
+          noting([obj.id], again);
+          game.eventBatch = Math.max(latest, game.eventBatch);
+        }
       else for (let i = Math.max(0, amountOf(resolution, effect)); i > 0; i -= 1) noting(before.slice(), again);
     });
   }
@@ -2262,8 +2271,9 @@ registerExecutor(ir("EffectKind.MANIFEST"), (resolution, effect) => {
   const first = list(effect.keywords)[0];
   let how = first !== undefined ? str(first) : "Manifest";
   if (how.toLowerCase() === "manifest dread") {
-    const made = manifestDread(game, resolution.controller);
-    if (made !== null) resolution.remembered = [made.id];
+    // CR 701.62a: whoever is told to ("the exiled card's owner manifests dread", Unidentified Hovership).
+    const made = (effect.players == null ? [resolution.controller] : playersOf(resolution, effect)).map((pid) => manifestDread(game, pid)).filter((o) => o !== null);
+    if (made.length > 0) resolution.remembered = made.map((o) => o.id);
     return;
   }
   how = how.toLowerCase() === "cloak" ? "Cloak" : "Manifest";
