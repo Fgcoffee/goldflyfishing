@@ -81,9 +81,19 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "max-one-blocker",
-       "text": "This creature can't be blocked by more than one creature."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 110,
+         "subject": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "text": "can't be blocked by more than one"
+        }
+       ],
+       "text": "This creature can't be blocked by more than one creature"
       }
      ],
      "text": "This creature can't be blocked by more than one creature."

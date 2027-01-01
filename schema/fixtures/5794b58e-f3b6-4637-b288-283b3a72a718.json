@@ -60,9 +60,19 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "players-cant-search-libraries",
-       "text": "Players can't search libraries."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 93,
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 2
+         },
+         "text": "can't search library"
+        }
+       ],
+       "text": "Players can't search libraries"
       }
      ],
      "text": "Players can't search libraries."

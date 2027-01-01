@@ -60,9 +60,29 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "spell-count-limit",
-       "text": "Each player can't cast more than one spell each turn."
+       "kind": 150,
+       "restrictions": [
+        {
+         "$": "Restriction",
+         "act": 0,
+         "subject": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": [
+            4
+           ]
+          },
+          "is_ability": false
+         },
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 2
+         },
+         "text": "can't cast spell",
+         "per_turn": 1
+        }
+       ],
+       "text": "Each player can't cast more than one spell each turn"
       }
      ],
      "text": "Each player can't cast more than one spell each turn."
