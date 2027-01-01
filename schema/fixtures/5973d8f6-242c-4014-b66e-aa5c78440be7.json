@@ -128,8 +128,12 @@
          "kind": 998,
          "amount": {
           "$": "Value",
-          "constant": -5
+          "constant": -1
          },
+         "mana_produced": [
+          "{4}",
+          "{B}"
+         ],
          "rule": "activation-cost-change",
          "text": "This ability costs {4} {B} less to activate"
         }
