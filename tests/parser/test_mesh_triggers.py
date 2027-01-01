@@ -19,7 +19,7 @@ def cards():
     db = CardDatabase()
     db.registry()
     names = {
-        "Trouble in Pairs",
+        "Canoptek Spyder",
         "Harsh Mentor",
         "Guerrilla Tactics",
         "Shocker",
@@ -46,8 +46,8 @@ def held(card):
 
 
 def test_the_condition_may_hold_a_list(cards):
-    (ability,) = held(cards["Trouble in Pairs"])
-    assert ability.trigger.text.endswith("or casts their second spell each turn")
+    (ability,) = held(cards["Canoptek Spyder"])
+    assert ability.trigger.text.endswith("artifact creature or Vehicle you control enters")
     assert [e.kind for e in ability.effects] == [EffectKind.DUMMY, EffectKind.DRAW]
 
 
