@@ -96,9 +96,24 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "spell-cost-reduction",
-       "text": "The second spell you cast each turn costs {2} less to cast."
+       "kind": 152,
+       "targets": {
+        "$": "ObjectFilter",
+        "zones": {
+         "$set": [
+          4
+         ]
+        },
+        "controller": 1,
+        "is_ability": false,
+        "nth_cast": 2
+       },
+       "amount": {
+        "$": "Value",
+        "constant": -2
+       },
+       "duration": 0,
+       "text": "costs less to cast"
       }
      ],
      "text": "The second spell you cast each turn costs {2} less to cast."

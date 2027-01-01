@@ -165,6 +165,10 @@ def parse_face(card, face_index: int = 0) -> ParsedFace:
             abilities.extend(anchored)
             continue
         ability = _parse_line(line, result, is_permanent=is_permanent)
+        exiled_and = _exiled_instead_and(line) if is_permanent else None
+        if exiled_and is not None:
+            del result.failures[failed:]
+            ability = [exiled_and]
         if line.lost_table:
             # Its rows are named beside it; until they are read with it, the
             # roll is named too and isn't run (Lae'zel's Acrobatics would
@@ -283,6 +287,38 @@ def _sets_up_a_delayed_trigger(ability: Ability, result: ParsedFace) -> Ability:
         ),
         text=ability.text,
     )
+
+
+#: "If a creature an opponent controls would die, instead exile it and ..."
+#: / "..., exile it instead. When you do, ...".
+_EXILED_AND = re.compile(
+    r"^(if an? (?:nontoken )?creature an opponent controls would die), (?:instead (exile (?:it|that card)) and (.+)|(exile it) instead\. (when you do, .+))$",
+    re.IGNORECASE,
+)
+
+
+def _exiled_instead_and(line: Line) -> Ability | None:
+    """An exile "instead" that does something more (The Darkness Crystal,
+    Kalitas, Head of the Hunt): the ``would-die-instead`` kind, with what
+    else is done as its ``children``, about the exiled card (CR 614.1a)."""
+    from .clauses import parse_effects
+
+    said = _EXILED_AND.match(line.text.strip())
+    if said is None:
+        return None
+    exile, more = said[2] or said[4], said[3] or said[5]
+    counter = re.match(r"put (an?|two|three) ([a-z]+ counters?) on it\.$", more, re.IGNORECASE)
+    if counter is not None:
+        # Ravenloft Adventurer.
+        instead = Effect(EffectKind.DUMMY, rule="would-die-instead", text=f"{said[1]}, exile it instead with {counter[1]} {counter[2]} on it.")
+        return Ability(AbilityKind.STATIC, effects=(instead,), text=line.text)
+    stream = Stream.of(f"{exile}{' and ' if said[2] else '. '}{more}")
+    effects = parse_effects(stream)
+    stream.skip_punct(".")
+    if not stream.done or len(effects) < 2 or effects[0].kind is not EffectKind.EXILE or any(n.kind in (EffectKind.UNPARSED, EffectKind.DUMMY) for e in effects for n in e.walk()):
+        return None
+    instead = Effect(EffectKind.DUMMY, rule="would-die-instead", text=f"{said[1]}, exile it instead.", children=tuple(effects[1:]))
+    return Ability(AbilityKind.STATIC, effects=(instead,), text=line.text)
 
 
 def _spell_instead(spell_line: tuple[Line, int] | None, line: Line, *, is_permanent: bool) -> Ability | None:
@@ -2067,12 +2103,19 @@ def _unread_ability(ability: Ability) -> bool:
     return bool(_unread(ability))
 
 
+#: Vampiric Embrace: the one that died can't have counters put on it, so "that
+#: creature" is the enchanted one.
+_COUNTER_ON_THE_ENCHANTED = re.compile(
+    r"^(whenever a creature dealt damage by enchanted creature this turn dies, put an? [^ ]+ counter on )that creature", re.IGNORECASE
+)
+
+
 def _triggered_once(line: Line, result: ParsedFace, *, is_permanent: bool = True) -> list[Ability]:
     if line.chapters:
         return _chapter(line, result)
     from .asked_more import the_nth_time, what_was_asked
 
-    stream = Stream.of(line.text)
+    stream = Stream.of(_COUNTER_ON_THE_ENCHANTED.sub(r"\1enchanted creature", line.text))
     trigger = the_nth_time(parse_trigger(stream), stream)
     if trigger is None:
         result.failures.append(

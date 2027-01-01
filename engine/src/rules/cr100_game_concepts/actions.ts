@@ -4,7 +4,7 @@
  * rules that use them are ported.
  */
 
-import { damageUnpreventable, drawLimitedToOne, replaceDraw } from "../dummies";
+import { cardsMilled, damageUnpreventable, drawLimitedToOne, replaceDraw } from "../dummies";
 import { LossReason, lossReasonName, Zone } from "../../kernel/enums";
 import { event, EventKind, REDIRECTED } from "../../kernel/events";
 import {
@@ -131,7 +131,8 @@ export function mill(game: Game, playerId: PlayerId, count: number, options: { s
   const p = player(game, playerId);
   const source = options.source ?? NO_OBJECT;
   const cards: GameObject[] = [];
-  for (let i = 0; i < count; i += 1) {
+  const many = cardsMilled(game, playerId, count);
+  for (let i = 0; i < many; i += 1) {
     const top = p.library[0];
     if (top === undefined) break;
     cards.push(moveObject(game, game.objects.get(top) as GameObject, Zone.GRAVEYARD, { toPlayer: playerId }));

@@ -934,6 +934,9 @@ class ObjectFilter:
     #: "A spell *from anywhere other than your hand*": it was cast, and not
     #: from one of these zones (read as ``cast_from`` is).
     not_cast_from: frozenset[Zone] = frozenset()
+    #: "*The first* creature spell you cast *each turn*": the nth spell like
+    #: this its caster has cast this turn; zero is no constraint.
+    nth_cast: int = 0
     #: "It entered from your graveyard or you cast it from your graveyard": a
     #: permanent that was put onto the battlefield from one of these zones, or
     #: was cast from one (CR 400.7d).
@@ -1210,6 +1213,8 @@ class ObjectFilter:
             parts.append("entered or cast from " + " or ".join(sorted(z.name.lower() for z in self.entered_from)))
         if self.cast_for:
             parts.append(f"cast for its {self.cast_for} cost")
+        if self.nth_cast:
+            parts.append(f"number {self.nth_cast} of those cast this turn")
         if self.not_cast_from:
             parts.append("cast from anywhere other than " + " or ".join(sorted(z.name.lower() for z in self.not_cast_from)))
         return parts

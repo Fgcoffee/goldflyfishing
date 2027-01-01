@@ -3126,10 +3126,20 @@ def _an_extreme_ahead(stream: Stream) -> bool:
     return 0 < at < 6 and words[at + 1] == "the" and stream.peek(at + 3).lower in ("greatest", "least", "highest", "lowest")
 
 
+#: Whose damage: the ability's source, or the permanent it is attached to.
+_DEALT_IT = (("this creature", "this"), ("equipped creature", "its host"), ("enchanted creature", "its host"), ("this", "this"))
+
+
 def dealt_damage_this_turn(stream: Stream, that: bool = True) -> str:
     """"[creature] that was dealt damage this turn": the ``designated`` word
     for it, or "" with the stream where it was."""
     mark = stream.mark()
+    if that and stream.accept_phrase("dealt damage by"):
+        # "A creature dealt damage by this creature this turn" (Sengir Vampire).
+        whose = next((whose for words, whose in _DEALT_IT if stream.accept_phrase(words)), "")
+        if whose and stream.accept_phrase("this turn"):
+            return f"dealt damage by {whose} this turn"
+        stream.reset(mark)
     if (not that or stream.accept("that")) and any(
         stream.accept_phrase(verb) for verb in ("was dealt", "were dealt", "has been dealt", "have been dealt")
     ):

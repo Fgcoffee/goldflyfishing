@@ -10,6 +10,7 @@
  * logged as not executed and does nothing.
  */
 
+import { installReplacementHooks } from "./replacement_hooks";
 import { complete, PlayerScopeValues } from "../../ir";
 import { DEFAULTS } from "../../ir/defaults";
 import type { Ability, Condition, Cost, CostComponent, Effect, NumericConstraint, ObjectFilter, PlayerFilter, Restriction, TokenSpec, TriggerCondition, Value } from "../../ir";
@@ -5624,3 +5625,8 @@ function commonestColour(game: Game, pid: PlayerId, barred: readonly string[]): 
   const best = Math.max(...tally.values());
   return Math.min(...[...tally].filter(([, c]) => c === best).map(([b]) => b));
 }
+
+installReplacementHooks({
+  // CR 614.1a, 614.6: what else the modified event does, at once; "that creature's power" is as it last was (CR 608.2h).
+  carryOut: (game, giver, effects, about) => execute(newResolution(game, giver.id, giver.controller, { remembered: [...about] }), effects),
+});

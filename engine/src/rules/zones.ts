@@ -11,7 +11,7 @@
  */
 
 import { shuffle } from "../kernel/random";
-import { enterInstead, graveyardRedirect, hasPlaceholder } from "./dummies";
+import { enterInstead, graveyardRedirect, hasPlaceholder, type GraveyardRedirect } from "./dummies";
 import { carryPerpetual } from "./cr700_additional_rules/digital_mechanics";
 import { CardType, Layout, Zone, zoneName } from "../kernel/enums";
 import type { CardDef } from "../kernel/card";
@@ -83,12 +83,14 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   let shuffleAfter = false;
   // Rest in Peace, Leyline of the Void, Corpseweaver Prodigy (rules/dummies.ts; CR 614.1a).
   let redirectCounter: [string, number] | null = null;
+  let also: GraveyardRedirect["also"];
   if (toZoneIn === Zone.GRAVEYARD && obj.zone !== Zone.GRAVEYARD) {
     const redirect = graveyardRedirect(game, obj);
     if (redirect !== null) {
       toZoneIn = redirect.zone;
       if (redirect.toTop) options = { ...options, toTop: true };
       redirectCounter = redirect.counter;
+      also = redirect.also;
     }
   }
   // F101: a token copy too (CR 614.1a); it ceases to exist in the library (CR 111.7, 704.5d).
@@ -293,6 +295,7 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
     shuffle(game.rng, player(game, owner).library);
     emit(game, event(EventKind.SHUFFLED, { player: owner }));
   }
+  if (also !== undefined) replacementHooks().carryOut(game, also.giver, also.effects, [created.id]);
   return created;
 }
 

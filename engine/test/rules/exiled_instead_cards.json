@@ -519,9 +519,28 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "spell-cost-reduction",
-        "text": "Spells you cast from anywhere other than your hand cost {1} less to cast."
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "not_cast_from": {
+          "$set": [
+           1
+          ]
+         },
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "costs less to cast"
        }
       ],
       "kind": 3,

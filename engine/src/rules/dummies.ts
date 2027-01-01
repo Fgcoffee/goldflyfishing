@@ -26,6 +26,7 @@ import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
 import { endWhileSourceTapped } from "./cr600_spells_and_abilities/durations";
 import { moveObject } from "./zones";
 import type { Characteristics } from "./cr200_parts_of_a_card/characteristics";
+import { dealtDamageTo } from "./match/matching";
 import { printedCharacteristics } from "./cr600_spells_and_abilities/layers";
 import type { GameObject } from "../kernel/gameobject";
 import { matchHooks } from "../kernel/hooks";
@@ -51,7 +52,7 @@ import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-spent-rider", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "stated-replacement-effect"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-spent-rider", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "stated-replacement-effect", "mill-more-instead"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -150,6 +151,7 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "damage-cant-be-prevented": (e) => unpreventableOf(String(e.text ?? "")) !== null,
   "mana-production-multiplied": (e) => manaMultiplierOf(String(e.text ?? "")) !== null,
   "graveyard-replacement": (e) => graveyardReplacementOf(String(e.text ?? "")) !== null,
+  "mill-more-instead": (e) => millMoreOf(String(e.text ?? "")) !== null,
   "would-die-instead": (e) => wouldDieInsteadOf(String(e.text ?? "")) !== null,
   "counter-placement-replacement": (e) => counterReplacementOf(String(e.text ?? "")) !== null,
   "triggers-additional-time": (e) => additionalTimeOf(String(e.text ?? "")) !== null,
@@ -532,6 +534,8 @@ export interface GraveyardRedirect {
   readonly zone: Zone;
   readonly toTop: boolean;
   readonly counter: [string, number] | null;
+  /** "..., instead exile it *and you gain 2 life*": what else is done, by whose ability. */
+  readonly also?: { readonly giver: GameObject; readonly effects: readonly Effect[] };
 }
 type RedirectRule = { applies: (game: Game, giver: GameObject, obj: GameObject) => boolean; to: GraveyardRedirect };
 
@@ -544,6 +548,17 @@ const COUNTER_WORDS: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, thr
  * [from anywhere], exile it instead [with a void counter on it]."
  */
 export function graveyardReplacementOf(text: string): RedirectRule | null {
+  const exile = { zone: Zone.EXILE, toTop: false, counter: null };
+  const said = text.trim().replace(/\.$/, "").toLowerCase();
+  // While the turn lasts (`exileThisTurn`), not while it is somewhere.
+  if (THIS_TURN_EXILED.test(said)) return { to: exile, applies: () => false };
+  const card = (obj: GameObject): boolean => obj.kind !== ObjectKind.TOKEN && obj.card !== null;
+  if (said === "if a card you didn't control would be put into an opponent's graveyard from anywhere, exile it instead")
+    return { to: exile, applies: (_g, giver, obj) => card(obj) && obj.owner !== giver.controller && !((obj.zone === Zone.BATTLEFIELD || obj.zone === Zone.STACK) && obj.controller === giver.controller) };
+  if (said === "if a nontoken creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead")
+    return { to: exile, applies: (game, giver, obj) => card(obj) && obj.owner !== giver.controller && hasType(characteristicsOf(game, obj), CardType.CREATURE) };
+  if (said === "if a black or red permanent, spell, or card not on the battlefield would be put into a graveyard, exile it instead")
+    return { to: exile, applies: (game, _giver, obj) => (characteristicsOf(game, obj).colors & (ir("Color.BLACK") | ir("Color.RED"))) !== 0 };
   const m = /^if an? (card or token|card|permanent|instant or sorcery card) would be put into (your|an opponent's|a) graveyard(?: from anywhere)?, (?:instead )?exile (?:it|that card)(?: instead)?(?: with (an?|two|three) (\w+) counters? on it)?\.?$/i.exec(text.trim());
   if (m === null) return null;
   const what = m[1]!.toLowerCase();
@@ -575,6 +590,13 @@ export function graveyardReplacementOf(text: string): RedirectRule | null {
  * graveyard from the battlefield (a creature).
  */
 export function wouldDieInsteadOf(text: string): RedirectRule | null {
+  // Frostwielder, Kumano, Master Yamabushi (this), Kumano's Blessing (the creature it enchants).
+  const by = /^if a creature dealt damage by (this|this creature|enchanted creature) this turn would die, exile it instead\.?$/i.exec(text.trim());
+  if (by !== null)
+    return {
+      to: { zone: Zone.EXILE, toTop: false, counter: null },
+      applies: (game, giver, obj) => obj.zone === Zone.BATTLEFIELD && hasType(characteristicsOf(game, obj), CardType.CREATURE) && dealtDamageTo(game, by[1]!.toLowerCase().startsWith("this") ? giver.id : giver.attachedTo, obj),
+    };
   const m = /^if (this creature|this|a creature an opponent controls|a nontoken creature an opponent controls|another creature|a nontoken creature|a creature|an? ([A-Z][a-z]+) you control) would die, (?:instead )?(exile (?:it|that card)|put it on (top|the bottom) of its owner's library)(?: instead)?(?: with (an?|two|three) (\w+) counters? on it)?(?: instead)?\.?$/.exec(text.trim().replace(/^If/, "if"));
   if (m === null) return null;
   const who = m[1]!;
@@ -600,17 +622,44 @@ export function wouldDieInsteadOf(text: string): RedirectRule | null {
  * id; CR 616.1 lets the affected object's controller choose).
  */
 export function graveyardRedirect(game: Game, obj: GameObject): GraveyardRedirect | null {
+  if (obj.kind !== ObjectKind.TOKEN && obj.card !== null && (game.turnHistory.get(EXILED_THIS_TURN + obj.owner) ?? 0) > 0) return { zone: Zone.EXILE, toTop: false, counter: null };
   const givers = [...permanents(game)].sort((a, b) => (a.id === obj.id ? -1 : b.id === obj.id ? 1 : a.id - b.id));
   for (const giver of givers) {
     for (const d of dummiesOf(game, giver, GRAVEYARD_REPLACEMENT)) {
       const text = String(d.text ?? "");
       const rule = d.rule === "would-die-instead" ? wouldDieInsteadOf(text) : graveyardReplacementOf(text);
-      if (rule !== null && rule.applies(game, giver, obj)) return rule.to;
+      if (rule !== null && rule.applies(game, giver, obj)) return list(d.children).length > 0 ? { ...rule.to, also: { giver, effects: list(d.children) } } : rule.to;
     }
   }
   return null;
 }
 const GRAVEYARD_REPLACEMENT: ReadonlySet<string> = new Set(["graveyard-replacement", "would-die-instead"]);
+
+/** Yawgmoth's Will: "If a card would be put into your graveyard from anywhere this turn, exile that card instead." */
+const THIS_TURN_EXILED = /^if a card would be put into your graveyard from anywhere this turn, exile (?:that card|it) instead$/;
+const EXILED_THIS_TURN = "placeholder|graveyard-replacement|";
+const thisTurnExiled = (d: Effect): boolean => THIS_TURN_EXILED.test(String(d.text ?? "").trim().replace(/\.$/, "").toLowerCase());
+
+// -- mill-more-instead --------------------------------------------------------------------
+
+const millMoreOf = (text: string): ((n: number) => number) | null => {
+  const m = /^if an opponent would mill one or more cards, they mill (?:(twice that many cards)|that many cards plus (one|two|three|four|five)) instead\.?$/i.exec(text.trim());
+  if (m === null) return null;
+  const more = ["one", "two", "three", "four", "five"].indexOf(String(m[2]).toLowerCase()) + 1;
+  return m[1] !== undefined ? (n) => 2 * n : (n) => n + more;
+};
+
+/** CR 614.1a: how many cards that player mills (Bruvac the Grandiloquent, The Water Crystal). */
+export function cardsMilled(game: Game, playerId: PlayerId, count: number): number {
+  let n = count;
+  if (n <= 0) return n;
+  const changes = permanents(game).filter((p) => p.controller !== playerId).flatMap((p) => dummiesOf(game, p, MILL_MORE).map((d) => millMoreOf(String(d.text ?? ""))));
+  // CR 616.1: that player chooses the order; the additions first would mill them more.
+  for (const change of changes.filter((c) => c !== null && c(0) === 0)) n = change!(n);
+  for (const change of changes.filter((c) => c !== null && c(0) !== 0)) n = change!(n);
+  return n;
+}
+const MILL_MORE: ReadonlySet<string> = new Set(["mill-more-instead"]);
 
 // -- triggers-additional-time -------------------------------------------------------------
 
@@ -755,6 +804,8 @@ export function spellStaticsAsItResolves(game: Game, spell: GameObject): void {
   }
   if (staticDummiesOf(game, spell, UNPREVENTABLE).some((d) => unpreventableOf(String(d.text ?? "")) === "this turn")) game.turnHistory.set(UNPREVENTABLE_KEY, 1);
   if (staticDummiesOf(game, spell, SEARCH_BAN).some((d) => /this turn/i.test(String(d.text ?? "")))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
+  // Yawgmoth's Will, Gaea's Will; the spell itself is put there as the last part of its resolution (CR 608.2n).
+  if (staticDummiesOf(game, spell, GRAVEYARD_REPLACEMENT).some((d) => thisTurnExiled(d))) game.turnHistory.set(EXILED_THIS_TURN + spell.controller, 1);
   for (const d of staticDummiesOf(game, spell, FOR_DURATION)) {
     const tide = tideOf(String(d.text ?? ""));
     if (tide === null) continue;
@@ -3408,6 +3459,10 @@ export function resolveDummy(
     if (mode !== null) return discardHandsThenDraw(game, source, mode);
   }
   if (effect.rule === "mana-colour-limit") return true; // applied before the mana was made (withColourLimit)
+  if (effect.rule === "graveyard-replacement" && thisTurnExiled(effect)) {
+    game.turnHistory.set(EXILED_THIS_TURN + controller, 1);
+    return true;
+  }
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
   if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "action-amount-replacement", "stated-replacement-effect", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "draw-more-instead", "draw-replacement", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {

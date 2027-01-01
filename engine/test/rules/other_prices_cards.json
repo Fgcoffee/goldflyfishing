@@ -1,0 +1,1407 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 1917,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "As Foretold",
+     "oracle_text": "At the beginning of your upkeep, put a time counter on this enchantment.\nOnce each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "As Foretold",
+   "oracle_id": "e4b3e0af-5caa-47c1-b5be-c56a875cbb15",
+   "scryfall_uri": "https://scryfall.com/card/2x2/38/as-foretold?utm_source=api"
+  },
+  "card_hash": "c02406fe61c89ada104241c72862b786",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "time",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, put a time counter on this enchantment.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "per_turn": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "mana_value": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "counter_type": "time",
+             "kind": 10
+            }
+           },
+           "owner": 1,
+           "zones": {
+            "$set": [
+             1,
+             6
+            ]
+           }
+          },
+          "text": "may play from elsewhere",
+          "without_paying": true
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 3,
+      "text": "Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment."
+     }
+    ],
+    "card_hash": "c02406fe61c89ada104241c72862b786",
+    "face": 0,
+    "face_name": "As Foretold",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "As Foretold",
+    "oracle_id": "e4b3e0af-5caa-47c1-b5be-c56a875cbb15"
+   }
+  ],
+  "ir_version": 2,
+  "name": "As Foretold",
+  "oracle_id": "e4b3e0af-5caa-47c1-b5be-c56a875cbb15"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 11994,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Concentrate",
+     "oracle_text": "Draw three cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Concentrate",
+   "oracle_id": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89",
+   "scryfall_uri": "https://scryfall.com/card/j25/301/concentrate?utm_source=api"
+  },
+  "card_hash": "5314f91359d63823e30461e3983361ff",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw three cards."
+     }
+    ],
+    "card_hash": "5314f91359d63823e30461e3983361ff",
+    "face": 0,
+    "face_name": "Concentrate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Concentrate",
+    "oracle_id": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Concentrate",
+  "oracle_id": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 2372,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Indestructible"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 8,
+        "kind": 0,
+        "text": "{8}"
+       }
+      ]
+     },
+     "name": "Darksteel Monolith",
+     "oracle_text": "Indestructible\nOnce each turn, you may pay {0} rather than pay the mana cost for a colorless spell you cast from your hand.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 8,
+   "name": "Darksteel Monolith",
+   "oracle_id": "fdd3482d-7bce-411b-80c4-956a12fc143d",
+   "scryfall_uri": "https://scryfall.com/card/cmm/743/darksteel-monolith?utm_source=api"
+  },
+  "card_hash": "6cca73f43590a2a7c16e4625a13b075f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Indestructible",
+      "kind": 3,
+      "text": "Indestructible"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "per_turn": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "must_be_colorless": true,
+           "owner": 1,
+           "zones": {
+            "$set": [
+             1
+            ]
+           }
+          },
+          "text": "may play from elsewhere",
+          "without_paying": true
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 3,
+      "text": "Once each turn, you may pay {0} rather than pay the mana cost for a colorless spell you cast from your hand."
+     }
+    ],
+    "card_hash": "6cca73f43590a2a7c16e4625a13b075f",
+    "face": 0,
+    "face_name": "Darksteel Monolith",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Darksteel Monolith",
+    "oracle_id": "fdd3482d-7bce-411b-80c4-956a12fc143d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Darksteel Monolith",
+  "oracle_id": "fdd3482d-7bce-411b-80c4-956a12fc143d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 31,
+   "commander_legal": true,
+   "edhrec_rank": 4505,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Fist of Suns",
+     "oracle_text": "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Fist of Suns",
+   "oracle_id": "6fd5e591-fae8-4128-a4d3-a848c8a8ffda",
+   "scryfall_uri": "https://scryfall.com/card/c17/211/fist-of-suns?utm_source=api"
+  },
+  "card_hash": "d1b34202653fb7fc107c3ea98173b9dd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "cost": {
+           "$": "AlternativeCost",
+           "cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "kind": 0,
+              "mana": {
+               "$": "ManaCost",
+               "symbols": [
+                {
+                 "$": "ManaSymbol",
+                 "colors": 1,
+                 "kind": 2,
+                 "text": "{W}"
+                },
+                {
+                 "$": "ManaSymbol",
+                 "colors": 2,
+                 "kind": 2,
+                 "text": "{U}"
+                },
+                {
+                 "$": "ManaSymbol",
+                 "colors": 4,
+                 "kind": 2,
+                 "text": "{B}"
+                },
+                {
+                 "$": "ManaSymbol",
+                 "colors": 8,
+                 "kind": 2,
+                 "text": "{R}"
+                },
+                {
+                 "$": "ManaSymbol",
+                 "colors": 16,
+                 "kind": 2,
+                 "text": "{G}"
+                }
+               ]
+              }
+             }
+            ]
+           },
+           "text": "cast it this way rather than paying their mana costs"
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "owner": 1,
+           "zones": {
+            "$set": [
+             1,
+             6
+            ]
+           }
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 3,
+      "text": "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast."
+     }
+    ],
+    "card_hash": "d1b34202653fb7fc107c3ea98173b9dd",
+    "face": 0,
+    "face_name": "Fist of Suns",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fist of Suns",
+    "oracle_id": "6fd5e591-fae8-4128-a4d3-a848c8a8ffda"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fist of Suns",
+  "oracle_id": "6fd5e591-fae8-4128-a4d3-a848c8a8ffda"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 9096,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Gravedigger",
+     "oracle_text": "When this creature enters, you may return target creature card from your graveyard to your hand.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Zombie"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Gravedigger",
+   "oracle_id": "1a2030cc-d7ee-4059-b2d7-fb95ea8e267b",
+   "scryfall_uri": "https://scryfall.com/card/j25/452/gravedigger?utm_source=api"
+  },
+  "card_hash": "1264ab8848588ce0a99469e9a431573e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 32,
+          "targets": {
+           "$": "ObjectFilter",
+           "owner": 1,
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "return to hand"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, you may return target creature card from your graveyard to your hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "1264ab8848588ce0a99469e9a431573e",
+    "face": 0,
+    "face_name": "Gravedigger",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Gravedigger",
+    "oracle_id": "1a2030cc-d7ee-4059-b2d7-fb95ea8e267b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Gravedigger",
+  "oracle_id": "1a2030cc-d7ee-4059-b2d7-fb95ea8e267b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 5110,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Landwalk",
+      "Shroud",
+      "Trample",
+      "Islandwalk"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 7,
+        "kind": 0,
+        "text": "{7}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Inkwell Leviathan",
+     "oracle_text": "Trample\nIslandwalk (This creature can't be blocked as long as defending player controls an Island.)\nShroud (This creature can't be the target of spells or abilities.)",
+     "power": "7",
+     "toughness": "11",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Leviathan"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 9,
+   "name": "Inkwell Leviathan",
+   "oracle_id": "dbdd0963-b395-4cb8-ad9a-ed85a3e9f2e5",
+   "scryfall_uri": "https://scryfall.com/card/2xm/55/inkwell-leviathan?utm_source=api"
+  },
+  "card_hash": "0ac75d02a311b74e25a23e9158562305",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Islandwalk",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "subtypes_any": [
+        "Island"
+       ],
+       "types_all": 16
+      },
+      "text": "Islandwalk"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Shroud",
+      "kind": 3,
+      "text": "Shroud"
+     }
+    ],
+    "card_hash": "0ac75d02a311b74e25a23e9158562305",
+    "face": 0,
+    "face_name": "Inkwell Leviathan",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Inkwell Leviathan",
+    "oracle_id": "dbdd0963-b395-4cb8-ad9a-ed85a3e9f2e5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Inkwell Leviathan",
+  "oracle_id": "dbdd0963-b395-4cb8-ad9a-ed85a3e9f2e5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Island",
+     "oracle_text": "({T}: Add {U}.)",
+     "produced_mana": [
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Island"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Island",
+   "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+   "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+  },
+  "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+    "face": 0,
+    "face_name": "Island",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Island",
+    "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Island",
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 7480,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Landfall"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Nissa, Worldsoul Speaker",
+     "oracle_text": "Landfall — Whenever a land you control enters, you get {E}{E} (two energy counters).\nYou may pay eight {E} rather than pay the mana cost for permanent spells you cast.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Nissa, Worldsoul Speaker",
+   "oracle_id": "00037840-6089-42ec-8c5c-281f9f474504",
+   "scryfall_uri": "https://scryfall.com/card/drc/13/nissa-worldsoul-speaker?utm_source=api"
+  },
+  "card_hash": "ce5b3d176629f4fabbb52d1cb6f60b23",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 194,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "get 2 energy"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a land you control enters, you get {E}{E}.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 16
+       },
+       "text": "whenever something enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "cost": {
+           "$": "AlternativeCost",
+           "cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "amount": {
+               "$": "Value",
+               "constant": 8
+              },
+              "kind": 31,
+              "text": "pay energy"
+             }
+            ]
+           },
+           "text": "cast it this way rather than paying their mana costs"
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "owner": 1,
+           "types_any": 63,
+           "zones": {
+            "$set": [
+             1,
+             6
+            ]
+           }
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 3,
+      "text": "You may pay eight {E} rather than pay the mana cost for permanent spells you cast."
+     }
+    ],
+    "card_hash": "ce5b3d176629f4fabbb52d1cb6f60b23",
+    "face": 0,
+    "face_name": "Nissa, Worldsoul Speaker",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Nissa, Worldsoul Speaker",
+    "oracle_id": "00037840-6089-42ec-8c5c-281f9f474504"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Nissa, Worldsoul Speaker",
+  "oracle_id": "00037840-6089-42ec-8c5c-281f9f474504"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Plains",
+     "oracle_text": "({T}: Add {W}.)",
+     "produced_mana": [
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Plains"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Plains",
+   "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+   "scryfall_uri": "https://scryfall.com/card/mdd/292/plains?utm_source=api"
+  },
+  "card_hash": "0bbe99ccdb497638347a782f294414f8",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "0bbe99ccdb497638347a782f294414f8",
+    "face": 0,
+    "face_name": "Plains",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Plains",
+    "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Plains",
+  "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 2271,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Rooftop Storm",
+     "oracle_text": "You may pay {0} rather than pay the mana cost for Zombie creature spells you cast.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Rooftop Storm",
+   "oracle_id": "6835bf6d-7197-481b-ac26-276ce363b4ad",
+   "scryfall_uri": "https://scryfall.com/card/inr/83/rooftop-storm?utm_source=api"
+  },
+  "card_hash": "798c62483bbebb588ce63717da815146",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "owner": 1,
+           "subtypes_all": [
+            "Zombie"
+           ],
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             1,
+             6
+            ]
+           }
+          },
+          "text": "may play from elsewhere",
+          "without_paying": true
+         }
+        ],
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 3,
+      "text": "You may pay {0} rather than pay the mana cost for Zombie creature spells you cast."
+     }
+    ],
+    "card_hash": "798c62483bbebb588ce63717da815146",
+    "face": 0,
+    "face_name": "Rooftop Storm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rooftop Storm",
+    "oracle_id": "6835bf6d-7197-481b-ac26-276ce363b4ad"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rooftop Storm",
+  "oracle_id": "6835bf6d-7197-481b-ac26-276ce363b4ad"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 28682,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       }
+      ]
+     },
+     "name": "Stone Golem",
+     "oracle_text": "",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Stone Golem",
+   "oracle_id": "7cfb32af-ac59-4459-ac9e-2762488e9180",
+   "scryfall_uri": "https://scryfall.com/card/m20/240/stone-golem?utm_source=api"
+  },
+  "card_hash": "74cf80186318479af5c30e90d6cef537",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "74cf80186318479af5c30e90d6cef537",
+    "face": 0,
+    "face_name": "Stone Golem",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Stone Golem",
+    "oracle_id": "7cfb32af-ac59-4459-ac9e-2762488e9180"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Stone Golem",
+  "oracle_id": "7cfb32af-ac59-4459-ac9e-2762488e9180"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Swamp",
+     "oracle_text": "({T}: Add {B}.)",
+     "produced_mana": [
+      "B"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Swamp"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Swamp",
+   "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+   "scryfall_uri": "https://scryfall.com/card/mdd/296/swamp?utm_source=api"
+  },
+  "card_hash": "3ce0b6f23b8bcd0344b558d489306fbf",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "3ce0b6f23b8bcd0344b558d489306fbf",
+    "face": 0,
+    "face_name": "Swamp",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Swamp",
+    "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Swamp",
+  "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68"
+ }
+]

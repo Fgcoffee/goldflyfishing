@@ -122,7 +122,37 @@ def play_permission(stream: Stream) -> Effect | None:
     return found
 
 
+def _another_price(stream: Stream) -> Effect | None:
+    """"You may pay {W}{U}{B}{R}{G} *rather than pay the mana cost for spells
+    you cast*" (Fist of Suns; CR 118.9): leave to cast them that way, said of
+    the spells rather than of the casting."""
+    words = [token.text for token in stream.tokens[stream.pos :]]
+    end = next((i for i, word in enumerate(words) if word == "."), len(words))
+    found = re.fullmatch(
+        r"(?P<when>once [^,]* , )?you may (?P<cost>(?:pay|collect) .+?) rather than pay the mana cost for (?P<what>(?:(?!,).)*?\bspells?) you cast"
+        r"(?: from your (?P<hand>hand))?(?P<more>(?: with [^,]*)?)(?P<where> , where x is .*)?",
+        " ".join(words[:end]),
+        re.IGNORECASE,
+    )
+    if found is None or not _STATIC.get():
+        return None
+    its = "their mana costs" if found["what"].endswith("spells") else "its mana cost"
+    verb, _, cost = found["cost"].partition(" ")
+    verb = verb.lower()
+    way = f"without paying {its}" if cost == "{0}" else f"by {verb}ing {cost} rather than paying {its}"
+    place = " from your hand" if found["hand"] else ""
+    sentence = Stream.of(f"{found['when'] or ''}you may cast {found['what']}{found['more']}{place} {way}.")
+    act = _read(sentence)
+    if act is None or not sentence.at("."):
+        return None
+    stream.reset(stream.pos + end - len((found["where"] or "").split()))
+    return act
+
+
 def _read(stream: Stream) -> Effect | None:
+    priced = _another_price(stream)
+    if priced is not None:
+        return priced
     duration = _duration(stream)
     if duration is not None and not stream.accept(","):
         return None
@@ -389,6 +419,7 @@ def _life_equal_to_it() -> CostComponent:
 _COST_VERBS = {
     "paying": "pay", "sacrificing": "sacrifice", "discarding": "discard", "exiling": "exile",
     "removing": "remove", "tapping": "tap", "foraging": "forage", "returning": "return", "revealing": "reveal",
+    "collecting": "collect",
 }
 
 

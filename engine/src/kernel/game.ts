@@ -450,6 +450,11 @@ export function objectDamagedKey(kind: number, obj: ObjectId): string {
   return `${kind}|dealt to|${obj}`;
 }
 
+/** That this source dealt that object damage this turn. */
+export function damagedByKey(source: ObjectId, obj: ObjectId): string {
+  return `${source}|dealt damage to|${obj}`;
+}
+
 /** How much damage a player was dealt this turn (`kind`: combat damage or other), not their creatures. */
 export function playerDamagedKey(kind: number, player: PlayerId): string {
   return `${kind}|${player}|to them`;

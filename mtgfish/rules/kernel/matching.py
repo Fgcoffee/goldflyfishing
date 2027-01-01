@@ -237,7 +237,7 @@ def matches(
     if spec.designated:
         # One that left still says what it was (CR 608.2h); the card it
         # became is a new object without it (CR 400.7).
-        if not {"suspected": obj.suspected, "goaded": obj.goaded_by, "renowned": obj.renowned}[spec.designated]:
+        if not {"suspected": obj.suspected, "goaded": obj.goaded_by, "renowned": obj.renowned}.get(spec.designated, False):
             return False
 
     if spec.ring_bearer is not None:
@@ -389,6 +389,8 @@ def matches(
 
     if spec.cast_from and not _cast_from(obj, spec.cast_from):
         return False
+    if spec.nth_cast:
+        return False  # the TypeScript engine keeps what was cast this turn
     if spec.not_cast_from and (obj.cast_from is None or _cast_from(obj, spec.not_cast_from)):
         return False
 

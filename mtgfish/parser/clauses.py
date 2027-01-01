@@ -178,7 +178,21 @@ def parse_effect(stream: Stream) -> Effect | None:
     if best is not None:
         best = _player_target_in_filter(best, stream.tokens[start:best_end])
         best = _keep_the_target(best, stream.tokens[start:best_end])
+        best = _asked_of_the_spell(best)
     return best
+
+
+def _asked_of_the_spell(effect: Effect) -> Effect:
+    """"Spells you cast *from exile* have convoke", "... *from your
+    graveyard* cost {1} less": the spell is on the stack by then, and was cast
+    from there (CR 601.2a)."""
+    spec = effect.targets
+    if effect.kind not in (EffectKind.GRANT_ABILITY, EffectKind.MODIFY_COST) or spec is None or spec.is_ability is not False:
+        return effect
+    if not spec.zones or Zone.STACK in spec.zones or Zone.BATTLEFIELD in spec.zones or spec.cast_from:
+        return effect
+    owner = ControllerRelation.ANY if spec.owner is spec.controller else spec.owner
+    return replace(effect, targets=replace(spec, zones=frozenset({Zone.STACK}), cast_from=spec.zones, owner=owner))
 
 
 #: "The target of", "becomes a target", "each target", "abilities that target it": the word, but not one chosen.
@@ -12422,6 +12436,84 @@ def _protection_chosen_colour(stream: Stream) -> Effect | None:
     )
 
 
+_NTH = {"first": 1, "second": 2, "third": 3}
+_CAST_FROM = {
+    "from exile": ({Zone.EXILE}, ()),
+    "from your graveyard": ({Zone.GRAVEYARD}, ()),
+    "from your hand": ({Zone.HAND}, ()),
+    "from your graveyard or from exile": ({Zone.GRAVEYARD, Zone.EXILE}, ()),
+    "from anywhere other than your hand": ((), {Zone.HAND}),
+}
+
+
+@clause("spells-by-how-they-were-cast")
+def _spells_by_how_they_were_cast(stream: Stream) -> Effect | None:
+    """"Spells you cast *from exile* have convoke", "*The first* creature
+    spell you cast *each turn* costs {2} less to cast" (Shadow in the Warp),
+    and "... have affinity for artifacts": read without where it is cast from
+    and which of the turn's it is, which are then asked of the spell."""
+    from ..rules.kernel.query import ControllerRelation as Relation
+
+    nth = 0
+    if stream.at("the") and stream.peek(1).lower in _NTH:
+        stream.next()
+        nth = _NTH[stream.next().lower]
+    else:
+        stream.accept("each")
+    words = [token.lower for token in stream.tokens[stream.mark() :]]
+    at = next((i for i, word in enumerate(words) if word in ("spell", "spells")), None)
+    if at is None or at > 8 or words[at + 1 : at + 3] != ["you", "cast"] or "." in words[:at]:
+        return None
+    noun = stream.tokens[stream.mark() : stream.mark() + at]
+    stream.reset(stream.mark() + at + 3)
+    places: tuple = ((), ())
+    for phrase in sorted(_CAST_FROM, key=len, reverse=True):
+        if stream.accept_phrase(phrase):
+            places = _CAST_FROM[phrase]
+            break
+    if bool(nth) != stream.accept_phrase("each turn"):
+        return None
+    of = Stream.of("spells you cast").tokens[:3]
+    limits = []
+    while not nth and stream.at("with") and not stream.at_phrase("with {X}"):  # "with mana value 7 or greater"
+        while not stream.done and not stream.at("have", "has", "cost", "costs", "."):
+            limits.append(stream.next())
+    verb = stream.next().lower
+    rest = {"has": "have", "have": "have", "cost": "cost", "costs": "cost"}.get(verb)
+    if rest is None:
+        return None
+    if rest == "have" and stream.accept_phrase("affinity for"):
+        counted = parse_object_filter(stream)
+        if counted is None or counted.zones != frozenset({Zone.BATTLEFIELD}):
+            return None
+        spec = parse_object_filter(Stream(tokens=[*noun, *of, *limits, *Stream.of(".").tokens[:1]]))
+        if spec is None or spec.is_ability is not False:
+            return None
+        yours = Value(kind=ValueKind.COUNT, filter=replace(counted, count=None, controller=Relation.YOU))
+        act = Effect(
+            EffectKind.MODIFY_COST, targets=replace(spec, count=None), amount=Value(kind=ValueKind.PRODUCT, operands=(Value.of(-1), yours)), text="have affinity"
+        )
+    elif nth or any(places):
+        twice = [token.lower for token in stream.tokens[stream.mark() : stream.mark() + 6]] == ['"', "cascade", ",", "cascade", ".", '"']
+        said = Stream.of("cascade").tokens[:1] if twice else stream.tokens[stream.mark() :]
+        sentence = Stream(tokens=[*noun, *of, *limits, *Stream.of(rest).tokens[:1], *said])
+        inner = len(sentence.tokens) - len(said)
+        act = parse_effect(sentence)
+        if act is None or sentence.mark() <= inner:
+            return None
+        if twice:  # CR 702.85c: each instance triggers separately (Zhulodok, Void Gorger)
+            act = replace(act, granted_abilities=act.granted_abilities * 2)
+            stream.reset(stream.mark() + 6)
+        else:
+            stream.reset(stream.mark() + sentence.mark() - inner)
+    else:
+        return None
+    if act.kind not in (EffectKind.GRANT_ABILITY, EffectKind.MODIFY_COST) or act.targets is None or act.targets.is_ability is not False:
+        return None
+    asked = replace(act.targets, zones=frozenset({Zone.STACK}), cast_from=frozenset(places[0]), not_cast_from=frozenset(places[1]), nth_cast=nth)
+    return replace(act, targets=asked)
+
+
 @clause("cards-have-flash")
 def _cards_have_flash(stream: Stream) -> Effect | None:
     """"Creature cards you own that aren't on the battlefield have flash"
@@ -12471,6 +12563,22 @@ def _windfall(stream: Stream) -> Effect | None:
     if not all(stream.accept(token.lower) for token in Stream.of(words).tokens if token.text):
         return None
     return Effect(EffectKind.DUMMY, rule="discards-counted-cards", text=words[0].upper() + words[1:] + ".")
+
+
+@clause("your-graveyard-exiled-this-turn")
+def _your_graveyard_exiled_this_turn(stream: Stream) -> Effect | None:
+    """"If a card would be put into your graveyard from anywhere this turn,
+    exile that card instead." as an instruction (Magus of the Will, Forgotten
+    Cellar): a replacement for the rest of the turn (CR 614.1a)."""
+    if not stream.accept_phrase("if a card would be put into your graveyard from anywhere this turn"):
+        return None
+    stream.skip_punct(",")
+    if not (stream.accept_phrase("exile that card instead") or stream.accept_phrase("exile it instead")):
+        return None
+    return Effect(
+        EffectKind.DUMMY, rule="graveyard-replacement",
+        text="If a card would be put into your graveyard from anywhere this turn, exile that card instead.",
+    )
 
 
 @clause("exiled-cards-owner")

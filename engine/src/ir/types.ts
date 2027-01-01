@@ -355,6 +355,7 @@ export interface ObjectFilter {
   targets_only?: boolean;  // default false
   cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
   not_cast_from?: { $set: Array<EnumZone> };  // default {"$set": []}
+  nth_cast?: number;  // default 0
   entered_from?: { $set: Array<EnumZone> };  // default {"$set": []}
   cast_for?: string;  // default ""
   mana_cost_has_x?: boolean | null;  // default null

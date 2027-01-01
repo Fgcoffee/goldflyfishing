@@ -1855,6 +1855,10 @@
       "$set": []
      }
     },
+    "nth_cast": {
+     "type": "integer",
+     "default": 0
+    },
     "entered_from": {
      "type": "object",
      "properties": {

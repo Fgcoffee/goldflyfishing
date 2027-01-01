@@ -226,7 +226,9 @@ export function applyEmerge(game: Game, spell: GameObject, playerId: PlayerId, t
 function matchesBeingCast(game: Game, spell: GameObject, effect: Effect, obj: GameObject): boolean {
   if (effect.targets == null) return true;
   const spec = { ...effect.targets, zones: { $set: [] } };
-  return matchHooks().matches(game, spell, spec, { source: obj.id, controller: obj.controller });
+  // CR 601.2a: still where it will be cast from.
+  const cast = spell.zone === Zone.STACK ? spell : { ...spell, castFrom: spell.zone };
+  return matchHooks().matches(game, cast, spec, { source: obj.id, controller: obj.controller });
 }
 
 export function staticConditionHolds(game: Game, ability: Ability, obj: GameObject, remembered: readonly ObjectId[] = []): boolean {

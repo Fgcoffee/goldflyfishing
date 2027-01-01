@@ -13,7 +13,7 @@
 import type { Ability, Condition, NumericConstraint, ObjectFilter, PlayerFilter, Value } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { EventKind } from "../../kernel/events";
-import { apnapOrder, BoardRead, noteBoardRead, objectDamagedKey, player as playerOf, zoneList, type Game } from "../../kernel/game";
+import { apnapOrder, BoardRead, damagedByKey, noteBoardRead, objectDamagedKey, player as playerOf, zoneList, type Game } from "../../kernel/game";
 import { counterCount, enteredThisTurn, isLive, isToken, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
@@ -31,6 +31,7 @@ import { creatureTypesOf, landTypesOf } from "../cr200_parts_of_a_card/typeline"
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { flag, ir, list, num, numSet, str, strs } from "../ir_read";
 import { asksForX } from "../cr100_game_concepts/costs";
+import { turnObjectCount } from "../turn_objects";
 import { ControllerRelation, PlayerScope, ValueKind } from "./enums";
 import type { ExcludingFilter } from "./excluding";
 import { evaluate } from "./values";
@@ -337,6 +338,12 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   const notCastFrom = numSet(spec.not_cast_from);
   if (notCastFrom.size > 0 && (obj.castFrom === null || castFromAny(obj, notCastFrom))) return false;
 
+  if (num(spec.nth_cast) > 0) {
+    // "The first creature spell you cast each turn": of those its caster has cast this turn (CR 601.2i), this is that one.
+    const before = turnObjectCount(game, [EventKind.CAST_SPELL], { ...spec, nth_cast: 0 }, [obj.controller], { source, controller, before: obj.id });
+    if (before !== num(spec.nth_cast) - 1) return false;
+  }
+
   const enteredFrom = numSet(spec.entered_from);
   if (enteredFrom.size > 0 && !castFromAny(obj, enteredFrom) && !(obj.enteredFrom !== null && enteredFrom.has(obj.enteredFrom))) return false;
   if (spec.cast_for && obj.alternativeCostPaid.toLowerCase() !== spec.cast_for) return false;
@@ -479,6 +486,14 @@ function wasDealtDamage(game: Game, obj: GameObject, what: string): boolean {
   return kinds.some((kind) => (game.turnHistory.get(objectDamagedKey(kind, obj.id)) ?? 0) > 0);
 }
 
+/** Whether this permanent, or the one it was, dealt that one damage this turn (CR 120.3). */
+export function dealtDamageTo(game: Game, source: ObjectId, obj: GameObject): boolean {
+  noteBoardRead(game, BoardRead.ANYTHING);
+  const sources = [source, game.objects.get(source)?.previousId];
+  const dealt = [obj.id, obj.previousId];
+  return sources.some((by) => by !== undefined && by !== NO_OBJECT && dealt.some((to) => game.turnHistory.has(damagedByKey(by, to))));
+}
+
 /** A designation permanents have (CR 701.15b, 701.60b, 702.112b): `ObjectFilter.designated`. */
 function isDesignated(game: Game, obj: GameObject, what: string, source: ObjectId): boolean {
   if (what === "put there by this") return obj.arrivedBy === `put there by ${source}`;
@@ -488,6 +503,10 @@ function isDesignated(game: Game, obj: GameObject, what: string, source: ObjectI
   if (least !== null) {
     const dealt = [EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT].map((kind) => game.turnHistory.get(objectDamagedKey(kind, obj.id)) ?? 0);
     return dealt[0]! + dealt[1]! >= Number(least[1]);
+  }
+  if (what.startsWith("dealt damage by ")) {
+    const giver = game.objects.get(source);
+    return dealtDamageTo(game, what.includes("its host") ? (giver?.attachedTo ?? NO_OBJECT) : source, obj);
   }
   if (what.startsWith("dealt ")) return wasDealtDamage(game, obj, what);
   // "If it wasn't sacrificed" (Urza's Miter): the permanent, or the card it became.

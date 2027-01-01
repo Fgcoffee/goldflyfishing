@@ -82,9 +82,40 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "your-spells-have-keyword",
-       "text": "Enchantment spells you cast have affinity for Auras."
+       "kind": 152,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 8,
+        "zones": {
+         "$set": [
+          4
+         ]
+        },
+        "controller": 1,
+        "is_ability": false
+       },
+       "amount": {
+        "$": "Value",
+        "kind": 12,
+        "operands": [
+         {
+          "$": "Value",
+          "constant": -1
+         },
+         {
+          "$": "Value",
+          "kind": 2,
+          "filter": {
+           "$": "ObjectFilter",
+           "subtypes_all": [
+            "Aura"
+           ],
+           "controller": 1
+          }
+         }
+        ]
+       },
+       "text": "have affinity"
       }
      ],
      "text": "Enchantment spells you cast have affinity for Auras."

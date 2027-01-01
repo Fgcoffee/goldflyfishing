@@ -1,0 +1,1745 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 11994,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Concentrate",
+     "oracle_text": "Draw three cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Concentrate",
+   "oracle_id": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89",
+   "scryfall_uri": "https://scryfall.com/card/j25/301/concentrate?utm_source=api"
+  },
+  "card_hash": "5314f91359d63823e30461e3983361ff",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw three cards."
+     }
+    ],
+    "card_hash": "5314f91359d63823e30461e3983361ff",
+    "face": 0,
+    "face_name": "Concentrate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Concentrate",
+    "oracle_id": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Concentrate",
+  "oracle_id": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 99,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flashback"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Faithless Looting",
+     "oracle_text": "Draw two cards, then discard two cards.\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Faithless Looting",
+   "oracle_id": "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+   "scryfall_uri": "https://scryfall.com/card/soc/244/faithless-looting?utm_source=api"
+  },
+  "card_hash": "cb7296c4175e8e4180030b5d65860d63",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 21,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "discard"
+       }
+      ],
+      "kind": 0,
+      "text": "Draw two cards, then discard two cards."
+     },
+     {
+      "$": "Ability",
+      "alternative_cost": {
+       "$": "AlternativeCost",
+       "cost": {
+        "$": "Cost",
+        "components": [
+         {
+          "$": "CostComponent",
+          "kind": 0,
+          "mana": {
+           "$": "ManaCost",
+           "symbols": [
+            {
+             "$": "ManaSymbol",
+             "generic": 2,
+             "kind": 0,
+             "text": "{2}"
+            },
+            {
+             "$": "ManaSymbol",
+             "colors": 8,
+             "kind": 2,
+             "text": "{R}"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "from_zone": 3,
+       "keyword": "Flashback",
+       "text": "Flashback {2}{R}"
+      },
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "keyword": "Flashback",
+      "kind": 3,
+      "text": "Flashback {2}{R}"
+     }
+    ],
+    "card_hash": "cb7296c4175e8e4180030b5d65860d63",
+    "face": 0,
+    "face_name": "Faithless Looting",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Faithless Looting",
+    "oracle_id": "3d6fa57a-aa53-4b5c-b8af-a7612c823117"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Faithless Looting",
+  "oracle_id": "3d6fa57a-aa53-4b5c-b8af-a7612c823117"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 31,
+   "commander_legal": true,
+   "edhrec_rank": 4970,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 31,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Maelstrom Nexus",
+     "oracle_text": "The first spell you cast each turn has cascade. (When you cast your first spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Maelstrom Nexus",
+   "oracle_id": "b1c346a4-fc9b-474a-9d51-cac168e363fa",
+   "scryfall_uri": "https://scryfall.com/card/dmc/159/maelstrom-nexus?utm_source=api"
+  },
+  "card_hash": "f32441ff5b879bb77cb854d519668fd6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 221,
+            "text": "cascade"
+           }
+          ],
+          "functions_in": {
+           "$set": [
+            4
+           ]
+          },
+          "keyword": "cascade",
+          "kind": 2,
+          "text": "cascade",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "functions_in": {
+            "$set": [
+             4
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "when you cast this spell"
+          }
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "nth_cast": 1,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "gains cascade"
+       }
+      ],
+      "kind": 3,
+      "text": "The first spell you cast each turn has cascade."
+     }
+    ],
+    "card_hash": "f32441ff5b879bb77cb854d519668fd6",
+    "face": 0,
+    "face_name": "Maelstrom Nexus",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Maelstrom Nexus",
+    "oracle_id": "b1c346a4-fc9b-474a-9d51-cac168e363fa"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Maelstrom Nexus",
+  "oracle_id": "b1c346a4-fc9b-474a-9d51-cac168e363fa"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 801,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 7,
+        "kind": 0,
+        "text": "{7}"
+       }
+      ]
+     },
+     "name": "Meteor Golem",
+     "oracle_text": "When this creature enters, destroy target nonland permanent an opponent controls.",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Meteor Golem",
+   "oracle_id": "d9f11aa1-9219-42a8-85a9-a8f204160706",
+   "scryfall_uri": "https://scryfall.com/card/msc/205/meteor-golem?utm_source=api"
+  },
+  "card_hash": "49f22df7af9a854a5e4f3236808093ac",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 2,
+         "types_none": 16
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, destroy target nonland permanent an opponent controls.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "49f22df7af9a854a5e4f3236808093ac",
+    "face": 0,
+    "face_name": "Meteor Golem",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Meteor Golem",
+    "oracle_id": "d9f11aa1-9219-42a8-85a9-a8f204160706"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Meteor Golem",
+  "oracle_id": "d9f11aa1-9219-42a8-85a9-a8f204160706"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 3278,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Affinity"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 11,
+        "kind": 0,
+        "text": "{11}"
+       }
+      ]
+     },
+     "name": "Mycosynth Golem",
+     "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nArtifact creature spells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)",
+     "power": "4",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 11,
+   "name": "Mycosynth Golem",
+   "oracle_id": "ebcd864a-b7dd-4330-89e1-80576a9437ec",
+   "scryfall_uri": "https://scryfall.com/card/5dn/137/mycosynth-golem?utm_source=api"
+  },
+  "card_hash": "d69df63345f67ee51e53ed0699769878",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1,
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "controller": 1,
+            "types_all": 1
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "Affinity for artifacts"
+       }
+      ],
+      "keyword": "Affinity",
+      "kind": 3,
+      "text": "Affinity for artifacts"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": -1
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "controller": 1,
+            "types_all": 1
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "types_all": 5,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "have affinity"
+       }
+      ],
+      "kind": 3,
+      "text": "Artifact creature spells you cast have affinity for artifacts."
+     }
+    ],
+    "card_hash": "d69df63345f67ee51e53ed0699769878",
+    "face": 0,
+    "face_name": "Mycosynth Golem",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mycosynth Golem",
+    "oracle_id": "ebcd864a-b7dd-4330-89e1-80576a9437ec"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mycosynth Golem",
+  "oracle_id": "ebcd864a-b7dd-4330-89e1-80576a9437ec"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 798,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "text": "{0}"
+       }
+      ]
+     },
+     "name": "Ornithopter",
+     "oracle_text": "Flying",
+     "power": "0",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Thopter"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Ornithopter",
+   "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+   "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+  },
+  "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "3fa7d66a82f26be4b47835075b6dca57",
+    "face": 0,
+    "face_name": "Ornithopter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ornithopter",
+    "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ornithopter",
+  "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 10576,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Patrician Geist",
+     "oracle_text": "Flying\nOther Spirits you control get +1/+1.\nSpells you cast from your graveyard cost {1} less to cast.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Spirit",
+       "Knight"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Patrician Geist",
+   "oracle_id": "1f65c853-5262-4b75-b324-1fe0c165170d",
+   "scryfall_uri": "https://scryfall.com/card/mid/69/patrician-geist?utm_source=api"
+  },
+  "card_hash": "2f293c1edac51881be05c693e9091cbe",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "other_than_source": true,
+         "subtypes_all": [
+          "Spirit"
+         ]
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Other Spirits you control get +1/+1."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "cast_from": {
+          "$set": [
+           3
+          ]
+         },
+         "controller": 1,
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "text": "Spells you cast from your graveyard cost {1} less to cast."
+     }
+    ],
+    "card_hash": "2f293c1edac51881be05c693e9091cbe",
+    "face": 0,
+    "face_name": "Patrician Geist",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Patrician Geist",
+    "oracle_id": "1f65c853-5262-4b75-b324-1fe0c165170d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Patrician Geist",
+  "oracle_id": "1f65c853-5262-4b75-b324-1fe0c165170d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 18,
+   "commander_legal": true,
+   "edhrec_rank": 6802,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 18,
+     "has_mana_cost": true,
+     "keywords": [
+      "Cascade",
+      "Flying",
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Quandrix, the Proof",
+     "oracle_text": "Flying, trample\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)\nInstant and sorcery spells you cast from your hand have cascade.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elder",
+       "Dragon"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Quandrix, the Proof",
+   "oracle_id": "2cbccc46-bdef-4dfb-90a4-0278c5c8488a",
+   "scryfall_uri": "https://scryfall.com/card/sos/218/quandrix-the-proof?utm_source=api"
+  },
+  "card_hash": "3b542e6c534de4fcf28e480f70faf5bf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "trample",
+      "kind": 3,
+      "text": "trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 221,
+        "text": "cascade"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        4
+       ]
+      },
+      "keyword": "Cascade",
+      "kind": 2,
+      "text": "Cascade",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         4
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when you cast this spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 221,
+            "text": "cascade"
+           }
+          ],
+          "functions_in": {
+           "$set": [
+            4
+           ]
+          },
+          "keyword": "cascade",
+          "kind": 2,
+          "text": "cascade",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "functions_in": {
+            "$set": [
+             4
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "when you cast this spell"
+          }
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "cast_from": {
+          "$set": [
+           1
+          ]
+         },
+         "controller": 1,
+         "is_ability": false,
+         "types_any": 192,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "gains cascade"
+       }
+      ],
+      "kind": 3,
+      "text": "Instant and sorcery spells you cast from your hand have cascade."
+     }
+    ],
+    "card_hash": "3b542e6c534de4fcf28e480f70faf5bf",
+    "face": 0,
+    "face_name": "Quandrix, the Proof",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Quandrix, the Proof",
+    "oracle_id": "2cbccc46-bdef-4dfb-90a4-0278c5c8488a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Quandrix, the Proof",
+  "oracle_id": "2cbccc46-bdef-4dfb-90a4-0278c5c8488a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 9,
+   "commander_legal": true,
+   "edhrec_rank": 4490,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 9,
+     "has_mana_cost": true,
+     "keywords": [
+      "Vigilance",
+      "Double strike"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Sami, Wildcat Captain",
+     "oracle_text": "Double strike, vigilance\nSpells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Artificer",
+       "Rogue"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Sami, Wildcat Captain",
+   "oracle_id": "c4175a34-70bb-47e5-8406-efdc4d2cd079",
+   "scryfall_uri": "https://scryfall.com/card/eoe/226/sami-wildcat-captain?utm_source=api"
+  },
+  "card_hash": "ac2e19a44a6cb0a88eb5085c40a189f6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Double strike",
+      "kind": 3,
+      "text": "Double strike"
+     },
+     {
+      "$": "Ability",
+      "keyword": "vigilance",
+      "kind": 3,
+      "text": "vigilance"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": -1
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "controller": 1,
+            "types_all": 1
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "have affinity"
+       }
+      ],
+      "kind": 3,
+      "text": "Spells you cast have affinity for artifacts."
+     }
+    ],
+    "card_hash": "ac2e19a44a6cb0a88eb5085c40a189f6",
+    "face": 0,
+    "face_name": "Sami, Wildcat Captain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sami, Wildcat Captain",
+    "oracle_id": "c4175a34-70bb-47e5-8406-efdc4d2cd079"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sami, Wildcat Captain",
+  "oracle_id": "c4175a34-70bb-47e5-8406-efdc4d2cd079"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 3660,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Shadow in the Warp",
+     "oracle_text": "The first creature spell you cast each turn costs {2} less to cast.\nWhenever an opponent casts their first noncreature spell each turn, this enchantment deals 2 damage to that player.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Shadow in the Warp",
+   "oracle_id": "4d81db0d-2f56-42ac-92ce-249a34d262d4",
+   "scryfall_uri": "https://scryfall.com/card/40k/140/shadow-in-the-warp?utm_source=api"
+  },
+  "card_hash": "2b597896f58bad69455efb8ca3df0e24",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -2
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "is_ability": false,
+         "nth_cast": 1,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "text": "The first creature spell you cast each turn costs {2} less to cast."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 50,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever an opponent casts their first noncreature spell each turn, this enchantment deals 2 damage to that player.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "ordinal": 1,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "is_ability": false,
+        "types_none": 4,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "2b597896f58bad69455efb8ca3df0e24",
+    "face": 0,
+    "face_name": "Shadow in the Warp",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shadow in the Warp",
+    "oracle_id": "4d81db0d-2f56-42ac-92ce-249a34d262d4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shadow in the Warp",
+  "oracle_id": "4d81db0d-2f56-42ac-92ce-249a34d262d4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 28682,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       }
+      ]
+     },
+     "name": "Stone Golem",
+     "oracle_text": "",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Stone Golem",
+   "oracle_id": "7cfb32af-ac59-4459-ac9e-2762488e9180",
+   "scryfall_uri": "https://scryfall.com/card/m20/240/stone-golem?utm_source=api"
+  },
+  "card_hash": "74cf80186318479af5c30e90d6cef537",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "74cf80186318479af5c30e90d6cef537",
+    "face": 0,
+    "face_name": "Stone Golem",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Stone Golem",
+    "oracle_id": "7cfb32af-ac59-4459-ac9e-2762488e9180"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Stone Golem",
+  "oracle_id": "7cfb32af-ac59-4459-ac9e-2762488e9180"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 2848,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 3,
+        "text": "{C}"
+       }
+      ]
+     },
+     "name": "Zhulodok, Void Gorger",
+     "oracle_text": "Colorless spells you cast from your hand with mana value 7 or greater have \"Cascade, cascade.\" (When you cast one, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)",
+     "power": "7",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Eldrazi"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Zhulodok, Void Gorger",
+   "oracle_id": "ec726c54-987b-48ed-8ffa-ec73a5e35333",
+   "scryfall_uri": "https://scryfall.com/card/cmm/704/zhulodok-void-gorger?utm_source=api"
+  },
+  "card_hash": "3f49097111c84601792ecd342c2b2783",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 221,
+            "text": "cascade"
+           }
+          ],
+          "functions_in": {
+           "$set": [
+            4
+           ]
+          },
+          "keyword": "cascade",
+          "kind": 2,
+          "text": "cascade",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "functions_in": {
+            "$set": [
+             4
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "when you cast this spell"
+          }
+         },
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 221,
+            "text": "cascade"
+           }
+          ],
+          "functions_in": {
+           "$set": [
+            4
+           ]
+          },
+          "keyword": "cascade",
+          "kind": 2,
+          "text": "cascade",
+          "trigger": {
+           "$": "TriggerCondition",
+           "event_kinds": {
+            "$set": [
+             20
+            ]
+           },
+           "functions_in": {
+            "$set": [
+             4
+            ]
+           },
+           "subject": {
+            "$": "ObjectFilter",
+            "source_only": true
+           },
+           "text": "when you cast this spell"
+          }
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "cast_from": {
+          "$set": [
+           1
+          ]
+         },
+         "controller": 1,
+         "is_ability": false,
+         "mana_value": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 7
+          }
+         },
+         "must_be_colorless": true,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "gains cascade"
+       }
+      ],
+      "kind": 3,
+      "text": "Colorless spells you cast from your hand with mana value 7 or greater have \"Cascade, cascade.\""
+     }
+    ],
+    "card_hash": "3f49097111c84601792ecd342c2b2783",
+    "face": 0,
+    "face_name": "Zhulodok, Void Gorger",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Zhulodok, Void Gorger",
+    "oracle_id": "ec726c54-987b-48ed-8ffa-ec73a5e35333"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Zhulodok, Void Gorger",
+  "oracle_id": "ec726c54-987b-48ed-8ffa-ec73a5e35333"
+ }
+]

@@ -10,7 +10,7 @@
  */
 
 import { event, EventKind, eventText, type GameEvent } from "../kernel/events";
-import { attackedPlayerKey, BoardRead, boardStateChanged, logRecord, player, objectDamagedKey, playerDamagedKey, targetedCountKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../kernel/game";
+import { attackedPlayerKey, BoardRead, boardStateChanged, damagedByKey, logRecord, player, objectDamagedKey, playerDamagedKey, targetedCountKey, turnHistoryCountKey, turnHistoryKey, type Game } from "../kernel/game";
 import { Zone } from "../kernel/enums";
 import { NO_OBJECT, NO_PLAYER, type PlayerId } from "../kernel/ids";
 import { increaseSpeed } from "./cr100_game_concepts/player";
@@ -72,6 +72,7 @@ function recordThisTurn(game: Game, e: GameEvent): void {
     // Damage to a creature is filed under its controller too: this is whose it was.
     const dealt = e.objectId === NO_OBJECT ? playerDamagedKey(e.kind, e.player) : objectDamagedKey(e.kind, e.objectId);
     history.set(dealt, (history.get(dealt) ?? 0) + Math.max(0, e.amount));
+    if (e.objectId !== NO_OBJECT && e.amount > 0 && e.source !== NO_OBJECT) history.set(damagedByKey(e.source, e.objectId), 1);
     const excess = e.objectId === NO_OBJECT ? 0 : Number(e.data[0] ?? 0);
     if (excess > 0) {
       tally(history, EventKind.EXCESS_DAMAGE, e.player, excess);

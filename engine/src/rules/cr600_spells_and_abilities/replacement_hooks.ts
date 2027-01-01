@@ -12,7 +12,8 @@ import type { Zone } from "../../kernel/enums";
 import type { GameEvent } from "../../kernel/events";
 import type { Game } from "../../kernel/game";
 import type { GameObject } from "../../kernel/gameobject";
-import type { PlayerId } from "../../kernel/ids";
+import type { ObjectId, PlayerId } from "../../kernel/ids";
+import type { Effect } from "../../ir";
 
 export interface ReplacementHooks {
   /** Whether any replacement effect could apply (a fast path). */
@@ -31,6 +32,8 @@ export interface ReplacementHooks {
   auraLegalHosts(game: Game, obj: GameObject, playerId: PlayerId): number[];
   /** Attach it to one of `hosts`, chosen by its controller. */
   auraAttachAsItEnters(game: Game, aura: GameObject, hosts: number[]): void;
+  /** What else a replacement effect does, about these objects ("instead exile it *and you gain 2 life*", CR 614.1a). */
+  carryOut(game: Game, giver: GameObject, effects: readonly Effect[], about: readonly ObjectId[]): void;
 }
 
 let HOOKS: ReplacementHooks = {
@@ -42,6 +45,7 @@ let HOOKS: ReplacementHooks = {
   auraGovernsEntry: () => false,
   auraLegalHosts: () => [],
   auraAttachAsItEnters: () => {},
+  carryOut: () => {},
 };
 
 export function installReplacementHooks(hooks: Partial<ReplacementHooks>): void {
