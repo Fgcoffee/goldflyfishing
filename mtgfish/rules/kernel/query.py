@@ -30,12 +30,17 @@ class Comparison(IntEnum):
     #: compare with. Zero is even (CR 202.3a, and the card's own reminder).
     EVEN = 6
     ODD = 7
+    #: "With mana value of the chosen quality" (Extinction Event): odd or even,
+    #: as the source recorded. Nothing to compare with either.
+    CHOSEN_PARITY = 8
 
     def holds(self, left: int, right: int) -> bool:
         if self is Comparison.EVEN:
             return left % 2 == 0
         if self is Comparison.ODD:
             return left % 2 != 0
+        if self is Comparison.CHOSEN_PARITY:
+            return False  # asked of the source's record (the engine's matcher)
         if self is Comparison.EQ:
             return left == right
         if self is Comparison.NE:
@@ -58,6 +63,7 @@ class Comparison(IntEnum):
             Comparison.GE: "or greater",
             Comparison.EVEN: "even, whatever",
             Comparison.ODD: "odd, whatever",
+            Comparison.CHOSEN_PARITY: "of the chosen quality, whatever",
         }[self]
 
 
@@ -125,7 +131,9 @@ class ValueKind(IntEnum):
     #: The total power of whatever was consumed to pay this ability's cost.
     #: Station is the reason: "put charge counters equal to that creature's
     #: power" asks about the creature the cost tapped, which nothing else in
-    #: the resolution has any way to name.
+    #: the resolution has any way to name. An operand names the act
+    #: (``restrictions.Act``) the power is used for, where something may say
+    #: to use another number for it (CR 702.184c).
     COST_PAID_POWER = 21
     #: Any other characteristic of what the cost consumed: "the sacrificed
     #: creature's toughness", "the exiled card's mana value". ``operands[0]``
@@ -174,6 +182,9 @@ class ValueKind(IntEnum):
     #: Domain: how many of the five basic land types there are among the
     #: objects matching ``filter`` (CR 305.6, 207.2c).
     BASIC_LAND_TYPES_AMONG = 705006
+    #: "The chosen number" (Talion, the Kindly Lord): what the source recorded
+    #: as it entered, or as its spell or ability resolved. Nothing until then.
+    CHOSEN_NUMBER = 705007
     #: CR 608.2c: "the life lost this way", "the damage dealt this way" - how
     #: much of something the resolving spell or ability has itself done so
     #: far. ``event_kinds`` names the events whose amounts are totalled. Not a
@@ -557,6 +568,9 @@ class PlayerScope(IntEnum):
     #: CR 303.4b: "enchanted player" - the player the source Aura is
     #: attached to. Nobody when the source enchants no player.
     ENCHANTED_PLAYER = 14001
+    #: "The chosen player" (Stuffy Doll, CR 607.2d): who the source's
+    #: controller chose as it entered.
+    PLAYER_CHOSEN_ON_ENTERING = 14003
     #: "At the beginning of the upkeep of enchanted creature's controller":
     #: the controller of the permanent the source is attached to (CR 303.4,
     #: 301.5). Nobody when the source is attached to nothing.
@@ -621,6 +635,7 @@ class PlayerFilter:
             PlayerScope.OPPONENTS_VOTED_ALIKE: "each opponent who voted for a choice you voted for",
             PlayerScope.OPPONENTS_VOTED_OTHERWISE: "each opponent who voted for a choice you didn't vote for",
             PlayerScope.ENCHANTED_PLAYER: "enchanted player",
+            PlayerScope.PLAYER_CHOSEN_ON_ENTERING: "the chosen player",
             PlayerScope.ENCHANTED_PERMANENT_CONTROLLER: "enchanted permanent's controller",
         }
         base = names.get(self.scope, self.scope.name.lower().replace("_", " "))
@@ -652,6 +667,8 @@ class ControllerRelation(IntEnum):
     DEFENDING_PLAYER = 5
     #: CR 303.4b: controlled by the player the source Aura is attached to.
     ENCHANTED_PLAYER = 6
+    #: CR 607.2d: controlled (or, as an owner, owned) by "the chosen player".
+    CHOSEN_PLAYER = 7
 
 
 @dataclass(frozen=True, slots=True)
@@ -1204,6 +1221,11 @@ class ConditionKind(IntEnum):
     CLASS_LEVEL = 9
     #: CR 719.3c: "Solved - ..." functions only while the Case is solved.
     IS_SOLVED = 10
+    #: CR 607.2m: ``counter_type`` is the word chosen as this entered
+    #: ("Khans", of "choose Khans or Dragons").
+    WORD_WAS_CHOSEN = 60702
+    #: CR 722.3a: the permanent has the prepared designation.
+    IS_PREPARED = 72203
     #: CR 702.178a: "Max speed - ..." functions only while the ability's
     #: controller is at maximum speed. A condition rather than an ability word,
     #: because unlike Landfall it genuinely gates whether the ability works.
@@ -1518,6 +1540,10 @@ class Condition:
             return "this is the first time a spell with this name has resolved"
         if kind is ConditionKind.IS_SOLVED:
             return "this case is solved"
+        if kind is ConditionKind.WORD_WAS_CHOSEN:
+            return f"{self.counter_type} was chosen"
+        if kind is ConditionKind.IS_PREPARED:
+            return "it's prepared"
         if kind is ConditionKind.CLASS_LEVEL:
             return f"this class is level {self.constraint}"
         if kind is ConditionKind.COUNTER_COUNT:

@@ -12,6 +12,7 @@ export const ControllerRelation = {
   SPECIFIC: 4,
   DEFENDING_PLAYER: 5,
   ENCHANTED_PLAYER: 6,
+  CHOSEN_PLAYER: 7,
 } as const;
 
 export const PlayerScope = {
@@ -43,6 +44,7 @@ export const PlayerScope = {
   OPPONENTS_VOTED_ALIKE: 701381,
   OPPONENTS_VOTED_OTHERWISE: 701382,
   ENCHANTED_PLAYER: 14001,
+  PLAYER_CHOSEN_ON_ENTERING: 14003,
   ENCHANTED_PERMANENT_CONTROLLER: 14002,
 } as const;
 
@@ -95,6 +97,7 @@ export const ValueKind = {
   COINS_TAILS: 705004,
   TURNS_BEGUN: 705005,
   BASIC_LAND_TYPES_AMONG: 705006,
+  CHOSEN_NUMBER: 705007,
   AMOUNT_THIS_WAY: 7001,
   EVENT_AMOUNT_THIS_TURN: 7002,
   BLOCKERS_OF_SOURCE: 18001,
@@ -118,6 +121,8 @@ export const ConditionKind = {
   EVENT_THIS_TURN: 8,
   CLASS_LEVEL: 9,
   IS_SOLVED: 10,
+  WORD_WAS_CHOSEN: 60702,
+  IS_PREPARED: 72203,
   AT_MAX_SPEED: 16,
   REMEMBERED_MATCHES: 18,
   PLAYER_COUNT: 17,
@@ -171,5 +176,6 @@ export const Comparison = {
   GE: 5,
   EVEN: 6,
   ODD: 7,
+  CHOSEN_PARITY: 8,
 } as const;
 

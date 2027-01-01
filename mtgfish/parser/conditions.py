@@ -70,6 +70,8 @@ def more_conditions(stream: Stream) -> Condition | None:
         _attacking_alone,
         _parity_of_counters,
         _who_controls_it,
+        _prepared,
+        _one_has_the_keyword,
     ):
         mark = stream.mark()
         found = reader(stream)
@@ -954,6 +956,47 @@ def _attacking_alone(stream: Stream) -> Condition | None:
         kind=ConditionKind.OBJECT_COUNT, filter=ObjectFilter(attacking=True), constraint=NumericConstraint.exactly(1), text="nothing else is attacking"
     )
     return Condition(kind=ConditionKind.AND, operands=(it, alone), text="it is attacking alone")
+
+
+def _prepared(stream: Stream) -> Condition | None:
+    """"This creature isn't prepared" (CR 722.3a)."""
+    for who in ("this creature", "this permanent", "this", "it"):
+        if stream.accept_phrase(who):
+            break
+    else:
+        if not stream.accept("it's"):
+            return None
+    negated = stream.accept("isn't") or stream.accept("not") or not stream.accept("is") and not stream.at("prepared")
+    if not stream.accept("prepared"):
+        return None
+    found = Condition(kind=ConditionKind.IS_PREPARED, filter=ObjectFilter(source_only=True), text="this is prepared")
+    return _not(found) if negated else found
+
+
+def _one_has_the_keyword(stream: Stream) -> Condition | None:
+    """"A creature you control has first strike" (Odric, Lunarch Marshal), "a
+    card exiled with it has flying", "enchanted creature has vigilance": there
+    is such an object, with that keyword."""
+    stream.accept("a", "an", "another")
+    spec = parse_object_filter(stream)
+    if spec is None or spec.count is not None or not stream.accept("has"):
+        return None
+    words = stream.peek().lower, f"{stream.peek().lower} {stream.peek(1).lower}"
+    name = next((word for word in reversed(words) if word in _BY_NAME_ALONE), None)
+    if name is None or not stream.accept_phrase(name):
+        return None
+    if stream.at("and", "or", ",") and stream.peek(1).lower in _BY_NAME_ALONE:
+        return None
+    having = Value(kind=ValueKind.COUNT, filter=replace(spec, has_keyword=(*spec.has_keyword, name)))
+    return _compare(having, NumericConstraint.at_least(1), f"{spec.describe()} has {name}")
+
+
+#: Keywords asked for by name alone: no quality (protection, landwalk) or cost (ward) to tell apart.
+_BY_NAME_ALONE = frozenset({
+    "changeling", "deathtouch", "defender", "double strike", "fear", "first strike", "flash", "flying", "haste", "hexproof",
+    "indestructible", "infect", "intimidate", "lifelink", "menace", "prowess", "reach", "shadow", "shroud", "skulk", "trample",
+    "vigilance",
+})
 
 
 def _parity_of_counters(stream: Stream) -> Condition | None:

@@ -2755,6 +2755,7 @@ def _station(instance: KeywordInstance) -> tuple[Ability, ...]:
     * the number of counters is that creature's power, not one.
     """
     from ..cr100_game_concepts.cr118_costs import Cost, CostComponent, CostKind
+    from ..cr500_turn_structure.restrictions import Act
     from ..cr600_spells_and_abilities.effects import Effect, EffectKind
     from ..kernel.enums import CardType
     from ..kernel.query import ControllerRelation, ObjectFilter, Value, ValueKind
@@ -2772,7 +2773,8 @@ def _station(instance: KeywordInstance) -> tuple[Ability, ...]:
                 Effect(
                     EffectKind.ADD_COUNTERS,
                     counter_type="charge",
-                    amount=Value(kind=ValueKind.COST_PAID_POWER),
+                    # Or its toughness, or more, where something says so (CR 702.184c).
+                    amount=Value(kind=ValueKind.COST_PAID_POWER, operands=(Value.of(int(Act.STATION)),)),
                 ),
             ),
             cost=Cost(

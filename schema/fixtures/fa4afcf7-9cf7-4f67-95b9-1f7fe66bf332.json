@@ -73,9 +73,23 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "others-enter-with-additional-counters",
-       "text": "Each other non-Human creature you control enters with an additional +1/+1 counter on it."
+       "kind": 153,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "subtypes_none": [
+         "Human"
+        ],
+        "other_than_source": true,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": 1
+       },
+       "counter_type": "+1/+1",
+       "replacement_kind": 1,
+       "text": "those permanents enter with counters"
       }
      ],
      "text": "Each other non-Human creature you control enters with an additional +1/+1 counter on it."

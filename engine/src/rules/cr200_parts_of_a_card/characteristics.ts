@@ -32,6 +32,8 @@ export interface Characteristics {
   readonly handModifier: number;
   readonly lifeModifier: number;
   readonly text: string;
+  /** "Is every creature type" (Maskwood Nexus), a layer 4 effect's: no list of subtypes says it. */
+  readonly everyCreatureType?: boolean;
   /** CR 712.8c: a transformed permanent keeps its front face's mana value. */
   readonly manaValueFromFront: number | null;
 }
@@ -79,10 +81,13 @@ export function hasType(c: Characteristics, cardType: CardType): boolean {
   return (c.typeLine.types & cardType) !== 0;
 }
 
-/** CR 702.73a: changeling is every creature type, in every zone; another card type's subtype it isn't. */
+/** CR 702.73a: changeling is every creature type, in every zone, as is what an effect says is. */
+export const hasEveryCreatureType = (c: Characteristics): boolean => c.everyCreatureType === true || hasKeyword(c, "Changeling");
+
+/** Every creature type is none of another card type's subtypes. */
 export function hasSubtype(c: Characteristics, subtype: string): boolean {
   if (c.typeLine.subtypes.includes(subtype)) return true;
-  return !NON_CREATURE_SUBTYPES.has(subtype) && hasKeyword(c, "Changeling");
+  return !NON_CREATURE_SUBTYPES.has(subtype) && hasEveryCreatureType(c);
 }
 
 export function hasSupertype(c: Characteristics, supertype: Supertype): boolean {

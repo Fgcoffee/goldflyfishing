@@ -15,7 +15,7 @@ import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type ObjectId } from "../../kernel/ids";
 import { manaComponent } from "../cr100_game_concepts/costs";
 import { flag, ir, list, num } from "../ir_read";
-import { fromIR, increasedBy, isEmpty, manaValue, parseCost, plus, reducedBy, reducedByMana, substituteX, type ManaCost } from "../mana/cost";
+import { fromIR, increasedBy, isEmpty, isGeneric, ManaSymbolKind, manaValue, parseCost, plus, reducedBy, reducedByMana, substituteX, symbol, type ManaCost } from "../mana/cost";
 import { characteristicsOf } from "./layers";
 import { candidatesForEach, targetedNodes } from "./targeting";
 import { castingStatics, staticConditionHolds } from "./total_cost";
@@ -46,7 +46,20 @@ export function activationManaCost(game: Game, source: GameObject, ability: Abil
   // CR 601.2f: reductions in any order, so the ones that stop at one mana first; another can still take the last.
   for (const change of changes) if (change.times < 0 && change.notBelowOne) cost = downToOne(cost, reduced(cost, change));
   for (const change of changes) if (change.times < 0 && !change.notBelowOne) cost = reduced(cost, change);
-  return cost;
+  return ofTheChosenColour(ability) ? inOneColour(cost, source.chosenColor) : cost;
+}
+
+/** "Spend only mana of the chosen color to activate this ability" (Throne of Eldraine). */
+const ofTheChosenColour = (ability: Ability): boolean =>
+  list(ability.effects).some((e) => num(e.kind) === DUMMY && e.rule === "activation-cost-change" && list(e.keywords).includes(CHOSEN_COLOUR_ONLY));
+const CHOSEN_COLOUR_ONLY = "of the chosen color only";
+
+/** The cost with its generic mana, which any mana pays (CR 107.4b), as that many symbols of one colour; none chosen, nothing pays it. */
+function inOneColour(cost: ManaCost, colour: number): ManaCost {
+  const symbols = cost.symbols.flatMap((s) =>
+    isGeneric(s) ? Array.from({ length: s.generic }, () => symbol(ManaSymbolKind.COLORED, { colors: colour as never, text: s.text })) : [s],
+  );
+  return { symbols };
 }
 
 function repeated(cost: ManaCost, change: Change, once: (cost: ManaCost, mana: ManaCost) => ManaCost): ManaCost {

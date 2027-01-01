@@ -19,6 +19,7 @@ import type { CardDef } from "../../kernel/card";
 import { CardType, Color, Layer, Layout, Supertype, Zone } from "../../kernel/enums";
 import { endWhatIsNoLongerYours } from "./durations";
 import { asGivenTo } from "./own_mana_cost";
+import { withChoiceOf } from "../chosen_quality";
 import type { CardTypeLine, FaceDef } from "../../kernel/card";
 import { printedNumber } from "../../kernel/card";
 import { BoardRead, noteBoardRead, type ContinuousEffect, type Game } from "../../kernel/game";
@@ -1135,12 +1136,18 @@ export function applyEffect(game: Game, obj: GameObject, current: Characteristic
     case EK.SWITCH_PT:
       return replaceCharacteristics(current, { power: current.toughness, toughness: current.power });
     case EK.SET_COLOR:
+      if (flag(effect.colors_chosen)) {
+        // "Is the chosen color": what the source recorded; none chosen, no change.
+        const chosen = game.objects.get(ce.source)?.chosenColor ?? 0;
+        return chosen === 0 ? current : replaceCharacteristics(current, { colors: effect.rule === "adds-colours" ? current.colors | chosen : chosen });
+      }
       // CR 105.3: a new colour replaces the old ones, unless the effect gives it "in addition" to its other colours.
       return replaceCharacteristics(current, { colors: effect.rule === "adds-colours" ? current.colors | num(effect.colors) : num(effect.colors) });
     case EK.TEXT_CHANGE:
       return applyTextChange(current, effect);
     case EK.ADD_TYPE: {
       if (effect.rule === "replaces-types") return settingTypesOf(game, ce, current, effect);
+      if (effect.rule === "every-creature-type") return replaceCharacteristics(current, { everyCreatureType: true });
       let subtypes = strs(effect.keywords);
       if (flag(effect.of_chosen_type)) {
         const chosen = game.objects.get(ce.source)?.chosenType ?? "";
@@ -1170,7 +1177,7 @@ export function applyEffect(game: Game, obj: GameObject, current: Characteristic
       return withTypeLine(stripped, line);
     }
     case EK.GRANT_ABILITY: {
-      const granted = [...list(effect.granted_abilities).map((a) => asGivenTo(a, current)), ...strs(effect.keywords).map(keywordAbility)];
+      const granted = [...list(effect.granted_abilities).map((a) => withChoiceOf(game, ce.source, ce.controller, asGivenTo(a, current))), ...strs(effect.keywords).map(keywordAbility)];
       return replaceCharacteristics(current, { abilities: [...current.abilities, ...granted] });
     }
     case EK.REMOVE_ABILITIES: {
@@ -1299,7 +1306,13 @@ function settingTypesOf(game: Game, ce: { source: ObjectId }, current: Character
   let subtypes = strs(effect.keywords);
   if (flag(effect.of_chosen_type)) {
     const chosen = game.objects.get(ce.source)?.chosenType ?? "";
-    subtypes = chosen ? [chosen] : [];
+    if (!chosen) return current; // none chosen: nothing to become
+    subtypes = [chosen];
+    // CR 305.7: a land made another basic land type loses what its old types and its text gave it.
+    if (BASIC_LAND_MANA.has(chosen)) current = replaceCharacteristics(current, { abilities: [] });
+  }
+  if (current.everyCreatureType === true && subtypes.some((s) => creatureTypesOf({ ...current.typeLine, subtypes: [s] }).length > 0)) {
+    current = replaceCharacteristics(current, { everyCreatureType: false }); // CR 205.1a: replaced too
   }
   return withTypeLine(current, settingTypes(current.typeLine, { types: num(effect.types), subtypes }));
 }

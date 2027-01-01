@@ -584,7 +584,7 @@ def _group_choices(effects: list[Effect], joins: list[str]) -> list[Effect] | No
 #: subject left out: "gains flying *and becomes blue*".
 _OBJECT_VERBS = frozenset({
     "becomes", "become", "gains", "gain", "gets", "get", "loses", "lose", "has", "have", "can't", "attacks", "attack",
-    "blocks", "block", "doesn't", "don't", "must", "isn't", "aren't", "is", "are",
+    "blocks", "block", "doesn't", "don't", "must", "isn't", "aren't", "is", "are", "can", "assigns", "assign",
 })
 
 
@@ -3465,6 +3465,9 @@ def _one_quality(stream: Stream):
         if stream.at("that's", "that", "not"):
             return None
         return ObjectFilter(must_be_coloured=True, zones=frozenset())
+    chosen = _chosen_quality(stream)
+    if chosen is not None:
+        return chosen
 
     look = stream.mark()
     spec = parse_object_filter(stream)
@@ -3481,6 +3484,7 @@ def _one_quality(stream: Stream):
         subtypes_all=spec.subtypes_all,
         subtypes_none=spec.subtypes_none,
         is_ability=spec.is_ability,
+        of_chosen_type=spec.of_chosen_type,
         zones=spec.zones,
     )
     if spec != simple or not (
@@ -3489,6 +3493,32 @@ def _one_quality(stream: Stream):
         stream.reset(look)
         return None
     return replace(spec, zones=frozenset())
+
+
+def _chosen_quality(stream: Stream) -> ObjectFilter | None:
+    """"The chosen color", "the chosen player", "each of your opponents" (CR
+    702.16k), "each mana value of the chosen quality": a quality the source
+    recorded, asked of it each time (the engine settles a granted one)."""
+    from ..rules.kernel.query import Comparison, NumericConstraint
+
+    nowhere = frozenset()
+    for said, asked in (
+        ("the chosen color", {"of_chosen_color": True}),
+        ("the last chosen color", {"of_chosen_color": True}),
+        ("the chosen card type", {"of_chosen_type": True}),
+        ("the chosen creature type", {"of_chosen_type": True}),
+        ("the chosen card name", {"of_chosen_name": True}),
+        ("the chosen player", {"controller": ControllerRelation.CHOSEN_PLAYER}),
+        ("each of your opponents", {"controller": ControllerRelation.OPPONENT}),
+        ("each mana value of the chosen quality", {"mana_value": NumericConstraint(Comparison.CHOSEN_PARITY, Value.of(0))}),
+        (
+            "each mana value other than the chosen number",
+            {"mana_value": NumericConstraint(Comparison.NE, Value(kind=ValueKind.CHOSEN_NUMBER))},
+        ),
+    ):
+        if stream.accept_phrase(said):
+            return ObjectFilter(zones=nowhere, **asked)
+    return None
 
 
 def _read_quotation(stream: Stream):
@@ -4201,11 +4231,20 @@ def _add_mana(stream: Stream) -> Effect | None:
     # colour (F70's sibling, F71).
     stream.accept("one")
 
+    look = stream.mark()
+    several = stream.accept_number()
+    if several is not None and several > 1 and stream.at("mana"):
+        repeat = several  # "four mana of the chosen color" (Throne of Eldraine)
+    else:
+        stream.reset(look)
+
     # "one mana of the chosen color", "four mana of the chosen color" - the
     # colour was picked as the permanent entered and is recorded on it, so
     # there is no symbol here to read.
     chosen = _chosen_colour_mana(stream)
-    if chosen is not None:
+    if chosen is None:
+        stream.reset(look)
+    else:
         produced = _replace_amount(chosen, repeat)
         if maker is not None:
             from dataclasses import replace as _replace2
@@ -5370,7 +5409,7 @@ def _cant(stream: Stream) -> Effect | None:
             # "except by" (the filter has no negation).
             look = stream.mark()
             if stream.accept("by") and not stream.at("more", "two"):
-                blockers = parse_object_filter(stream)
+                blockers = _either_kind(stream) or parse_object_filter(stream)
                 if blockers is None or blockers.up_to or (blockers.count is not None and blockers.count != Value.of(1)):
                     stream.reset(look)
                 else:
@@ -5459,6 +5498,65 @@ def _bans(stream: Stream) -> Effect | None:
     from .bans import bans
 
     return bans(stream)
+
+
+def _either_kind(stream: Stream) -> ObjectFilter | None:
+    """"Creatures with power 2 or less and/or Walls" (Doorman), to the end of the sentence."""
+    from .bans import _things
+
+    mark = stream.mark()
+    words = []
+    while not stream.done and not stream.at("."):
+        words.append(stream.next().text)
+    kinds = _things(" ".join(words)) if "and or" in " ".join(words) else None
+    if kinds is None:
+        stream.reset(mark)
+    return kinds
+
+
+@clause("becomes-prepared")
+def _becomes_prepared(stream: Stream) -> Effect | None:
+    """"This creature becomes prepared", "each creature you control becomes
+    prepared" (CR 722.3a), "it becomes unprepared" (CR 722.3b)."""
+    subject, targeted = parse_target(stream)
+    if subject is None or not stream.accept("becomes", "become"):
+        return None
+    how = stream.peek().lower
+    if not stream.accept("prepared", "unprepared"):
+        return None
+    return Effect(
+        EffectKind.BECOME_PREPARED, targets=subject, is_targeted=targeted, text=f"becomes {how}",
+        keywords=("unprepared",) if how == "unprepared" else (),
+    )
+
+
+@clause("mana-spent-rider")
+def _mana_spent_rider(stream: Stream) -> Effect | None:
+    """"When you spend this mana to cast a Dragon creature spell, you gain 2 life"."""
+    from .mana_riders import mana_rider
+
+    return mana_rider(stream)
+
+
+@clause("spend-only-the-chosen-colour")
+def _spend_only_the_chosen_colour(stream: Stream) -> Effect | None:
+    """"Spend only mana of the chosen color to activate this ability" (Throne
+    of Eldraine): of how its cost is paid (CR 602.2b), nothing on resolution."""
+    if not stream.accept_phrase("spend only mana of the chosen color to activate this ability"):
+        return None
+    return Effect(
+        EffectKind.DUMMY, rule="activation-cost-change", keywords=("of the chosen color only",),
+        text="spend only mana of the chosen color to activate this ability",
+    )
+
+
+@clause("as-though")
+def _as_though(stream: Stream) -> Effect | None:
+    """"... can attack this turn as though it didn't have defender", "... assigns
+    combat damage equal to its toughness rather than its power" (``as_though``)."""
+    from .as_though import as_though
+
+    return as_though(stream)
 
 
 def _cant_restriction(act, subject, protected_by_act):
@@ -8929,6 +9027,9 @@ _THIS_TURN_EVENTS: tuple[tuple[tuple[str, ...], str, bool, tuple[str, ...]], ...
     # "if you've committed a crime this turn" (CR 700.13): both engines
     # announce each one as it happens.
     (("committed a crime",), "CRIME_COMMITTED", True, ()),
+    (("scried or surveilled",), "SCRIED|SURVEILLED", True, ()),
+    (("surveilled",), "SURVEILLED", True, ()),
+    (("scried",), "SCRIED", True, ()),
 )
 
 
@@ -9066,7 +9167,7 @@ def _happened_this_turn(stream: Stream):
                     players=each,
                     constraint=constraint,
                     counter_type="count" if counting else "",
-                    event_kinds=(int(getattr(EventKind, event_name)),),
+                    event_kinds=tuple(int(EventKind[name]) for name in event_name.split("|")),
                     text=f"{phrase} ... this turn",
                 )
                 for each in players
@@ -10040,13 +10141,21 @@ def _choose_a_type(stream: Stream) -> Effect | None:
         return Effect(
             EffectKind.CHOOSE_QUALITY,
             players=YOU,
-            keywords=("card type",),
+            keywords=("card type", *listed),
             text="choose a card type",
         )
     stream.reset(look)
 
     restriction: tuple[str, ...] = ()
-    if stream.accept_phrase("nonland card name"):
+    if stream.accept_phrase("odd or even"):
+        kind = "odd or even"
+    elif stream.tokens[0].lower == "as" and stream.accept("player", "opponent"):
+        # "As this enters, choose a player" (Stuffy Doll): kept by the
+        # permanent. A spell's own "choose an opponent" is for its next words.
+        kind = stream.tokens[stream.pos - 1].lower
+    elif (span := _number_span(stream)) is not None:
+        kind, restriction = "number", span
+    elif stream.accept_phrase("nonland card name"):
         # Pithing Needle, Meddling Mage: the engine records the name
         # (CHOOSE_QUALITY "card name", obj.chosenName); "nonland" narrows the
         # menu and rides along as a second keyword.
@@ -10061,6 +10170,9 @@ def _choose_a_type(stream: Stream) -> Effect | None:
         kind, restriction = "land type", ("basic",)
     elif stream.accept_phrase("creature type"):
         kind = "creature type"
+    elif stream.accept_phrase("permanent type"):
+        # CR 110.4: the six types a permanent may have.
+        kind, restriction = "card type", ("Artifact", "Battle", "Creature", "Enchantment", "Land", "Planeswalker")
     elif stream.accept_phrase("card type"):
         kind = "card type"
     elif stream.accept_phrase("land type"):
@@ -10079,7 +10191,7 @@ def _choose_a_type(stream: Stream) -> Effect | None:
         else:
             stream.reset(look)
     else:
-        return None
+        return _choose_a_word(stream)
 
     # This used to be a CHOOSE_MODE with no children: an effect that recorded
     # nothing, so "the chosen type" in a later sentence had nothing to read.
@@ -10089,6 +10201,61 @@ def _choose_a_type(stream: Stream) -> Effect | None:
         keywords=(kind, *restriction),
         text=f"choose a {kind}",
     )
+
+
+def _number_span(stream: Stream) -> tuple[str, ...] | None:
+    """"Choose a number", "a number between 1 and 10", "a number greater than
+    0": the least and, if there is one, the greatest it may be (CR 107.1)."""
+    mark = stream.mark()
+    if not stream.accept("number"):
+        return None
+    if stream.accept("between"):
+        least = stream.accept_number()
+        most = stream.accept_number() if stream.accept("and") else None
+        if least is not None and most is not None:
+            return (str(least), str(most))
+        stream.reset(mark)
+        return None
+    if stream.accept_phrase("greater than"):
+        over = stream.accept_number()
+        if over is not None:
+            return (str(over + 1),)
+        stream.reset(mark)
+        return None
+    return ("0",)
+
+
+_COLOUR_NAMES = ("white", "blue", "black", "red", "green")
+_BASIC_TYPES = ("Plains", "Island", "Swamp", "Mountain", "Forest")
+
+
+def _choose_a_word(stream: Stream) -> Effect | None:
+    """"Choose Khans or Dragons" (the Sieges): an anchor word (CR 607.2m),
+    which the abilities after it ask about. "Choose black or red", "choose
+    Island or Swamp": of a colour or a land type, those two."""
+    words = []
+    while True:
+        token = stream.peek()
+        if token.kind is not TokenKind.WORD or (words and words[-1] == "or") or token.lower == "or":
+            return None
+        words.append(stream.next().text)
+        if stream.at("."):
+            break
+        joined = stream.accept(",")
+        if not stream.accept("or") and not joined:
+            return None
+    if len(words) < 2:
+        return None
+    if all(word.lower() in _COLOUR_NAMES for word in words):
+        kind = "color"
+        words = [f"not {colour}" for colour in _COLOUR_NAMES if colour not in {w.lower() for w in words}]
+    elif all(word in _BASIC_TYPES for word in words):
+        kind = "land type"
+    elif all(word[:1].isupper() for word in words):
+        kind = "word"
+    else:
+        return None
+    return Effect(EffectKind.CHOOSE_QUALITY, players=YOU, keywords=(kind, *words), text=f"choose a {kind}")
 
 
 def _narrowed_card_name(stream: Stream) -> tuple[str, ...] | None:
@@ -10105,24 +10272,25 @@ def _narrowed_card_name(stream: Stream) -> tuple[str, ...] | None:
     return None
 
 
-def _listed_card_types(stream: Stream) -> bool:
-    """A written-out menu of card types: "artifact, creature, or enchantment"."""
+def _listed_card_types(stream: Stream) -> tuple[str, ...]:
+    """A written-out menu of card types, "artifact, creature, or
+    enchantment": those on it, or none for a single one."""
     from .nouns import TYPE_WORDS
 
-    seen = 0
+    seen = []
     while True:
         stream.accept("or", "and")
         word = stream.peek().lower
         if word not in TYPE_WORDS:
             break
         stream.next()
-        seen += 1
+        seen.append(word.capitalize())
         look = stream.mark()
         stream.skip_punct(",")
         if not stream.at("or", "and") and stream.peek().lower not in TYPE_WORDS:
             stream.reset(look)
             break
-    return seen >= 2
+    return tuple(seen) if len(seen) >= 2 else ()
 
 
 def _colour_word(stream: Stream) -> bool:
@@ -11336,11 +11504,13 @@ def _in_addition_to_types(stream: Stream) -> Effect | None:
     # "This creature is *the chosen type* in addition to its other types."
     # The type is not named on the card - it was chosen as the permanent
     # entered - so there is no noun phrase here to read, only a reference.
-    if stream.accept_phrase("the chosen type"):
-        if not (
-            stream.accept_phrase("in addition to its other types")
-            or stream.accept_phrase("in addition to its other creature types")
-        ):
+    if stream.accept_phrase("the chosen type") or stream.accept_phrase("the chosen creature type"):
+        keeps = any(
+            stream.accept_phrase(f"in addition to {whose} other {kinds}")
+            for whose in ("its", "their")
+            for kinds in ("types", "creature types")
+        )
+        if not keeps and not stream.at(".") and not stream.done:
             stream.reset(mark)
             return None
         return Effect(
@@ -11350,16 +11520,36 @@ def _in_addition_to_types(stream: Stream) -> Effect | None:
             of_chosen_type=True,
             duration=_duration(stream),
             is_targeted=targeted,
-            text="is the chosen type in addition to its other types",
+            # CR 205.1a: without "in addition", it replaces those of its kind.
+            rule="" if keeps else _REPLACES_TYPES,
+            text="is the chosen type" + (" in addition to its other types" if keeps else ""),
+        )
+    if stream.accept_phrase("the chosen color"):
+        keeps = stream.accept_phrase("in addition to its other colors") or stream.accept_phrase("in addition to their other colors")
+        return Effect(
+            EffectKind.SET_COLOR,
+            targets=targets,
+            colors_chosen=True,
+            duration=_duration(stream),
+            is_targeted=targeted,
+            rule="adds-colours" if keeps else "",  # CR 105.3
+            text="is the chosen color" + (" in addition to its other colors" if keeps else ""),
+        )
+    if stream.accept_phrase("every creature type") or stream.accept_phrase("all creature types"):
+        # Every one there is, as changeling (CR 702.73a) but in layer 4: no
+        # list of subtypes says that.
+        return Effect(
+            EffectKind.ADD_TYPE,
+            targets=targets,
+            types=CardType.NONE,
+            duration=_duration(stream),
+            is_targeted=targeted,
+            rule="every-creature-type",
+            text="is every creature type",
         )
 
     # "every basic land type" - all of them, rather than a named one.
     every = stream.accept_phrase("every basic land type")
-    if stream.at_phrase("every creature type") or stream.at_phrase("all creature types"):
-        # Every creature type there is: no list of subtypes says that, and
-        # read as none (as it was), it added nothing. Left unread.
-        stream.reset(mark)
-        return None
     spec = None if every else parse_object_filter(stream)
     if spec is None and not every:
         stream.reset(mark)
@@ -11950,6 +12140,50 @@ def _others_enter_tapped(stream: Stream) -> Effect | None:
         replacement_kind=int(kind),
         targets=spec,
         text="those permanents enter " + word,
+    )
+
+
+@clause("others-enter-with-counters")
+def _others_enter_with_counters(stream: Stream) -> Effect | None:
+    """"Each other Angel you control enters with an additional +1/+1 counter on
+    it for each Angel you already control" (CR 614.1c): said of whatever
+    enters, by a permanent or for the turn. What is counted is counted as it
+    enters, without it ("already"); "it" and "them" are the one entering."""
+    from ..rules.cr600_spells_and_abilities.cr614_replacement import ReplacementKind
+    from .nouns import parse_for_each
+
+    mark = stream.mark()
+    spec = parse_object_filter(stream)
+    if spec is None or spec.source_only or spec.remembered or not stream.accept("enter", "enters") or not stream.accept("with"):
+        stream.reset(mark)
+        return None
+    if stream.accept_phrase("an additional X"):
+        token = stream.next()
+        put = (Value(kind=ValueKind.X), token.text) if token.kind is TokenKind.PT and stream.accept("counters") else None
+    else:
+        put = _how_many_counters(stream, said_later=True)
+    if put is None or not (stream.accept_phrase("on it") or stream.accept_phrase("on them")):
+        stream.reset(mark)
+        return None
+    amount, counter = put
+    if amount is A_NUMBER:
+        amount = parse_value(stream) if stream.accept_phrase("equal to") else None
+    else:
+        each = parse_for_each(stream)
+        if each is not None:
+            if each.of_affected:
+                each = replace(each, of_affected=False, filter=ObjectFilter(remembered=True))
+            amount = each if amount == Value.of(1) else Value(kind=ValueKind.PRODUCT, operands=(amount, each))
+    if amount is None:
+        stream.reset(mark)
+        return None
+    return Effect(
+        EffectKind.REPLACEMENT,
+        replacement_kind=int(ReplacementKind.ENTERS_WITH_COUNTERS),
+        targets=spec,
+        counter_type=counter,
+        amount=amount,
+        text="those permanents enter with counters",
     )
 
 
@@ -15408,11 +15642,21 @@ def _damage_event(stream: Stream):
 #: player being dealt damage is an opponent.
 _RECIPIENT_PLAYERS = (
     ("enchanted player", PlayerScope.ENCHANTED_PLAYER),
+    ("the chosen player", PlayerScope.PLAYER_CHOSEN_ON_ENTERING),
     ("you", PlayerScope.YOU),
     ("an opponent", PlayerScope.OPPONENT),
     ("a player", PlayerScope.EACH_PLAYER),
     ("player", PlayerScope.EACH_PLAYER),
 )
+
+
+#: "They" beside the player the same recipient names.
+_RECIPIENTS_OWN = {
+    PlayerScope.PLAYER_CHOSEN_ON_ENTERING: ControllerRelation.CHOSEN_PLAYER,
+    PlayerScope.ENCHANTED_PLAYER: ControllerRelation.ENCHANTED_PLAYER,
+    PlayerScope.YOU: ControllerRelation.YOU,
+    PlayerScope.OPPONENT: ControllerRelation.OPPONENT,
+}
 
 
 def _damage_recipient(stream: Stream):
@@ -15443,6 +15687,10 @@ def _damage_recipient(stream: Stream):
                 players = PlayerFilter(PlayerScope.EACH_PLAYER)
                 spec = replace(spec, includes_players=False)
             subject = replace(spec, count=None, up_to=False)
+            whose = _RECIPIENTS_OWN.get(players.scope) if players is not None else None
+            if whose is not None and subject.controller is ControllerRelation.SPECIFIC:
+                # "to the chosen player or a permanent they control"
+                subject = replace(subject, controller=whose)
         if stream.accept("or"):
             continue
         # "to a creature, battle, or opponent" (Disciples of the Inferno):

@@ -20,7 +20,7 @@ import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { choice } from "../../kernel/random";
 import { CostKind, EXILE_ZONES, componentKind, requiredAmount } from "../cr100_game_concepts/costs";
-import { Act, canBeSacrificed, prohibited } from "../cr500_turn_structure/restrictions";
+import { Act, canBeSacrificed, powerFor, prohibited } from "../cr500_turn_structure/restrictions";
 import { charsManaValue, hasSubtype, isCreature } from "../cr200_parts_of_a_card/characteristics";
 import { flag } from "../ir_read";
 import { CastError } from "./cast_error";
@@ -63,7 +63,6 @@ export function componentAmount(game: Game, component: CostComponent, playerId: 
   return requiredAmount(component, evaluated, hooks.wasUndeterminable());
 }
 
-const powerOf = (game: Game, obj: GameObject): number => Math.max(0, characteristicsOf(game, obj).power ?? 0);
 const byManaValueThenId = (game: Game) => (a: GameObject, b: GameObject): number =>
   charsManaValue(characteristicsOf(game, a)) - charsManaValue(characteristicsOf(game, b)) || a.id - b.id;
 
@@ -165,7 +164,7 @@ export function creaturesWithTotalPower(game: Game, untapped: readonly GameObjec
   // "Can't attack, block, or crew Vehicles" (Bound in Gold; CR 702.122a).
   const vehicle = crewing !== null && hasSubtype(characteristicsOf(game, crewing), "Vehicle");
   const candidates = untapped.filter((obj) => !vehicle || prohibited(game, Act.CREW, { obj }) === null);
-  const power = new Map(candidates.map((o) => [o.id, powerOf(game, o)]));
+  const power = new Map(candidates.map((o) => [o.id, Math.max(0, powerFor(game, vehicle ? Act.CREW : Act.SADDLE, o))]));
   const sum = [...power.values()].reduce((a, b) => a + b, 0);
   if (sum < needed) return null;
   const alone = candidates.filter((o) => power.get(o.id)! >= needed).sort((a, b) => power.get(a.id)! - power.get(b.id)! || a.id - b.id);

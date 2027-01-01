@@ -87,9 +87,13 @@ def sentences(text: str) -> list[str] | None:
         return None
     claims = _claims(bare[subject.end() :])
     named = _NAMED_IN_LEAD.match(lead)
-    if said_of == ["it"] and named is not None:
+    spelled_out = said_of == ["it"] and named is not None
+    if spelled_out:
         said_of = [named.group(1)]  # "As long as enchanted creature is blue, it gets +1/+1 and can't be blocked"
-    if len(said_of) * len(claims) < 2 or (len(claims) > 1 and re.search(r"\bif\b", claims[-1])):
+    sturdy = _STURDY_IN_LEAD.fullmatch(lead)
+    if said_of == ["it"] and sturdy is not None:
+        said_of, lead, spelled_out = [f"{sturdy.group(1)} with toughness greater than its power"], "", True
+    if (len(said_of) * len(claims) < 2 and not spelled_out) or (len(claims) > 1 and re.search(r"\bif\b", claims[-1])):
         return None
     out = []
     for who in said_of:
@@ -107,6 +111,8 @@ def sentences(text: str) -> list[str] | None:
 
 #: "As long as *enchanted creature* is blue, it ...".
 _NAMED_IN_LEAD = re.compile(r"As long as ((?:this|enchanted|equipped)(?: [a-z]+)?) (?:is|has|isn't)\b", re.IGNORECASE)
+#: "As long as *equipped creature*'s toughness is greater than its power, it ..." (Bark of Doran).
+_STURDY_IN_LEAD = re.compile(r"As long as ((?:enchanted|equipped) creature)'s toughness is greater than its power, ", re.IGNORECASE)
 _OPENS_WITH_ONE = re.compile(r"((?:this|enchanted|equipped) ?(?:[a-z]+(?= (?:is|has|gets|can't|loses|doesn't)))?) ?(?:is|has|gets|can't|loses|doesn't) ", re.IGNORECASE)
 
 

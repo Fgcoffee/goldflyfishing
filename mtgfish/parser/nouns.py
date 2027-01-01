@@ -348,6 +348,10 @@ def parse_object_filter(stream: Stream) -> ObjectFilter | None:
                     spec = replace(spec, owner=ControllerRelation.SPECIFIC)
             else:
                 spec = replace(spec, remembered=True, this_way=participle.lower)
+                if theirs and participle.lower == "discarded":
+                    # "3 minus the number of cards they discarded this way"
+                    # (Mind Bomb): each player's own.
+                    spec = replace(spec, owner=ControllerRelation.SPECIFIC)
         else:
             stream.reset(look)
     else:
@@ -1642,7 +1646,7 @@ def _ownership(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
     ):
         return replace(spec, controller=ControllerRelation.OPPONENT)
 
-    if stream.accept_phrase("you control"):
+    if stream.accept_phrase("you control") or stream.accept_phrase("you already control"):
         return replace(spec, controller=ControllerRelation.YOU)
     if stream.accept_phrase("you own"):
         return replace(spec, owner=ControllerRelation.YOU)
@@ -1676,6 +1680,8 @@ def _ownership(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         return replace(spec, owner=ControllerRelation.SPECIFIC)
     if stream.beside_a_target and stream.accept_phrase("its controller controls"):
         return replace(spec, controller=ControllerRelation.SPECIFIC)
+    if stream.accept_phrase("the chosen player controls"):
+        return replace(spec, controller=ControllerRelation.CHOSEN_PLAYER)
     if stream.accept_phrase("enchanted player controls"):
         return replace(spec, controller=ControllerRelation.ENCHANTED_PLAYER)
 
@@ -1819,6 +1825,20 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
                 if attribute == "power"
                 else replace(spec, toughness=constraint)
             )
+            continue
+
+        if stream.at_phrase("with mana value , power , or toughness"):
+            # Talion, the Kindly Lord: any of them is.
+            stream.next()
+            asked = []
+            while stream.accept("or") or stream.at("mana", "power", "toughness"):
+                asked.append("mana_value" if stream.accept_phrase("mana value") else stream.next().lower)
+                stream.skip_punct(",")
+            constraint = _comparison(stream)
+            if constraint is None or spec.any_of:
+                stream.reset(mark)
+                return spec
+            spec = replace(spec, any_of=tuple(ObjectFilter(**{one: constraint}) for one in asked))
             continue
 
         if stream.accept_phrase("with mana value"):
@@ -2197,6 +2217,8 @@ def _comparison(stream: Stream) -> NumericConstraint | None:
     # counted quantity rather than a literal, and the whole point of the card
     # is that it moves.
     mark = stream.mark()
+    if stream.accept_phrase("of the chosen quality"):  # odd or even (Extinction Event)
+        return NumericConstraint(Comparison.CHOSEN_PARITY, Value.of(0))
     # "less than or equal to" and "greater than or equal to" have to be tried
     # before their prefixes, or "less than" matches and the "or equal to"
     # half is left behind - which fails the whole noun phrase.
@@ -2344,6 +2366,9 @@ _PLAYER_PHRASES: tuple[tuple[str, PlayerScope], ...] = (
     # CR 303.4: the player an Aura with "enchant player" is attached to.
     ("enchanted player's", PlayerScope.ENCHANTED_PLAYER),
     ("enchanted player", PlayerScope.ENCHANTED_PLAYER),
+    # CR 607.2d: the player chosen as this entered.
+    ("the chosen player's", PlayerScope.PLAYER_CHOSEN_ON_ENTERING),
+    ("the chosen player", PlayerScope.PLAYER_CHOSEN_ON_ENTERING),
     # "That creature's controller", "That land's controller" - the possessive
     # names an object the sentence already referred to, and the tokenizer
     # keeps it whole, so each form has to be listed.
@@ -2786,6 +2811,8 @@ def _arithmetic_tail(stream: Stream, value: Value) -> Value:
             return value
 
         operand = _plain_number(stream)
+        if operand is None and kind is ValueKind.DIFFERENCE:
+            operand = parse_value(stream)  # "3 minus the number of cards in their hand" (The Rack)
         if operand is None:
             stream.reset(mark)
             return value
@@ -3268,6 +3295,12 @@ def _in_a_players_zone(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         if zone is not None and zone is not Zone.BATTLEFIELD:
             return replace(spec, zones=frozenset({zone}), owner=ControllerRelation.SPECIFIC)
         stream.reset(look)
+    if stream.accept_phrase("the chosen player's"):
+        zone = parse_zone(stream)
+        if zone is not None and zone is not Zone.BATTLEFIELD:
+            return replace(spec, zones=frozenset({zone}), owner=ControllerRelation.CHOSEN_PLAYER)
+        stream.reset(mark)
+        return spec
     owner, _ = parse_player_filter(stream)
     zone = parse_zone(stream)
     if zone is None:
@@ -3501,6 +3534,10 @@ def _counted_noun(stream: Stream) -> Value | None:
         # CR 903.8; "your commander" is each of them, their casts together.
         return Value(kind=ValueKind.COMMANDER_CASTS, players=PlayerFilter(PlayerScope.YOU))
     stream.reset(mark)
+    if (stream.accept("time", "times")) and stream.accept_phrase("it's been cast from the command zone this game"):
+        # The one commander's (Opal Palace, Study Hall).
+        return Value(kind=ValueKind.COMMANDER_CASTS, players=PlayerFilter(PlayerScope.YOU), filter=ObjectFilter(remembered=True))
+    stream.reset(mark)
     if stream.accept_phrase("opponents you have") or stream.accept_phrase("opponent you have"):
         return Value(kind=ValueKind.PLAYER_COUNT, players=PlayerFilter(PlayerScope.EACH_OPPONENT))
     if stream.accept_phrase("creatures in your party") or stream.accept_phrase("creature in your party"):
@@ -3710,6 +3747,10 @@ def parse_value(stream: Stream) -> Value | None:
         stream.reset(mark)
         return None
 
+    for said in ("the chosen number", "the last chosen number", "the number chosen"):
+        if stream.accept_phrase(said):
+            return _arithmetic_tail(stream, Value(kind=ValueKind.CHOSEN_NUMBER))
+
     this_way = _amount_this_way(stream)
     if this_way is not None:
         return this_way
@@ -3824,6 +3865,11 @@ def parse_value(stream: Stream) -> Value | None:
             operand = parse_value(stream)
             if operand is not None and not operand.is_constant:
                 return Value(kind=ValueKind.SUM, operands=(Value.of(amount), operand))
+            stream.reset(look)
+        elif stream.accept("minus"):  # "3 minus the number of cards in their hand" (The Rack)
+            operand = parse_value(stream)
+            if operand is not None and not operand.is_constant:
+                return Value(kind=ValueKind.DIFFERENCE, operands=(Value.of(amount), operand))
             stream.reset(look)
         # "discard one of them" - the count is the whole quantity and "of
         # them" says which pile, which the effect already knows.

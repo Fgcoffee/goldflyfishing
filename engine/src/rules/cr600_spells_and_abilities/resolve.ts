@@ -63,13 +63,14 @@ import {
   type Game,
   zoneList,
 } from "../../kernel/game";
-import { becomePrepared } from "../cr700_additional_rules/preparation";
+import { becomePrepared, becomeUnprepared } from "../cr700_additional_rules/preparation";
 import { becomeDay, becomeNight, takeInitiative } from "../cr700_additional_rules/designations";
 import { mayBeAttachedTo } from "../cr700_additional_rules/sba";
 import { addCounters as putObjectCounters, counterCount, isLive, isPermanent, latestObject, ObjectKind, objectText, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
 import { allocateTimestamp, isPlayerTarget, NO_OBJECT, NO_PLAYER, targetPlayer, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { charsManaValue, hasKeyword, hasSubtype, hasSupertype, isCreature, isLand } from "../cr200_parts_of_a_card/characteristics";
+import { charsManaValue, hasKeyword, hasSubtype, hasSupertype, hasType, isCreature, isLand } from "../cr200_parts_of_a_card/characteristics";
+import { withChoiceOf } from "../chosen_quality";
 import { creatureTypesOf, type TypeLine } from "../cr200_parts_of_a_card/typeline";
 import {
   addCounters,
@@ -1357,16 +1358,22 @@ function doAddMana(resolution: Resolution, effect: Effect): void {
   } else {
     addMana(pool, manaKind(Color.NONE, { snow, restriction, from }), countOf(resolution, effect));
   }
-  emit(game, event(EventKind.MANA_ADDED, { player: resolution.controller, source: resolution.source }));
 }
+/** One MANA_ADDED for each player given mana, its data the colours of it. */
 registerExecutor(EK.ADD_MANA, (resolution, effect) => {
   // What was added, for "you don't lose this mana" (rules/dummies.ts).
   const before = resolution.game.players.map((p) => new Map(poolSnapshot(p.manaPool).map(([k, n]) => [manaKindKey(k), n])));
   doAddMana(resolution, effect);
   resolution.game.players.forEach((p, i) => {
+    const colours = new Set<number>();
     for (const [kind, n] of poolSnapshot(p.manaPool)) {
       const added = n - (before[i]!.get(manaKindKey(kind)) ?? 0);
-      if (added > 0) resolution.manaAdded.push([p.id, kind, added]);
+      if (added <= 0) continue;
+      resolution.manaAdded.push([p.id, kind, added]);
+      colours.add(kind.color as number);
+    }
+    if (colours.size > 0) {
+      emit(resolution.game, event(EventKind.MANA_ADDED, { player: p.id, source: resolution.source, data: [...colours].sort((a, b) => a - b) }));
     }
   });
 });
@@ -3254,6 +3261,15 @@ function whileItsSourceStarts(resolution: Resolution, duration: number): boolean
 /** Create a continuous effect from a resolving spell or ability (CR 611.2), timestamped now. */
 export function registerContinuous(resolution: Resolution, effect: Effect): void {
   const game = resolution.game;
+  if (num(effect.kind) === ir("EffectKind.GRANT_ABILITY") && list(effect.granted_abilities).length > 0) {
+    // "Protection from the chosen color", "from each of your opponents": known now (CR 608.2h).
+    effect = { ...effect, granted_abilities: list(effect.granted_abilities).map((a) => withChoiceOf(game, resolution.source, resolution.controller, a)) };
+  }
+  if (num(effect.kind) === ir("EffectKind.SET_COLOR") && flag(effect.colors_chosen)) {
+    const chosen = game.objects.get(resolution.source)?.chosenColor ?? 0;
+    if (chosen === 0) return;
+    effect = { ...effect, colors_chosen: false, colors: chosen as never };
+  }
   const duration = num(effect.duration) || Duration.PERMANENT;
   // CR 611.2b: "If the 'for as long as' duration never starts, the effect does nothing."
   if (!whileItsSourceStarts(resolution, duration)) return;
@@ -4978,7 +4994,11 @@ registerExecutor(ir("EffectKind.RESTART_GAME"), (resolution) => {
 
 /** CR 722.3a, c: a permanent with a prepare spell becomes prepared. */
 registerExecutor(ir("EffectKind.BECOME_PREPARED"), (resolution, effect) => {
-  for (const obj of objectsOf(resolution, effect)) becomePrepared(resolution.game, obj);
+  const un = list(effect.keywords).includes("unprepared"); // CR 722.3b
+  for (const obj of objectsOf(resolution, effect)) {
+    if (un) becomeUnprepared(resolution.game, obj.id);
+    else becomePrepared(resolution.game, obj);
+  }
 });
 
 // -- choosing a quality (CR 614.1b) ---------------------------------------------------------------
@@ -5005,6 +5025,9 @@ registerExecutor(ir("EffectKind.CHOOSE_QUALITY"), (resolution, effect) => {
     if (picked != null) {
       if (kind === "color") obj.chosenColor = Number(picked);
       else if (kind === "card name") obj.chosenName = String(picked);
+      else if (kind === "word" || kind === "odd or even") obj.chosenWord = String(picked);
+      else if (kind === "number") obj.chosenNumber = Number(picked);
+      else if (kind === "player" || kind === "opponent") obj.chosenPlayer = Number(picked) as PlayerId;
       else obj.chosenType = String(picked);
       invalidateAllCharacteristics(game);
       return;
@@ -5012,9 +5035,52 @@ registerExecutor(ir("EffectKind.CHOOSE_QUALITY"), (resolution, effect) => {
   }
   if (kind === "color") obj.chosenColor = commonestColour(game, resolution.controller, barred);
   else if (kind === "card name") obj.chosenName = commonestOpposingName(game, resolution.controller, barred); // CR 201.4 stand-in
-  else obj.chosenType = commonestSubtype(game, resolution.controller, kind);
+  else if (kind === "word") obj.chosenWord = barred[0] ?? "";
+  else if (kind === "odd or even") obj.chosenWord = likelierParity(game, resolution.controller);
+  else if (kind === "number") obj.chosenNumber = likelyNumber(game, resolution.controller, obj, barred.map(Number));
+  else if (kind === "player" || kind === "opponent") obj.chosenPlayer = healthiestOpponent(game, resolution.controller);
+  else if (kind === "land type" && barred.length > 0 && !barred.includes("basic")) obj.chosenType = barred[0]!; // "choose Island or Swamp"
+  else obj.chosenType = commonestSubtype(game, resolution.controller, kind, kind === "card type" ? barred : []);
   invalidateAllCharacteristics(game);
 });
+
+/** With no agent: the opponent with the most life, the first in turn order among equals. */
+function healthiestOpponent(game: Game, controller: PlayerId): PlayerId {
+  const others = apnapOrder(game).filter((p) => p !== controller);
+  return others.reduce((best, p) => (player(game, p).life > player(game, best).life ? p : best), others[0] ?? NO_PLAYER);
+}
+
+/** With no agent: the parity more of the opponents' creatures than of the chooser's own have. */
+function likelierParity(game: Game, controller: PlayerId): string {
+  let odd = 0;
+  for (const id of game.battlefield) {
+    const obj = game.objects.get(id);
+    if (obj === undefined || !isCreature(characteristicsOf(game, obj))) continue;
+    odd += (obj.controller === controller ? -1 : 1) * (charsManaValue(characteristicsOf(game, obj)) % 2 !== 0 ? 1 : -1);
+  }
+  return odd > 0 ? "odd" : "even";
+}
+
+/**
+ * With no agent: for a permanent, the mana value most nonland permanents and
+ * commanders of the opponents have; for a spell or a passing ability, the
+ * least that spares every creature of the chooser's. Within the bounds given.
+ */
+function likelyNumber(game: Game, controller: PlayerId, obj: GameObject, [least = 0, most = 20]: readonly number[]): number {
+  const within = (n: number): number => Math.min(Math.max(n, least), most);
+  const mine = [...game.battlefield].map((id) => game.objects.get(id)!).filter((o) => o !== undefined);
+  if (obj.zone !== Zone.BATTLEFIELD) {
+    return within(1 + Math.max(0, ...mine.filter((o) => o.controller === controller && isCreature(characteristicsOf(game, o))).map((o) => characteristicsOf(game, o).power ?? 0)));
+  }
+  const counts = new Map<number, number>();
+  for (const o of [...mine, ...game.command.map((id) => game.objects.get(id)!)]) {
+    if (o === undefined || o.controller === controller || o.card === null || hasType(characteristicsOf(game, o), CardType.LAND)) continue;
+    const n = charsManaValue(characteristicsOf(game, o));
+    if (n >= least && n <= most) counts.set(n, (counts.get(n) ?? 0) + 1);
+  }
+  const [best] = [...counts].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  return best === undefined ? within(3) : best[0];
+}
 
 const byCountThenName = (a: [string, number], b: [string, number]): number => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
 
@@ -5050,19 +5116,19 @@ function qualitiesOf(typeLine: TypeLine, kind: string): readonly string[] {
 }
 
 /** The creature, land or card type this player has most of, on the battlefield and in hand; ties by name. */
-function commonestSubtype(game: Game, pid: PlayerId, kind: string): string {
+function commonestSubtype(game: Game, pid: PlayerId, kind: string, menu: readonly string[] = []): string {
   const tally = new Map<string, number>();
   for (const zone of [game.battlefield, player(game, pid).hand]) {
     for (const id of zone) {
       const obj = game.objects.get(id);
       if (obj === undefined || obj.controller !== pid) continue;
-      for (const quality of qualitiesOf(characteristicsOf(game, obj).typeLine, kind)) tally.set(quality, (tally.get(quality) ?? 0) + 1);
+      for (const quality of qualitiesOf(characteristicsOf(game, obj).typeLine, kind)) if (menu.length === 0 || menu.includes(quality)) tally.set(quality, (tally.get(quality) ?? 0) + 1);
     }
   }
   const found = [...tally].sort(byCountThenName)[0]?.[0];
   if (found !== undefined) return found;
   // A choice has to be made even with nothing to go by (CR 608.2d).
-  return kind === "land type" ? BASIC_LAND_TYPES[0]! : kind === "card type" ? CARD_TYPES_TO_CHOOSE[0]! : "Human";
+  return kind === "land type" ? BASIC_LAND_TYPES[0]! : kind === "card type" ? (menu[0] ?? CARD_TYPES_TO_CHOOSE[0]!) : "Human";
 }
 
 const COLOUR_BITS: Readonly<Record<string, number>> = { white: Color.WHITE, blue: Color.BLUE, black: Color.BLACK, red: Color.RED, green: Color.GREEN };

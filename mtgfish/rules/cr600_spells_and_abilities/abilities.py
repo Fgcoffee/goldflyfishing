@@ -190,6 +190,10 @@ class TriggerCondition:
     #: False: X is the source's own, as for any ability.
     x_of_spell: bool = False
 
+    #: "Is tapped for mana *of the chosen color*" (Gauntlet of Power): the
+    #: mana, as the event's data gives its colours, includes that one.
+    mana_of_chosen_color: bool = field(default=False, repr=False)
+
     text: str = ""
 
     def __str__(self) -> str:
@@ -246,6 +250,9 @@ class Ability:
     #: filter over the *source*. Without it protection is a blanket ban, which
     #: over-protects: protection from red must not stop a white spell.
     quality: object | None = None
+    #: CR 702.16n: "This effect doesn't remove this Aura" - what this
+    #: protection leaves attached though it has the stated quality.
+    leaves_attached: object | None = None
     #: CR 118.9: an alternative cost this object offers (Flashback, Evoke).
     #: Carried on a static ability because that is what it is - a continuously
     #: applying permission to pay something else.

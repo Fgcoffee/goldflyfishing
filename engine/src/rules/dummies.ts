@@ -7,7 +7,7 @@
  * Not a Python port: Python had no such abilities.
  */
 
-import { register as registerReplacementEffect, replacementFromEffect, ReplacementKind } from "./cr600_spells_and_abilities/replacement";
+import { countersGivenAsItEnters, register as registerReplacementEffect, replacementFromEffect, ReplacementKind } from "./cr600_spells_and_abilities/replacement";
 import { isStillPaired, pair } from "./cr700_additional_rules/soulbond";
 import type { Ability, Condition, Cost, Effect, ObjectFilter, TokenSpec } from "../ir";
 import { PREDEFINED_TOKENS } from "../ir/predefined_tokens";
@@ -30,10 +30,10 @@ import { printedCharacteristics } from "./cr600_spells_and_abilities/layers";
 import type { GameObject } from "../kernel/gameobject";
 import { matchHooks } from "../kernel/hooks";
 import { playerTarget, type PlayerId } from "../kernel/ids";
-import { Act, BLOCKS_IF_ABLE, prohibited, registerStanding } from "./cr500_turn_structure/restrictions";
+import { Act, BLOCKS_IF_ABLE, permitted, prohibited, registerStanding } from "./cr500_turn_structure/restrictions";
 import { characteristicsOf, layerFor } from "./cr600_spells_and_abilities/layers";
 import { allocateTimestamp, NO_OBJECT, type ObjectId } from "../kernel/ids";
-import { abilityKeyword, charsManaValue, hasKeyword, hasSubtype, hasType } from "./cr200_parts_of_a_card/characteristics";
+import { abilityKeyword, charsManaValue, hasEveryCreatureType, hasKeyword, hasSubtype, hasType } from "./cr200_parts_of_a_card/characteristics";
 import { shuffle } from "../kernel/random";
 import { creatureTypesOf, subtypeKind } from "./cr200_parts_of_a_card/typeline";
 import { addMana, manaOfKind, removeMana, type ManaKind, type ManaRider } from "./mana/pool";
@@ -51,7 +51,7 @@ import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "attacks-this-turn-if-able", "stated-replacement-effect"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-spent-rider", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "attacks-this-turn-if-able", "stated-replacement-effect"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -1155,6 +1155,7 @@ function othersEnterWithCounters(game: Game, obj: GameObject): void {
       giveAsItEnters(game, obj, rule.kind, rule.count);
     }
   }
+  for (const [kind, n] of countersGivenAsItEnters(game, obj)) giveAsItEnters(game, obj, kind, n);
 }
 const OTHERS_ENTER: ReadonlySet<string> = new Set(["others-enter-with-additional-counters"]);
 
@@ -3448,6 +3449,10 @@ export function resolveDummy(
   // Done elsewhere, not at resolution: nothing to log (F73).
   if (effect.rule === "activation-cost-change" || effect.rule === "untap-during-others-untap-step" || effect.rule === "begin-game-on-battlefield") return true;
   if (effect.rule === "mana-spent-trigger") return tagSpentRider(game, effect, manaAdded, source);
+  if (effect.rule === "mana-spent-rider") {
+    tagMana(game, manaAdded, { source, text: String(effect.text ?? ""), does: effect });
+    return true;
+  }
   if (effect.rule !== "next-spell-rider") return false;
   const read = spellRiderOf(effect);
   if (read === null) return false;
@@ -3585,7 +3590,7 @@ export const ITS_SPELL_IS_SAFE = "that spell can't be countered";
 
 /** Creature types of an object's characteristics; changeling is every one (CR 702.73a). Null means all. */
 function creatureTypesFor(c: ReturnType<typeof characteristicsOf>): Set<string> | null {
-  if (hasKeyword(c, "Changeling")) return null;
+  if (hasEveryCreatureType(c)) return null;
   return new Set(creatureTypesOf(c.typeLine));
 }
 
@@ -5272,7 +5277,7 @@ export function attacksDespiteDefender(game: Game, creature: GameObject): boolea
     if (rule === null || !combatSubjectCovers(game, source, rule.who, creature)) continue;
     if (defenderConditionHolds(game, source, creature, rule.condition)) return true;
   }
-  return false;
+  return permitted(game, Act.ATTACK_DESPITE_DEFENDER, { obj: creature }) !== null;
 }
 
 /** "This creature can't attack [or block] alone", "... can't block alone", "... can only attack alone" (CR 506.5). */

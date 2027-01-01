@@ -1389,14 +1389,17 @@ def test_becomes_blocked_by_a_kind_of_creature(card_db):
 
 @pytest.mark.parametrize("name", ["Citadel Siege", "Monastery Siege"])
 def test_anchor_word_abilities_are_gated(card_db, name):
-    """CR 607.2m: "• Khans - ..." exists only if Khans was chosen; every
-    such ability is headed by the anchor-word placeholder, so none runs
-    whichever word was chosen."""
+    """CR 607.2m: "• Khans - ..." exists only if Khans was chosen: each such
+    ability is one the permanent has while that word is the one chosen."""
     from mtgfish.parser.compile import parse_card
+    from mtgfish.rules.kernel.query import ConditionKind
 
     anchored = [a for a in parse_card(card_db.lookup(name)).faces[0].abilities if a.text.startswith("•")]
     assert len(anchored) == 2
-    assert all(a.effects[0].rule == "anchor-word-ability" for a in anchored)
+    words = [a.text[2:].split(" - ")[0] for a in anchored]
+    assert [a.static_condition.kind for a in anchored] == [ConditionKind.WORD_WAS_CHOSEN] * 2
+    assert [a.static_condition.counter_type for a in anchored] == words
+    assert words[0] != words[1]
 
 
 @pytest.mark.parametrize("name", ["Shrine of Piercing Vision", "MACH-1, Swooping Scoundrel"])

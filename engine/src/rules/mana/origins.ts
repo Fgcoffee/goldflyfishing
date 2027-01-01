@@ -21,10 +21,13 @@ const TESTS: Readonly<Record<string, (chars: Characteristics) => boolean>> = {
 const askedByCard = new WeakMap<object, readonly string[]>();
 const askedInGame = new WeakMap<Game, { upTo: number; words: Set<string> }>();
 
-function askedBy(card: object): readonly string[] {
+/** What a card's text asks: its abilities, which the game's provider holds (a token's are on its own card). */
+function askedBy(game: Game, card: object): readonly string[] {
   let words = askedByCard.get(card);
   if (words === undefined) {
-    words = [...new Set([...JSON.stringify(card).matchAll(/"from ([a-z]+)"/g)].map((m) => m[1]!).filter((word) => word in TESTS))];
+    const faces = (card as { faces?: readonly unknown[] }).faces ?? [];
+    const read = faces.map((_, face) => game.abilityProvider.abilitiesFor(card, face));
+    words = [...new Set([...JSON.stringify([card, read]).matchAll(/"from ([a-z]+)"/g)].map((m) => m[1]!).filter((word) => word in TESTS))];
     askedByCard.set(card, words);
   }
   return words;
@@ -35,7 +38,7 @@ function asked(game: Game): ReadonlySet<string> {
   let known = askedInGame.get(game);
   if (known === undefined) askedInGame.set(game, (known = { upTo: 0, words: new Set() }));
   if (known.upTo !== game.ids.nextObject) {
-    for (const [id, obj] of game.objects) if (id >= known.upTo && obj.card) for (const word of askedBy(obj.card as object)) known.words.add(word);
+    for (const [id, obj] of game.objects) if (id >= known.upTo && obj.card) for (const word of askedBy(game, obj.card as object)) known.words.add(word);
     known.upTo = game.ids.nextObject;
   }
   return known.words;

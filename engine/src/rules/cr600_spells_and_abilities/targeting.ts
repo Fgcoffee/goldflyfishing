@@ -655,7 +655,7 @@ export function hasProtectionFrom(game: Game, target: GameObject, source: GameOb
     if (target.controller === controller || targetableDespiteHexproof(game, target, controller)) continue;
     const quality = ability.quality as { $?: string } | null | undefined;
     if (quality == null) return true;
-    if (quality.$ === "ObjectFilter" && matchHooks().matches(game, source, ability.quality as never, {})) return true;
+    if (quality.$ === "ObjectFilter" && matchHooks().matches(game, source, ability.quality as never, { source: target.id, controller: target.controller })) return true;
   }
   // "Can't be the target of spells or abilities your opponents control" (Shielding Plax; CR 101.2), in any zone (Ground Seal).
   if (!canBeTargeted(game, target, source, controller, byAbility)) return true;

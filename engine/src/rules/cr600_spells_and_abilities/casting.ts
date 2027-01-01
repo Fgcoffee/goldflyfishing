@@ -18,6 +18,7 @@ import { NO_OBJECT, type ObjectId, type PlayerId } from "../../kernel/ids";
 import type { Action } from "../cr100_game_concepts/priority";
 import { asksForX, finalMana, isPayable, requiresTapping } from "../cr100_game_concepts/costs";
 import { recordCommanderCast } from "../cr100_game_concepts/player";
+import { spentManaDoes } from "../mana_riders";
 import { castModeForFace } from "../cr300_card_types/card_types";
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
 import { castFaceIndex, entwinedModes, promiseGift, putCastTriggers } from "../cr700_additional_rules/paid_costs";
@@ -231,6 +232,7 @@ export function castSpell(game: Game, playerId: PlayerId, act: Action, options: 
     emit(game, event(EventKind.COMMANDER_CAST, { objectId: spell.id, player: playerId }));
   }
   if (preparedBy !== NO_OBJECT) game.preparedPermanents.delete(preparedBy); // CR 722.3b
+  spentManaDoes(game, spell);
   logRecord(game, `${player(game, playerId).name} casts ${nameOf(game, spell)}`, { kind: "cast", player: playerId });
   game.spellsCastThisTurn += 1; // CR 731.2
   // CR 601.2i: only now do cast triggers fire.

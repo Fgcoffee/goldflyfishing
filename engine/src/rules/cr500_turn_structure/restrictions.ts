@@ -41,7 +41,8 @@ export const Act = ActValues as Readonly<Record<
   | "LOSE_GAME" | "BE_DEALT_DAMAGE" | "SHUFFLE" | "CAST_MORE_THAN_ONE_SPELL" | "UNTAP_DURING_UNTAP_STEP"
   | "LIFE_TOTAL_CHANGE" | "LOOK_AT_TOP_CARD" | "DISCARD_TO_HAND_SIZE" | "PAY_LIFE_FOR_COST" | "PAY_LIFE_FOR_MANA_ABILITY"
   | "SACRIFICE_FOR_COST" | "SACRIFICE_FOR_MANA_ABILITY" | "GET_COUNTERS" | "TURN_FACE_UP" | "TRANSFORM"
-  | "BE_BLOCKED_BY_MORE_THAN_ONE" | "DISCARD" | "CREW" | "ATTACK_DEFENDING_PLAYER" | "PREVENT_DAMAGE",
+  | "BE_BLOCKED_BY_MORE_THAN_ONE" | "DISCARD" | "CREW" | "ATTACK_DEFENDING_PLAYER" | "PREVENT_DAMAGE"
+  | "ASSIGN_COMBAT_DAMAGE" | "SADDLE" | "STATION" | "ATTACK_DESPITE_DEFENDER",
   number
 >>;
 export type Act = number;
@@ -350,6 +351,26 @@ export function permitted(game: Game, act: Act, context: ActContext = {}): Restr
     return permission;
   }
   return null;
+}
+
+/**
+ * The number a creature uses for `act`, its power unless something permits
+ * otherwise: "assigns combat damage equal to its toughness rather than its
+ * power" (CR 510.1a), "stations permanents using its toughness" (CR
+ * 702.184c), "crews Vehicles as though its power were 2 greater".
+ */
+export function powerFor(game: Game, act: Act, obj: GameObject, chars: { readonly power?: number | null; readonly toughness?: number | null } = characteristicsOf(game, obj)): number {
+  let base = chars.power ?? 0;
+  let more = 0;
+  for (const permission of standingPermissionsInForce(game)) {
+    if (num(permission.act) !== act || permission.subject == null) continue;
+    const scope = { source: num(permission.source, NO_OBJECT), controller: num(permission.controller, NO_PLAYER) };
+    if (!matchHooks().matches(game, obj, permission.subject, scope)) continue;
+    if (!conditionIsAlways(permission) && !matchHooks().holds(game, permission.condition!, scope)) continue;
+    if (permission.by_toughness) base = chars.toughness ?? 0;
+    more += num(permission.power_change);
+  }
+  return base + more;
 }
 
 /**

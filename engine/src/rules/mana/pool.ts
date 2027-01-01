@@ -8,7 +8,7 @@
  * key and the pool maps key -> {kind, count}.
  */
 
-import type { ObjectFilter } from "../../ir";
+import type { Effect, ObjectFilter } from "../../ir";
 import { Color, colorLetters } from "../../kernel/enums";
 
 /**
@@ -76,6 +76,8 @@ export interface ManaKind {
 export interface ManaRider {
   readonly source: number;
   readonly text: string;
+  /** A "mana-spent-rider" node, which carries what it does whole (rules/mana_riders.ts). */
+  readonly does?: Effect;
 }
 
 export function manaKind(color: Color, options: Partial<Omit<ManaKind, "color">> = {}): ManaKind {

@@ -508,6 +508,8 @@ def _controller_matches(
         return obj.controller == controller
     if relation is ControllerRelation.DEFENDING_PLAYER:
         return obj.controller in _defending_players(game, source)
+    if relation is ControllerRelation.CHOSEN_PLAYER:
+        return False  # the TypeScript engine's: this one records no such choice
     if relation is ControllerRelation.ENCHANTED_PLAYER:
         aura = game.objects.get(source)
         return aura is not None and aura.attached_player != NO_PLAYER and obj.controller == aura.attached_player
@@ -861,6 +863,8 @@ def resolve_players(
         if host is None or host.zone is not Zone.BATTLEFIELD:
             return []
         return [host.controller]
+    if scope is PlayerScope.PLAYER_CHOSEN_ON_ENTERING:
+        return []  # the TypeScript engine's: this one records no such choice
     if scope is PlayerScope.ENCHANTED_PLAYER:
         # CR 303.4b: the player the source Aura is attached to.
         aura = game.objects.get(source)

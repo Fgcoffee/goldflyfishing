@@ -1011,7 +1011,13 @@
         "$": "Effect",
         "amount": {
          "$": "Value",
-         "kind": 21
+         "kind": 21,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 117
+          }
+         ]
         },
         "counter_type": "charge",
         "kind": 72

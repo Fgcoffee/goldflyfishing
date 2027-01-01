@@ -136,6 +136,14 @@ class Act(IntEnum):
     ATTACK_DEFENDING_PLAYER = 113
     #: CR 615.12: "the damage can't be prevented", of what this deals.
     PREVENT_DAMAGE = 114
+    #: CR 510.1a, 702.171a, 702.184c: permissions that say which number a
+    #: creature uses: its toughness (``by_toughness``), or its power and more
+    #: (``power_change``). Of crewing it is ``CREW``'s.
+    ASSIGN_COMBAT_DAMAGE = 115
+    SADDLE = 116
+    STATION = 117
+    #: CR 609.4, 702.3b: "can attack as though it didn't have defender".
+    ATTACK_DESPITE_DEFENDER = 118
 
 
 @dataclass(frozen=True, slots=True)
@@ -196,6 +204,11 @@ class Restriction:
     #: ``SPECIFIC``: those of the player it would happen to ("can't cause
     #: their controller to search their library", Ashiok).
     cause: ControllerRelation = ControllerRelation.ANY
+    #: Of ``ASSIGN_COMBAT_DAMAGE``, ``CREW``, ``SADDLE`` and ``STATION``
+    #: permitted another way: with its toughness rather than its power,
+    by_toughness: bool = False
+    #: or as though its power were this much greater.
+    power_change: int = 0
 
     def __str__(self) -> str:
         return self.text or f"can't {self.act.name.lower().replace('_', ' ')}"

@@ -548,9 +548,7 @@
   "oracle_id": "de75e5dd-8a52-406c-b55c-96d686885500"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 0,
@@ -637,11 +635,34 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-activated-add-four-mana",
-        "text": "Add four mana of the chosen color . Spend this mana only to cast monocolored spells of that color ."
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "colors_chosen": true,
+        "kind": 120,
+        "mana_restriction": {
+         "$": "SpendOnlyOn",
+         "filter": {
+          "$": "ObjectFilter",
+          "is_ability": false,
+          "must_be_monocolored": true,
+          "of_chosen_color": true,
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "key": "to cast monocolored spells of that color"
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of the chosen colour"
        }
       ],
+      "is_mana_ability": true,
       "kind": 1,
       "text": "{T}: Add four mana of the chosen color. Spend this mana only to cast monocolored spells of that color."
      },
@@ -675,9 +696,24 @@
       "effects": [
        {
         "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       },
+       {
+        "$": "Effect",
+        "keywords": [
+         "of the chosen color only"
+        ],
         "kind": 998,
-        "rule": "unread-activated-spend-only-mana",
-        "text": "Spend only mana of the chosen color to activate this ability ."
+        "rule": "activation-cost-change",
+        "text": "spend only mana of the chosen color to activate this ability"
        }
       ],
       "kind": 1,
@@ -687,58 +723,8 @@
     "card_hash": "855d601390a98d37469b80b1bc0b40dd",
     "face": 0,
     "face_name": "Throne of Eldraine",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "reason": "not fully consumed",
-      "remaining": [
-       "Add",
-       "four",
-       "mana",
-       "of",
-       "the",
-       "chosen",
-       "color",
-       ".",
-       "Spend",
-       "this",
-       "mana",
-       "only",
-       "to",
-       "cast",
-       "monocolored",
-       "spells",
-       "of",
-       "that",
-       "color",
-       "."
-      ],
-      "rule": "activated",
-      "text": "{T}: Add four mana of the chosen color. Spend this mana only to cast monocolored spells of that color."
-     },
-     {
-      "$": "ParseFailure",
-      "consumed": 4,
-      "reason": "not fully consumed",
-      "remaining": [
-       "Spend",
-       "only",
-       "mana",
-       "of",
-       "the",
-       "chosen",
-       "color",
-       "to",
-       "activate",
-       "this",
-       "ability",
-       "."
-      ],
-      "rule": "activated",
-      "text": "{3}, {T}: Draw two cards. Spend only mana of the chosen color to activate this ability."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Throne of Eldraine",
     "oracle_id": "5b9a2b81-a645-43be-8001-03817ac210ca"

@@ -258,6 +258,17 @@ def _source(stream: Stream) -> ObjectFilter | None:
     return None
 
 
+def _lands_mana(stream: Stream) -> TriggerCondition | None:
+    """"Whenever a land's ability causes you to add one or more mana of the
+    chosen color" (Caged Sun): once for the ability, however much it adds."""
+    if not stream.accept_phrase("a land's ability causes you to add one or more mana of the chosen color"):
+        return None
+    return TriggerCondition(
+        event_kinds=frozenset({EventKind.MANA_ADDED}), source=ObjectFilter(types_all=CardType.LAND), players=YOU,
+        mana_of_chosen_color=True, batched=True, text="whenever a land's ability causes you to add mana of the chosen color",
+    )
+
+
 def _player_damaged(stream: Stream) -> TriggerCondition | None:
     """"Whenever you're dealt damage", "enchanted player is dealt damage":
     once for all the damage dealt to that player at the same time, with its
@@ -481,6 +492,7 @@ _READERS = (
     _attack_a_player,
     _noncombat_damage,
     _player_damaged,
+    _lands_mana,
     _you_put_counters,
     _counters_a_spell,
     _made_to_discard,

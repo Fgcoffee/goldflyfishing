@@ -9,13 +9,14 @@ import { attackedPlayerKey, BoardRead, noteBoardRead, player as playerOf, player
 import { EventKind } from "../../kernel/events";
 import { counterCount, type GameObject } from "../../kernel/gameobject";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
-import { basePower, charsManaValue, hasKeyword, hasSubtype, hasType, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
+import { basePower, charsManaValue, hasEveryCreatureType, hasKeyword, hasSubtype, hasType, type Characteristics } from "../cr200_parts_of_a_card/characteristics";
 import { creatureTypesOf } from "../cr200_parts_of_a_card/typeline";
 import { COMMANDER_STARTING_LIFE } from "../cr100_game_concepts/player";
 import type { Coins } from "../cr700_additional_rules/coins";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
 import { flag, list, num, numSet, str } from "../ir_read";
 import { fromIR } from "../mana/cost";
+import { powerFor } from "../cr500_turn_structure/restrictions";
 import { turnObjectCount } from "../turn_objects";
 import { ValueKind, PlayerScope } from "./enums";
 import { votersFor } from "./votes";
@@ -131,6 +132,12 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     if (!value.filter) return 0;
     return among(game, value.filter, source, controller, remembered).length;
   }
+  if (kind === ValueKind.COMMANDER_CASTS && value.filter) {
+    // "The number of times it's been cast from the command zone" (CR 903.8): that commander's.
+    const [it] = remembered;
+    const caster = value.players == null ? controller : resolvePlayers(game, value.players, { controller })[0] ?? controller;
+    return it === undefined ? 0 : (playerOf(game, caster).commanderCasts.get(game.commanderOrigin.get(it) ?? it) ?? 0);
+  }
   if (value.filter && NAMED_OBJECT_VALUES.has(kind)) return ofNamedObjects(game, value, source, controller, remembered);
 
   if (kind === ValueKind.POWER || kind === ValueKind.TOUGHNESS || kind === ValueKind.MANA_VALUE) {
@@ -140,6 +147,7 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     if (obj === undefined) return 0;
     return characteristicOf(characteristicsOf(game, obj), kind);
   }
+  if (kind === ValueKind.CHOSEN_NUMBER) return game.objects.get(source)?.chosenNumber ?? 0;
   if (kind === ValueKind.VOTES) return votersFor(game, value.counter_type ?? "").length;
   if (kind === ValueKind.TIMES_ATTACKED_THIS_TURN) {
     noteBoardRead(game, BoardRead.ANYTHING);
@@ -198,7 +206,12 @@ function evaluateInner(game: Game, value: Value | number, options: EvaluateOptio
     const obj = game.objects.get(source);
     if (obj === undefined) return 0;
     let total = 0;
-    for (const id of obj.costPaidObjects) total += paidAsItWas(game, id)?.power ?? 0;
+    const use = list(value.operands)[0]; // the act it is tapped for: stationing
+    for (const id of obj.costPaidObjects) {
+      const paid = game.objects.get(id);
+      const chars = paidAsItWas(game, id);
+      if (chars !== null) total += use === undefined || paid === undefined ? chars.power ?? 0 : Math.max(0, powerFor(game, num(use.constant), paid, chars));
+    }
     return total;
   }
   if (kind === ValueKind.COST_PAID) {
@@ -427,7 +440,7 @@ function mostSharingACreatureType(game: Game, found: readonly GameObject[]): num
   const counts = new Map<string, number>();
   for (const obj of found) {
     const chars = characteristicsOf(game, obj);
-    if (hasKeyword(chars, "Changeling")) {
+    if (hasEveryCreatureType(chars)) {
       every += 1;
       continue;
     }

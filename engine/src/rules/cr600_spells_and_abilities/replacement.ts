@@ -20,7 +20,7 @@
  */
 
 import { damageUnpreventable } from "../dummies";
-import type { Ability, Condition, Effect, ObjectFilter, PlayerFilter, TokenSpec } from "../../ir";
+import type { Ability, Condition, Effect, ObjectFilter, PlayerFilter, TokenSpec, Value } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
 import { event, EventKind, REDIRECTED, replaced, withAmount, type EventKind as EventKindT, type GameEvent } from "../../kernel/events";
 import { agentFor, invalidateAllCharacteristics, livingPlayers, logRecord, player, type Game } from "../../kernel/game";
@@ -89,6 +89,8 @@ export interface ReplacementEffect {
   players: PlayerFilter | null;
   /** How much: counters added, damage prevented (-1 for "all"), and so on. */
   amount: number;
+  /** "Enters with a number of additional counters equal to ...": counted for each one entering, as it does. */
+  howMany: Value | null;
   /** Applied before `amount`: "twice that many, plus one". */
   multiplier: number;
   counterType: string;
@@ -142,6 +144,7 @@ export function newReplacementEffect(
     subject: null,
     players: null,
     amount: 0,
+    howMany: null,
     multiplier: 1,
     counterType: "+1/+1",
     destination: null,
@@ -304,6 +307,7 @@ export function replacementFromEffect(
     controller: options.controller,
     // A stated amount is a shield that is used up (CR 615.7); "all" is -1.
     amount: num(effect.amount?.constant),
+    howMany: num(effect.replacement_kind) === ReplacementKind.ENTERS_WITH_COUNTERS ? (effect.amount ?? null) : null,
     condition: gateOf(options.condition ?? null, effect),
     duration: options.duration ?? 0,
     createdTurn: options.createdTurn ?? 0,
@@ -390,9 +394,11 @@ function eventsFor(kind: ReplacementKind): ReadonlySet<EventKindT> {
       return new Set([EventKind.DREW_CARD]);
     case ReplacementKind.ENTERS_TAPPED:
     case ReplacementKind.ENTERS_UNTAPPED:
-    case ReplacementKind.ENTERS_WITH_COUNTERS:
       // A static "creatures your opponents control enter tapped" watches every entry.
       return new Set([EventKind.ENTERS_BATTLEFIELD]);
+    case ReplacementKind.ENTERS_WITH_COUNTERS:
+      // Given all together as it enters (`countersGivenAsItEnters`), not one event after another.
+      return new Set();
     case ReplacementKind.MODIFY_DAMAGE:
     case ReplacementKind.PREVENT_DAMAGE:
       return DAMAGE_EVENTS;
@@ -687,6 +693,41 @@ export function applySelfEntryReplacements(game: Game, obj: GameObject, fromZone
 function entersWithHowMany(game: Game, obj: GameObject, node: Effect, fromZone: Zone | null): number {
   const amount = node.amount;
   if (amount === undefined || num(amount.kind) === VALUE_CONSTANT) return Math.max(1, num(amount?.constant));
+  return countedWithoutIt(game, obj, amount, fromZone, { source: obj.id, controller: obj.controller, xValue: obj.xValue, remembered: [obj.id] });
+}
+
+/**
+ * CR 614.1c: the counters other permanents' abilities and the turn's effects
+ * give what is entering, each with its kind and number. CR 614.12: only those
+ * that were there before it, so not a giver entering with it; its own static
+ * ability may give it some. "For each Angel you already control" is counted
+ * without the one entering.
+ */
+export function countersGivenAsItEnters(game: Game, obj: GameObject): [string, number][] {
+  const given: [string, number][] = [];
+  for (const effect of active(game)) {
+    if (effect.kind !== ReplacementKind.ENTERS_WITH_COUNTERS || effect.howMany === null || effect.subject === null) continue;
+    const giver = game.objects.get(effect.source);
+    if (effect.duration === 0 && giver !== undefined && giver.id !== obj.id && giver.enteredBatch !== -1 && giver.enteredBatch === obj.enteredBatch) continue;
+    const asked = { source: effect.source, controller: effect.controller };
+    if (!isAlways(effect.condition) && !matchHooks().holds(game, effect.condition!, asked)) continue;
+    if (!matchHooks().matches(game, obj, effect.subject, asked)) continue;
+    const n = givenTo(game, obj, effect.howMany, asked);
+    if (n > 0) given.push([effect.counterType || "+1/+1", n]);
+  }
+  return given;
+}
+
+/** How many it is given: counted without it, or read of it ("for each mana from a Treasure spent to cast it"). */
+function givenTo(game: Game, obj: GameObject, howMany: Value, asked: { source: ObjectId; controller: PlayerId }): number {
+  if (num(howMany.kind) === VALUE_CONSTANT) return num(howMany.constant);
+  const about = { ...asked, xValue: 0, remembered: [obj.id] };
+  if (howMany.filter?.remembered === true) return Math.max(0, matchHooks().evaluate(game, howMany, about));
+  return countedWithoutIt(game, obj, howMany, null, about);
+}
+
+/** A number counted as `obj` enters, while it isn't there yet. */
+function countedWithoutIt(game: Game, obj: GameObject, amount: Value, fromZone: Zone | null, asked: Parameters<ReturnType<typeof matchHooks>["evaluate"]>[2]): number {
   const [zone, at] = [obj.zone, game.battlefield.indexOf(obj.id)];
   const graveyard = fromZone === Zone.GRAVEYARD ? player(game, obj.owner).graveyard : null;
   if (at >= 0) game.battlefield.splice(at, 1);
@@ -696,7 +737,7 @@ function entersWithHowMany(game: Game, obj: GameObject, node: Effect, fromZone: 
   }
   invalidateAllCharacteristics(game);
   try {
-    return Math.max(0, matchHooks().evaluate(game, amount, { source: obj.id, controller: obj.controller, xValue: obj.xValue, remembered: [obj.id] }));
+    return Math.max(0, matchHooks().evaluate(game, amount, asked));
   } finally {
     if (graveyard !== null) graveyard.splice(graveyard.lastIndexOf(obj.id), 1);
     obj.zone = zone;

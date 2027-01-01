@@ -416,6 +416,15 @@ def holds(
         subject = _subject(game, condition, source)
         return subject != NO_OBJECT and is_solved(game, subject)
 
+    if kind is ConditionKind.IS_PREPARED:
+        from ..cr700_additional_rules.cr722_preparation import is_prepared
+
+        subject = _subject(game, condition, source)
+        return subject != NO_OBJECT and is_prepared(game, subject)
+
+    if kind is ConditionKind.WORD_WAS_CHOSEN:
+        return False  # the TypeScript engine's: this one records no anchor word
+
     if kind is ConditionKind.MANA_WAS_SPENT:
         return False  # the TypeScript engine's: this one keeps no record of which mana was spent
     if kind is ConditionKind.NO_MANA_SPENT:

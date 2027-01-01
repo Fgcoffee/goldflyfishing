@@ -91,6 +91,10 @@ export interface GameObject {
   chosenType: string;
   chosenColor: number;
   chosenName: string;
+  /** The number chosen (CR 607.2d): "the chosen number"; none until one is. */
+  chosenNumber: number | null;
+  /** The anchor word chosen as it entered (CR 607.2m), "Khans"; or "odd" or "even". */
+  chosenWord: string;
   chosenPlayer: PlayerId;
   castMode: number;
   playableFromHereBy: PlayerId;
@@ -205,6 +209,8 @@ export function newGameObject(id: ObjectId, fields: Partial<GameObject> = {}): G
     chosenType: "",
     chosenColor: 0,
     chosenName: "",
+    chosenWord: "",
+    chosenNumber: null,
     chosenPlayer: NO_PLAYER,
     castMode: 0,
     playableFromHereBy: NO_PLAYER,

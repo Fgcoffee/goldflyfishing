@@ -56,7 +56,13 @@ def test_protection_from_a_choice_is_not_read():
     # protection grant with a made-up quality.
     read = _read("Target creature you control gains protection from the color of your choice until end of turn.")
     assert read is not None and [e.kind.name for e in read] == ["DUMMY"]
-    assert _read("Creatures you control gain protection from the chosen color until end of turn.") is None
+
+
+def test_protection_from_the_color_already_chosen():
+    """"The chosen color" is a choice made before it, and stays one: not a made-up color."""
+    (ability,) = _grants(_read("Creatures you control gain protection from the chosen color until end of turn."))
+    assert ability.keyword == "Protection"
+    assert ability.quality.of_chosen_color and not ability.quality.colors_any
 
 
 def test_protection_keeps_the_duration_after_it():

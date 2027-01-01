@@ -188,6 +188,7 @@ export function playerLoses(game: Game, playerId: PlayerId, reason: LossReason):
     p.hasInitiative = false;
     initiativeLeftTheGame(game);
   }
+  emit(game, event(EventKind.PLAYER_LOST, { player: playerId }));
   emit(game, event(EventKind.PLAYER_LEFT_GAME, { player: playerId }));
   checkGameOver(game);
 }

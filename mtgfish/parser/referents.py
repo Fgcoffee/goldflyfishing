@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import dataclasses
 import re
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, is_dataclass, replace
 
 from ..rules.cr600_spells_and_abilities.abilities import Ability, AbilityKind
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
@@ -155,6 +155,7 @@ def bind_ability(ability: Ability) -> Ability:
     """The ability with every player reference bound; raises ``Unbound``."""
     if ability.unparsed:
         return ability
+    ability = _the_player_chosen(ability)
     one_shot = ability.kind in (
         AbilityKind.SPELL,
         AbilityKind.TRIGGERED,
@@ -221,6 +222,50 @@ _DONE_BY_AN_OPPONENT = frozenset(
         EffectKind.GAIN_LIFE, EffectKind.LOSE_LIFE, EffectKind.SACRIFICE,
     }
 )
+
+
+def _the_player_chosen(ability: Ability) -> Ability:
+    """Which choice "the chosen player" and "that player" look back to.
+
+    "Choose target opponent. ... Then the chosen player loses X life" (Haunt
+    the Network) is that target, not a player chosen as a permanent entered.
+    "As this creature enters, choose an opponent. This creature enters with a
+    -1/-1 counter on it for each creature that player controls" (Canker
+    Abomination) is the one chosen as it enters."""
+    text = ability.text.lower()
+    if text.startswith("choose target ") and "the chosen player" in text:
+        return _swapped(
+            ability,
+            {PlayerScope.PLAYER_CHOSEN_ON_ENTERING: PlayerScope.REFERRED_PLAYER},
+            {ControllerRelation.CHOSEN_PLAYER: ControllerRelation.SPECIFIC},
+        )
+    if ability.kind is AbilityKind.STATIC and re.match(r"as [^.]* enters, choose an? (?:player|opponent)\.", text):
+        return _swapped(
+            ability,
+            {PlayerScope.REFERRED_PLAYER: PlayerScope.PLAYER_CHOSEN_ON_ENTERING},
+            {ControllerRelation.SPECIFIC: ControllerRelation.CHOSEN_PLAYER},
+        )
+    return ability
+
+
+def _swapped(node, scopes: dict, relations: dict):
+    """``node`` with each player scope and each controller or owner swapped."""
+    if isinstance(node, tuple):
+        return tuple(_swapped(each, scopes, relations) for each in node)
+    if not is_dataclass(node) or isinstance(node, type):
+        return node
+    changes = {}
+    for field in fields(node):
+        value = getattr(node, field.name)
+        if isinstance(value, PlayerScope):
+            new = scopes.get(value, value)
+        elif isinstance(value, ControllerRelation):
+            new = relations.get(value, value)
+        else:
+            new = _swapped(value, scopes, relations)
+        if new is not value:
+            changes[field.name] = new
+    return replace(node, **changes) if changes else node
 
 
 def _an_opponent_chosen(effects: tuple[Effect, ...]) -> tuple[Effect, ...]:

@@ -307,6 +307,10 @@ _OBJECT_VERBS = {
     EffectKind.DESIGNATE: "choose",
     EffectKind.EXPLORE: "explore with",
     EffectKind.CONNIVE: "connive with",
+    EffectKind.BECOME_PREPARED: "prepare",
+    EffectKind.ADAPT: "adapt",
+    EffectKind.MONSTROSITY: "make monstrous",
+    EffectKind.BECOME_RENOWNED: "make renowned",
     EffectKind.REMOVE_FROM_COMBAT: "remove from combat",
     EffectKind.AMASS: "amass",
     EffectKind.REVEAL: "reveal",
@@ -817,6 +821,8 @@ def _replacement(effect: Effect) -> str:
     if kind in (ReplacementKind.ENTERS_TAPPED, ReplacementKind.ENTERS_UNTAPPED):
         state = "tapped" if kind is ReplacementKind.ENTERS_TAPPED else "untapped"
         return f"{_filter(effect.targets)} enter {state}"
+    if kind is ReplacementKind.ENTERS_WITH_COUNTERS:
+        return f"{_filter(effect.targets)} enter with {_amount(effect.amount)} more {effect.counter_type} counter(s)"
     return f"[{kind.name.lower()}] {scaled}"
 
 

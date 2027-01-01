@@ -24,6 +24,7 @@ import {
   hasSubtype,
   hasType,
   type Characteristics,
+  hasEveryCreatureType,
 } from "../cr200_parts_of_a_card/characteristics";
 import { creatureTypesOf, landTypesOf } from "../cr200_parts_of_a_card/typeline";
 import { characteristicsOf } from "../cr600_spells_and_abilities/layers";
@@ -135,7 +136,7 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
 
   const bound = options.thatPlayer ?? NO_PLAYER;
   if (!controllerMatches(game, obj, spec, controller, source, bound)) return false;
-  if (!ownerMatches(obj, spec, controller, bound)) return false;
+  if (!ownerMatches(game, source, obj, spec, controller, bound)) return false;
 
   const chars = options.override ?? characteristicsOf(game, obj);
   const types = chars.typeLine.types;
@@ -448,6 +449,7 @@ function controllerMatches(
   if (relation === ControllerRelation.SPECIFIC) return obj.controller === (spec.controller_specific ?? (bound === NO_PLAYER ? null : bound));
   if (relation === ControllerRelation.SAME_AS_SOURCE) return obj.controller === controller;
   if (relation === ControllerRelation.DEFENDING_PLAYER) return defendingPlayers(game, source).includes(obj.controller);
+  if (relation === ControllerRelation.CHOSEN_PLAYER) return isChosenPlayer(game, source, obj.controller);
   if (relation === ControllerRelation.ENCHANTED_PLAYER) {
     const enchanted = game.objects.get(source)?.attachedPlayer ?? NO_PLAYER; // CR 303.4b
     return enchanted !== NO_PLAYER && obj.controller === enchanted;
@@ -513,14 +515,21 @@ export function defendingPlayers(game: Game, source: ObjectId): PlayerId[] {
   return defenders.length === 1 ? defenders : [];
 }
 
+/** CR 607.2d: "the chosen player", as the source recorded. */
+const isChosenPlayer = (game: Game, source: ObjectId, pid: PlayerId): boolean => {
+  const chosen = game.objects.get(source)?.chosenPlayer ?? NO_PLAYER;
+  return chosen !== NO_PLAYER && pid === chosen;
+};
+
 /** CR 108.3: who owns it, which is not who controls it. */
-function ownerMatches(obj: GameObject, spec: ObjectFilter, controller: PlayerId, bound: PlayerId): boolean {
+function ownerMatches(game: Game, source: ObjectId, obj: GameObject, spec: ObjectFilter, controller: PlayerId, bound: PlayerId): boolean {
   const relation = num(spec.owner);
   if (relation === ControllerRelation.ANY) return true;
   if (relation === ControllerRelation.YOU) return obj.owner === controller;
   if (relation === ControllerRelation.OPPONENT) return obj.owner !== controller && controller !== NO_PLAYER;
   if (relation === ControllerRelation.SPECIFIC) return obj.owner === (spec.controller_specific ?? (bound === NO_PLAYER ? null : bound));
   if (relation === ControllerRelation.SAME_AS_SOURCE) return obj.owner === controller;
+  if (relation === ControllerRelation.CHOSEN_PLAYER) return isChosenPlayer(game, source, obj.owner);
   return true;
 }
 
@@ -577,7 +586,7 @@ function namesOf(name: string): Set<string> {
  */
 /** An object's creature types (CR 205.3m); null for every one - changeling (CR 702.73a). Python `_creature_types`. */
 function creatureTypesFor(chars: Characteristics): Set<string> | null {
-  if (hasKeyword(chars, "Changeling")) return null;
+  if (hasEveryCreatureType(chars)) return null;
   return new Set(creatureTypesOf(chars.typeLine));
 }
 
@@ -705,6 +714,8 @@ export function compare(comparison: unknown, left: number, right: number): boole
  * about the ability (its X, the lands you control) and is read off the
  * source. A bound needing an ability with none to ask, or mixing both, fails.
  */
+const CHOSEN_PARITY: number = ir("Comparison.CHOSEN_PARITY");
+
 function numericHolds(
   game: Game,
   actual: number | null,
@@ -715,7 +726,13 @@ function numericHolds(
   thatPlayer?: PlayerId,
 ): boolean {
   if (actual === null) return false;
+  if (num(constraint.comparison) === CHOSEN_PARITY) {
+    // "With mana value of the chosen quality": odd or even, as the source recorded; zero is even.
+    const chosen = game.objects.get(source)?.chosenWord ?? "";
+    return chosen === "odd" ? actual % 2 !== 0 : chosen === "even" && actual % 2 === 0;
+  }
   const value = constraint.value;
+  if (num(value.kind) === ValueKind.CHOSEN_NUMBER && (game.objects.get(source)?.chosenNumber ?? null) === null) return false; // none chosen
   if (num(value.kind) === ValueKind.CONSTANT) return compare(constraint.comparison, actual, value.constant ?? 0);
   if ((num(value.kind) === ValueKind.GREATEST_AMONG || num(value.kind) === ValueKind.LEAST_AMONG) && value.filter) {
     // "The greatest power among creatures *they* control": the same player's
@@ -836,6 +853,11 @@ export function resolvePlayers(
     const attachment = game.objects.get(options.source ?? NO_OBJECT);
     const host = attachment === undefined ? undefined : game.objects.get(attachment.attachedTo);
     return host === undefined || host.zone !== Zone.BATTLEFIELD ? [] : [host.controller];
+  }
+  if (scope === PlayerScope.PLAYER_CHOSEN_ON_ENTERING) {
+    // CR 607.2d: nobody, if none was chosen or they left the game.
+    const chosen = game.objects.get(options.source ?? NO_OBJECT)?.chosenPlayer ?? NO_PLAYER;
+    return chosen === NO_PLAYER || playerOf(game, chosen).hasLost ? [] : [chosen];
   }
   if (scope === PlayerScope.ENCHANTED_PLAYER) {
     // CR 303.4b: the player the source Aura is attached to.

@@ -66,9 +66,23 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "as-enters-choose",
-       "text": "As this enchantment enters, choose Mardu or Jeskai."
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 214,
+         "players": {
+          "$": "PlayerFilter"
+         },
+         "keywords": [
+          "word",
+          "Mardu",
+          "Jeskai"
+         ],
+         "text": "choose a word"
+        }
+       ],
+       "text": "as this enters"
       }
      ],
      "text": "As this enchantment enters, choose Mardu or Jeskai."
@@ -79,93 +93,135 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "anchor-word-ability",
-       "text": "only if Mardu was chosen"
-      },
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "triggers-additional-time",
-       "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+       "kind": 143,
+       "targets": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 3,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 998,
+           "rule": "triggers-additional-time",
+           "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+          }
+         ],
+         "text": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+        }
+       ]
       }
      ],
-     "text": "• Mardu - If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+     "text": "• Mardu - If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+     "static_condition": {
+      "$": "Condition",
+      "kind": 60702,
+      "filter": {
+       "$": "ObjectFilter",
+       "source_only": true
+      },
+      "counter_type": "Mardu",
+      "text": "Mardu was chosen"
+     }
     },
     {
      "$": "Ability",
-     "kind": 2,
+     "kind": 3,
      "effects": [
-      {
-       "$": "Effect",
-       "kind": 998,
-       "rule": "anchor-word-ability",
-       "text": "only if Jeskai was chosen"
-      },
-      {
-       "$": "Effect",
-       "kind": 35,
-       "players": {
-        "$": "PlayerFilter"
-       },
-       "amount": {
-        "$": "Value",
-        "constant": 1
-       },
-       "token": {
-        "$": "TokenSpec",
-        "subtypes": [
-         "Goblin"
-        ],
-        "colors": 8,
-        "power": {
-         "$": "Value",
-         "constant": 1
-        },
-        "toughness": {
-         "$": "Value",
-         "constant": 1
-        }
-       },
-       "text": "create token"
-      },
       {
        "$": "Effect",
        "kind": 143,
        "targets": {
         "$": "ObjectFilter",
-        "remembered": true
+        "source_only": true
        },
-       "duration": 1,
        "granted_abilities": [
         {
          "$": "Ability",
-         "kind": 3,
-         "text": "lifelink",
-         "keyword": "lifelink"
-        },
-        {
-         "$": "Ability",
-         "kind": 3,
-         "text": "haste",
-         "keyword": "haste"
+         "kind": 2,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 35,
+           "players": {
+            "$": "PlayerFilter"
+           },
+           "amount": {
+            "$": "Value",
+            "constant": 1
+           },
+           "token": {
+            "$": "TokenSpec",
+            "subtypes": [
+             "Goblin"
+            ],
+            "colors": 8,
+            "power": {
+             "$": "Value",
+             "constant": 1
+            },
+            "toughness": {
+             "$": "Value",
+             "constant": 1
+            }
+           },
+           "text": "create token"
+          },
+          {
+           "$": "Effect",
+           "kind": 143,
+           "targets": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "duration": 1,
+           "granted_abilities": [
+            {
+             "$": "Ability",
+             "kind": 3,
+             "text": "lifelink",
+             "keyword": "lifelink"
+            },
+            {
+             "$": "Ability",
+             "kind": 3,
+             "text": "haste",
+             "keyword": "haste"
+            }
+           ],
+           "text": "gains lifelink, haste"
+          }
+         ],
+         "text": "At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn.",
+         "trigger": {
+          "$": "TriggerCondition",
+          "event_kinds": {
+           "$set": [
+            127
+           ]
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "at the beginning of upkeep"
+         }
         }
-       ],
-       "text": "gains lifelink, haste"
+       ]
       }
      ],
      "text": "• Jeskai - At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn.",
-     "trigger": {
-      "$": "TriggerCondition",
-      "event_kinds": {
-       "$set": [
-        127
-       ]
+     "static_condition": {
+      "$": "Condition",
+      "kind": 60702,
+      "filter": {
+       "$": "ObjectFilter",
+       "source_only": true
       },
-      "players": {
-       "$": "PlayerFilter"
-      },
-      "text": "at the beginning of upkeep"
+      "counter_type": "Jeskai",
+      "text": "Jeskai was chosen"
      }
     }
    ],

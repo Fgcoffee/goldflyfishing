@@ -82,8 +82,64 @@
       {
        "$": "Effect",
        "kind": 998,
-       "rule": "mana-spent-trigger",
-       "text": "If that mana is spent on a creature spell, it gains haste."
+       "keywords": [
+        "if"
+       ],
+       "granted_abilities": [
+        {
+         "$": "Ability",
+         "kind": 2,
+         "effects": [
+          {
+           "$": "Effect",
+           "kind": 143,
+           "targets": {
+            "$": "ObjectFilter",
+            "remembered": true
+           },
+           "duration": 0,
+           "granted_abilities": [
+            {
+             "$": "Ability",
+             "kind": 3,
+             "text": "haste",
+             "keyword": "haste"
+            }
+           ],
+           "text": "gains haste"
+          }
+         ],
+         "text": "Whenever you cast a creature spell , it gains haste .",
+         "trigger": {
+          "$": "TriggerCondition",
+          "event_kinds": {
+           "$set": [
+            20
+           ]
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "types_all": 4,
+           "zones": {
+            "$set": [
+             4
+            ]
+           },
+           "is_ability": false,
+           "count": {
+            "$": "Value",
+            "constant": 1
+           }
+          },
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "whenever a player casts a spell"
+         }
+        }
+       ],
+       "rule": "mana-spent-rider",
+       "text": "If that mana is spent on a creature spell , it gains haste ."
       }
      ],
      "text": "{T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.",

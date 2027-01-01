@@ -323,15 +323,15 @@ export function attachmentIsLegal(game: Game, obj: GameObject, requireHost: bool
   if (obj.attachedPlayer !== NO_PLAYER) return enchantedPlayerIsLegal(game, obj, chars);
   if (obj.attachedTo === NO_OBJECT) return !requireHost;
   const host = game.objects.get(obj.attachedTo);
-  return host !== undefined && mayBeAttachedTo(game, obj, host);
+  return host !== undefined && mayBeAttachedTo(game, obj, host, true);
 }
 
 /** Whether an Aura, Equipment or Fortification could be on this permanent (CR 701.3a). */
-export function mayBeAttachedTo(game: Game, obj: GameObject, host: GameObject): boolean {
+export function mayBeAttachedTo(game: Game, obj: GameObject, host: GameObject, already = false): boolean {
   const chars = characteristicsOf(game, obj);
   if (host.zone !== Zone.BATTLEFIELD || host.id === obj.id) return false; // CR 301.5c, 303.4d
   // CR 702.16c-d: protection stops enchanting, equipping, fortifying.
-  if (protectedFrom(game, host, obj)) return false;
+  if (protectedFrom(game, host, obj, already)) return false;
   for (const ability of chars.abilities) {
     const keyword = abilityKeyword(ability).toLowerCase();
     if (keyword !== "enchant" && keyword !== "equip" && keyword !== "fortify") continue;

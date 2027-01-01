@@ -302,6 +302,12 @@ export function holds(game: Game, condition: Condition, options: HoldsOptions = 
       const subject = subjectOf(condition, source);
       return subject !== NO_OBJECT && game.solvedPermanents.has(subject);
     }
+    case ConditionKind.WORD_WAS_CHOSEN: {
+      const subject = game.objects.get(subjectOf(condition, source));
+      return subject !== undefined && subject.chosenWord !== "" && subject.chosenWord.toLowerCase() === str(condition.counter_type).toLowerCase();
+    }
+    case ConditionKind.IS_PREPARED:
+      return game.preparedPermanents.has(subjectOf(condition, source));
     case ConditionKind.NO_MANA_SPENT: {
       const spell = str(condition.keyword) === "the target" ? game.objects.get(options.remembered?.[0] ?? NO_OBJECT) : castObject(game, condition, source, event);
       return spell !== undefined && !spell.manaSpent;

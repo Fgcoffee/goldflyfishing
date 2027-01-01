@@ -1,0 +1,2990 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 20,
+   "commander_legal": true,
+   "edhrec_rank": 7859,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 20,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Ancient Lumberknot",
+     "oracle_text": "Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power.",
+     "power": "1",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Treefolk"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Ancient Lumberknot",
+   "oracle_id": "d714f1f6-539e-4a2a-b738-226854d7ff09",
+   "scryfall_uri": "https://scryfall.com/card/vow/230/ancient-lumberknot?utm_source=api"
+  },
+  "card_hash": "7490f58978d27449772abd16e0691d5f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 115,
+          "by_toughness": true,
+          "text": "assign combat damage equal to its toughness"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "toughness": {
+          "$": "NumericConstraint",
+          "comparison": 4,
+          "value": {
+           "$": "Value",
+           "kind": 3,
+           "of_affected": true
+          }
+         },
+         "types_all": 4
+        },
+        "text": "assigns combat damage equal to its toughness rather than its power"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power."
+     }
+    ],
+    "card_hash": "7490f58978d27449772abd16e0691d5f",
+    "face": 0,
+    "face_name": "Ancient Lumberknot",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ancient Lumberknot",
+    "oracle_id": "d714f1f6-539e-4a2a-b738-226854d7ff09"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ancient Lumberknot",
+  "oracle_id": "d714f1f6-539e-4a2a-b738-226854d7ff09"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 19,
+   "commander_legal": true,
+   "edhrec_rank": 5873,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 19,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Arcades, the Strategist",
+     "oracle_text": "Flying, vigilance\nWhenever a creature you control with defender enters, draw a card.\nEach creature you control with defender assigns combat damage equal to its toughness rather than its power and can attack as though it didn't have defender.",
+     "power": "3",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elder",
+       "Dragon"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Arcades, the Strategist",
+   "oracle_id": "e7fc5ad6-f2f0-4b06-a61b-05022db9d93b",
+   "scryfall_uri": "https://scryfall.com/card/m19/212/arcades-the-strategist?utm_source=api"
+  },
+  "card_hash": "4c675674e397a072ef97af82abd93c78",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "vigilance",
+      "kind": 3,
+      "text": "vigilance"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a creature you control with defender enters, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "has_keyword": [
+         "defender"
+        ],
+        "types_all": 4
+       },
+       "text": "whenever something enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 115,
+          "by_toughness": true,
+          "text": "assign combat damage equal to its toughness"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "has_keyword": [
+          "defender"
+         ],
+         "types_all": 4
+        },
+        "text": "assigns combat damage equal to its toughness rather than its power"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 118,
+          "text": "attack as though it didn't have defender"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "has_keyword": [
+          "defender"
+         ],
+         "types_all": 4
+        },
+        "text": "can attack as though it didn't have defender"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature you control with defender assigns combat damage equal to its toughness rather than its power and can attack as though it didn't have defender."
+     }
+    ],
+    "card_hash": "4c675674e397a072ef97af82abd93c78",
+    "face": 0,
+    "face_name": "Arcades, the Strategist",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Arcades, the Strategist",
+    "oracle_id": "e7fc5ad6-f2f0-4b06-a61b-05022db9d93b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Arcades, the Strategist",
+  "oracle_id": "e7fc5ad6-f2f0-4b06-a61b-05022db9d93b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 2544,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Assault Formation",
+     "oracle_text": "Each creature you control assigns combat damage equal to its toughness rather than its power.\n{G}: Target creature with defender can attack this turn as though it didn't have defender.\n{2}{G}: Creatures you control get +0/+1 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Assault Formation",
+   "oracle_id": "4d6d3e6d-f958-4c17-b117-960fb8033601",
+   "scryfall_uri": "https://scryfall.com/card/tdc/246/assault-formation?utm_source=api"
+  },
+  "card_hash": "d5bc78ad8d995c155d19aae17457d779",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 115,
+          "by_toughness": true,
+          "text": "assign combat damage equal to its toughness"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "assigns combat damage equal to its toughness rather than its power"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature you control assigns combat damage equal to its toughness rather than its power."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 118,
+          "text": "attack as though it didn't have defender"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "has_keyword": [
+          "defender"
+         ],
+         "types_all": 4
+        },
+        "text": "can attack this turn as though it didn't have defender"
+       }
+      ],
+      "kind": 1,
+      "text": "{G}: Target creature with defender can attack this turn as though it didn't have defender."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +0/+1"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{G}: Creatures you control get +0/+1 until end of turn."
+     }
+    ],
+    "card_hash": "d5bc78ad8d995c155d19aae17457d779",
+    "face": 0,
+    "face_name": "Assault Formation",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Assault Formation",
+    "oracle_id": "4d6d3e6d-f958-4c17-b117-960fb8033601"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Assault Formation",
+  "oracle_id": "4d6d3e6d-f958-4c17-b117-960fb8033601"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 3784,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Baldin, Century Herdmaster",
+     "oracle_text": "During your turn, each creature assigns combat damage equal to its toughness rather than its power.\nWhenever Baldin attacks, up to one hundred target creatures each get +0/+X until end of turn, where X is the number of cards in your hand.",
+     "power": "0",
+     "toughness": "7",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Warrior"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Baldin, Century Herdmaster",
+   "oracle_id": "14493624-fdc7-4630-9b1e-f35668651108",
+   "scryfall_uri": "https://scryfall.com/card/tdc/110/baldin-century-herdmaster?utm_source=api"
+  },
+  "card_hash": "9e48311d736c413ca1083a343d5559ed",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 115,
+          "by_toughness": true,
+          "text": "assign combat damage equal to its toughness"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "assigns combat damage equal to its toughness rather than its power"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "kind": 6,
+       "text": "during your turn"
+      },
+      "text": "During your turn, each creature assigns combat damage equal to its toughness rather than its power."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-triggered-up-to-one",
+        "text": "up to one hundred target creatures each get +0/+X until end of turn , where X is the number of cards in your hand ."
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this attacks, up to one hundred target creatures each get +0/+X until end of turn, where X is the number of cards in your hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this attacks"
+      }
+     }
+    ],
+    "card_hash": "9e48311d736c413ca1083a343d5559ed",
+    "face": 0,
+    "face_name": "Baldin, Century Herdmaster",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "consumed": 4,
+      "reason": "not fully consumed",
+      "remaining": [
+       "up",
+       "to",
+       "one",
+       "hundred",
+       "target",
+       "creatures",
+       "each",
+       "get",
+       "+0/+X",
+       "until",
+       "end",
+       "of",
+       "turn",
+       ",",
+       "where",
+       "X",
+       "is",
+       "the",
+       "number",
+       "of",
+       "cards",
+       "in",
+       "your",
+       "hand",
+       "."
+      ],
+      "rule": "triggered",
+      "text": "Whenever this attacks, up to one hundred target creatures each get +0/+X until end of turn, where X is the number of cards in your hand."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Baldin, Century Herdmaster",
+    "oracle_id": "14493624-fdc7-4630-9b1e-f35668651108"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Baldin, Century Herdmaster",
+  "oracle_id": "14493624-fdc7-4630-9b1e-f35668651108"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 14957,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Bark of Doran",
+     "oracle_text": "Equipped creature gets +0/+1.\nAs long as equipped creature's toughness is greater than its power, it assigns combat damage equal to its toughness rather than its power.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Bark of Doran",
+   "oracle_id": "db3ba239-2239-4e9d-ad70-cff32ed24578",
+   "scryfall_uri": "https://scryfall.com/card/ecl/6/bark-of-doran?utm_source=api"
+  },
+  "card_hash": "0a16c022e30ae99f3f48018abce34a64",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +0/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +0/+1."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 115,
+          "by_toughness": true,
+          "text": "assign combat damage equal to its toughness"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "toughness": {
+          "$": "NumericConstraint",
+          "comparison": 4,
+          "value": {
+           "$": "Value",
+           "kind": 3,
+           "of_affected": true
+          }
+         }
+        },
+        "text": "assigns combat damage equal to its toughness rather than its power"
+       }
+      ],
+      "kind": 3,
+      "text": "As long as equipped creature's toughness is greater than its power, it assigns combat damage equal to its toughness rather than its power."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {1}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "0a16c022e30ae99f3f48018abce34a64",
+    "face": 0,
+    "face_name": "Bark of Doran",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bark of Doran",
+    "oracle_id": "db3ba239-2239-4e9d-ad70-cff32ed24578"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bark of Doran",
+  "oracle_id": "db3ba239-2239-4e9d-ad70-cff32ed24578"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 21072,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Charge",
+     "oracle_text": "Creatures you control get +1/+1 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Charge",
+   "oracle_id": "36b5022d-fa62-46ea-97ab-23c0f60f62a5",
+   "scryfall_uri": "https://scryfall.com/card/dom/10/charge?utm_source=api"
+  },
+  "card_hash": "2b8c2b59ef4d556b1bc8b6085f9aace6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 0,
+      "text": "Creatures you control get +1/+1 until end of turn."
+     }
+    ],
+    "card_hash": "2b8c2b59ef4d556b1bc8b6085f9aace6",
+    "face": 0,
+    "face_name": "Charge",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Charge",
+    "oracle_id": "36b5022d-fa62-46ea-97ab-23c0f60f62a5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Charge",
+  "oracle_id": "36b5022d-fa62-46ea-97ab-23c0f60f62a5"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 7329,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Indestructible",
+      "Monstrosity",
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 8,
+        "kind": 0,
+        "text": "{8}"
+       }
+      ]
+     },
+     "name": "Colossus of Akros",
+     "oracle_text": "Defender, indestructible\n{10}: Monstrosity 10. (If this creature isn't monstrous, put ten +1/+1 counters on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has trample and can attack as though it didn't have defender.",
+     "power": "10",
+     "toughness": "10",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 8,
+   "name": "Colossus of Akros",
+   "oracle_id": "96d508a6-ecd2-4a97-8802-df099a372084",
+   "scryfall_uri": "https://scryfall.com/card/ths/214/colossus-of-akros?utm_source=api"
+  },
+  "card_hash": "d1d7a34f63730c6f5eb13b6598430b12",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     },
+     {
+      "$": "Ability",
+      "keyword": "indestructible",
+      "kind": 3,
+      "text": "indestructible"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 10,
+            "kind": 0,
+            "text": "{10}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 10
+        },
+        "kind": 86,
+        "text": "Monstrosity"
+       }
+      ],
+      "kind": 1,
+      "text": "{10}: Monstrosity 10."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "trample",
+          "kind": 3,
+          "text": "trample"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains trample"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 118,
+          "text": "attack as though it didn't have defender"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can attack as though it didn't have defender"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "has_counter": "monstrous",
+        "source_only": true
+       },
+       "kind": 5,
+       "text": "a state condition"
+      },
+      "text": "As long as this creature is monstrous, it has trample and can attack as though it didn't have defender."
+     }
+    ],
+    "card_hash": "d1d7a34f63730c6f5eb13b6598430b12",
+    "face": 0,
+    "face_name": "Colossus of Akros",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Colossus of Akros",
+    "oracle_id": "96d508a6-ecd2-4a97-8802-df099a372084"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Colossus of Akros",
+  "oracle_id": "96d508a6-ecd2-4a97-8802-df099a372084"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 22702,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Craw Wurm",
+     "oracle_text": "",
+     "power": "6",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wurm"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Craw Wurm",
+   "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+   "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+  },
+  "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+    "face": 0,
+    "face_name": "Craw Wurm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Craw Wurm",
+    "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Craw Wurm",
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 3002,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Crew"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Cultivator's Caravan",
+     "oracle_text": "{T}: Add one mana of any color.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+     "power": "5",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Vehicle"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Cultivator's Caravan",
+   "oracle_id": "c1eb530c-dd36-40ae-8617-6bb6969565e1",
+   "scryfall_uri": "https://scryfall.com/card/fdn/670/cultivators-caravan?utm_source=api"
+  },
+  "card_hash": "d92e8caeb116269cd3524c007fcd831f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any color."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 3
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "other_than_source": true,
+          "types_all": 4
+         },
+         "kind": 3,
+         "text": "tap other untapped creatures you control with total power 3 or greater (crew)",
+         "total_power": true
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": {
+         "$int": 1
+        },
+        "kind": 146,
+        "text": "becomes an artifact creature until end of turn",
+        "types": 4
+       }
+      ],
+      "keyword": "Crew",
+      "kind": 1,
+      "text": "Crew 3"
+     }
+    ],
+    "card_hash": "d92e8caeb116269cd3524c007fcd831f",
+    "face": 0,
+    "face_name": "Cultivator's Caravan",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Cultivator's Caravan",
+    "oracle_id": "c1eb530c-dd36-40ae-8617-6bb6969565e1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Cultivator's Caravan",
+  "oracle_id": "c1eb530c-dd36-40ae-8617-6bb6969565e1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 21,
+   "commander_legal": true,
+   "edhrec_rank": 5192,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 21,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Doran, the Siege Tower",
+     "oracle_text": "Each creature assigns combat damage equal to its toughness rather than its power.",
+     "power": "0",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Treefolk",
+       "Shaman"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Doran, the Siege Tower",
+   "oracle_id": "a46d96d9-8e59-4777-8208-7730b9e33240",
+   "scryfall_uri": "https://scryfall.com/card/2x2/201/doran-the-siege-tower?utm_source=api"
+  },
+  "card_hash": "57de6f74a9c3d48057a63969f7920b49",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 115,
+          "by_toughness": true,
+          "text": "assign combat damage equal to its toughness"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "assigns combat damage equal to its toughness rather than its power"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature assigns combat damage equal to its toughness rather than its power."
+     }
+    ],
+    "card_hash": "57de6f74a9c3d48057a63969f7920b49",
+    "face": 0,
+    "face_name": "Doran, the Siege Tower",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Doran, the Siege Tower",
+    "oracle_id": "a46d96d9-8e59-4777-8208-7730b9e33240"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Doran, the Siege Tower",
+  "oracle_id": "a46d96d9-8e59-4777-8208-7730b9e33240"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 10287,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Giant Ox",
+     "oracle_text": "This creature crews Vehicles using its toughness rather than its power.",
+     "power": "0",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Ox"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Giant Ox",
+   "oracle_id": "b42bdf54-9055-405c-87e6-0912dbe2bd68",
+   "scryfall_uri": "https://scryfall.com/card/khm/11/giant-ox?utm_source=api"
+  },
+  "card_hash": "73ad89cc409bb2c2f8666873906171dd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 112,
+          "by_toughness": true,
+          "text": "crew using its toughness"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "crews Vehicles using its toughness rather than its power"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature crews Vehicles using its toughness rather than its power."
+     }
+    ],
+    "card_hash": "73ad89cc409bb2c2f8666873906171dd",
+    "face": 0,
+    "face_name": "Giant Ox",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Giant Ox",
+    "oracle_id": "b42bdf54-9055-405c-87e6-0912dbe2bd68"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Giant Ox",
+  "oracle_id": "b42bdf54-9055-405c-87e6-0912dbe2bd68"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9567,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Hotshot Mechanic",
+     "oracle_text": "This creature crews Vehicles as though its power were 2 greater.",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Fox",
+       "Pilot"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Hotshot Mechanic",
+   "oracle_id": "8576201b-186d-4e28-97d4-deb344f14436",
+   "scryfall_uri": "https://scryfall.com/card/neo/16/hotshot-mechanic?utm_source=api"
+  },
+  "card_hash": "899e4be52b6183fee98a04e91fcb20cf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 112,
+          "power_change": 2,
+          "text": "crew as though its power were 2 greater"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "crews Vehicles as though its power were 2 greater"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature crews Vehicles as though its power were 2 greater."
+     }
+    ],
+    "card_hash": "899e4be52b6183fee98a04e91fcb20cf",
+    "face": 0,
+    "face_name": "Hotshot Mechanic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hotshot Mechanic",
+    "oracle_id": "8576201b-186d-4e28-97d4-deb344f14436"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hotshot Mechanic",
+  "oracle_id": "8576201b-186d-4e28-97d4-deb344f14436"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 25656,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       }
+      ]
+     },
+     "name": "Mobile Fort",
+     "oracle_text": "Defender (This creature can't attack.)\n{3}: This creature gets +3/-1 until end of turn and can attack this turn as though it didn't have defender. Activate only once each turn.",
+     "power": "0",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wall"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Mobile Fort",
+   "oracle_id": "0547e426-e23e-4c60-ba6b-cfd4b5ff8485",
+   "scryfall_uri": "https://scryfall.com/card/usg/303/mobile-fort?utm_source=api"
+  },
+  "card_hash": "53339b6511bab8af6450a054c8cf0b86",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +3/-1"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 118,
+          "text": "attack as though it didn't have defender"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can attack this turn as though it didn't have defender"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "{3}: This creature gets +3/-1 until end of turn and can attack this turn as though it didn't have defender. Activate only once each turn."
+     }
+    ],
+    "card_hash": "53339b6511bab8af6450a054c8cf0b86",
+    "face": 0,
+    "face_name": "Mobile Fort",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mobile Fort",
+    "oracle_id": "0547e426-e23e-4c60-ba6b-cfd4b5ff8485"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mobile Fort",
+  "oracle_id": "0547e426-e23e-4c60-ba6b-cfd4b5ff8485"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": false,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Pilot",
+     "oracle_text": "This token saddles Mounts and crews Vehicles as though its power were 2 greater.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Pilot"
+      ],
+      "supertypes": 32,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 15,
+   "mana_value": 0,
+   "name": "Pilot",
+   "oracle_id": "36a21469-6134-497d-9796-95454415a068",
+   "scryfall_uri": "https://scryfall.com/card/tdft/1/pilot?utm_source=api"
+  },
+  "card_hash": "2125869a306685aca874ad070303ded7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 116,
+          "power_change": 2,
+          "text": "saddle as though its power were 2 greater"
+         },
+         {
+          "$": "Restriction",
+          "act": 112,
+          "power_change": 2,
+          "text": "crew as though its power were 2 greater"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "saddles Mounts and crews Vehicles as though its power were 2 greater"
+       }
+      ],
+      "kind": 3,
+      "text": "This token saddles Mounts and crews Vehicles as though its power were 2 greater."
+     }
+    ],
+    "card_hash": "2125869a306685aca874ad070303ded7",
+    "face": 0,
+    "face_name": "Pilot",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Pilot",
+    "oracle_id": "36a21469-6134-497d-9796-95454415a068"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Pilot",
+  "oracle_id": "36a21469-6134-497d-9796-95454415a068"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 2307,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "keywords": [
+      "Crew"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Shorikai, Genesis Engine",
+     "oracle_text": "{1}, {T}: Draw two cards, then discard a card. Create a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\"\nCrew 8 (Tap any number of creatures you control with total power 8 or more: This Vehicle becomes an artifact creature until end of turn.)",
+     "power": "8",
+     "toughness": "8",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Vehicle"
+      ],
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Shorikai, Genesis Engine",
+   "oracle_id": "e2962883-6daf-4a84-af73-917afc73092c",
+   "scryfall_uri": "https://scryfall.com/card/nec/4/shorikai-genesis-engine?utm_source=api"
+  },
+  "card_hash": "bc9d1a7ae683c90594bba1024976978d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 21,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "discard"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "abilities": [
+          {
+           "$": "Ability",
+           "effects": [
+            {
+             "$": "Effect",
+             "duration": 0,
+             "kind": 151,
+             "restrictions": [
+              {
+               "$": "Restriction",
+               "act": 112,
+               "power_change": 2,
+               "text": "crew as though its power were 2 greater"
+              }
+             ],
+             "targets": {
+              "$": "ObjectFilter",
+              "source_only": true
+             },
+             "text": "crews Vehicles as though its power were 2 greater"
+            }
+           ],
+           "kind": 3,
+           "text": "This token crews Vehicles as though its power were 2 greater."
+          }
+         ],
+         "power": {
+          "$": "Value",
+          "constant": 1
+         },
+         "subtypes": [
+          "Pilot"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 1,
+      "text": "{1}, {T}: Draw two cards, then discard a card. Create a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\""
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 8
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "other_than_source": true,
+          "types_all": 4
+         },
+         "kind": 3,
+         "text": "tap other untapped creatures you control with total power 8 or greater (crew)",
+         "total_power": true
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": {
+         "$int": 1
+        },
+        "kind": 146,
+        "text": "becomes an artifact creature until end of turn",
+        "types": 4
+       }
+      ],
+      "keyword": "Crew",
+      "kind": 1,
+      "text": "Crew 8"
+     }
+    ],
+    "card_hash": "bc9d1a7ae683c90594bba1024976978d",
+    "face": 0,
+    "face_name": "Shorikai, Genesis Engine",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Shorikai, Genesis Engine",
+    "oracle_id": "e2962883-6daf-4a84-af73-917afc73092c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Shorikai, Genesis Engine",
+  "oracle_id": "e2962883-6daf-4a84-af73-917afc73092c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Sol Ring",
+     "oracle_text": "{T}: Add {C}{C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Sol Ring",
+   "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+   "scryfall_uri": "https://scryfall.com/card/trc/499/sol-ring?utm_source=api"
+  },
+  "card_hash": "aa4762effaf477444dbc92fe0079debf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "card_hash": "aa4762effaf477444dbc92fe0079debf",
+    "face": 0,
+    "face_name": "Sol Ring",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sol Ring",
+    "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sol Ring",
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 29815,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Metalcraft",
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Spire Serpent",
+     "oracle_text": "Defender\nMetalcraft — As long as you control three or more artifacts, this creature gets +2/+2 and can attack as though it didn't have defender.",
+     "power": "3",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Serpent"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Spire Serpent",
+   "oracle_id": "6c0c5832-416f-405f-bb44-c24be6f9d081",
+   "scryfall_uri": "https://scryfall.com/card/td2/15/spire-serpent?utm_source=api"
+  },
+  "card_hash": "3facf5a16d9202423327d71ce3900df8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +2/+2"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 118,
+          "text": "attack as though it didn't have defender"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can attack as though it didn't have defender"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 3
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "types_all": 1
+       },
+       "kind": 5,
+       "text": "you control ..."
+      },
+      "text": "As long as you control three or more artifacts, this creature gets +2/+2 and can attack as though it didn't have defender."
+     }
+    ],
+    "card_hash": "3facf5a16d9202423327d71ce3900df8",
+    "face": 0,
+    "face_name": "Spire Serpent",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Spire Serpent",
+    "oracle_id": "6c0c5832-416f-405f-bb44-c24be6f9d081"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Spire Serpent",
+  "oracle_id": "6c0c5832-416f-405f-bb44-c24be6f9d081"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 15733,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Tapestry Warden",
+     "oracle_text": "Vigilance\nEach creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power.\nEach creature you control with toughness greater than its power stations permanents using its toughness rather than its power.",
+     "power": "3",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Robot",
+       "Soldier"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Tapestry Warden",
+   "oracle_id": "981138d0-bf61-406a-85be-68cc5e58796c",
+   "scryfall_uri": "https://scryfall.com/card/eoe/209/tapestry-warden?utm_source=api"
+  },
+  "card_hash": "5998b8bcac1a81520791ba137d68f37f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 115,
+          "by_toughness": true,
+          "text": "assign combat damage equal to its toughness"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "toughness": {
+          "$": "NumericConstraint",
+          "comparison": 4,
+          "value": {
+           "$": "Value",
+           "kind": 3,
+           "of_affected": true
+          }
+         },
+         "types_all": 4
+        },
+        "text": "assigns combat damage equal to its toughness rather than its power"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 117,
+          "by_toughness": true,
+          "text": "station using its toughness"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "toughness": {
+          "$": "NumericConstraint",
+          "comparison": 4,
+          "value": {
+           "$": "Value",
+           "kind": 3,
+           "of_affected": true
+          }
+         },
+         "types_all": 4
+        },
+        "text": "stations permanents using its toughness rather than its power"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature you control with toughness greater than its power stations permanents using its toughness rather than its power."
+     }
+    ],
+    "card_hash": "5998b8bcac1a81520791ba137d68f37f",
+    "face": 0,
+    "face_name": "Tapestry Warden",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Tapestry Warden",
+    "oracle_id": "981138d0-bf61-406a-85be-68cc5e58796c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Tapestry Warden",
+  "oracle_id": "981138d0-bf61-406a-85be-68cc5e58796c"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 2586,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Station"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "The Seriema",
+     "oracle_text": "When The Seriema enters, search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying\nOther tapped legendary creatures you control have indestructible.",
+     "power": "5",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Spacecraft"
+      ],
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "The Seriema",
+   "oracle_id": "a6bcec1f-f515-4e63-9e84-8eb04cc582ff",
+   "scryfall_uri": "https://scryfall.com/card/eoe/35/the-seriema?utm_source=api"
+  },
+  "card_hash": "569f75514f8045fd0f9554b9e782a464",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "supertypes_all": 2,
+         "types_all": 4,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 1
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "other_than_source": true,
+          "tapped": false,
+          "types_all": 4
+         },
+         "kind": 3,
+         "text": "tap another untapped creature you control"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 21,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 117
+          }
+         ]
+        },
+        "counter_type": "charge",
+        "kind": 72
+       }
+      ],
+      "keyword": "Station",
+      "kind": 1,
+      "text": "Station",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "Flying",
+          "kind": 3,
+          "text": "Flying"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains Flying"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 7
+        }
+       },
+       "counter_type": "charge",
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "kind": 11,
+       "text": "this has 7 or more charge counters on it"
+      },
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "indestructible",
+          "kind": 3,
+          "text": "indestructible"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "other_than_source": true,
+         "supertypes_all": 2,
+         "tapped": true,
+         "types_all": 4
+        },
+        "text": "gains indestructible"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 7
+        }
+       },
+       "counter_type": "charge",
+       "filter": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "kind": 11,
+       "text": "this has 7 or more charge counters on it"
+      },
+      "text": "Other tapped legendary creatures you control have indestructible."
+     }
+    ],
+    "card_hash": "569f75514f8045fd0f9554b9e782a464",
+    "face": 0,
+    "face_name": "The Seriema",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "The Seriema",
+    "oracle_id": "a6bcec1f-f515-4e63-9e84-8eb04cc582ff"
+   }
+  ],
+  "ir_version": 2,
+  "name": "The Seriema",
+  "oracle_id": "a6bcec1f-f515-4e63-9e84-8eb04cc582ff"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 4426,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Walking Bulwark",
+     "oracle_text": "Defender\n{2}: Until end of turn, target creature with defender gains haste, can attack as though it didn't have defender, and assigns combat damage equal to its toughness rather than its power. Activate only as a sorcery.",
+     "power": "0",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Golem"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Walking Bulwark",
+   "oracle_id": "8ad0d89b-beef-40f7-8ce8-65589e3970be",
+   "scryfall_uri": "https://scryfall.com/card/tdc/334/walking-bulwark?utm_source=api"
+  },
+  "card_hash": "0750b2b9cc5e110b9b311bddb60f28af",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "haste",
+            "kind": 3,
+            "text": "haste"
+           }
+          ],
+          "is_targeted": true,
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_keyword": [
+            "defender"
+           ],
+           "types_all": 4
+          },
+          "text": "gains haste"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "is_targeted": true,
+          "kind": 151,
+          "restrictions": [
+           {
+            "$": "Restriction",
+            "act": 118,
+            "text": "attack as though it didn't have defender"
+           }
+          ],
+          "same_target": true,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_keyword": [
+            "defender"
+           ],
+           "types_all": 4
+          },
+          "text": "can attack as though it didn't have defender"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "is_targeted": true,
+          "kind": 151,
+          "restrictions": [
+           {
+            "$": "Restriction",
+            "act": 115,
+            "by_toughness": true,
+            "text": "assign combat damage equal to its toughness"
+           }
+          ],
+          "same_target": true,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_keyword": [
+            "defender"
+           ],
+           "types_all": 4
+          },
+          "text": "assigns combat damage equal to its toughness rather than its power"
+         }
+        ],
+        "duration": 1,
+        "kind": 0,
+        "text": "for a duration"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{2}: Until end of turn, target creature with defender gains haste, can attack as though it didn't have defender, and assigns combat damage equal to its toughness rather than its power. Activate only as a sorcery.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "0750b2b9cc5e110b9b311bddb60f28af",
+    "face": 0,
+    "face_name": "Walking Bulwark",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Walking Bulwark",
+    "oracle_id": "8ad0d89b-beef-40f7-8ce8-65589e3970be"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Walking Bulwark",
+  "oracle_id": "8ad0d89b-beef-40f7-8ce8-65589e3970be"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1113,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Wall of Omens",
+     "oracle_text": "Defender\nWhen this creature enters, draw a card.",
+     "power": "0",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wall"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Wall of Omens",
+   "oracle_id": "5f601f48-d24b-4883-9fde-b3f620e7c9ea",
+   "scryfall_uri": "https://scryfall.com/card/tdc/138/wall-of-omens?utm_source=api"
+  },
+  "card_hash": "8ace92b57bec5724cca0d0d53e94e56d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "8ace92b57bec5724cca0d0d53e94e56d",
+    "face": 0,
+    "face_name": "Wall of Omens",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wall of Omens",
+    "oracle_id": "5f601f48-d24b-4883-9fde-b3f620e7c9ea"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wall of Omens",
+  "oracle_id": "5f601f48-d24b-4883-9fde-b3f620e7c9ea"
+ }
+]

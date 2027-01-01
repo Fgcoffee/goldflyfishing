@@ -374,14 +374,13 @@ def _table_rows(rows: list[str]) -> list[str]:
 def _anchored_line(line: Line, anchors: set[str], result: ParsedFace, *, is_permanent: bool):
     """"• Khans - At the beginning of your draw step, ..." after "As this
     enchantment enters, choose Khans or Dragons." (the Sieges): an ability
-    preceded by an anchor word, linked to that choice (CR 607.2m). It
-    exists only if that word was chosen, which nothing in the IR records
-    yet, so the rest of the line is read as its ability and an
-    ``anchor-word-ability`` placeholder heads its instructions: the engine
-    doesn't run it until the kind is built. Declined (None) for a keyword
-    or an ability with no instructions to head, where the placeholder
-    would gate nothing, and when the rest doesn't read."""
+    preceded by an anchor word, linked to that choice (CR 607.2m). It is an
+    ability this permanent has if that word was chosen. Declined (None) for
+    a keyword or an ability with no instructions, and when the rest doesn't
+    read."""
     from dataclasses import replace as _replace
+
+    from ..rules.kernel.query import Condition, ConditionKind, ObjectFilter
 
     match = re.fullmatch(r"•\s*([A-Za-z']+)\s+-\s+(.+)", line.text)
     if match is None or match.group(1).lower() not in anchors:
@@ -406,9 +405,18 @@ def _anchored_line(line: Line, anchors: set[str], result: ParsedFace, *, is_perm
     ):
         del result.failures[failed:]
         return None
-    gate = Effect(EffectKind.DUMMY, rule="anchor-word-ability", text=f"only if {word} was chosen")
+    this = ObjectFilter(source_only=True)
+    if not all(working(_static_that_acts(_inert_to_placeholders(a))) for a in abilities):
+        gate = Effect(EffectKind.DUMMY, rule="anchor-word-ability", text=f"only if {word} was chosen")
+        return [_replace(a, effects=(gate, *a.effects), text=line.text) for a in abilities]
+    chosen = Condition(kind=ConditionKind.WORD_WAS_CHOSEN, filter=this, counter_type=word, text=f"{word} was chosen")
     return [
-        _replace(a, effects=(gate, *a.effects), text=line.text) for a in abilities
+        Ability.static(
+            Effect(EffectKind.GRANT_ABILITY, targets=this, granted_abilities=(_replace(a, text=rest),)),
+            condition=chosen,
+            text=line.text,
+        )
+        for a in abilities
     ]
 
 
@@ -545,8 +553,19 @@ def _bind_named_in_trigger_if(ability: Ability) -> Ability:
     said = re.split(r",\s*if\b", ability.text, maxsplit=1, flags=re.IGNORECASE)
     if subject is None or len(said) != 2:
         return ability
-    if subject == "source" and (_NAMES_ANOTHER.search(said[1]) or not re.search(r"\bit\b", said[1], re.IGNORECASE)):
+    body = said[1].partition(", ")[2]
+    # "..., it becomes an Illusion creature with power and toughness each
+    # equal to that spell's mana value" (Veiled Sentry): "it" comes first,
+    # whatever else the sentence goes on to name.
+    about_it = body.startswith("it becomes ")
+    if subject == "source" and not about_it and (
+        _NAMES_ANOTHER.search(said[1]) or not re.search(r"\bit\b", said[1], re.IGNORECASE)
+    ):
         return ability
+    if body.startswith("it ") and "." not in body.rstrip(".") and not _NAMES_ANOTHER.search(body):
+        # "It loses defender and gains trample" (Guardian of the Ages): one
+        # sentence about it, in several instructions.
+        return _replace(ability, effects=tuple(_bind_to(each, subject) for each in ability.effects))
     first, *rest = ability.effects
     return _replace(ability, effects=(_bind_to(first, subject), *rest))
 
@@ -592,6 +611,24 @@ def _bind_named_in_if(ability: Ability) -> Ability:
     return ability if effects == ability.effects else _replace(ability, effects=effects)
 
 
+def _while_it_has(ability: Ability, gate) -> Ability | None:
+    """"This creature has indestructible as long as it has defender" (Manor
+    Gargoyle): which creature it applies to, so that an effect taking
+    defender away is applied first (CR 613.8a). Asked as a standing condition
+    it would be answered before either effect applied."""
+    from dataclasses import replace as _replace
+
+    subjects = [effect.targets or ObjectFilter(source_only=True) for effect in ability.effects]
+    narrowed = [_narrowed(s, _gate_filter(gate)) for s in subjects]
+    if None in narrowed:
+        return None
+    return _replace(
+        ability,
+        static_condition=ALWAYS,
+        effects=tuple(_replace(effect, targets=spec) for effect, spec in zip(ability.effects, narrowed, strict=True)),
+    )
+
+
 def _bind_gate(ability: Ability, result: ParsedFace) -> Ability:
     """"It" in the condition of a static ability: "This creature has hexproof
     as long as it's untapped", "Each land gets +2/+2 as long as it's a
@@ -610,6 +647,10 @@ def _bind_gate(ability: Ability, result: ParsedFace) -> Ability:
     gate = ability.static_condition
     if ability.unparsed or ability.kind is not AbilityKind.STATIC:
         return ability
+    if all(effect.kind is not EffectKind.MODIFY_COST for effect in ability.effects):
+        # "This spell costs {2} less to cast if it targets a legendary
+        # creature" (Price of Fame) is about its targets, as it is cast.
+        gate = _counted_as_matched(gate)
     subjects = [effect.targets for effect in ability.effects]
     # "Each spell you cast has split second if mana from an artifact was
     # spent to cast it" (Shadow the Hedgehog): asked of each spell, which a
@@ -623,6 +664,10 @@ def _bind_gate(ability: Ability, result: ParsedFace) -> Ability:
         return ability
     if of_each:
         pass
+    elif subjects and gate.filter is not None and not gate.operands and gate.filter.has_keyword and (
+        by_keyword := _while_it_has(ability, gate)
+    ):
+        return by_keyword
     elif subjects and all(s is None or s.source_only for s in subjects):
         bound = _gate_about(gate, ObjectFilter(source_only=True))
         if bound is not None:
@@ -748,6 +793,26 @@ def _asks_about_it(condition) -> bool:
     )
 
 
+def _counted_as_matched(condition):
+    """"As long as it has defender", read as a count of "it" with the keyword
+    that is at least one: whether it matches."""
+    from dataclasses import replace as _replace
+
+    from ..rules.kernel.query import ConditionKind, NumericConstraint
+
+    value = condition.value
+    if (
+        condition.kind is ConditionKind.VALUE_COMPARE
+        and value is not None
+        and value.kind is ValueKind.COUNT
+        and value.filter is not None
+        and value.filter.remembered
+        and condition.constraint == NumericConstraint.at_least(1)
+    ):
+        return _replace(condition, kind=ConditionKind.REMEMBERED_MATCHES, filter=value.filter, value=None, constraint=None)
+    return condition
+
+
 def _gate_filter(condition) -> ObjectFilter:
     """What a condition on "it" asks of it, as a description."""
     from dataclasses import replace as _replace
@@ -823,7 +888,11 @@ def _one_object(condition):
     creature is untapped"): "source" or "attached". None otherwise."""
     if condition is None:
         return None
-    spec = getattr(condition, "filter", None)
+    value = getattr(condition, "value", None)
+    # "If this creature has defender": whether the count of it with the
+    # keyword is one.
+    counted = value.filter if value is not None and value.kind is ValueKind.COUNT else None
+    spec = getattr(condition, "filter", None) or counted
     if spec is not None:
         if spec.source_only:
             return "source"
@@ -1212,6 +1281,10 @@ def _parse_line_body(
             return [either]
     if line.text.lower().startswith(("to solve - ", "to solve -- ")):
         return _to_solve(line, result)
+    if is_permanent and ("The same is true for " in line.text or "This effect doesn't remove " in line.text or line.text.startswith("All cards that aren't ")):
+        again = _said_again(line, is_permanent)
+        if again is not None:
+            return again
     if not is_permanent and line.kind is LineKind.SPELL and line.text.endswith(_UNPREVENTABLE):
         # CR 615.12: true of the damage as it is dealt, so said while the spell is on the stack.
         deals = _parse_line_body(Line(line.text.removesuffix(_UNPREVENTABLE), line.kind), result, is_permanent=False)
@@ -1232,6 +1305,23 @@ def _parse_line_body(
     if line.kind is LineKind.MODAL:
         return _modal(line, result)
     return _plain(line, result, is_permanent=is_permanent)
+
+
+def _said_again(line: Line, is_permanent: bool) -> list[Ability] | None:
+    """A line that goes on to say the same of more (``said_again``)."""
+    from .said_again import said_again
+
+    def read(lines: list[str]) -> list[Ability] | None:
+        out: list[Ability] = []
+        for text in lines:
+            scratch = ParsedFace()
+            out += _parse_line_body(Line(text, line.kind), scratch, is_permanent=is_permanent)
+            if scratch.failures:
+                return None
+        return out if all(working(ability) for ability in out) else None
+
+    found = said_again(line.text, read)
+    return None if found is None else [_dc_replace(ability, text=line.text) for ability in found]
 
 
 _UNPREVENTABLE = " The damage can't be prevented."
@@ -2231,6 +2321,8 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
         # Which zones the ability works in depends on the effects as well as
         # the cost, so it is known only once the body is read.
         zones = _zones_paid_from(cost, body)
+        if zones == BATTLEFIELD_ONLY and _only_in_graveyard(activation.condition):
+            zones = GRAVEYARD_ONLY
         return Ability(
             AbilityKind.ACTIVATED,
             effects=tuple(body),
@@ -2299,6 +2391,18 @@ def _zones_paid_from(cost, effects=()) -> frozenset[Zone]:
             elif not put_there_first and _moves_this_card_out_of_graveyard(node):
                 return GRAVEYARD_ONLY
     return BATTLEFIELD_ONLY
+
+
+def _only_in_graveyard(condition) -> bool:
+    """"Activate only if this card is in your graveyard" (Glory): an ability
+    that says where it works works there (CR 113.6b), not on the battlefield,
+    where its condition could never hold."""
+    if condition is None:
+        return False
+    if any(_only_in_graveyard(each) for each in condition.operands) and condition.kind is ConditionKind.AND:
+        return True
+    spec = condition.filter
+    return spec is not None and spec.source_only and spec.zones == GRAVEYARD_ONLY
 
 
 def _this_card(spec) -> bool:
@@ -3764,6 +3868,7 @@ def _static_that_acts(ability: Ability) -> Ability:
     """
     from dataclasses import replace
 
+    from ..rules.kernel.query import ConditionKind
     from .dummies import UNREAD_PREFIX, placeholder_flags
 
     if ability.kind is not AbilityKind.STATIC or ability.unparsed or ability.keyword or ability.additional_cost is not None:
@@ -3771,6 +3876,8 @@ def _static_that_acts(ability: Ability) -> Ability:
     nodes = [node for effect in ability.effects for node in effect.walk()]
     if any(node.kind is EffectKind.DUMMY for node in nodes) or _AS_IT_ENTERS.search(ability.text):
         return ability
+    if ability.static_condition is not None and ability.static_condition.kind is ConditionKind.WORD_WAS_CHOSEN:
+        return ability  # "\u2022 Khans - ...": an ability it has (``_anchored_line``)
     if not ability.text.startswith("•") and not any(
         node.is_targeted or node.kind not in _KINDS_A_STATIC_HOLDS for node in nodes
     ):

@@ -41,7 +41,7 @@ import { emit } from "../emit";
 import { ir, num } from "../ir_read";
 import { costText, isEmpty, type ManaCost } from "../mana/cost";
 import { affordable, attackCost, blockCost, pay } from "./combat_costs";
-import { Act, enforceBlockRequirements, prohibited } from "./restrictions";
+import { Act, enforceBlockRequirements, powerFor, prohibited } from "./restrictions";
 
 const STATIC: number = ir("AbilityKind.STATIC");
 
@@ -1078,8 +1078,7 @@ function damageRound(game: Game, combat: Combat, firstStrike: boolean): void {
 /** How one attacking creature divides its combat damage (CR 510.1b-c). */
 function attackerAssignment(game: Game, combat: Combat, attacker: GameObject, marked: ReadonlyMap<ObjectId, number>): Assignment[] {
   const chars = charsOf(game, attacker);
-  const power = chars.power ?? 0;
-  // CR 510.1a
+  const power = powerFor(game, Act.ASSIGN_COMBAT_DAMAGE, attacker, chars); // CR 510.1a
   if (power <= 0) return [];
   const deathtouch = hasKeyword(chars, "Deathtouch");
   const lifelink = hasKeyword(chars, "Lifelink");
@@ -1177,7 +1176,7 @@ export function lethalDamage(
 /** How one blocking creature divides its combat damage (CR 510.1d). */
 function blockerAssignment(game: Game, combat: Combat, blocker: GameObject, marked: ReadonlyMap<ObjectId, number>): Assignment[] {
   const chars = charsOf(game, blocker);
-  const power = chars.power ?? 0;
+  const power = powerFor(game, Act.ASSIGN_COMBAT_DAMAGE, blocker, chars);
   if (power <= 0) return [];
   const deathtouch = hasKeyword(chars, "Deathtouch");
   const lifelink = hasKeyword(chars, "Lifelink");

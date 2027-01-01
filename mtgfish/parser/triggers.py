@@ -1599,6 +1599,7 @@ _STEP_OWNERS: tuple[tuple[str, PlayerScope], ...] = (
     ("target player's", PlayerScope.TARGET_PLAYER),
     ("enchanted player's", PlayerScope.ENCHANTED_PLAYER),
     ("enchanted opponent's", PlayerScope.ENCHANTED_PLAYER),
+    ("the chosen player's", PlayerScope.PLAYER_CHOSEN_ON_ENTERING),
     ("an opponent's", PlayerScope.OPPONENT),
     ("each", PlayerScope.EACH_PLAYER),
     ("your", PlayerScope.YOU),
@@ -2513,8 +2514,15 @@ def _tapped_for_mana(stream: Stream, subject):
     ):
         stream.reset(mark)
         return None
-    # "Tapped for {C}" and "for mana of the chosen color" trigger only on
-    # that mana (CR 106.12a), which the event does not record: not read.
+    # "For mana of the chosen color" triggers only on that mana (CR 106.12a);
+    # "for {C}" and the rest aren't read.
+    if stream.accept_phrase("of the chosen color"):
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.TAPPED_FOR_MANA}),
+            subject=subject,
+            mana_of_chosen_color=True,
+            text="whenever something is tapped for mana of the chosen color",
+        )
     if stream.at("of"):
         stream.reset(mark)
         return None
@@ -3519,6 +3527,10 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
             players=players,
             ordinal=_first_time_each_turn(stream),
             text="whenever a player gains life",
+        )
+    if stream.accept_phrase("loses the game"):  # CR 104.3
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.PLAYER_LOST}), players=players, text="whenever a player loses the game"
         )
     if stream.accept_phrase("loses life"):
         return TriggerCondition(

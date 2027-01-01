@@ -19,6 +19,7 @@ import { event, EventKind, looksBackInTime, playerNamedBy, withAmount, type Game
 import { agentFor, apnapOrder, livingPlayers, logRecord, opponents, targetedCountKey, turnHistoryCountKey, zoneList, type Game } from "../../kernel/game";
 import { counterCount, isLive, newGameObject, ObjectKind, type GameObject } from "../../kernel/gameobject";
 import { matchHooks } from "../../kernel/hooks";
+import { PlayerScope } from "../match/enums";
 import { allocateObjectId, allocateTimestamp, NO_OBJECT, NO_PLAYER, playerTarget, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { abilityKeyword, hasKeyword, hasType } from "../cr200_parts_of_a_card/characteristics";
 import { Act, prohibited } from "../cr500_turn_structure/restrictions";
@@ -686,6 +687,14 @@ function attacksWhatItNames(game: Game, source: GameObject, attacked: number, e:
 }
 
 /** Whether this trigger fires for this event. */
+/** "When the chosen player loses the game", "whenever an opponent loses the game": asked though that player is gone (CR 800.4a). */
+function lostPlayerIs(source: GameObject, scope: number, lost: PlayerId): boolean {
+  if (scope === PlayerScope.PLAYER_CHOSEN_ON_ENTERING) return source.chosenPlayer === lost;
+  if (scope === PlayerScope.ENCHANTED_PLAYER) return source.attachedPlayer === lost;
+  if (scope === PlayerScope.EACH_PLAYER) return true;
+  return (scope === PlayerScope.OPPONENT || scope === PlayerScope.EACH_OPPONENT) && source.controller !== lost;
+}
+
 export function conditionMet(game: Game, source: GameObject, trigger: TriggerCondition, e: GameEvent, delayed = false): boolean {
   const alternatives = list(trigger.alternatives);
   if (alternatives.length > 0) {
@@ -709,6 +718,7 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
   if (toZones.size > 0 && (e.toZone === null || !toZones.has(e.toZone))) return false;
   const fromZones = numSet(trigger.from_zones);
   if (fromZones.size > 0 && (e.fromZone === null || !fromZones.has(e.fromZone))) return false;
+  if (flag(trigger.mana_of_chosen_color) && !(e.data as readonly number[]).some((c) => (c & source.chosenColor) !== 0)) return false;
   // A counter trigger that names a kind fires for that kind alone.
   const counterKind = trigger.counter_kind ?? "";
   if (counterKind && (e.data.length === 0 || e.data[0] !== counterKind)) return false;
@@ -725,7 +735,9 @@ export function conditionMet(game: Game, source: GameObject, trigger: TriggerCon
     // As it last existed: a creature that died still "deals damage" (CR 608.2h).
     if (!hooks.matches(game, cause, trigger.source, { source: source.id, controller: source.controller, allowStale: true })) return false;
   }
-  if (trigger.players != null) {
+  if (trigger.players != null && e.kind === EventKind.PLAYER_LOST) {
+    if (!lostPlayerIs(source, num(trigger.players.scope), e.player)) return false;
+  } else if (trigger.players != null) {
     if (e.player === NO_PLAYER) return false;
     if (!hooks.resolvePlayers(game, trigger.players, { controller: source.controller, source: source.id }).includes(e.player)) return false;
   }

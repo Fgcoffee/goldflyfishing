@@ -12,7 +12,7 @@ from mtgfish.parser.compile import has_unread_placeholder, parse_card
 from mtgfish.rules.cr600_spells_and_abilities.cr614_replacement import ReplacementKind
 from mtgfish.rules.cr600_spells_and_abilities.effects import EffectKind
 from mtgfish.rules.kernel.enums import Duration
-from mtgfish.rules.kernel.query import ConditionKind, PlayerScope, ValueKind
+from mtgfish.rules.kernel.query import ConditionKind, ControllerRelation, PlayerScope, ValueKind
 
 
 def _replacement(card_db, name, words, face=0):
@@ -72,13 +72,19 @@ def test_disciples_of_the_inferno_creature_battle_or_opponent(card_db):
     assert effect.targets is not None
 
 
+def test_sawhorn_nemesis_doubles_what_the_chosen_player_and_their_permanents_take(card_db):
+    effect = _replacement(card_db, "Sawhorn Nemesis", "would deal")
+    assert effect.multiplier == 2 and effect.players.scope is PlayerScope.PLAYER_CHOSEN_ON_ENTERING
+    assert effect.targets.controller is ControllerRelation.CHOSEN_PLAYER
+
+
 @pytest.mark.parametrize("name", [
     # "plus an amount of damage equal to the number of fire counters": not a number.
     "Fated Firepower",
     # "plus X, where X is its power": each source's own.
     "Hawkeye, Young Avenger",
-    # "the chosen player"; "target permanent".
-    "Sawhorn Nemesis", "Overblaze",
+    # "target permanent".
+    "Overblaze",
     # Two kinds of source; "that player" from the trigger, for a lasting effect.
     "Pyromancer's Gauntlet", "Lightning, Army of One",
 ])

@@ -1503,9 +1503,60 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "protection-from-chosen-or-each",
-        "text": "You and creatures you control have protection from the chosen card type."
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "Protection",
+            "kind": 3,
+            "quality": {
+             "$": "ObjectFilter",
+             "of_chosen_type": true,
+             "zones": {
+              "$set": []
+             }
+            },
+            "text": "Protection"
+           }
+          ],
+          "kind": 143,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "you gain Protection"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "Protection",
+            "kind": 3,
+            "quality": {
+             "$": "ObjectFilter",
+             "of_chosen_type": true,
+             "zones": {
+              "$set": []
+             }
+            },
+            "text": "Protection"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "those permanents gain Protection"
+         }
+        ],
+        "kind": 0,
+        "text": "you and your permanents gain Protection"
        }
       ],
       "kind": 3,
