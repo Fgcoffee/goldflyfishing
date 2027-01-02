@@ -319,6 +319,15 @@ def _resolve_self_reference(
     # Elsewhere "Ajani's Pridemate's power" becomes "this's power", which is
     # not English and not a phrase the grammar knows. The rules say "its
     # power", which ``parse_value`` already reads.
+    # So is what "becomes" of its base power (Moon Girl and Devil Dinosaur:
+    # "whenever you draw your second card ..., its" would be the card's).
+    text = re.sub(r"\bthis's (?=base (?:power|toughness)\b[^.]* becomes? )", "this creature's ", text)
+    text = re.sub(r"(\bthis creature's base power and toughness become [^.]* and )they gain ", r"\1this creature gains ", text)
+    # "Fblthp's owner shuffles him into their library": this card, whatever
+    # "its" and "it" would be there. (Gandalf, Wandering Wizard's owner draws too, which isn't read.)
+    text = re.sub(r"\bthis's owner shuffles (?:him|her|it|them|this) into their library(?! and draws\b)", "shuffle this into its owner's library", text)
+    # "Each player's turn, that player may draw a card. If they do, *they* can't attack" (Peace in Our Time).
+    text = re.sub(r"(\bthat player may [^.]*\. If they do, )they can't attack this turn\b", r"\1creatures that player controls can't attack this turn", text)
     text = text.replace("this's", "its")
     return _own_pronouns(text) if legendary else text
 

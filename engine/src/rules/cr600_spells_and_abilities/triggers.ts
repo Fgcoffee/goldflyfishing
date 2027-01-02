@@ -12,7 +12,7 @@
  * ability would trigger and again as it resolves.
  */
 
-import { additionalTriggers, enteringTriggersNothing, putHideawayTriggers } from "../dummies";
+import { additionalTriggers, putHideawayTriggers, silencedBy } from "../dummies";
 import type { Ability, Condition, Effect, ObjectFilter, TriggerCondition } from "../../ir";
 import { CardType, Zone } from "../../kernel/enums";
 import { event, EventKind, looksBackInTime, playerNamedBy, withAmount, type GameEvent } from "../../kernel/events";
@@ -183,9 +183,12 @@ export function collectTriggers(game: Game, e: GameEvent): void {
   found.push(...extra);
   // Torpor Orb: "Creatures entering don't cause abilities to trigger" (CR
   // 603.6a, rules/dummies.ts). Replacements as it enters still applied.
-  if (enteringTriggersNothing(game, e)) {
-    game.pendingTriggers.length = queuedBefore;
-    return;
+  const silent = silencedBy(game, e);
+  if (silent !== null) {
+    const loud = pendingOf(game).slice(queuedBefore).filter((p) => !silent(game.objects.get(p.source) ?? null));
+    game.pendingTriggers.splice(queuedBefore, Infinity, ...loud);
+    // A delayed trigger is no permanent's ability (CR 603.7).
+    found.splice(0, Infinity, ...found.filter((entry, index) => !silent(index < fromDelayed ? null : entry[0])));
   }
   if (found.length === 0) return;
 
@@ -273,7 +276,8 @@ function alternativeFunctionsHere(source: GameObject, trigger: TriggerCondition,
 /** `attacked` values naming someone other than you: a player, one of your opponents. */
 const NAMES_WHO_IS_ATTACKED: ReadonlySet<number> = new Set([3, 6]);
 
-const DAMAGE_KINDS: ReadonlySet<number> = new Set([EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT]);
+/** Life lost to several sources at once is lost once, as the damage is dealt (CR 120.3a); life gained is each source's (CR 119.9). */
+const DAMAGE_KINDS: ReadonlySet<number> = new Set([EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT, EventKind.LIFE_LOST]);
 
 /**
  * "Whenever this creature is dealt damage" (CR 603.2c): damage dealt to it at
@@ -297,6 +301,9 @@ function dealtAtOnce(trigger: TriggerCondition, e: GameEvent): boolean {
   );
 }
 
+/** "Whenever one or more opponents ..." (`PlayerFilter.most` 0): all of them together, where "an opponent" is each of them. */
+const anyOfThem = (players: TriggerCondition["players"]): boolean => players != null && num(players.most) === 0 && players.most !== undefined;
+
 /**
  * CR 603.2c: "whenever one or more creatures die" triggers once for
  * everything that happened at the same time; the pending trigger's amount
@@ -316,7 +323,7 @@ function foldIntoBatch(game: Game, obj: GameObject, ability: Ability, e: GameEve
       p.batch === game.eventBatch &&
       p.source === obj.id &&
       irEqual(p.ability, ability) &&
-      (p.event.player === e.player || !(flag(trigger.to_player) || trigger.players != null))
+      (p.event.player === e.player || !(flag(trigger.to_player) || trigger.players != null) || anyOfThem(trigger.players))
     ) {
       if (e.kind === EventKind.ATTACKS && NAMES_WHO_IS_ATTACKED.has(attacked)) {
         // "One or more creatures attack a player": one trigger for each player
@@ -672,7 +679,7 @@ export function subjectOf(game: Game, e: GameEvent): GameObject | null {
  * CR 508.3a: the attacker is attacking the player or permanent the trigger
  * names (TriggerCondition.attacked: 1 you, 2 you or a planeswalker you
  * control, 3 an opponent, 4 an opponent or a planeswalker an opponent
- * controls, 5 a battle), as it is declared. Python `_attacks_what_it_names`.
+ * controls, 5 a battle, 8 one or more of your opponents), as it is declared. Python `_attacks_what_it_names`.
  */
 function attacksWhatItNames(game: Game, source: GameObject, attacked: number, e: GameEvent): boolean {
   if (e.kind !== EventKind.ATTACKS) return false;
@@ -686,7 +693,7 @@ function attacksWhatItNames(game: Game, source: GameObject, attacked: number, e:
   if (attacked === 7) return permanentId === NO_OBJECT && source.attachedPlayer !== NO_PLAYER && defender === source.attachedPlayer;
   if (attacked === 1 || attacked === 2) {
     if (defender !== source.controller) return false;
-  } else if (attacked === 3 || attacked === 4) {
+  } else if (attacked === 3 || attacked === 4 || attacked === 8) {
     if (!opponents(game, source.controller).includes(defender)) return false;
   } else return false;
   if (permanentId === NO_OBJECT) return true;

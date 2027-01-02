@@ -889,6 +889,12 @@ def _poison(stream: Stream) -> Condition | None:
     largest, which answers "some one opponent has at least N"."""
     from .clauses import _condition_quantity
 
+    if stream.accept_phrase("that player has"):
+        constraint = _condition_quantity(stream)
+        if constraint is None or not (stream.accept_phrase("poison counters") or stream.accept_phrase("poison counter")):
+            return None
+        theirs = Value(kind=ValueKind.POISON_COUNTERS, players=PlayerFilter(PlayerScope.REFERRED_PLAYER))
+        return _compare(theirs, constraint, "that player has poison counters")
     if stream.accept_phrase("an opponent is poisoned"):
         constraint = NumericConstraint.at_least(1)
     elif stream.accept_phrase("an opponent has"):

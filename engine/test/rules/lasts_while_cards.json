@@ -502,7 +502,6 @@
           "duration": 5,
           "is_targeted": true,
           "kind": 146,
-          "rule": "replaces-types",
           "targets": {
            "$": "ObjectFilter",
            "controller": 1,
@@ -530,7 +529,7 @@
            "controller": 1,
            "types_all": 1
           },
-          "text": "base 5/5"
+          "text": "base power and toughness"
          }
         ],
         "kind": 0,

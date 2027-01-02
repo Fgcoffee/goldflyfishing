@@ -1,0 +1,1866 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1283,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Flash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Aven Mindcensor",
+     "oracle_text": "Flash\nFlying\nIf an opponent would search a library, that player searches the top four cards of that library instead.",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bird",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Aven Mindcensor",
+   "oracle_id": "d9517c5d-66d0-4178-96fb-a8c04f311ad8",
+   "scryfall_uri": "https://scryfall.com/card/clb/688/aven-mindcensor?utm_source=api"
+  },
+  "card_hash": "706188a68649ed58feb864592318faf8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "library-searches-limited",
+        "text": "If an opponent would search a library, that player searches the top four cards of that library instead."
+       }
+      ],
+      "kind": 3,
+      "text": "If an opponent would search a library, that player searches the top four cards of that library instead."
+     }
+    ],
+    "card_hash": "706188a68649ed58feb864592318faf8",
+    "face": 0,
+    "face_name": "Aven Mindcensor",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Aven Mindcensor",
+    "oracle_id": "d9517c5d-66d0-4178-96fb-a8c04f311ad8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Aven Mindcensor",
+  "oracle_id": "d9517c5d-66d0-4178-96fb-a8c04f311ad8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 145,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Blood Artist",
+     "oracle_text": "Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life.",
+     "power": "0",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Vampire"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Blood Artist",
+   "oracle_id": "310f141c-7f37-4729-aed6-dd9c09db448d",
+   "scryfall_uri": "https://scryfall.com/card/soc/209/blood-artist?utm_source=api"
+  },
+  "card_hash": "76ab8d9a17c958d6fe057ef58853e3d1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 52,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 4
+        },
+        "text": "lose life"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "types_all": 4
+       },
+       "text": "whenever something dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "76ab8d9a17c958d6fe057ef58853e3d1",
+    "face": 0,
+    "face_name": "Blood Artist",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Blood Artist",
+    "oracle_id": "310f141c-7f37-4729-aed6-dd9c09db448d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Blood Artist",
+  "oracle_id": "310f141c-7f37-4729-aed6-dd9c09db448d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 471,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Commander's Plate",
+     "oracle_text": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.\nEquip commander {3}\nEquip {5}",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Commander's Plate",
+   "oracle_id": "cae166de-e681-40a0-83a8-3c17cf40e2fc",
+   "scryfall_uri": "https://scryfall.com/card/cmr/305/commanders-plate?utm_source=api"
+  },
+  "card_hash": "188b159978b9b7bde0068270fafdf506",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 3
+          },
+          "duration": 0,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "gets +3/+3"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "Protection",
+            "kind": 3,
+            "quality": {
+             "$": "ObjectFilter",
+             "designated": "outside your commander's color identity",
+             "zones": {
+              "$set": []
+             }
+            },
+            "text": "Protection"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "and has Protection"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "any_of": [
+          {
+           "$": "ObjectFilter",
+           "is_commander": true,
+           "zones": {
+            "$set": []
+           }
+          }
+         ],
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip commander {3}",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 5,
+            "kind": 0,
+            "text": "{5}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {5}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "188b159978b9b7bde0068270fafdf506",
+    "face": 0,
+    "face_name": "Commander's Plate",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Commander's Plate",
+    "oracle_id": "cae166de-e681-40a0-83a8-3c17cf40e2fc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Commander's Plate",
+  "oracle_id": "cae166de-e681-40a0-83a8-3c17cf40e2fc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7325,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Flash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Doorkeeper Thrull",
+     "oracle_text": "Flash\nFlying\nArtifacts and creatures entering don't cause abilities to trigger.",
+     "power": "1",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Thrull"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Doorkeeper Thrull",
+   "oracle_id": "0eaea4fd-a377-4541-9bdd-14921034a975",
+   "scryfall_uri": "https://scryfall.com/card/mkm/13/doorkeeper-thrull?utm_source=api"
+  },
+  "card_hash": "f0d8df10dbdfc656d1867f7fcc88ea0d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "described-entering-doesnt-trigger",
+        "text": "Artifacts and creatures entering don't cause abilities to trigger."
+       }
+      ],
+      "kind": 3,
+      "text": "Artifacts and creatures entering don't cause abilities to trigger."
+     }
+    ],
+    "card_hash": "f0d8df10dbdfc656d1867f7fcc88ea0d",
+    "face": 0,
+    "face_name": "Doorkeeper Thrull",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Doorkeeper Thrull",
+    "oracle_id": "0eaea4fd-a377-4541-9bdd-14921034a975"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Doorkeeper Thrull",
+  "oracle_id": "0eaea4fd-a377-4541-9bdd-14921034a975"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 17,
+   "commander_legal": true,
+   "edhrec_rank": 787,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 17,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Eladamri's Call",
+     "oracle_text": "Search your library for a creature card, reveal that card, put it into your hand, then shuffle.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Eladamri's Call",
+   "oracle_id": "4acb6612-54e8-428d-acb6-c7259a5ad6a8",
+   "scryfall_uri": "https://scryfall.com/card/mh1/197/eladamris-call?utm_source=api"
+  },
+  "card_hash": "312782e7ad106a388c8c15b48cb099ba",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "types_all": 4,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 1
+       }
+      ],
+      "kind": 0,
+      "text": "Search your library for a creature card, reveal that card, put it into your hand, then shuffle."
+     }
+    ],
+    "card_hash": "312782e7ad106a388c8c15b48cb099ba",
+    "face": 0,
+    "face_name": "Eladamri's Call",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Eladamri's Call",
+    "oracle_id": "4acb6612-54e8-428d-acb6-c7259a5ad6a8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Eladamri's Call",
+  "oracle_id": "4acb6612-54e8-428d-acb6-c7259a5ad6a8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1051,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Elesh Norn, Mother of Machines",
+     "oracle_text": "Vigilance\nIf a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nPermanents entering don't cause abilities of permanents your opponents control to trigger.",
+     "power": "4",
+     "toughness": "7",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Phyrexian",
+       "Praetor"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Elesh Norn, Mother of Machines",
+   "oracle_id": "5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f",
+   "scryfall_uri": "https://scryfall.com/card/one/10/elesh-norn-mother-of-machines?utm_source=api"
+  },
+  "card_hash": "b716e50d79af65ac270d5c4e275aee83",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 211,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "text": "that ability triggers an additional time",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           1
+          ]
+         },
+         "text": "entering"
+        },
+        "trigger_cause": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 3,
+      "text": "If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "described-entering-doesnt-trigger",
+        "text": "Permanents entering don't cause abilities of permanents your opponents control to trigger."
+       }
+      ],
+      "kind": 3,
+      "text": "Permanents entering don't cause abilities of permanents your opponents control to trigger."
+     }
+    ],
+    "card_hash": "b716e50d79af65ac270d5c4e275aee83",
+    "face": 0,
+    "face_name": "Elesh Norn, Mother of Machines",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elesh Norn, Mother of Machines",
+    "oracle_id": "5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elesh Norn, Mother of Machines",
+  "oracle_id": "5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 104,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Elvish Mystic",
+     "oracle_text": "{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Elvish Mystic",
+   "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+   "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+  },
+  "card_hash": "ecb1628fc2b1bba3978227487655895e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "ecb1628fc2b1bba3978227487655895e",
+    "face": 0,
+    "face_name": "Elvish Mystic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elvish Mystic",
+    "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elvish Mystic",
+  "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 3297,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Giant Growth",
+     "oracle_text": "Target creature gets +3/+3 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Giant Growth",
+   "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+   "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+  },
+  "card_hash": "707fe58a268f2d468e70da8e364744ab",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 3
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets +3/+3"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gets +3/+3 until end of turn."
+     }
+    ],
+    "card_hash": "707fe58a268f2d468e70da8e364744ab",
+    "face": 0,
+    "face_name": "Giant Growth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Giant Growth",
+    "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Giant Growth",
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 4092,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Lifelink"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Hushbringer",
+     "oracle_text": "Flying, lifelink\nCreatures entering or dying don't cause abilities to trigger.",
+     "power": "1",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Faerie"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Hushbringer",
+   "oracle_id": "3d21f710-6bbc-41ae-a8e5-02debe3e02bd",
+   "scryfall_uri": "https://scryfall.com/card/eld/18/hushbringer?utm_source=api"
+  },
+  "card_hash": "f51f7dc719e2a6544153bd0948311944",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "lifelink",
+      "kind": 3,
+      "text": "lifelink"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "described-entering-doesnt-trigger",
+        "text": "Creatures entering or dying don't cause abilities to trigger."
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures entering or dying don't cause abilities to trigger."
+     }
+    ],
+    "card_hash": "f51f7dc719e2a6544153bd0948311944",
+    "face": 0,
+    "face_name": "Hushbringer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hushbringer",
+    "oracle_id": "3d21f710-6bbc-41ae-a8e5-02debe3e02bd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hushbringer",
+  "oracle_id": "3d21f710-6bbc-41ae-a8e5-02debe3e02bd"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 975,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Ichor Wellspring",
+     "oracle_text": "When this artifact enters or is put into a graveyard from the battlefield, draw a card.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Ichor Wellspring",
+   "oracle_id": "5b5ef43b-13fd-4461-8d2d-18be65e9a790",
+   "scryfall_uri": "https://scryfall.com/card/c21/245/ichor-wellspring?utm_source=api"
+  },
+  "card_hash": "b909a6cd33b973a3f61a3a8c1cd58164",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this artifact enters or is put into a graveyard from the battlefield, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1,
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "b909a6cd33b973a3f61a3a8c1cd58164",
+    "face": 0,
+    "face_name": "Ichor Wellspring",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ichor Wellspring",
+    "oracle_id": "5b5ef43b-13fd-4461-8d2d-18be65e9a790"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ichor Wellspring",
+  "oracle_id": "5b5ef43b-13fd-4461-8d2d-18be65e9a790"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 6127,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flash",
+      "Scry"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Omen of the Sea",
+     "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this enchantment enters, scry 2, then draw a card.\n{2}{U}, Sacrifice this enchantment: Scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Omen of the Sea",
+   "oracle_id": "41960d32-ddb5-42be-94b2-3a2e77ca148d",
+   "scryfall_uri": "https://scryfall.com/card/j25/336/omen-of-the-sea?utm_source=api"
+  },
+  "card_hash": "3f511f22d06a4ca117d24d2ab484041d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 26,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "scry/surveil"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment enters, scry 2, then draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 10,
+         "text": "sacrifice this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 26,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "scry/surveil"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{U}, Sacrifice this enchantment: Scry 2."
+     }
+    ],
+    "card_hash": "3f511f22d06a4ca117d24d2ab484041d",
+    "face": 0,
+    "face_name": "Omen of the Sea",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Omen of the Sea",
+    "oracle_id": "41960d32-ddb5-42be-94b2-3a2e77ca148d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Omen of the Sea",
+  "oracle_id": "41960d32-ddb5-42be-94b2-3a2e77ca148d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 453,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Soul Warden",
+     "oracle_text": "Whenever another creature enters, you gain 1 life.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Cleric"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Soul Warden",
+   "oracle_id": "f3fad295-1af2-4ecc-8546-b121ad6be27b",
+   "scryfall_uri": "https://scryfall.com/card/mm3/24/soul-warden?utm_source=api"
+  },
+  "card_hash": "56f2849742cf1d173c47111f432e6680",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever another creature enters, you gain 1 life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "other_than_source": true,
+        "types_all": 4
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "56f2849742cf1d173c47111f432e6680",
+    "face": 0,
+    "face_name": "Soul Warden",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Soul Warden",
+    "oracle_id": "f3fad295-1af2-4ecc-8546-b121ad6be27b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Soul Warden",
+  "oracle_id": "f3fad295-1af2-4ecc-8546-b121ad6be27b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1113,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Wall of Omens",
+     "oracle_text": "Defender\nWhen this creature enters, draw a card.",
+     "power": "0",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wall"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Wall of Omens",
+   "oracle_id": "5f601f48-d24b-4883-9fde-b3f620e7c9ea",
+   "scryfall_uri": "https://scryfall.com/card/tdc/138/wall-of-omens?utm_source=api"
+  },
+  "card_hash": "8ace92b57bec5724cca0d0d53e94e56d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature enters, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "8ace92b57bec5724cca0d0d53e94e56d",
+    "face": 0,
+    "face_name": "Wall of Omens",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wall of Omens",
+    "oracle_id": "5f601f48-d24b-4883-9fde-b3f620e7c9ea"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wall of Omens",
+  "oracle_id": "5f601f48-d24b-4883-9fde-b3f620e7c9ea"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 689,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Wrath of God",
+     "oracle_text": "Destroy all creatures. They can't be regenerated.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Wrath of God",
+   "oracle_id": "34515b16-c9a4-4f98-8c77-416a7a523407",
+   "scryfall_uri": "https://scryfall.com/card/trc/433/wrath-of-god?utm_source=api"
+  },
+  "card_hash": "6d0f01252d0e164d26be5d149bb19770",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "destroy"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 64,
+          "subject": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "can't be_regenerated"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy all creatures. They can't be regenerated."
+     }
+    ],
+    "card_hash": "6d0f01252d0e164d26be5d149bb19770",
+    "face": 0,
+    "face_name": "Wrath of God",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wrath of God",
+    "oracle_id": "34515b16-c9a4-4f98-8c77-416a7a523407"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wrath of God",
+  "oracle_id": "34515b16-c9a4-4f98-8c77-416a7a523407"
+ }
+]

@@ -234,7 +234,10 @@ def matches(
         ):
             return False
 
-    if spec.designated:
+    if spec.designated in ("with no abilities", "with abilities"):
+        if bool(chars.abilities) is (spec.designated == "with no abilities"):
+            return False
+    elif spec.designated:
         # One that left still says what it was (CR 608.2h); the card it
         # became is a new object without it (CR 400.7).
         if not {"suspected": obj.suspected, "goaded": obj.goaded_by, "renowned": obj.renowned}.get(spec.designated, False):
@@ -386,6 +389,9 @@ def matches(
         # "an ability with {X} in its activation cost" isn't asked of a mana
         # cost: an ability has none (CR 202.1b), so none matches here.
         return False
+
+    if spec.mana_costs and "".join(sym.text for sym in chars.mana_cost.symbols) not in spec.mana_costs:
+        return False  # CR 202.1b: no mana cost isn't {0}
 
     if spec.cast_from and not _cast_from(obj, spec.cast_from):
         return False

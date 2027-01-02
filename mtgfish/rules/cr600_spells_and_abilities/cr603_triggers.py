@@ -228,6 +228,8 @@ def _fold_into_batch(game: Game, obj: GameObject, ability: Ability, event: Event
             and (
                 pending.event.player == event.player
                 or not (ability.trigger.to_player or ability.trigger.players)
+                # "One or more opponents": all of them together.
+                or (ability.trigger.players is not None and ability.trigger.players.most == 0)
             )
         ):
             if event.kind is EventKind.ATTACKS and ability.trigger.attacked in (3, 6):
@@ -771,7 +773,7 @@ def _attacks_what_it_names(game: Game, source: GameObject, attacked: int, event:
     if attacked in (1, 2):
         if defender != source.controller:
             return False
-    elif attacked in (3, 4):
+    elif attacked in (3, 4, 8):
         if defender not in game.opponents(source.controller):
             return False
     else:

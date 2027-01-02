@@ -34,6 +34,8 @@ export interface HoldsOptions {
   readonly numbers?: EvaluateOptions;
   /** Who "that player" is, where the asker knows (the player a creature would attack). */
   readonly thatPlayer?: PlayerId;
+  /** Who was chosen or targeted earlier in the resolution: "choose an opponent. If *that player* has ...". */
+  readonly chosenPlayers?: readonly PlayerId[];
 }
 
 const YOU: PlayerFilter = { $: "PlayerFilter", scope: PlayerScope.YOU } as unknown as PlayerFilter;
@@ -100,6 +102,8 @@ function playersAsked(game: Game, spec: PlayerFilter, options: HoldsOptions): Pl
       return one(objectOfEvent(game, event)?.controller);
     case PlayerScope.ATTACKED_PLAYER:
       return one(event?.kind === EventKind.ATTACKS ? (event.amount as PlayerId) : undefined);
+    case PlayerScope.CHOSEN_PLAYER:
+      return [...(options.chosenPlayers ?? [])];
     case PlayerScope.THAT_PLAYER:
       if (options.thatPlayer !== undefined) return one(options.thatPlayer);
       return resolvePlayers(game, spec, { controller: options.controller ?? NO_PLAYER });
@@ -112,7 +116,7 @@ function playersAsked(game: Game, spec: PlayerFilter, options: HoldsOptions): Pl
   }
 }
 
-const OF_THE_EVENT: ReadonlySet<number> = new Set([PlayerScope.TRIGGER_PLAYER, PlayerScope.TRIGGER_SOURCE_CONTROLLER, PlayerScope.TRIGGER_OBJECT_CONTROLLER, PlayerScope.ATTACKED_PLAYER]);
+const OF_THE_EVENT: ReadonlySet<number> = new Set([PlayerScope.TRIGGER_PLAYER, PlayerScope.TRIGGER_SOURCE_CONTROLLER, PlayerScope.TRIGGER_OBJECT_CONTROLLER, PlayerScope.ATTACKED_PLAYER, PlayerScope.CHOSEN_PLAYER]);
 
 /** A value, one the event's player has told of them ("no opponent has more life than that player"); null if there is nobody. */
 function theirOwn(game: Game, value: Value, asked: EvaluateOptions, options: HoldsOptions): number | null {

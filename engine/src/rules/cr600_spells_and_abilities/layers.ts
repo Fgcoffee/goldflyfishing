@@ -1316,6 +1316,8 @@ export function withCopyExceptions(
 /** Layer 3 (CR 612): from/to subtype pairs in `keywords`; subtypes only (CR 612.2). */
 function applyTextChange(current: Characteristics, effect: Effect): Characteristics {
   const pairs = strs(effect.keywords);
+  // CR 612.8: it loses the names it had and has only this one.
+  if (effect.rule === "sets-name") return replaceCharacteristics(current, { name: pairs[0] as string });
   if (pairs.length < 2) return current;
   const mapping = new Map<string, string>();
   for (let i = 0; i + 1 < pairs.length; i += 2) mapping.set(pairs[i] as string, pairs[i + 1] as string);

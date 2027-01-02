@@ -23,6 +23,7 @@ import { attackers, enterAttacking } from "./cr500_turn_structure/combat";
 import { copyTokenCard, createTokens } from "./cr100_game_concepts/tokens";
 import { becomePrepared } from "./cr700_additional_rules/preparation";
 import { couldProduce } from "./cr600_spells_and_abilities/mana_host";
+import { constantOf } from "./cr600_spells_and_abilities/effect_props";
 import { endWhileSourceTapped } from "./cr600_spells_and_abilities/durations";
 import { moveObject } from "./zones";
 import type { Characteristics } from "./cr200_parts_of_a_card/characteristics";
@@ -43,7 +44,7 @@ import { canProduceFor } from "./cr600_spells_and_abilities/mana_host";
 import { canPayCost, payCost } from "./cr600_spells_and_abilities/paying";
 import { delayedTrigger, pendingTrigger } from "./cr600_spells_and_abilities/triggers";
 import { MAY_CHOOSE_NEW_TARGETS } from "./cr700_additional_rules/faces";
-import { event, EventKind, LEAVE_BATTLEFIELD_KINDS } from "../kernel/events";
+import { event, EventKind, LEAVE_BATTLEFIELD_KINDS, type GameEvent } from "../kernel/events";
 import { commanderIdentity } from "./zones";
 import { flag, ir, list, num, strs } from "./ir_read";
 import { QUOTED_ABILITIES } from "./quoted_abilities";
@@ -52,7 +53,7 @@ import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-spent-rider", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "stated-replacement-effect", "mill-more-instead", "boast-twice", "ability-limit-raised", "exhaust-again"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-spent-rider", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "described-entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "library-searches-limited", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "stated-replacement-effect", "mill-more-instead", "boast-twice", "ability-limit-raised", "exhaust-again"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -159,6 +160,8 @@ const UNDERSTOOD: Record<string, (effect: Effect) => boolean> = {
   "draw-count-limit": (e) => drawLimitOf(String(e.text ?? "")) !== null,
   "delayed-trigger-for-duration": (e) => tideOf(String(e.text ?? "")) !== null,
   "players-cant-search-libraries": (e) => searchBanOf(String(e.text ?? "")),
+  "library-searches-limited": (e) => searchedTopOf(String(e.text ?? "")) !== null,
+  "described-entering-doesnt-trigger": (e) => silenceOf(String(e.text ?? "")) !== null,
   "legend-rule-off": (e) => legendRuleOffOf(String(e.text ?? "")) !== null,
   "chosen-name-cant-be-cast": (e) => chosenNameCastOf(String(e.text ?? "")) !== null,
   "chosen-name-cant-be-activated": (e) => chosenNameActivateOf(String(e.text ?? "")) !== null,
@@ -839,6 +842,18 @@ export function tideOf(text: string): { landType: string; mana: string; anyPlaye
 }
 const FOR_DURATION: ReadonlySet<string> = new Set(["delayed-trigger-for-duration"]);
 const PREVENT_ALL: ReadonlySet<string> = new Set(["prevent-all-damage"]);
+/** "If an opponent would search a library, that player searches the top four cards of that library instead." (Aven Mindcensor). */
+const searchedTopOf = (text: string): number | null => {
+  const m = /^if an opponent would search a library, that player searches the top (three|four|five) cards of that library instead\.?$/i.exec(text.trim());
+  return m === null ? null : ["three", "four", "five"].indexOf(m[1]!.toLowerCase()) + 3;
+};
+const SEARCHES_LIMITED: ReadonlySet<string> = new Set(["library-searches-limited"]);
+/** How many cards from the top a player's search of a library looks through (CR 614.1a): all, or the fewest an opponent's permanent says. */
+export function searchedCards(game: Game, searcher: PlayerId): number {
+  const limits = permanents(game).filter((p) => p.controller !== searcher)
+    .flatMap((p) => dummiesOf(game, p, SEARCHES_LIMITED).map((d) => searchedTopOf(String(d.text ?? "")) ?? Infinity));
+  return Math.min(Infinity, ...limits);
+}
 const searchBanOf = (text: string): boolean => /^players can't search libraries( this turn)?\.?$/i.test(text.trim());
 
 // -- level-band, level-band-pt (levelers) --------------------------------------------------
@@ -881,19 +896,50 @@ export function withLevelBands(game: Game, obj: GameObject, chars: Characteristi
 
 // -- entering-doesnt-trigger, legend-rule-off, chosen names -------------------------------
 
-/**
- * Torpor Orb, Hushwing Gryff: "Creatures entering don't cause abilities to
- * trigger." CR 603.6a: an enters-the-battlefield ability triggers when a
- * permanent enters; with this on the battlefield, a creature's entering
- * triggers nothing (its own abilities and everyone else's).
- */
-export function enteringTriggersNothing(game: Game, e: { kind: number; objectId: ObjectId }): boolean {
-  if (e.kind !== EventKind.ENTERS_BATTLEFIELD) return false;
-  const obj = game.objects.get(e.objectId);
-  if (obj === undefined || !hasType(characteristicsOf(game, obj), CardType.CREATURE)) return false;
-  return permanents(game).some((p) => dummiesOf(game, p, TORPOR).some((d) => /^creatures entering don't cause abilities to trigger\.?$/i.test(String(d.text ?? "").trim())));
+/** "[Creatures] entering [or dying] don't cause abilities [of permanents your opponents control] to trigger." */
+type Silence = { types: number; dying: boolean; opponentsOnly: boolean };
+export function silenceOf(text: string): Silence | null {
+  const m = /^(creatures|artifacts and creatures|permanents) entering( or dying)?(?: the battlefield)? don't cause abilities( of permanents your opponents control)? to trigger\.?$/i.exec(text.trim());
+  if (m === null) return null;
+  const what = m[1]!.toLowerCase();
+  const types = what === "permanents" ? 0 : what === "creatures" ? CardType.CREATURE : CardType.ARTIFACT | CardType.CREATURE;
+  return { types, dying: m[2] !== undefined, opponentsOnly: m[3] !== undefined };
 }
-const TORPOR: ReadonlySet<string> = new Set(["entering-doesnt-trigger"]);
+
+/**
+ * Torpor Orb, Hushbringer, Elesh Norn: "Creatures entering don't cause
+ * abilities to trigger." CR 603.6a: an enters-the-battlefield ability
+ * triggers when a permanent enters; with this on the battlefield, a
+ * creature's entering triggers nothing (its own abilities and everyone
+ * else's). "Or dying" is every way of being put into a graveyard from the
+ * battlefield, "leaves the battlefield" included, and looks back in time with
+ * them (CR 603.10a): a Hushbringer that died with the rest still counts.
+ *
+ * Whether an ability of `obj` (null: a delayed trigger's) stays silent; null if nothing silences this event.
+ */
+export function silencedBy(game: Game, e: GameEvent): ((obj: GameObject | null) => boolean) | null {
+  const dying = e.kind === EventKind.DIES || (e.kind === EventKind.LEAVES_BATTLEFIELD && e.toZone === Zone.GRAVEYARD)
+    || (e.kind === EventKind.PUT_INTO_GRAVEYARD && e.fromZone === Zone.BATTLEFIELD);
+  if (!dying && e.kind !== EventKind.ENTERS_BATTLEFIELD) return null;
+  const subject = game.objects.get(dying && e.data.length > 0 ? (e.data[0] as ObjectId) : e.objectId);
+  if (subject === undefined) return null;
+  const types = ((dying ? subject.lastKnownCharacteristics : null) ?? characteristicsOf(game, subject)).typeLine.types;
+  const sayers: [GameObject, Characteristics][] = permanents(game).map((p) => [p, characteristicsOf(game, p)]);
+  if (dying && game.departedBatch === game.eventBatch) {
+    for (const id of game.departedInBatch) {
+      const gone = game.objects.get(id);
+      if (gone?.lastKnownCharacteristics != null && !gone.faceDown && !gone.phasedOut) sayers.push([gone, gone.lastKnownCharacteristics]);
+    }
+  }
+  const said = sayers.flatMap(([p, chars]) =>
+    (chars.abilities as readonly Ability[]).flatMap((a) => list(a.effects))
+      .filter((d) => num(d.kind) === DUMMY && TORPOR.has(String(d.rule)))
+      .map((d) => [p, silenceOf(String(d.text ?? ""))] as const)
+      .filter((entry): entry is readonly [GameObject, Silence] => entry[1] !== null && (!dying || entry[1].dying) && (entry[1].types === 0 || (entry[1].types & types) !== 0)));
+  if (said.length === 0) return null;
+  return (obj) => said.some(([p, rule]) => !rule.opponentsOnly || (obj !== null && obj.zone === Zone.BATTLEFIELD && obj.controller !== p.controller));
+}
+const TORPOR: ReadonlySet<string> = new Set(["entering-doesnt-trigger", "described-entering-doesnt-trigger"]);
 
 /**
  * 'The "legend rule" doesn't apply [to (permanents / tokens / creatures /
@@ -3464,7 +3510,7 @@ export function resolveDummy(
     return true;
   }
   // Rules the engine reads off the card where they apply (combat, zones, legality, the deck): nothing at resolution.
-  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "action-amount-replacement", "stated-replacement-effect", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "draw-more-instead", "draw-replacement", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;
+  if (["max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "lure", "deck-construction-only", "cast-only-restriction", "extra-tokens-instead", "action-amount-replacement", "stated-replacement-effect", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "library-searches-limited", "legend-rule-off", "entering-doesnt-trigger", "described-entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "level-band", "level-band-pt", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "prevent-all-damage", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "draw-more-instead", "draw-replacement", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "attack-as-though-no-defender", "attack-block-alone-restriction"].includes(String(effect.rule))) return true;
   if (effect.rule === "players-cant-search-libraries") {
     // Shadow of Doubt: "... this turn" as a resolving instruction (Mindlock Orb is read where searches happen).
     if (/this turn/i.test(String(effect.text ?? ""))) game.turnHistory.set(SEARCH_BAN_KEY, 1);
@@ -3802,6 +3848,8 @@ export function withColourLimit(game: Game, source: GameObject, controller: Play
   const eachColour = String(list(dummy.keywords)[0] ?? "") === "one-of-each-colour-among";
   const rewrite = (e: Effect): Effect => {
     if (num(e.kind) === SEQUENCE) return { ...e, children: list(e.children).map(rewrite) };
+    // "If this creature has a +1/+1 counter on it, add three mana of that type instead" (Incubation Druid).
+    if (num(e.kind) === CONDITIONAL) return { ...e, children: list(e.children).map(rewrite), otherwise: list(e.otherwise).map(rewrite) };
     if (num(e.kind) !== ADD_MANA || list(e.mana_produced).length > 0 || !num(e.colors)) return e;
     if (eachColour) {
       const symbols = COLOUR_SYMBOLS.filter(([c]) => (limit.colours & c) !== 0).map(([, sym]) => sym);
@@ -3811,7 +3859,7 @@ export function withColourLimit(game: Game, source: GameObject, controller: Play
     }
     const colours = num(e.colors) & limit.colours;
     if (colours) return { ...e, colors: colours as never };
-    if (limit.colorless) return { ...e, mana_produced: ["{C}"], colors: 0 as never };
+    if (limit.colorless) return { ...e, mana_produced: Array.from({ length: Math.max(1, constantOf(e.amount ?? { $: "Value" }) ?? 1) }, () => "{C}"), colors: 0 as never };
     return { $: "Effect", kind: ir("EffectKind.NOTHING") as never, text: e.text };
   };
   return effects.map(rewrite);

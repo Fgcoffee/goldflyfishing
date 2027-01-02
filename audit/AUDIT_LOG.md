@@ -1628,3 +1628,25 @@ Each newly working ability was read against its card. A star marks a fault that 
 - F304* (fixed): "damage ... by sources ..." looked only at permanents, never at spells (Energy Field, Light of Sanction, Prismatic Ward; CR 609.7).
 - F305* (fixed): "as long as ..., [prevention or replacement] and [another continuous effect]" kept only the first half in play (Woolly Razorback; CR 604.1).
 - New: "attached to ...", "from your hand or graveyard", "its activated abilities can't be activated" (Koma, Cosmos Serpent), and the prevention family: "prevent that damage" with what else the effect does (CR 615.5), "the next time" (615.8), "a source of your choice" (609.7a), and damage that can't be prevented still doing the rest (615.12).
+
+## 2 Jan 2027 (third part): "instead" and what follows it, two piles, base power, quotes in quotes, teamwork
+
+Each newly working ability was read against its card, and every reading of an ability that **already worked** was compared with the one before: 19 had changed, 7 of them wrongly, and those were put right before this went in. A star marks a fault that was in cards **already counted as working**.
+
+- F306* (fixed): Urza's Saga's third chapter searched by mana value instead of by printed mana cost (CR 202.1b), so it could fetch an artifact with {X} or a colored cost of one.
+- F307* (fixed): "becomes an **artifact creature**" took away the other card types an object had, a land's for one (CR 205.1b).
+- F308* (fixed): "becomes a Plains **or** an Island" (Tundra Kavu) changed nothing. Off until it is a choice.
+- F309* (fixed): life lost to **several sources at once** triggered "whenever ... loses life" once for each of them (CR 120.3a, 603.2c): Exquisite Blood, Vilis and others. It now triggers once for each player, with the total.
+- F310* (fixed): "deals combat damage to **one or more players**" triggered once for each player (CR 603.2c): Contaminant Grafter, The Destined Thief, Forth Eorlingas!.
+- F311* (fixed): "you may **tap or untap** target permanent" did nothing in about 39 cards (Pestermite, Derevi, Twiddle, Merrow Reejerey, Retreat to Coralhelm). The target is chosen as the ability goes on the stack, and tap or untap as it resolves (CR 608.2d). Besmirch's "untap and goad that creature" untapped nothing.
+- New: "A. If ..., **instead** B. C." (CR 608.2c, 614.1a): read once with each, where what follows belongs to either. What B says of A's words ("X of those tokens", "twice that much damage", "those creatures") is put back first. "You may instead B" keeps A if declined.
+- New: teamwork (CR 702.194), as an optional additional cost, "if this spell was cast using teamwork" and "choose both instead".
+- New: two piles (CR 700.3): separated by one player, one chosen by another, face down or up. An opponent who chooses gives the lesser.
+- New: "if you don't" after a choice among cards looked at or milled; "the rest" after either branch.
+- New: what a permanent put onto the battlefield **enters with** (CR 614.1c), as it enters and not after: "if a creature enters this way, it enters with ...", "... if it's a creature and ... if it's a planeswalker".
+- New: base power and toughness as a description and as what something has or becomes (CR 613.4b), and "the difference".
+- New: quotations inside quotations (Reef Worm, emblems and planeswalkers' abilities given by others), "assign its combat damage as though it weren't blocked" (CR 510.1c), mana "of that type".
+- New: creatures entering (or dying) that cause no abilities to trigger, limited library searches, protection from colors outside the commander's identity.
+- New: a name set by an effect (Witness Protection, CR 612.8), and creatures "with no abilities" (Ruxa, Muraganda Petroglyphs).
+- New: triggers about "one or more opponents/players" at once, about who attacks and who is attacked ("whenever a player attacks one of your opponents"; CR 508.3), "the attacking player" (CR 506.2), and "you put a counter on ..." beside what another player does.
+- Off on purpose: Heated Argument ("that creature's controller" after another card was exiled; a card in a graveyard has no controller, CR 108.4).

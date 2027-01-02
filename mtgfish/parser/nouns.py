@@ -2629,6 +2629,9 @@ _PLAYER_PHRASES: tuple[tuple[str, PlayerScope], ...] = (
     ("the monarch", PlayerScope.MONARCH),
     ("defending player", PlayerScope.DEFENDING_PLAYER),
     ("active player", PlayerScope.ACTIVE_PLAYER),
+    # CR 506.2: during combat the active player is the attacking player.
+    ("that attacking player", PlayerScope.ACTIVE_PLAYER),
+    ("the attacking player", PlayerScope.ACTIVE_PLAYER),
     # "a player" / "another player" / "a player other than you". The
     # indefinite forms were missing entirely, so "Whenever a player casts a
     # spell" - one of the most common trigger shapes there is - could not
@@ -2637,6 +2640,8 @@ _PLAYER_PHRASES: tuple[tuple[str, PlayerScope], ...] = (
     ("a player", PlayerScope.EACH_PLAYER),
     ("any player", PlayerScope.EACH_PLAYER),
     ("one or more players", PlayerScope.EACH_PLAYER),
+    ("one or more opponents", PlayerScope.EACH_OPPONENT),
+    ("one or more of your opponents", PlayerScope.EACH_OPPONENT),
     ("an opponent's", PlayerScope.OPPONENT),
     ("opponents", PlayerScope.EACH_OPPONENT),
     ("players", PlayerScope.EACH_PLAYER),
@@ -2688,7 +2693,9 @@ def parse_player_filter(stream: Stream) -> tuple[PlayerFilter | None, bool]:
         if stream.accept_phrase(phrase):
             which = who_did(stream) if phrase in _EACH_OF_THEM else ""
             who = who_is(stream) if phrase in _EACH_OF_THEM and not which else None
-            return PlayerFilter(scope, this_way=which, who=who), phrase.startswith("target")
+            # "One or more players": any of them, together (CR 603.2c).
+            most = 0 if phrase.startswith("one or more") else 1
+            return PlayerFilter(scope, this_way=which, who=who, most=most), phrase.startswith("target")
 
     possessive = _possessive_player(stream)
     if possessive is not None:
@@ -3101,6 +3108,8 @@ def _remembered_characteristic(stream: Stream) -> Value | None:
         reference = {"of_affected": True}
     if stream.accept_phrase("mana value"):
         return Value(kind=ValueKind.MANA_VALUE, **reference)
+    if stream.accept_phrase("base power"):
+        return Value(kind=ValueKind.BASE_POWER, of_affected=True)  # CR 208.4b
     word = stream.peek().lower
     if word in _CHARACTERISTIC_OF:
         stream.next()
@@ -3607,48 +3616,27 @@ def _basic_land_type(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
 
 
 def _printed_mana_cost(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
-    """"with mana cost {0} or {1}", "with mana cost {2}".
-
-    Generic-only costs are the only ones read, as a mana value. That is
-    wider than the card in two cases (KNOWN, flagged in engine/status/
-    parser.md): a card with no mana cost (an artifact land, mana value 0)
-    and one with {X} in its cost (mana value 0 off the stack) pass "mana cost
-    {0} or {1}", though neither has that printed cost (CR 202.1, 202.3). The
-    filter has no "has a mana cost, without X" field yet. A coloured cost
-    would need a constraint the matcher does not have, so it is left alone
-    and the ability fails honestly.
-    """
+    """"with mana cost {0} or {1}": the printed cost itself (CR 202.1), which
+    an artifact land (no mana cost) and a {W} artifact haven't."""
     mark = stream.mark()
-    if not stream.accept("with"):
+    if not stream.accept_phrase("with mana cost"):
         return spec
-    if not stream.accept_phrase("mana cost"):
-        stream.reset(mark)
-        return spec
-
-    values: list[int] = []
-    while True:
-        token = stream.peek()
-        if token.kind is not TokenKind.SYMBOL:
-            break
-        stream.next()
-        inner = token.text.strip("{}")
-        if not inner.isdigit():
-            stream.reset(mark)
-            return spec
-        values.append(int(inner))
+    costs: list[str] = []
+    while stream.peek().kind is TokenKind.SYMBOL:
+        cost = ""
+        while stream.peek().kind is TokenKind.SYMBOL:
+            cost += stream.next().text
+        costs.append(cost)
         look = stream.mark()
         if not stream.accept("or"):
+            break
+        if stream.peek().kind is not TokenKind.SYMBOL:
             stream.reset(look)
             break
-
-    if not values:
+    if not costs:
         stream.reset(mark)
         return spec
-    if len(values) == 1:
-        return replace(spec, mana_value=NumericConstraint.exactly(values[0]))
-    # "{0} or {1}" is a range in every printed case, so the bound is the
-    # larger of them.
-    return replace(spec, mana_value=NumericConstraint.at_most(max(values)))
+    return replace(spec, mana_costs=tuple(costs))
 
 
 def _total_among(stream: Stream) -> Value | None:
@@ -3761,6 +3749,8 @@ def coin_tally(stream: Stream) -> Value | None:
 #: POISON_COUNTERS of several players is otherwise the most any one has.
 _PLAYERS_COUNTERS: tuple[tuple[str, Value], ...] = (
     ("experience {} you have", Value(kind=ValueKind.EXPERIENCE, players=PlayerFilter(PlayerScope.YOU))),
+    ("poison {} that player has", Value(kind=ValueKind.POISON_COUNTERS, players=PlayerFilter(PlayerScope.REFERRED_PLAYER))),
+    ("poison {} they have", Value(kind=ValueKind.POISON_COUNTERS, players=PlayerFilter(PlayerScope.REFERRED_PLAYER))),
     ("poison {} you have", Value(kind=ValueKind.POISON_COUNTERS, players=PlayerFilter(PlayerScope.YOU))),
     (
         "poison {} your opponents have",
@@ -4030,6 +4020,11 @@ def parse_value(stream: Stream) -> Value | None:
     if stream.accept_phrase("the greatest number of"):
         return _most_of_a_player(stream) or stream.reset(mark)
 
+    if stream.accept_phrase("the difference between"):
+        from .base_size import difference_between
+
+        return difference_between(stream) or stream.reset(mark)
+
     if stream.accept_phrase("for each"):
         # "1 damage for each artifact you control" - the count *is* the amount.
         noun = _counted_noun(stream)
@@ -4102,7 +4097,7 @@ def parse_value(stream: Stream) -> Value | None:
 
     if stream.accept_phrase("that many") or stream.accept_phrase("that much"):
         return _arithmetic_tail(stream, Value(kind=ValueKind.EVENT_AMOUNT))
-    if stream.accept_phrase("that damage"):
+    if stream.accept_phrase("that damage") or (stream.at_phrase("the damage dealt") and not stream.at_phrase("the damage dealt this way") and stream.accept_phrase("the damage dealt")):
         # "With mana value less than or equal to *that damage*" (Buster Sword)
         return Value(kind=ValueKind.EVENT_AMOUNT)
 

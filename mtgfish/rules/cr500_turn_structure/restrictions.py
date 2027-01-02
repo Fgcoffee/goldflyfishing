@@ -154,6 +154,8 @@ class Act(IntEnum):
     #: "If an opponent would begin an extra turn, that player skips that turn
     #: instead" (Stranglehold; CR 614.1b, 614.10).
     BEGIN_EXTRA_TURN = 121
+    #: CR 510.1b-c: a permission: "assign its combat damage as though it weren't blocked".
+    ASSIGN_AS_THOUGH_UNBLOCKED = 122
 
 
 @dataclass(frozen=True, slots=True)

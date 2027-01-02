@@ -775,7 +775,7 @@
            "types_all": 4,
            "up_to": true
           },
-          "text": "base power and toughness 3/3"
+          "text": "base power and toughness"
          },
          {
           "$": "Effect",
@@ -995,7 +995,7 @@
            "$": "ObjectFilter",
            "source_only": true
           },
-          "text": "base 2/2"
+          "text": "base power and toughness"
          }
         ],
         "kind": 0,
@@ -1078,7 +1078,7 @@
              "$": "ObjectFilter",
              "source_only": true
             },
-            "text": "base 4/4"
+            "text": "base power and toughness"
            }
           ],
           "kind": 0,
@@ -1892,7 +1892,7 @@
          "$": "ObjectFilter",
          "types_all": 4
         },
-        "text": "base power and toughness 1/1"
+        "text": "base power and toughness"
        }
       ],
       "kind": 3,
@@ -2055,7 +2055,7 @@
            "controller": 4,
            "types_all": 4
           },
-          "text": "base power and toughness 0/2"
+          "text": "base power and toughness"
          }
         ],
         "duration": 1,

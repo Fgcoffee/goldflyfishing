@@ -35,9 +35,6 @@
  "attached-object-static": {
   "accepted": [
    "Enchanted artifact can't attack or block, and its activated abilities can't be activated.",
-   "Enchanted artifact is a Golem creature with base power and toughness 5/4 in addition to its other types.",
-   "Enchanted artifact is a creature with base power and toughness 4/4 in addition to its other types.",
-   "Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types.",
    "Enchanted creature can't attack or block, and its activated abilities can't be activated.",
    "Enchanted creature can't block, and its activated abilities can't be activated.",
    "Enchanted creature gets +0/+2 as long as it's a Pirate. Otherwise, it gets -2/-0.",
@@ -58,10 +55,8 @@
    "Enchanted creature gets +4/+1 and blocks each combat if able.",
    "Enchanted creature gets +4/+4 and has first strike, and all creatures able to block it do so.",
    "Enchanted creature gets +X/+Y, where X is half the number of Forests you control, rounded down, and Y is half the number of Forests you control, rounded up.",
-   "Enchanted creature gets -1/-1 and is a black Zombie in addition to its other colors and types.",
    "Enchanted creature gets -1/-1, and its activated abilities can't be activated.",
    "Enchanted creature gets -4/-0, can't block, and is a Salamander.",
-   "Enchanted creature has base power 0 and has \"At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.\"",
    "Enchanted creature has base power and toughness 0/2, has defender, and loses all other abilities.",
    "Enchanted creature has base power and toughness 0/4, has defender, loses all other abilities, and is a blue Wall in addition to its other colors and types.",
    "Enchanted creature is a Demon Spirit.",
@@ -76,7 +71,6 @@
    "Enchanted land is a Mountain, Forest, and Plains.",
    "Enchanted permanent can't attack or block, and its activated abilities can't be activated unless they're mana abilities.",
    "Enchanted permanent can't attack or block, and its activated abilities can't be activated.",
-   "Enchanted permanent is a Construct creature with base power and toughness 5/5 in addition to its other types.",
    "Enchanted permanent is a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color,\" and it loses all other abilities.",
    "Enchanted permanent is a colorless Clue artifact with \"{2}, Sacrifice this artifact: Draw a card\" and loses all other abilities.",
    "Enchanted permanent is a colorless Food artifact with \"{2}, {T}, Sacrifice this artifact: You gain 3 life\" and loses all other card types and abilities.",
@@ -84,9 +78,7 @@
    "Enchanted permanent is an enchantment and loses all other card types.",
    "Equipped creature gets +0/+3 and can block an additional creature each combat.",
    "Equipped creature gets +1/+0 for each of its colors.",
-   "Equipped creature gets +2/+2, has flying, and is a white Angel in addition to its other colors and types.",
    "Equipped creature gets +2/+2, has intimidate, and is a black Zombie.",
-   "Equipped creature has base power and toughness 5/5, has menace, and is a black Demon in addition to its other colors and types.",
    "Equipped creatures you control have flying and haste."
   ],
   "rejected": [
@@ -110,7 +102,6 @@
    "Enchanted creature has landwalk of the chosen type.",
    "Enchanted creature has shroud as long as its controller controls another creature.",
    "Enchanted creature loses all abilities and is a Citizen with base power and toughness 1/1 and \"{T}: Add {C}\" named Humble Merchant.",
-   "Enchanted creature loses all abilities and is a green and white Citizen creature with base power and toughness 1/1 named Legitimate Businessperson.",
    "Enchanted land has \"Untap this land during each other player's untap step.\"",
    "Enchanted land has \"{1}{G}, {T}: Create a Tarmogoyf token.\"",
    "Enchanted land has \"{T}: Counter target spell if it would destroy a land you control.\"",
@@ -123,7 +114,6 @@
    "Equipped creature gets +0/+2, is a Wizard in addition to its other types, and has \"Whenever this creature attacks, exile up to one target instant or sorcery card from defending player's graveyard. If you do, copy it. You may cast the copy by paying {3} rather than paying its mana cost.\"",
    "Equipped creature gets +1/+1 and has \"{15}, Exile this: You control target opponent during their next turn. This ability costs {X} less to activate, where X is this creature's power. Activate only as a sorcery.\"",
    "Equipped creature gets +1/+1 and has all names of nonlegendary creature cards in addition to its name.",
-   "Equipped creature gets +1/+1 for each creature you control with base power or toughness 1.",
    "Equipped creature gets +2/+0 and has \"Whenever this creature attacks, it gains your choice of trample or deathtouch until end of turn.\"",
    "Equipped creature gets +2/+0 and has artifact landwalk.",
    "Equipped creature gets +2/+1 and has \"{T}, Unattach this: Destroy target creature.\"",
@@ -132,7 +122,6 @@
    "Equipped creature has \"If a creature dying causes a triggered ability of this creature or an emblem you own to trigger, that ability triggers an additional time.\"",
    "Equipped creature has \"Unattach this: Prevent all combat damage that would be dealt to this creature this turn.\"",
    "Equipped creature has \"Whenever this creature attacks, conjure a card named Ball Lightning onto the battlefield tapped and attacking.\"",
-   "Equipped creature has \"Whenever this creature attacks, tap target creature defending player controls. If that creature has greater power than this creature, put a number of +1/+1 counters on this creature equal to the difference.\"",
    "Equipped creature has \"Whenever you gain life, this creature gets +X/+X until end of turn, where X is the amount of life you gained.\"",
    "Equipped creature has \"{1}{R}, {T}, Unattach this: It deals 3 damage to any target. Return this to its owner's hand.\"",
    "Equipped creature has \"{T}, Unattach this: It deals 1 damage to any target. Return this to its owner's hand.\"",
@@ -212,7 +201,6 @@
    "this can't be blocked by creatures with greater power."
   ],
   "rejected": [
-   "Creatures you control with no abilities can't be blocked by creatures with abilities.",
    "This creature can't be blocked by creatures that don't have a name.",
    "This creature can't be blocked by creatures the monarch controls."
   ]
@@ -401,6 +389,15 @@
    "Until your next turn, whenever a creature attacks you or this, put a -1/-1 counter on that creature.",
    "Until your next turn, whenever one or more creatures attack one of your opponents, those creatures get +2/+2 and gain trample until end of turn."
   ]
+ },
+ "described-entering-doesnt-trigger": {
+  "accepted": [
+   "Artifacts and creatures entering don't cause abilities to trigger.",
+   "Artifacts and creatures entering the battlefield don't cause abilities to trigger.",
+   "Creatures entering or dying don't cause abilities to trigger.",
+   "Permanents entering don't cause abilities of permanents your opponents control to trigger."
+  ],
+  "rejected": []
  },
  "discards-counted-cards": {
   "accepted": [
@@ -595,6 +592,12 @@
   "rejected": [
    "If there are exactly two permanents named this on the battlefield, the \"legend rule\" doesn't apply to them."
   ]
+ },
+ "library-searches-limited": {
+  "accepted": [
+   "If an opponent would search a library, that player searches the top four cards of that library instead."
+  ],
+  "rejected": []
  },
  "mana-doesnt-empty": {
   "accepted": [
@@ -829,6 +832,7 @@
    "Spells your opponents cast that target this creature cost an additional 3 life to cast.",
    "Spells your opponents cast that target this creature cost {2} more to cast.",
    "Spells your opponents cast that target this creature cost {3} more to cast.",
+   "Spells your opponents cast that target this permanent cost {1} more to cast.",
    "Spells your opponents cast that target you or a permanent you control cost {2} more to cast.",
    "This spell costs {1} more to cast for each target beyond the first.",
    "This spell costs {1}{G} more to cast for each target beyond the first.",

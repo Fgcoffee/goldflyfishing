@@ -507,6 +507,8 @@ function playerValue(game: Game, value: Value, kind: number, controller: PlayerI
   });
   // "For each poison counter your opponents have": theirs together.
   if (value.counter_type === "in all") return amounts.reduce((a, b) => a + b, 0);
+  // "More life than another of your opponents": than the least of theirs.
+  if (value.counter_type === "the least") return Math.min(...amounts);
   return Math.max(...amounts);
 }
 

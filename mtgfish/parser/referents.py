@@ -45,6 +45,7 @@ REMEMBERED = "remembered"  # the objects the resolution last acted on
 THIS = "this"  # the source itself, which calls its controller "you" but its owner "its owner"
 TRIGGER_OBJECT = "trigger object"  # the object the triggering event is about
 TRIGGER_SOURCE = "trigger source"  # what caused the triggering event
+CARD = "card"  # a card moved from a hand, library or graveyard: it has an owner and no controller (CR 108.4)
 
 #: Opcodes whose executor asks the resolution who its players are
 #: (``resolve._players``), so a bound scope reaches them. Any other opcode
@@ -106,6 +107,7 @@ _SINGLE_BOUND = frozenset(
         PlayerScope.TRIGGER_SOURCE_CONTROLLER,
         PlayerScope.CHOSEN_PLAYER,
         PlayerScope.DEFENDING_PLAYER,
+        PlayerScope.ACTIVE_PLAYER,
     }
 )
 
@@ -405,6 +407,8 @@ _KNOWN_FROM_THE_EVENT = frozenset(
         PlayerScope.ATTACKED_PLAYER,
         PlayerScope.TRIGGER_OBJECT_CONTROLLER,
         PlayerScope.TRIGGER_SOURCE_CONTROLLER,
+        # "Choose an opponent. If that player has ...": the resolution's own.
+        PlayerScope.CHOSEN_PLAYER,
     }
 )
 
@@ -537,6 +541,16 @@ def _only_whose(source: ObjectFilter) -> bool:
     return source == ObjectFilter(zones=frozenset(), controller=source.controller)
 
 
+def _speaks_only_of_that_opponent(text: str, players) -> bool:
+    words = text.lower()
+    return (
+        players is not None
+        and players.scope is PlayerScope.EACH_PLAYER
+        and "that opponent" in words
+        and re.search(r"\b(?:that player|they|their|them)\b", words) is None
+    )
+
+
 def _initial_state(ability: Ability) -> _State:
     state = _State()
     trigger = ability.trigger if ability.kind is AbilityKind.TRIGGERED else None
@@ -554,6 +568,9 @@ def _initial_state(ability: Ability) -> _State:
             PlayerFilter(PlayerScope.ATTACKED_PLAYER)
             if _attacker_is_you_or_unnamed(players)
             and (trigger.subject is None or trigger.subject.controller is ControllerRelation.ANY)
+            # "Whenever *a player* attacks one of your opponents, that
+            # attacking player ... *that opponent*" (Breena): told apart.
+            or _speaks_only_of_that_opponent(ability.text, players)
             else AMBIGUOUS
         )
     elif getattr(trigger, "attacked", 0) == 6:
@@ -571,6 +588,9 @@ def _initial_state(ability: Ability) -> _State:
     elif getattr(trigger, "attacked", 0) == 7 and players is not None:
         # "Whenever a player attacks enchanted player with one or more
         # creatures, that *attacking* player ...": two players are named.
+        state.player = AMBIGUOUS
+    elif getattr(trigger, "attacked", 0) == 8 or (players is not None and players.most == 0):
+        # "Whenever one or more opponents ...": several players, or maybe one.
         state.player = AMBIGUOUS
     elif players is not None and players.scope is not PlayerScope.YOU:
         # CR 603.2: the event matched the trigger's player filter, so the
@@ -659,6 +679,7 @@ _THEM = ObjectFilter(remembered=True)
 #: (``amountFor`` in resolve.ts).
 _READ_FOR_EACH_PLAYER = frozenset(
     {
+        EffectKind.ADD_POISON,
         EffectKind.DAMAGE,
         EffectKind.DISCARD,
         EffectKind.DRAW,
@@ -785,8 +806,8 @@ def _bind_children(effect: Effect, state: _State) -> dict:
             # next turn's upkeep" (Arcane Denial): a step names nobody, so
             # they are who they were, settled as this is created (CR 603.7c;
             # resolve.ts, withPlayersSettled).
-            if state.obj == REMEMBERED:
-                fresh.obj = REMEMBERED
+            if state.obj in (REMEMBERED, CARD):
+                fresh.obj = state.obj
             if isinstance(state.player, PlayerFilter) and state.player.scope in _SETTLED_WHEN_CREATED:
                 fresh.player = state.player
         return {
@@ -919,7 +940,7 @@ def _bind(effect: Effect, players: PlayerFilter, state: _State) -> PlayerFilter:
         raise Unbound("'that player' with no single antecedent")
 
     owner = players.scope is PlayerScope.OWNER_OF
-    if state.obj == REMEMBERED:
+    if state.obj == REMEMBERED or (state.obj == CARD and owner):
         return PlayerFilter(
             PlayerScope.REMEMBERED_OWNER if owner else PlayerScope.REMEMBERED_CONTROLLER
         )
@@ -1006,6 +1027,11 @@ def _advance(effect: Effect, state: _State) -> None:
             state.obj = AMBIGUOUS
         elif _single(effect):
             state.obj = REMEMBERED
+            if kind in _CARDS_ONLY and effect.targets.zones and effect.targets.zones <= _NO_CONTROLLER_THERE:
+                # "Deals 6 damage to target creature. You may exile a card from
+                # your graveyard. If you do, ... that creature's controller"
+                # (Heated Argument): not that card's.
+                state.obj = CARD
             if effect.targets.and_all is not None and effect.targets.and_all.controller is ControllerRelation.ANY:
                 state.obj = AMBIGUOUS  # several objects, whoever controls them
             named = _player_named_by(effect)
@@ -1028,6 +1054,12 @@ def _advance(effect: Effect, state: _State) -> None:
         # cards": a new object was named, and this instruction does not tell
         # the engine which - so "its" no longer has an answer it can give.
         state.obj = AMBIGUOUS
+
+
+#: Where a card has no controller (CR 108.4), and what moves it somewhere it
+#: still has none.
+_NO_CONTROLLER_THERE = frozenset({Zone.HAND, Zone.LIBRARY, Zone.GRAVEYARD})
+_CARDS_ONLY = frozenset({EffectKind.EXILE, EffectKind.RETURN_TO_HAND, EffectKind.PUT_ON_LIBRARY, EffectKind.DISCARD})
 
 
 def _player_named_by(effect: Effect):

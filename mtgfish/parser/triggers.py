@@ -499,7 +499,7 @@ def parse_trigger(stream: Stream) -> TriggerCondition | None:
         return several
     _one_of_several(stream)
 
-    condition = _step_trigger(stream) or _event_trigger(stream)
+    condition = _players_together(_step_trigger(stream) or _event_trigger(stream))
     if condition is None and stream.tokens[start].lower == "when":
         from .trigger_events import state
 
@@ -850,6 +850,10 @@ _KICKED = Condition(
     ),
     text="that spell was kicked",
 )
+
+
+#: "a spell using teamwork" (CR 702.194b), asked the same way.
+_BY_TEAMWORK = Condition(kind=ConditionKind.WAS_KICKED, filter=ObjectFilter(remembered=True), keyword="teamwork", text="it was cast using teamwork")
 
 
 def _cast_or_enters(stream: Stream, players, kinds) -> TriggerCondition | None:
@@ -1821,12 +1825,6 @@ def _event_trigger(stream: Stream) -> TriggerCondition | None:
             return _reset(stream, mark)
         return _batch(condition, batched)
 
-    # "Whenever one or more players discard one or more cards" is one
-    # trigger across every player's discards, where "a player discards" is
-    # one per player; nothing records the difference, so it is not read.
-    if stream.accept_phrase("one or more players"):
-        stream.reset(mark)
-        return None
     players, _ = parse_player_filter(stream)
     if players is not None:
         return _player_event(stream, players) or _reset(stream, mark)
@@ -1875,6 +1873,15 @@ def _first_time_each_turn(stream: Stream) -> int:
         return 1
     stream.reset(mark)
     return 0
+
+
+def _players_together(condition: TriggerCondition | None) -> TriggerCondition | None:
+    """"Whenever *one or more opponents* lose life", "... deal combat damage
+    to *one or more players*": once for all of them, where "an opponent
+    loses life" triggers for each (CR 603.2c). The engines ask ``most``."""
+    if condition is None or condition.players is None or condition.players.most != 0:
+        return condition
+    return _batch(condition, True)
 
 
 def _batch(condition: TriggerCondition, batched: bool) -> TriggerCondition:
@@ -3332,6 +3339,8 @@ def _player_event(stream: Stream, players: PlayerFilter) -> TriggerCondition | N
         remembers = spec.targets_matching is not None and _effect_names_target(stream)
         # "put X +1/+1 counters on it": the spell's X (CR 107.3e).
         x_of_spell = spec.mana_cost_has_x is True and _effect_x_is_spells(stream)
+        if extra_if is None and kinds == {EventKind.CAST_SPELL} and stream.accept_phrase("using teamwork"):
+            extra_if = _BY_TEAMWORK
         event_state = extra_if
         if meanwhile is not None:
             event_state = meanwhile if event_state is None else Condition(

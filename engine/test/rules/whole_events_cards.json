@@ -3950,9 +3950,7 @@
   "oracle_id": "adfd6c2d-a7f8-4f5c-bc31-d65c8150ed49"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 12,
@@ -4065,9 +4063,60 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-you-and-the",
-        "text": "you and the attacking player each draw a card and lose 1 life ."
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "lose life"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 6
+          },
+          "text": "draw"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 52,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 6
+          },
+          "text": "lose life"
+         }
+        ],
+        "kind": 0,
+        "text": "each of two players"
        }
       ],
       "kind": 2,
@@ -4096,32 +4145,8 @@
     "card_hash": "9f5cf218f52fa928d9b5a9d3b2fca7f7",
     "face": 0,
     "face_name": "Karazikar, the Eye Tyrant",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 10,
-      "reason": "not fully consumed",
-      "remaining": [
-       "you",
-       "and",
-       "the",
-       "attacking",
-       "player",
-       "each",
-       "draw",
-       "a",
-       "card",
-       "and",
-       "lose",
-       "1",
-       "life",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "Whenever an opponent attacks another one of your opponents, you and the attacking player each draw a card and lose 1 life."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Karazikar, the Eye Tyrant",
     "oracle_id": "47fde936-be71-4550-826b-b98d139cc57a"

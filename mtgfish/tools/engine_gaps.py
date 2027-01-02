@@ -229,8 +229,6 @@ FINDINGS: tuple[Finding, ...] = (
             "nothing (inert)", "IR: UNPARSED placeholder"),
     Finding("Double team", MISSING, "digital", "conjure a copy into hand when it attacks",
             "nothing (inert)", "IR: UNPARSED placeholder"),
-    Finding("Teamwork", MISSING, "702.194a", "tap creatures as an additional cost for a bonus",
-            "nothing (inert)", "IR: UNPARSED placeholder"),
     Finding("Intensity", MISSING, "digital", "starting intensity, raised by effects",
             "nothing (inert)", "IR: UNPARSED placeholder"),
     # -- suspect: no visible engine handling, not yet proved -----------------
@@ -274,7 +272,6 @@ CAUSES: dict[str, tuple[str, str]] = {
     "Plot": (ENGINE, "no plotted cards"),
     "Myriad": (ENGINE, "no token copies attacking each other opponent"),
     "Double team": (ENGINE, "no conjure-on-attack (digital)"),
-    "Teamwork": (ENGINE, "no tap-creatures-by-total-power additional cost"),
     "Intensity": (ENGINE, "no intensity value (digital)"),
     # parser allocation
     "Annihilator": (PARSER, "per-player sacrifices of N exist (edicts use them); the"

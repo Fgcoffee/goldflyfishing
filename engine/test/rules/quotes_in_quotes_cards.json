@@ -1,0 +1,3407 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 478,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Ancient Den",
+     "oracle_text": "{T}: Add {W}.",
+     "produced_mana": [
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 17
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Ancient Den",
+   "oracle_id": "02f16726-f2f6-4943-b71a-93f8e26251d3",
+   "scryfall_uri": "https://scryfall.com/card/eoc/148/ancient-den?utm_source=api"
+  },
+  "card_hash": "4ea5018abf18349fed37ee57e091b6c6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 1,
+        "kind": 120,
+        "mana_produced": [
+         "{W}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {W}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {W}."
+     }
+    ],
+    "card_hash": "4ea5018abf18349fed37ee57e091b6c6",
+    "face": 0,
+    "face_name": "Ancient Den",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ancient Den",
+    "oracle_id": "02f16726-f2f6-4943-b71a-93f8e26251d3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ancient Den",
+  "oracle_id": "02f16726-f2f6-4943-b71a-93f8e26251d3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 10603,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Colossal Dreadmaw",
+     "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dinosaur"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Colossal Dreadmaw",
+   "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+   "scryfall_uri": "https://scryfall.com/card/j25/646/colossal-dreadmaw?utm_source=api"
+  },
+  "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     }
+    ],
+    "card_hash": "a862e3af541a86b73d8a4e18095c1095",
+    "face": 0,
+    "face_name": "Colossal Dreadmaw",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Colossal Dreadmaw",
+    "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Colossal Dreadmaw",
+  "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 16005,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Corrupted Grafstone",
+     "oracle_text": "This artifact enters tapped.\n{T}: Choose a color of a card in your graveyard. Add one mana of that color.",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Corrupted Grafstone",
+   "oracle_id": "4c702b96-3288-435d-9154-5b7454419896",
+   "scryfall_uri": "https://scryfall.com/card/soi/253/corrupted-grafstone?utm_source=api"
+  },
+  "card_hash": "e46e8290604544fb825447452f0ed31a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 70,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "enters tapped"
+       }
+      ],
+      "kind": 3,
+      "text": "This artifact enters tapped."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       },
+       {
+        "$": "Effect",
+        "keywords": [
+         "colours-among"
+        ],
+        "kind": 998,
+        "rule": "mana-colour-limit",
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "of any color among cards in your graveyard"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Choose a color of a card in your graveyard. Add one mana of that color."
+     }
+    ],
+    "card_hash": "e46e8290604544fb825447452f0ed31a",
+    "face": 0,
+    "face_name": "Corrupted Grafstone",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Corrupted Grafstone",
+    "oracle_id": "4c702b96-3288-435d-9154-5b7454419896"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Corrupted Grafstone",
+  "oracle_id": "4c702b96-3288-435d-9154-5b7454419896"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 11322,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Elspeth's Talent",
+     "oracle_text": "Enchant planeswalker\nEnchanted planeswalker has \"[+1]: Create three 1/1 white Soldier creature tokens.\"\nWhenever you activate a loyalty ability of enchanted planeswalker, creatures you control get +2/+2 and gain vigilance until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Elspeth's Talent",
+   "oracle_id": "969b81d2-e95b-4a3f-9548-9394e3a6727e",
+   "scryfall_uri": "https://scryfall.com/card/moc/72/elspeths-talent?utm_source=api"
+  },
+  "card_hash": "96f142c19f0243e2a5dfb858d8f202d8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 32
+      },
+      "text": "Enchant planeswalker"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "kind": 34,
+             "text": "+1"
+            }
+           ]
+          },
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 3
+            },
+            "kind": 35,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "create token",
+            "token": {
+             "$": "TokenSpec",
+             "colors": 1,
+             "power": {
+              "$": "Value",
+              "constant": 1
+             },
+             "subtypes": [
+              "Soldier"
+             ],
+             "toughness": {
+              "$": "Value",
+              "constant": 1
+             }
+            }
+           }
+          ],
+          "is_loyalty_ability": true,
+          "kind": 1,
+          "once_each_turn": true,
+          "text": "+1: Create three 1/1 white Soldier creature tokens .",
+          "timing": 0
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gains +1: Create three 1/1 white Soldier creature tokens ."
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted planeswalker has \"[+1]: Create three 1/1 white Soldier creature tokens.\""
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 2
+          },
+          "duration": 1,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "gets +2/+2"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "vigilance",
+            "kind": 3,
+            "text": "vigilance"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "types_all": 4
+          },
+          "text": "and has vigilance"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you activate a loyalty ability of enchanted planeswalker, creatures you control get +2/+2 and gain vigilance until end of turn.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         22
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "ability_kind": "loyalty",
+        "from_source": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "is_ability": true,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever an ability is activated"
+      }
+     }
+    ],
+    "card_hash": "96f142c19f0243e2a5dfb858d8f202d8",
+    "face": 0,
+    "face_name": "Elspeth's Talent",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elspeth's Talent",
+    "oracle_id": "969b81d2-e95b-4a3f-9548-9394e3a6727e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elspeth's Talent",
+  "oracle_id": "969b81d2-e95b-4a3f-9548-9394e3a6727e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 79,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Esper Sentinel",
+     "oracle_text": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Soldier"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Esper Sentinel",
+   "oracle_id": "5def9f38-0a0b-4e8d-9f9d-29dcb46520b4",
+   "scryfall_uri": "https://scryfall.com/card/mh2/12/esper-sentinel?utm_source=api"
+  },
+  "card_hash": "d5671592f8481cb08a9938eb74d41b5e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 6,
+        "pay_cost": {
+         "$": "Cost",
+         "components": [
+          {
+           "$": "CostComponent",
+           "kind": 0,
+           "mana": {
+            "$": "ManaCost",
+            "symbols": [
+             {
+              "$": "ManaSymbol",
+              "generic": 1,
+              "kind": 0,
+              "text": "{1}"
+             }
+            ]
+           },
+           "scale": {
+            "$": "Value",
+            "kind": 3
+           }
+          }
+         ]
+        },
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 13002
+        },
+        "text": "unless that player (unresolved) pays {X}"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "ordinal": 1,
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 1
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "is_ability": false,
+        "types_none": 4,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "d5671592f8481cb08a9938eb74d41b5e",
+    "face": 0,
+    "face_name": "Esper Sentinel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Esper Sentinel",
+    "oracle_id": "5def9f38-0a0b-4e8d-9f9d-29dcb46520b4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Esper Sentinel",
+  "oracle_id": "5def9f38-0a0b-4e8d-9f9d-29dcb46520b4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Forest",
+     "oracle_text": "({T}: Add {G}.)",
+     "produced_mana": [
+      "G"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Forest"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Forest",
+   "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+   "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+  },
+  "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cbf0ee412cc74a3dbb4497ce1efc439c",
+    "face": 0,
+    "face_name": "Forest",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Forest",
+    "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Forest",
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 3297,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Giant Growth",
+     "oracle_text": "Target creature gets +3/+3 until end of turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Giant Growth",
+   "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+   "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+  },
+  "card_hash": "707fe58a268f2d468e70da8e364744ab",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 3
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "gets +3/+3"
+       }
+      ],
+      "kind": 0,
+      "text": "Target creature gets +3/+3 until end of turn."
+     }
+    ],
+    "card_hash": "707fe58a268f2d468e70da8e364744ab",
+    "face": 0,
+    "face_name": "Giant Growth",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Giant Growth",
+    "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Giant Growth",
+  "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 644,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Adapt"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Incubation Druid",
+     "oracle_text": "{T}: Add one mana of any type that a land you control could produce. If this creature has a +1/+1 counter on it, add three mana of that type instead.\n{3}{G}{G}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)",
+     "power": "0",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Incubation Druid",
+   "oracle_id": "34428f42-03ac-4795-8286-6cbea796df2b",
+   "scryfall_uri": "https://scryfall.com/card/moc/302/incubation-druid?utm_source=api"
+  },
+  "card_hash": "a205c309b5711fa37a88f212812011a6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "colors": 31,
+          "kind": 120,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add mana of any color"
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "constraint": {
+          "$": "NumericConstraint",
+          "comparison": 5,
+          "value": {
+           "$": "Value",
+           "constant": 1
+          }
+         },
+         "counter_type": "+1/+1",
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 11,
+         "text": "a counter condition"
+        },
+        "kind": 1,
+        "otherwise": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "colors": 31,
+          "kind": 120,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "add mana of any color"
+         }
+        ],
+        "text": "if ... instead"
+       },
+       {
+        "$": "Effect",
+        "keywords": [
+         "could-produce-type"
+        ],
+        "kind": 998,
+        "rule": "mana-colour-limit",
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 16
+        },
+        "text": "of any type that a land you control could produce"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any type that a land you control could produce. If this creature has a +1/+1 counter on it, add three mana of that type instead."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "kind": 87,
+        "text": "Adapt"
+       }
+      ],
+      "kind": 1,
+      "text": "{3}{G}{G}: Adapt 3."
+     }
+    ],
+    "card_hash": "a205c309b5711fa37a88f212812011a6",
+    "face": 0,
+    "face_name": "Incubation Druid",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Incubation Druid",
+    "oracle_id": "34428f42-03ac-4795-8286-6cbea796df2b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Incubation Druid",
+  "oracle_id": "34428f42-03ac-4795-8286-6cbea796df2b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Island",
+     "oracle_text": "({T}: Add {U}.)",
+     "produced_mana": [
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Island"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Island",
+   "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+   "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+  },
+  "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+    "face": 0,
+    "face_name": "Island",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Island",
+    "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Island",
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 6227,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 3,
+        "kind": 5,
+        "text": "{W/U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 3,
+        "kind": 5,
+        "text": "{W/U}"
+       }
+      ]
+     },
+     "name": "Jubilant Skybonder",
+     "oracle_text": "Flying\nCreatures you control with flying have \"Spells your opponents cast that target this creature cost {2} more to cast.\"",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Jubilant Skybonder",
+   "oracle_id": "aab55af7-8084-47b6-910f-75a75a6313a4",
+   "scryfall_uri": "https://scryfall.com/card/iko/223/jubilant-skybonder?utm_source=api"
+  },
+  "card_hash": "3c79500cf4dcb01551f144cab083769f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "kind": 998,
+            "rule": "spell-cost-increase",
+            "text": "Spells your opponents cast that target this creature cost {2} more to cast."
+           }
+          ],
+          "kind": 3,
+          "text": "Spells your opponents cast that target this creature cost {2} more to cast."
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "has_keyword": [
+          "flying"
+         ],
+         "types_all": 4
+        },
+        "text": "gains Spells your opponents cast that target this creature cost {2} more to cast."
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control with flying have \"Spells your opponents cast that target this creature cost {2} more to cast.\""
+     }
+    ],
+    "card_hash": "3c79500cf4dcb01551f144cab083769f",
+    "face": 0,
+    "face_name": "Jubilant Skybonder",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Jubilant Skybonder",
+    "oracle_id": "aab55af7-8084-47b6-910f-75a75a6313a4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Jubilant Skybonder",
+  "oracle_id": "aab55af7-8084-47b6-910f-75a75a6313a4"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 17,
+   "commander_legal": true,
+   "edhrec_rank": 4590,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 17,
+     "has_mana_cost": true,
+     "keywords": [
+      "Protection"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Katilda, Dawnhart Prime",
+     "oracle_text": "Protection from Werewolves\nHuman creatures you control have \"{T}: Add one mana of any of this creature's colors.\"\n{4}{G}{W}, {T}: Put a +1/+1 counter on each creature you control.",
+     "power": "1",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Warlock"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Katilda, Dawnhart Prime",
+   "oracle_id": "6c728edd-ab67-44ce-b19d-aa98dfce68bb",
+   "scryfall_uri": "https://scryfall.com/card/mid/230/katilda-dawnhart-prime?utm_source=api"
+  },
+  "card_hash": "a97d6999b112fdf3aa37bcb15e3c31d8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Protection",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "subtypes_all": [
+        "Werewolf"
+       ],
+       "zones": {
+        "$set": []
+       }
+      },
+      "text": "Protection from Werewolves"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 1,
+             "text": "{T}"
+            }
+           ]
+          },
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "colors": 31,
+            "kind": 120,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "add mana of any color"
+           },
+           {
+            "$": "Effect",
+            "keywords": [
+             "colours-among"
+            ],
+            "kind": 998,
+            "rule": "mana-colour-limit",
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "of any of this creature's colors"
+           }
+          ],
+          "is_mana_ability": true,
+          "kind": 1,
+          "text": "{T}: Add one mana of any of this creature's colors."
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "subtypes_all": [
+          "Human"
+         ],
+         "types_all": 4
+        },
+        "text": "gains {T}: Add one mana of any of this creature's colors."
+       }
+      ],
+      "kind": 3,
+      "text": "Human creatures you control have \"{T}: Add one mana of any of this creature's colors.\""
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{4}{G}{W}, {T}: Put a +1/+1 counter on each creature you control."
+     }
+    ],
+    "card_hash": "a97d6999b112fdf3aa37bcb15e3c31d8",
+    "face": 0,
+    "face_name": "Katilda, Dawnhart Prime",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Katilda, Dawnhart Prime",
+    "oracle_id": "6c728edd-ab67-44ce-b19d-aa98dfce68bb"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Katilda, Dawnhart Prime",
+  "oracle_id": "6c728edd-ab67-44ce-b19d-aa98dfce68bb"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 9899,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "loyalty": "3",
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Koth of the Hammer",
+     "oracle_text": "+1: Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still a land.\n−2: Add {R} for each Mountain you control.\n−5: You get an emblem with \"Mountains you control have '{T}: This land deals 1 damage to any target.'\"",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Koth"
+      ],
+      "supertypes": 2,
+      "types": 32
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Koth of the Hammer",
+   "oracle_id": "589186e0-3ebe-46a3-a9e7-798b1712fa93",
+   "scryfall_uri": "https://scryfall.com/card/ddi/44/koth-of-the-hammer?utm_source=api"
+  },
+  "card_hash": "e38ac3b3c19e60b4b72d7919f4816c99",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "kind": 34,
+         "text": "+1"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 71,
+        "targets": {
+         "$": "ObjectFilter",
+         "subtypes_all": [
+          "Mountain"
+         ]
+        },
+        "text": "tap/untap"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "keywords": [
+           "Elemental"
+          ],
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "becomes",
+          "types": 4
+         },
+         {
+          "$": "Effect",
+          "colors": 8,
+          "duration": 1,
+          "kind": 145,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "becomes that color"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 4
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 4
+          },
+          "duration": 1,
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "base power and toughness"
+         }
+        ],
+        "kind": 0,
+        "text": "becomes"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "+1: Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still a land.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -2
+         },
+         "kind": 34,
+         "text": "-2"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "subtypes_all": [
+           "Mountain"
+          ]
+         },
+         "kind": 2
+        },
+        "colors": 8,
+        "kind": 120,
+        "mana_produced": [
+         "{R}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {R}"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-2: Add {R} for each Mountain you control.",
+      "timing": 0
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": -5
+         },
+         "kind": 34,
+         "text": "-5"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "duration": 0,
+            "granted_abilities": [
+             {
+              "$": "Ability",
+              "cost": {
+               "$": "Cost",
+               "components": [
+                {
+                 "$": "CostComponent",
+                 "kind": 1,
+                 "text": "{T}"
+                }
+               ]
+              },
+              "effects": [
+               {
+                "$": "Effect",
+                "amount": {
+                 "$": "Value",
+                 "constant": 1
+                },
+                "is_targeted": true,
+                "kind": 50,
+                "targets": {
+                 "$": "ObjectFilter",
+                 "includes_players": true,
+                 "types_any": 38
+                },
+                "text": "deal damage to any target"
+               }
+              ],
+              "kind": 1,
+              "text": "{T}: This land deals 1 damage to any target."
+             }
+            ],
+            "kind": 143,
+            "targets": {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "subtypes_all": [
+              "Mountain"
+             ]
+            },
+            "text": "gains {T}: This land deals 1 damage to any target."
+           }
+          ],
+          "kind": 3,
+          "text": "Mountains you control have \" {T} : This land deals 1 damage to any target . \""
+         }
+        ],
+        "kind": 998,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "rule": "create-emblem",
+        "text": "get an emblem"
+       }
+      ],
+      "is_loyalty_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "-5: You get an emblem with \"Mountains you control have '{T}: This land deals 1 damage to any target.'\"",
+      "timing": 0
+     }
+    ],
+    "card_hash": "e38ac3b3c19e60b4b72d7919f4816c99",
+    "face": 0,
+    "face_name": "Koth of the Hammer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Koth of the Hammer",
+    "oracle_id": "589186e0-3ebe-46a3-a9e7-798b1712fa93"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Koth of the Hammer",
+  "oracle_id": "589186e0-3ebe-46a3-a9e7-798b1712fa93"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Mountain",
+     "oracle_text": "({T}: Add {R}.)",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Mountain"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mountain",
+   "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+   "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+  },
+  "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "40dd308b3173cbf3d389acdc9ae92d77",
+    "face": 0,
+    "face_name": "Mountain",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mountain",
+    "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mountain",
+  "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 200,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 0,
+        "text": "{0}"
+       }
+      ]
+     },
+     "name": "Mox Amber",
+     "oracle_text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control.",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Mox Amber",
+   "oracle_id": "7a43bd27-fdd8-41f0-9bc4-92568f3408f1",
+   "scryfall_uri": "https://scryfall.com/card/dom/224/mox-amber?utm_source=api"
+  },
+  "card_hash": "3413211dacfb983eb9ab8f236890e321",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       },
+       {
+        "$": "Effect",
+        "keywords": [
+         "colours-among"
+        ],
+        "kind": 998,
+        "rule": "mana-colour-limit",
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "supertypes_all": 2,
+         "types_any": 36
+        },
+        "text": "of any color among legendary creatures and planeswalkers you control"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control."
+     }
+    ],
+    "card_hash": "3413211dacfb983eb9ab8f236890e321",
+    "face": 0,
+    "face_name": "Mox Amber",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mox Amber",
+    "oracle_id": "7a43bd27-fdd8-41f0-9bc4-92568f3408f1"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mox Amber",
+  "oracle_id": "7a43bd27-fdd8-41f0-9bc4-92568f3408f1"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 24,
+   "commander_legal": true,
+   "edhrec_rank": 13337,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 24,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 24,
+        "kind": 5,
+        "text": "{R/G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 24,
+        "kind": 5,
+        "text": "{R/G}"
+       }
+      ]
+     },
+     "name": "Proud Wildbonder",
+     "oracle_text": "Trample\nCreatures you control with trample have \"You may have this creature assign its combat damage as though it weren't blocked.\"",
+     "power": "4",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Warrior"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Proud Wildbonder",
+   "oracle_id": "e72f995e-288f-4d32-b067-ae73eea87e67",
+   "scryfall_uri": "https://scryfall.com/card/iko/229/proud-wildbonder?utm_source=api"
+  },
+  "card_hash": "48d8edded6484707bc345c1741e704df",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "effects": [
+           {
+            "$": "Effect",
+            "duration": 0,
+            "kind": 151,
+            "restrictions": [
+             {
+              "$": "Restriction",
+              "act": 122,
+              "text": "assign combat damage as though it weren't blocked"
+             }
+            ],
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "You may have this creature assign its combat damage as though it weren't blocked"
+           }
+          ],
+          "kind": 3,
+          "text": "You may have this creature assign its combat damage as though it weren't blocked."
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "has_keyword": [
+          "trample"
+         ],
+         "types_all": 4
+        },
+        "text": "gains You may have this creature assign its combat damage as though it weren't blocked."
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control with trample have \"You may have this creature assign its combat damage as though it weren't blocked.\""
+     }
+    ],
+    "card_hash": "48d8edded6484707bc345c1741e704df",
+    "face": 0,
+    "face_name": "Proud Wildbonder",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Proud Wildbonder",
+    "oracle_id": "e72f995e-288f-4d32-b067-ae73eea87e67"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Proud Wildbonder",
+  "oracle_id": "e72f995e-288f-4d32-b067-ae73eea87e67"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 5568,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Reef Worm",
+     "oracle_text": "When this creature dies, create a 3/3 blue Fish creature token with \"When this token dies, create a 6/6 blue Whale creature token with 'When this token dies, create a 9/9 blue Kraken creature token.'\"",
+     "power": "0",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Worm"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Reef Worm",
+   "oracle_id": "e3ad5cbc-4245-4e1e-8204-509381fa0c1c",
+   "scryfall_uri": "https://scryfall.com/card/mh3/271/reef-worm?utm_source=api"
+  },
+  "card_hash": "3a2146df5d9c83637f76c48b1aef7c3d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "abilities": [
+          {
+           "$": "Ability",
+           "effects": [
+            {
+             "$": "Effect",
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "kind": 35,
+             "players": {
+              "$": "PlayerFilter"
+             },
+             "text": "create token",
+             "token": {
+              "$": "TokenSpec",
+              "abilities": [
+               {
+                "$": "Ability",
+                "effects": [
+                 {
+                  "$": "Effect",
+                  "amount": {
+                   "$": "Value",
+                   "constant": 1
+                  },
+                  "kind": 35,
+                  "players": {
+                   "$": "PlayerFilter"
+                  },
+                  "text": "create token",
+                  "token": {
+                   "$": "TokenSpec",
+                   "colors": 2,
+                   "power": {
+                    "$": "Value",
+                    "constant": 9
+                   },
+                   "subtypes": [
+                    "Kraken"
+                   ],
+                   "toughness": {
+                    "$": "Value",
+                    "constant": 9
+                   }
+                  }
+                 }
+                ],
+                "kind": 2,
+                "text": "When this token dies, create a 9/9 blue Kraken creature token.",
+                "trigger": {
+                 "$": "TriggerCondition",
+                 "event_kinds": {
+                  "$set": [
+                   3
+                  ]
+                 },
+                 "subject": {
+                  "$": "ObjectFilter",
+                  "source_only": true
+                 },
+                 "text": "when this dies",
+                 "uses_last_known_information": true
+                }
+               }
+              ],
+              "colors": 2,
+              "power": {
+               "$": "Value",
+               "constant": 6
+              },
+              "subtypes": [
+               "Whale"
+              ],
+              "toughness": {
+               "$": "Value",
+               "constant": 6
+              }
+             }
+            }
+           ],
+           "kind": 2,
+           "text": "When this token dies , create a 6/6 blue Whale creature token with \" When this token dies , create a 9/9 blue Kraken creature token . \"",
+           "trigger": {
+            "$": "TriggerCondition",
+            "event_kinds": {
+             "$set": [
+              3
+             ]
+            },
+            "subject": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "when this dies",
+            "uses_last_known_information": true
+           }
+          }
+         ],
+         "colors": 2,
+         "power": {
+          "$": "Value",
+          "constant": 3
+         },
+         "subtypes": [
+          "Fish"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 3
+         }
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, create a 3/3 blue Fish creature token with \"When this token dies, create a 6/6 blue Whale creature token with 'When this token dies, create a 9/9 blue Kraken creature token.'\"",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "3a2146df5d9c83637f76c48b1aef7c3d",
+    "face": 0,
+    "face_name": "Reef Worm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Reef Worm",
+    "oracle_id": "e3ad5cbc-4245-4e1e-8204-509381fa0c1c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Reef Worm",
+  "oracle_id": "e3ad5cbc-4245-4e1e-8204-509381fa0c1c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 22956,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Heal",
+      "Regenerate"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Rhox",
+     "oracle_text": "You may have this creature assign its combat damage as though it weren't blocked.\n{2}{G}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+     "power": "5",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Rhino",
+       "Beast"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Rhox",
+   "oracle_id": "f6f4c684-2915-4a58-9c4b-487387f7cf73",
+   "scryfall_uri": "https://scryfall.com/card/10e/291/rhox?utm_source=api"
+  },
+  "card_hash": "e50d7ac8ea33a0553716bac99c61fcc8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 122,
+          "text": "assign combat damage as though it weren't blocked"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "You may have this creature assign its combat damage as though it weren't blocked"
+       }
+      ],
+      "kind": 3,
+      "text": "You may have this creature assign its combat damage as though it weren't blocked."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 83,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "regenerate"
+       }
+      ],
+      "kind": 1,
+      "text": "{2}{G}: Regenerate this creature."
+     }
+    ],
+    "card_hash": "e50d7ac8ea33a0553716bac99c61fcc8",
+    "face": 0,
+    "face_name": "Rhox",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rhox",
+    "oracle_id": "f6f4c684-2915-4a58-9c4b-487387f7cf73"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rhox",
+  "oracle_id": "f6f4c684-2915-4a58-9c4b-487387f7cf73"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9465,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Serra Angel",
+     "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Serra Angel",
+   "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+   "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+  },
+  "card_hash": "2db958bc2aacd123412190342a4f9774",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     }
+    ],
+    "card_hash": "2db958bc2aacd123412190342a4f9774",
+    "face": 0,
+    "face_name": "Serra Angel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Serra Angel",
+    "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Serra Angel",
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Sol Ring",
+     "oracle_text": "{T}: Add {C}{C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Sol Ring",
+   "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+   "scryfall_uri": "https://scryfall.com/card/trc/499/sol-ring?utm_source=api"
+  },
+  "card_hash": "aa4762effaf477444dbc92fe0079debf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "card_hash": "aa4762effaf477444dbc92fe0079debf",
+    "face": 0,
+    "face_name": "Sol Ring",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sol Ring",
+    "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sol Ring",
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 2413,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "First strike"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Thalia, Guardian of Thraben",
+     "oracle_text": "First strike\nNoncreature spells cost {1} more to cast.",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Soldier"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Thalia, Guardian of Thraben",
+   "oracle_id": "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee",
+   "scryfall_uri": "https://scryfall.com/card/vow/38/thalia-guardian-of-thraben?utm_source=api"
+  },
+  "card_hash": "aedc2503019631071e8f7093c02c7c68",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "First strike",
+      "kind": 3,
+      "text": "First strike"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 152,
+        "targets": {
+         "$": "ObjectFilter",
+         "is_ability": false,
+         "types_none": 4,
+         "zones": {
+          "$set": [
+           4
+          ]
+         }
+        },
+        "text": "costs less to cast"
+       }
+      ],
+      "kind": 3,
+      "text": "Noncreature spells cost {1} more to cast."
+     }
+    ],
+    "card_hash": "aedc2503019631071e8f7093c02c7c68",
+    "face": 0,
+    "face_name": "Thalia, Guardian of Thraben",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Thalia, Guardian of Thraben",
+    "oracle_id": "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Thalia, Guardian of Thraben",
+  "oracle_id": "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 116,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Urza's Saga",
+     "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — This Saga gains \"{T}: Add {C}.\"\nII — This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"\nIII — Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Urza's",
+       "Saga"
+      ],
+      "types": 24
+     }
+    }
+   ],
+   "layout": 8,
+   "mana_value": 0,
+   "name": "Urza's Saga",
+   "oracle_id": "4c6a0c30-b547-4eff-8ff4-0ca25803c076",
+   "scryfall_uri": "https://scryfall.com/card/mh2/259/urzas-saga?utm_source=api"
+  },
+  "card_hash": "1d93937d7a9fe4aa9699bd50629236ad",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "chapter": 1,
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 1,
+             "text": "{T}"
+            }
+           ]
+          },
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 120,
+            "mana_produced": [
+             "{C}"
+            ],
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "add {C}"
+           }
+          ],
+          "is_mana_ability": true,
+          "kind": 1,
+          "text": "{T}: Add {C}."
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains {T}: Add {C}."
+       }
+      ],
+      "kind": 2,
+      "text": "This Saga gains \"{T}: Add {C}.\"",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 1,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 1"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 2,
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "cost": {
+           "$": "Cost",
+           "components": [
+            {
+             "$": "CostComponent",
+             "kind": 0,
+             "mana": {
+              "$": "ManaCost",
+              "symbols": [
+               {
+                "$": "ManaSymbol",
+                "generic": 2,
+                "kind": 0,
+                "text": "{2}"
+               }
+              ]
+             }
+            },
+            {
+             "$": "CostComponent",
+             "kind": 1,
+             "text": "{T}"
+            }
+           ]
+          },
+          "effects": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "constant": 1
+            },
+            "kind": 35,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "create token",
+            "token": {
+             "$": "TokenSpec",
+             "abilities": [
+              {
+               "$": "Ability",
+               "effects": [
+                {
+                 "$": "Effect",
+                 "amount": {
+                  "$": "Value",
+                  "filter": {
+                   "$": "ObjectFilter",
+                   "controller": 1,
+                   "types_all": 1
+                  },
+                  "kind": 2
+                 },
+                 "amount2": {
+                  "$": "Value",
+                  "filter": {
+                   "$": "ObjectFilter",
+                   "controller": 1,
+                   "types_all": 1
+                  },
+                  "kind": 2
+                 },
+                 "duration": 0,
+                 "kind": 140,
+                 "targets": {
+                  "$": "ObjectFilter",
+                  "source_only": true
+                 },
+                 "text": "gets +1/+1"
+                }
+               ],
+               "kind": 3,
+               "text": "This token gets +1/+1 for each artifact you control."
+              }
+             ],
+             "subtypes": [
+              "Construct"
+             ],
+             "types": 5
+            }
+           }
+          ],
+          "kind": 1,
+          "text": "{2} , {T} : Create a 0/0 colorless Construct artifact creature token with \" This token gets +1/+1 for each artifact you control . \""
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains {2} , {T} : Create a 0/0 colorless Construct artifact creature token with \" This token gets +1/+1 for each artifact you control . \""
+       }
+      ],
+      "kind": 2,
+      "text": "This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 2,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 2"
+      }
+     },
+     {
+      "$": "Ability",
+      "chapter": 3,
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "mana_costs": [
+          "{0}",
+          "{1}"
+         ],
+         "types_all": 1,
+         "zones": {
+          "$set": []
+         }
+        },
+        "text": "search library",
+        "zone": 2
+       }
+      ],
+      "kind": 2,
+      "text": "Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "chapter": 3,
+       "counter_kind": "lore",
+       "event_kinds": {
+        "$set": [
+         42
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "lore counters reach 3"
+      }
+     }
+    ],
+    "card_hash": "1d93937d7a9fe4aa9699bd50629236ad",
+    "face": 0,
+    "face_name": "Urza's Saga",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Urza's Saga",
+    "oracle_id": "4c6a0c30-b547-4eff-8ff4-0ca25803c076"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Urza's Saga",
+  "oracle_id": "4c6a0c30-b547-4eff-8ff4-0ca25803c076"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 417,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       }
+      ]
+     },
+     "name": "Walking Ballista",
+     "oracle_text": "This creature enters with X +1/+1 counters on it.\n{4}: Put a +1/+1 counter on this creature.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Construct"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Walking Ballista",
+   "oracle_id": "4b515bb0-f275-4400-8032-3173b799ab40",
+   "scryfall_uri": "https://scryfall.com/card/2xm/306/walking-ballista?utm_source=api"
+  },
+  "card_hash": "820f615634b96900deeea8dd88928070",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with X +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "text": "{4}: Put a +1/+1 counter on this creature."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "counter_type": "+1/+1",
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 32,
+         "text": "remove counters"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 1,
+      "text": "Remove a +1/+1 counter from this creature: It deals 1 damage to any target."
+     }
+    ],
+    "card_hash": "820f615634b96900deeea8dd88928070",
+    "face": 0,
+    "face_name": "Walking Ballista",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Walking Ballista",
+    "oracle_id": "4b515bb0-f275-4400-8032-3173b799ab40"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Walking Ballista",
+  "oracle_id": "4b515bb0-f275-4400-8032-3173b799ab40"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Wastes",
+     "oracle_text": "{T}: Add {C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Wastes",
+   "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4",
+   "scryfall_uri": "https://scryfall.com/card/eoc/191/wastes?utm_source=api"
+  },
+  "card_hash": "6d67a20c9c19c3bd3c37370a6e1231a5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}."
+     }
+    ],
+    "card_hash": "6d67a20c9c19c3bd3c37370a6e1231a5",
+    "face": 0,
+    "face_name": "Wastes",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wastes",
+    "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wastes",
+  "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4"
+ }
+]

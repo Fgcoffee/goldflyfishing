@@ -372,6 +372,11 @@ def _against_that_player(stream: Stream) -> Condition | None:
         less = _compare(they, NumericConstraint(Comparison.LT, Value(kind=ValueKind.LIFE_TOTAL, players=YOU)), "less life than you")
         fewer = PlayerFilter(PlayerScope.EACH_OPPONENT, who=less)
         return _compare(Value(kind=ValueKind.PLAYER_COUNT, players=fewer), _ONE, "you have more life than an opponent")
+    if stream.accept_phrase("that opponent has more life than another of your opponents"):
+        # Breena, the Demagogue: the opponent attacked.
+        attacked = Value(kind=ValueKind.LIFE_TOTAL, players=PlayerFilter(PlayerScope.ATTACKED_PLAYER))
+        least = Value(kind=ValueKind.LIFE_TOTAL, players=PlayerFilter(PlayerScope.EACH_OPPONENT), counter_type="the least")
+        return _compare(attacked, NumericConstraint(Comparison.GT, least), "that opponent has more life than another")
     return None
 
 

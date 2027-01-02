@@ -62,7 +62,7 @@ export interface MatchHooks {
   holds(
     game: Game,
     condition: Condition,
-    context: MatchContext & { remembered?: readonly ObjectId[]; event?: GameEvent | null; numbers?: Readonly<Record<string, unknown>> },
+    context: MatchContext & { remembered?: readonly ObjectId[]; event?: GameEvent | null; chosenPlayers?: readonly PlayerId[]; numbers?: Readonly<Record<string, unknown>> },
   ): boolean;
   /**
    * Whether the last top-level `evaluate` produced an undeterminable number

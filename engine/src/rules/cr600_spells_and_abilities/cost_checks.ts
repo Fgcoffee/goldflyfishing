@@ -156,7 +156,7 @@ export function checkPayable(
 }
 
 /**
- * Untapped creatures whose total power is at least `needed` (crew, saddle),
+ * Untapped creatures whose total power is at least `needed` (crew, saddle, teamwork),
  * or null: the smallest single one that suffices, else strongest first.
  */
 export function creaturesWithTotalPower(game: Game, untapped: readonly GameObject[], needed: number, crewing: GameObject | null = null): GameObject[] | null {
@@ -164,7 +164,10 @@ export function creaturesWithTotalPower(game: Game, untapped: readonly GameObjec
   // "Can't attack, block, or crew Vehicles" (Bound in Gold; CR 702.122a).
   const vehicle = crewing !== null && hasSubtype(characteristicsOf(game, crewing), "Vehicle");
   const candidates = untapped.filter((obj) => !vehicle || prohibited(game, Act.CREW, { obj }) === null);
-  const power = new Map(candidates.map((o) => [o.id, Math.max(0, powerFor(game, vehicle ? Act.CREW : Act.SADDLE, o))]));
+  // A spell's teamwork cost (CR 702.194a) is neither crewing nor saddling.
+  const ownPower = crewing !== null && crewing.zone !== Zone.BATTLEFIELD;
+  const powerOf = (o: GameObject) => (ownPower ? (characteristicsOf(game, o).power ?? 0) : powerFor(game, vehicle ? Act.CREW : Act.SADDLE, o));
+  const power = new Map(candidates.map((o) => [o.id, Math.max(0, powerOf(o))]));
   const sum = [...power.values()].reduce((a, b) => a + b, 0);
   if (sum < needed) return null;
   const alone = candidates.filter((o) => power.get(o.id)! >= needed).sort((a, b) => power.get(a.id)! - power.get(b.id)! || a.id - b.id);

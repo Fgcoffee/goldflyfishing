@@ -984,10 +984,10 @@ describe("attached-object-static", () => {
     expect(attachedStaticOf("Equipped creature has double strike as long as two or more Equipment are attached to it.")).toBeNull();
   });
 
-  it("an unread wording stays inactive: Commander's Plate gives nothing", () => {
+  it("an unread wording stays inactive: Spy Kit gives nothing", () => {
     const t = new Table();
     const bears = t.play("Grizzly Bears");
-    t.attach("Commander's Plate", bears);
+    t.attach("Spy Kit", bears);
     expect([t.chars(bears).power, t.chars(bears).toughness]).toEqual([2, 2]);
   });
 });

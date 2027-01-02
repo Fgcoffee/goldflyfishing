@@ -54,7 +54,23 @@ _WORD = re.compile(r"[A-Za-z][A-Za-z'-]*")
 #: Dropping the ``+`` made "+1:" and "1:" tokenize identically, and dropping
 #: the sign entirely is how every planeswalker ability in the format failed to
 #: parse - the effect read fine and the cost was unreadable.
-_PUNCT = re.compile(r'[,.:;"()\[\]+−|]|--?')
+_PUNCT = re.compile(r'[,.:;"()\[\]+−|‹›]|--?')
+#: A quotation inside a quotation: 'This token gets +1/+1 ...' in what a Saga or
+#: an emblem gives (Urza's Saga). Printed with the apostrophe's own mark, so it
+#: is told apart by where it stands.
+_INNER = re.compile(r"""(?<=[\s"])'(?=\S)(.+?)(?:(?<!s)'(?=[\s,.;]|$)|'(?="))""")
+
+
+def with_inner_quotes(text: str) -> str:
+    """The quotations inside a card's quotations, marked ``‹`` and ``›``."""
+    if "'" not in text or '"' not in text:
+        return text
+    return re.sub(r'"[^"]*"', lambda m: _INNER.sub(r"‹\1›", m.group()), text)
+
+
+def as_outer_quotes(text: str) -> str:
+    """``‹...›`` as the quotation it is once the one around it is opened."""
+    return text.replace("‹", '"').replace("›", '"')
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,6 +100,7 @@ def tokenize(text: str) -> list[Token]:
     anything that actually mattered because the surrounding words will not
     parse either.
     """
+    text = with_inner_quotes(text)
     tokens: list[Token] = []
     index = 0
     length = len(text)

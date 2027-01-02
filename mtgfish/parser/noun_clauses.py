@@ -21,7 +21,9 @@ _ANYWHERE: frozenset[Zone] = frozenset()
 
 
 def more_said(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
-    for reader in (_parity, _power_or_toughness, _x_in_cost, _attached_to_it, _attached_to, _with_one_attached, _named_differently, _but_dont_own, _that_is_a, _whose_it_is, _no_counters):
+    from .base_size import with_base_size
+
+    for reader in (with_base_size, _parity, _power_or_toughness, _x_in_cost, _attached_to_it, _attached_to, _with_one_attached, _named_differently, _but_dont_own, _that_is_a, _whose_it_is, _no_counters, _no_abilities):
         mark = stream.mark()
         found = reader(stream, spec)
         if found is not None:
@@ -242,6 +244,17 @@ def _whose_it_is(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
         return None
     found = _ownership(stream, spec)
     return None if found == spec else found
+
+
+def _no_abilities(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
+    """"with no abilities" (Muraganda Petroglyphs), "creatures with abilities":
+    what it has now, given and lost ones too (CR 613.1f)."""
+    if spec.designated:
+        return None
+    for said in ("with no abilities", "with abilities"):
+        if stream.accept_phrase(said):
+            return replace(spec, designated=said)
+    return None
 
 
 def _no_counters(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:

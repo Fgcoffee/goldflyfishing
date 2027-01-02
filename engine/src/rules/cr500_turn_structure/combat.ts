@@ -42,7 +42,7 @@ import { emit } from "../emit";
 import { ir, num } from "../ir_read";
 import { costText, isEmpty, type ManaCost } from "../mana/cost";
 import { affordable, attackCost, blockCost, pay } from "./combat_costs";
-import { Act, enforceBlockRequirements, powerFor, attackRequirements, prohibited } from "./restrictions";
+import { Act, enforceBlockRequirements, permitted, powerFor, attackRequirements, prohibited } from "./restrictions";
 
 const STATIC: number = ir("AbilityKind.STATIC");
 
@@ -161,6 +161,8 @@ export interface CombatAgent {
   declareBlockers?(game: Game, player: PlayerId, combat: Combat, available: readonly GameObject[]): ReadonlyMap<ObjectId, readonly ObjectId[]> | null;
   /** A division keyed by index into `recipients`. */
   assignCombatDamage?(game: Game, chooser: PlayerId, source: ObjectId, recipients: readonly Recipient[], total: number): ReadonlyMap<number, number> | null;
+  /** "You may have this creature assign its combat damage as though it weren't blocked" (CR 510.1b); unsaid, they do. */
+  assignAsThoughUnblocked?(game: Game, chooser: PlayerId, attacker: GameObject, total: number): boolean;
   /** "You may exert this creature as it attacks" (CR 508.1g, 701.43d). */
   chooseExert?(game: Game, player: PlayerId, attacker: GameObject): boolean;
   chooseEnlist?(game: Game, player: PlayerId, attacker: GameObject, eligible: readonly GameObject[]): ObjectId | null;
@@ -1114,6 +1116,13 @@ function attackerAssignment(game: Game, combat: Combat, attacker: GameObject, ma
   const blockers = (combat.blockers.get(attacker.id) ?? [])
     .map((id) => game.objects.get(id))
     .filter((obj): obj is GameObject => obj !== undefined && isPermanent(obj));
+
+  // "As though it weren't blocked": all of it to what it attacks (CR 510.1b), if its controller says so.
+  if (isBlocked(combat, attacker.id) && permitted(game, Act.ASSIGN_AS_THOUGH_UNBLOCKED, { obj: attacker }) !== null) {
+    const attacked = damageRecipient(game, combat, attacker);
+    const agent = agentFor(game, attacker.controller) as CombatAgent | null | undefined;
+    if (attacked !== null && (agent?.assignAsThoughUnblocked?.(game, attacker.controller, attacker, power) ?? true)) return [[attacker, attacked, power, deathtouch, lifelink]];
+  }
 
   if (blockers.length === 0) {
     // CR 509.1h: blocked stays blocked, and assigns nothing - unless trample.

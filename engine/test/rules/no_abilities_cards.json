@@ -1,0 +1,1444 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": false,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": false,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Angel",
+     "oracle_text": "Flying",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "supertypes": 32,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 15,
+   "mana_value": 0,
+   "name": "Angel",
+   "oracle_id": "263fd9ed-d3dc-4a96-b731-dd8f4bb0f95a",
+   "scryfall_uri": "https://scryfall.com/card/tfdc/1/angel?utm_source=api"
+  },
+  "card_hash": "25e643acffbd121768ae8e2cdb0018f4",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "25e643acffbd121768ae8e2cdb0018f4",
+    "face": 0,
+    "face_name": "Angel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Angel",
+    "oracle_id": "263fd9ed-d3dc-4a96-b731-dd8f4bb0f95a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Angel",
+  "oracle_id": "263fd9ed-d3dc-4a96-b731-dd8f4bb0f95a"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 7683,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Chariot of Victory",
+     "oracle_text": "Equipped creature has first strike, trample, and haste.\nEquip {1}",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Chariot of Victory",
+   "oracle_id": "5a40339d-7821-4f37-a957-1a6ebdd993e0",
+   "scryfall_uri": "https://scryfall.com/card/jou/159/chariot-of-victory?utm_source=api"
+  },
+  "card_hash": "2f2f1dd3f4e1cb583253e076e7e5b0b9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "first strike",
+          "kind": 3,
+          "text": "first strike"
+         },
+         {
+          "$": "Ability",
+          "keyword": "trample",
+          "kind": 3,
+          "text": "trample"
+         },
+         {
+          "$": "Ability",
+          "keyword": "haste",
+          "kind": 3,
+          "text": "haste"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gains first strike, trample, haste"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature has first strike, trample, and haste."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {1}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "2f2f1dd3f4e1cb583253e076e7e5b0b9",
+    "face": 0,
+    "face_name": "Chariot of Victory",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Chariot of Victory",
+    "oracle_id": "5a40339d-7821-4f37-a957-1a6ebdd993e0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Chariot of Victory",
+  "oracle_id": "5a40339d-7821-4f37-a957-1a6ebdd993e0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 4018,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant",
+      "Flash"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Eaten by Piranhas",
+     "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nEnchant creature\nEnchanted creature loses all abilities and is a black Skeleton creature with base power and toughness 1/1. (It loses all other colors, card types, and creature types.)",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Eaten by Piranhas",
+   "oracle_id": "c37eae65-1afe-4242-b677-24dd40e6f401",
+   "scryfall_uri": "https://scryfall.com/card/fdn/507/eaten-by-piranhas?utm_source=api"
+  },
+  "card_hash": "c956b43426f6e58948f712e0311391a2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flash",
+      "kind": 3,
+      "text": "Flash"
+     },
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "keywords": [
+           "*"
+          ],
+          "kind": 144,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "loses all abilities"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "keywords": [
+           "Skeleton"
+          ],
+          "kind": 146,
+          "rule": "replaces-types",
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "becomes",
+          "types": 4
+         },
+         {
+          "$": "Effect",
+          "colors": 4,
+          "duration": 0,
+          "kind": 145,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "becomes black"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 1
+          },
+          "duration": 0,
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "base power and toughness"
+         }
+        ],
+        "kind": 0,
+        "text": "becomes"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature loses all abilities and is a black Skeleton creature with base power and toughness 1/1."
+     }
+    ],
+    "card_hash": "c956b43426f6e58948f712e0311391a2",
+    "face": 0,
+    "face_name": "Eaten by Piranhas",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Eaten by Piranhas",
+    "oracle_id": "c37eae65-1afe-4242-b677-24dd40e6f401"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Eaten by Piranhas",
+  "oracle_id": "c37eae65-1afe-4242-b677-24dd40e6f401"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 18724,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Ensoul Artifact",
+     "oracle_text": "Enchant artifact\nEnchanted artifact is a creature with base power and toughness 5/5 in addition to its other types.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Ensoul Artifact",
+   "oracle_id": "02628058-c9d8-4265-afd1-3fb697ec89f7",
+   "scryfall_uri": "https://scryfall.com/card/m15/54/ensoul-artifact?utm_source=api"
+  },
+  "card_hash": "98ac6c047e67111b1cdee3c8b93e944d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 1
+      },
+      "text": "Enchant artifact"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "becomes",
+          "types": 4
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 5
+          },
+          "duration": 0,
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "base power and toughness"
+         }
+        ],
+        "kind": 0,
+        "text": "is all that in addition to its other types"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types."
+     }
+    ],
+    "card_hash": "98ac6c047e67111b1cdee3c8b93e944d",
+    "face": 0,
+    "face_name": "Ensoul Artifact",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ensoul Artifact",
+    "oracle_id": "02628058-c9d8-4265-afd1-3fb697ec89f7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ensoul Artifact",
+  "oracle_id": "02628058-c9d8-4265-afd1-3fb697ec89f7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 17,
+   "commander_legal": true,
+   "edhrec_rank": 11811,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 17,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Jasmine Boreal of the Seven",
+     "oracle_text": "{T}: Add {G}{W}. Spend this mana only to cast creature spells with no abilities.\nCreatures you control with no abilities can't be blocked by creatures with abilities.",
+     "power": "2",
+     "produced_mana": [
+      "G",
+      "W"
+     ],
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Druid"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Jasmine Boreal of the Seven",
+   "oracle_id": "138201c0-556d-4c76-b383-90fc9dad0fe0",
+   "scryfall_uri": "https://scryfall.com/card/dmc/33/jasmine-boreal-of-the-seven?utm_source=api"
+  },
+  "card_hash": "7b812030dd882804334987720424c03d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "colors": 17,
+        "kind": 120,
+        "mana_produced": [
+         "{G}",
+         "{W}"
+        ],
+        "mana_restriction": {
+         "$": "SpendOnlyOn",
+         "filter": {
+          "$": "ObjectFilter",
+          "designated": "with no abilities",
+          "is_ability": false,
+          "types_all": 4,
+          "zones": {
+           "$set": [
+            4
+           ]
+          }
+         },
+         "key": "to cast creature spells with no abilities"
+        },
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}{W}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}{W}. Spend this mana only to cast creature spells with no abilities."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 24,
+          "counterpart": {
+           "$": "ObjectFilter",
+           "designated": "with abilities",
+           "types_all": 4
+          },
+          "subject": {
+           "$": "ObjectFilter",
+           "controller": 1,
+           "designated": "with no abilities",
+           "types_all": 4
+          },
+          "text": "can't be blocked by"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "designated": "with no abilities",
+         "types_all": 4
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control with no abilities can't be blocked by creatures with abilities."
+     }
+    ],
+    "card_hash": "7b812030dd882804334987720424c03d",
+    "face": 0,
+    "face_name": "Jasmine Boreal of the Seven",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Jasmine Boreal of the Seven",
+    "oracle_id": "138201c0-556d-4c76-b383-90fc9dad0fe0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Jasmine Boreal of the Seven",
+  "oracle_id": "138201c0-556d-4c76-b383-90fc9dad0fe0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 9578,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Muraganda Petroglyphs",
+     "oracle_text": "Creatures with no abilities get +2/+2.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Muraganda Petroglyphs",
+   "oracle_id": "e6eff050-f1f6-49ce-a92e-1d1e13e51084",
+   "scryfall_uri": "https://scryfall.com/card/tsr/220/muraganda-petroglyphs?utm_source=api"
+  },
+  "card_hash": "1abc18895c5d36783fa09558a2035fd7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "designated": "with no abilities",
+         "types_all": 4
+        },
+        "text": "gets +2/+2"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures with no abilities get +2/+2."
+     }
+    ],
+    "card_hash": "1abc18895c5d36783fa09558a2035fd7",
+    "face": 0,
+    "face_name": "Muraganda Petroglyphs",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Muraganda Petroglyphs",
+    "oracle_id": "e6eff050-f1f6-49ce-a92e-1d1e13e51084"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Muraganda Petroglyphs",
+  "oracle_id": "e6eff050-f1f6-49ce-a92e-1d1e13e51084"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 6078,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Ruxa, Patient Professor",
+     "oracle_text": "Whenever Ruxa enters or attacks, return target creature card with no abilities from your graveyard to your hand.\nCreatures you control with no abilities get +1/+1.\nFor each creature you control with no abilities, you may have that creature assign its combat damage as though it weren't blocked.",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear",
+       "Druid"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Ruxa, Patient Professor",
+   "oracle_id": "d760f2f0-6653-47c4-bd7b-aab2f398ddf2",
+   "scryfall_uri": "https://scryfall.com/card/c21/66/ruxa-patient-professor?utm_source=api"
+  },
+  "card_hash": "e0ebca6c7c9589ae4d17a7ed08f52ef5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "designated": "with no abilities",
+         "owner": 1,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this enters or attacks, return target creature card with no abilities from your graveyard to your hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1,
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this does one of two things"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "designated": "with no abilities",
+         "types_all": 4
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control with no abilities get +1/+1."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 151,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 122,
+          "text": "assign combat damage as though it weren't blocked"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "designated": "with no abilities",
+         "types_all": 4
+        },
+        "text": "For each creature you control with no abilities , you may have that creature assign its combat damage as though it weren't blocked"
+       }
+      ],
+      "kind": 3,
+      "text": "For each creature you control with no abilities, you may have that creature assign its combat damage as though it weren't blocked."
+     }
+    ],
+    "card_hash": "e0ebca6c7c9589ae4d17a7ed08f52ef5",
+    "face": 0,
+    "face_name": "Ruxa, Patient Professor",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ruxa, Patient Professor",
+    "oracle_id": "d760f2f0-6653-47c4-bd7b-aab2f398ddf2"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ruxa, Patient Professor",
+  "oracle_id": "d760f2f0-6653-47c4-bd7b-aab2f398ddf2"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 9465,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Serra Angel",
+     "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Angel"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Serra Angel",
+   "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+   "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+  },
+  "card_hash": "2db958bc2aacd123412190342a4f9774",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Vigilance",
+      "kind": 3,
+      "text": "Vigilance"
+     }
+    ],
+    "card_hash": "2db958bc2aacd123412190342a4f9774",
+    "face": 0,
+    "face_name": "Serra Angel",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Serra Angel",
+    "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Serra Angel",
+  "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": false,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Skeleton",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Skeleton"
+      ],
+      "supertypes": 32,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 15,
+   "mana_value": 0,
+   "name": "Skeleton",
+   "oracle_id": "2ab3cdb7-f4dc-4cd2-809e-32f0f4ace439",
+   "scryfall_uri": "https://scryfall.com/card/tmkm/5/skeleton?utm_source=api"
+  },
+  "card_hash": "79406ed9f8802c50bc40639ddda2b9fe",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "79406ed9f8802c50bc40639ddda2b9fe",
+    "face": 0,
+    "face_name": "Skeleton",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Skeleton",
+    "oracle_id": "2ab3cdb7-f4dc-4cd2-809e-32f0f4ace439"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Skeleton",
+  "oracle_id": "2ab3cdb7-f4dc-4cd2-809e-32f0f4ace439"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 1,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Sol Ring",
+     "oracle_text": "{T}: Add {C}{C}.",
+     "produced_mana": [
+      "C"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Sol Ring",
+   "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+   "scryfall_uri": "https://scryfall.com/card/trc/499/sol-ring?utm_source=api"
+  },
+  "card_hash": "aa4762effaf477444dbc92fe0079debf",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 120,
+        "mana_produced": [
+         "{C}",
+         "{C}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {C}{C}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "card_hash": "aa4762effaf477444dbc92fe0079debf",
+    "face": 0,
+    "face_name": "Sol Ring",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Sol Ring",
+    "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Sol Ring",
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 4833,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Xu-Ifit, Osteoharmonist",
+     "oracle_text": "{T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton in addition to its other types and has no abilities. Activate only as a sorcery.",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Wizard"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Xu-Ifit, Osteoharmonist",
+   "oracle_id": "39e32fdf-93bf-4390-8275-0d7d10ad7360",
+   "scryfall_uri": "https://scryfall.com/card/eoe/127/xu-ifit-osteoharmonist?utm_source=api"
+  },
+  "card_hash": "7f6e47c6b8a1e8cb27201b2e2112561b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "types_all": 4,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "keywords": [
+           "Skeleton"
+          ],
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "becomes"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "keywords": [
+           "*"
+          ],
+          "kind": 144,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "loses all other abilities"
+         }
+        ],
+        "kind": 0,
+        "text": "becomes"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "kind": 1,
+      "text": "{T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton in addition to its other types and has no abilities. Activate only as a sorcery.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "7f6e47c6b8a1e8cb27201b2e2112561b",
+    "face": 0,
+    "face_name": "Xu-Ifit, Osteoharmonist",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Xu-Ifit, Osteoharmonist",
+    "oracle_id": "39e32fdf-93bf-4390-8275-0d7d10ad7360"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Xu-Ifit, Osteoharmonist",
+  "oracle_id": "39e32fdf-93bf-4390-8275-0d7d10ad7360"
+ }
+]

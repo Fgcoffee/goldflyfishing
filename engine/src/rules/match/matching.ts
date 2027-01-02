@@ -230,7 +230,9 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     return false;
   }
 
-  if (spec.designated && !isDesignated(game, obj, spec.designated, source)) return false;
+  if (spec.designated === "with no abilities" || spec.designated === "with abilities") {
+    if (chars.abilities.length > 0 !== (spec.designated === "with abilities")) return false; // as it is now: CR 613.1f
+  } else if (spec.designated && !isDesignated(game, obj, spec.designated, source)) return false;
 
   if (spec.ring_bearer !== undefined && spec.ring_bearer !== null) {
     // Read-only: matching runs inside the layer system.
@@ -335,6 +337,10 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
     // "an ability with {X} in its activation cost" (CR 602.1a).
     if (asksForX((obj.ability as Ability | null)?.cost) !== spec.mana_cost_has_x) return false;
   } else if (spec.mana_cost_has_x != null && (chars.manaCost.symbols ?? []).some((sym) => (sym.text ?? "").toUpperCase() === "{X}") !== spec.mana_cost_has_x) return false;
+
+  // "With mana cost {0} or {1}" (CR 202.1b): a card with no mana cost hasn't the cost {0}.
+  const costs = list(spec.mana_costs);
+  if (costs.length > 0 && !costs.includes((chars.manaCost.symbols ?? []).map((sym) => sym.text ?? "").join(""))) return false;
 
   // CR 601.2a: where the spell was cast from; a hand, graveyard or library its caster's own.
   const castFrom = numSet(spec.cast_from);
@@ -503,6 +509,8 @@ function isDesignated(game: Game, obj: GameObject, what: string, source: ObjectI
   if (what === "put there by this") return obj.arrivedBy === `put there by ${source}`;
   // One that left still says what it was (CR 608.2h); the card it became is a new object without it.
   if (what === "suspected") return obj.suspected;
+  // "Protection from Ring-bearers" (CR 701.54a): anybody's.
+  if (what === "a Ring-bearer") return obj.zone === Zone.BATTLEFIELD && game.players.some((p) => p.ringBearer === obj.id);
   const least = /^dealt (\d+) damage this turn$/.exec(what);
   if (least !== null) {
     const dealt = [EventKind.DAMAGE_DEALT, EventKind.COMBAT_DAMAGE_DEALT].map((kind) => game.turnHistory.get(objectDamagedKey(kind, obj.id)) ?? 0);

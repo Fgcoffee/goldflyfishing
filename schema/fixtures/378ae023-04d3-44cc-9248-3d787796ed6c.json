@@ -101,7 +101,7 @@
         "constant": 10
        },
        "duration": 0,
-       "text": "base power and toughness 10/10"
+       "text": "base power and toughness"
       },
       {
        "$": "Effect",

@@ -63,7 +63,7 @@
    "face": 0,
    "face_name": "Liliana of the Veil",
    "card_hash": "f84e007a69fa504070528fa3cc2ee7d4",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -150,9 +150,38 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-activated-separate-all-permanents",
-       "text": "Separate all permanents target player controls into two piles . That player sacrifices all permanents in the pile of their choice ."
+       "kind": 287,
+       "targets": {
+        "$": "ObjectFilter",
+        "controller": 4
+       },
+       "players": {
+        "$": "PlayerFilter",
+        "scope": 4
+       },
+       "is_targeted": true,
+       "actor": {
+        "$": "PlayerFilter"
+       },
+       "keywords": [
+        "the lesser pile"
+       ],
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 31,
+         "targets": {
+          "$": "ObjectFilter",
+          "remembered": true
+         },
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 13003
+         },
+         "text": "sacrifice them"
+        }
+       ],
+       "text": "separated into two piles"
       }
      ],
      "text": "-6: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.",
@@ -175,41 +204,8 @@
      "once_each_turn": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "-6: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "Separate",
-      "all",
-      "permanents",
-      "target",
-      "player",
-      "controls",
-      "into",
-      "two",
-      "piles",
-      ".",
-      "That",
-      "player",
-      "sacrifices",
-      "all",
-      "permanents",
-      "in",
-      "the",
-      "pile",
-      "of",
-      "their",
-      "choice",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

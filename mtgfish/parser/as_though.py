@@ -16,7 +16,7 @@ from dataclasses import replace
 from ..rules.cr500_turn_structure.restrictions import Act, Restriction
 from ..rules.cr600_spells_and_abilities.effects import Effect, EffectKind
 from ..rules.kernel.enums import Duration
-from ..rules.kernel.query import Comparison, NumericConstraint, Value, ValueKind
+from ..rules.kernel.query import Comparison, NumericConstraint, ObjectFilter, Value, ValueKind
 from .tokens import Stream, TokenKind
 
 _DESPITE_DEFENDER = ("as though it didn't have defender", "as though they didn't have defender")
@@ -32,6 +32,9 @@ _USES = (
 def as_though(stream: Stream) -> Effect | None:
     from .clauses import _duration, parse_target
 
+    unblocked = _as_though_unblocked(stream)
+    if unblocked is not None:
+        return unblocked
     subject, targeted = parse_target(stream)
     if subject is None:
         return None
@@ -60,6 +63,46 @@ def as_though(stream: Stream) -> Effect | None:
         is_targeted=targeted,
         restrictions=tuple(allowed),
         duration=duration,
+        text=" ".join(t.text for t in stream.tokens[said : stream.mark()]),
+    )
+
+
+def _as_though_unblocked(stream: Stream) -> Effect | None:
+    """"You may have this creature assign its combat damage as though it weren't
+    blocked", "for each creature you control, you may have that creature ...",
+    "enchanted creature's controller may have it ..." (CR 510.1b-c). Whoever
+    controls the creature decides, as its damage is assigned."""
+    from .clauses import SELF, parse_target
+    from .nouns import parse_object_filter
+
+    said = stream.mark()
+    who = None
+    if stream.accept_phrase("enchanted creature's controller may have it"):
+        who = ObjectFilter(has_attached=ObjectFilter(source_only=True))
+    elif stream.accept_phrase("for each"):
+        who = parse_object_filter(stream)
+        stream.skip_punct(",")
+        if who is None or not stream.accept_phrase("you may have that creature"):
+            who = None
+    elif stream.accept_phrase("you may have"):
+        if stream.accept_phrase("this creature") or stream.accept("this", "it"):
+            who = SELF
+        else:
+            who, targeted = parse_target(stream)
+            if targeted:
+                who = None
+    if who is None or not (stream.accept_phrase("assign its combat damage") or stream.accept_phrase("assign their combat damage")):
+        stream.reset(said)
+        return None
+    this_turn = stream.accept_phrase("this turn")
+    if not _one_of(stream, ("as though it weren't blocked", "as though they weren't blocked")):
+        stream.reset(said)
+        return None
+    return Effect(
+        EffectKind.PERMISSION,
+        targets=replace(who, count=ObjectFilter().count),
+        restrictions=(Restriction(Act.ASSIGN_AS_THOUGH_UNBLOCKED, text="assign combat damage as though it weren't blocked"),),
+        duration=Duration.END_OF_TURN if this_turn else Duration.PERMANENT,
         text=" ".join(t.text for t in stream.tokens[said : stream.mark()]),
     )
 

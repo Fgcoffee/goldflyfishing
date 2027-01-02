@@ -3008,7 +3008,7 @@
            "controller": 1,
            "types_all": 4
           },
-          "text": "base power and toughness X/X"
+          "text": "base power and toughness"
          },
          {
           "$": "Effect",

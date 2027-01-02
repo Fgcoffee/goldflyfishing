@@ -74,7 +74,7 @@
    "face": 0,
    "face_name": "Vraska, Betrayal's Sting",
    "card_hash": "c5e06a0292ba4bb68a8e11103c240ea5",
-   "fully_read": false,
+   "fully_read": true,
    "abilities": [
     {
      "$": "Ability",
@@ -149,12 +149,99 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "keywords": [
-        "drawback"
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "kind": 146,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4
+         },
+         "is_targeted": true,
+         "duration": 0,
+         "keywords": [
+          "Treasure"
+         ],
+         "types": 1,
+         "rule": "replaces-types",
+         "text": "becomes"
+        },
+        {
+         "$": "Effect",
+         "kind": 144,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "duration": 0,
+         "keywords": [
+          "*"
+         ],
+         "text": "loses all other abilities"
+        },
+        {
+         "$": "Effect",
+         "kind": 143,
+         "targets": {
+          "$": "ObjectFilter",
+          "types_all": 4
+         },
+         "is_targeted": true,
+         "same_target": true,
+         "duration": 0,
+         "granted_abilities": [
+          {
+           "$": "Ability",
+           "kind": 1,
+           "effects": [
+            {
+             "$": "Effect",
+             "kind": 120,
+             "players": {
+              "$": "PlayerFilter"
+             },
+             "amount": {
+              "$": "Value",
+              "constant": 1
+             },
+             "colors": 31,
+             "text": "add mana of any color"
+            }
+           ],
+           "text": "{T}, Sacrifice this artifact: Add one mana of any color",
+           "cost": {
+            "$": "Cost",
+            "components": [
+             {
+              "$": "CostComponent",
+              "kind": 1,
+              "text": "{T}"
+             },
+             {
+              "$": "CostComponent",
+              "kind": 10,
+              "amount": {
+               "$": "Value",
+               "constant": 1
+              },
+              "filter": {
+               "$": "ObjectFilter",
+               "source_only": true
+              },
+              "text": "sacrifice this"
+             }
+            ]
+           },
+           "is_mana_ability": true
+          }
+         ],
+         "text": "and has {T}, Sacrifice this artifact: Add one mana of any color"
+        }
        ],
-       "rule": "unread-activated-loses-all-other",
-       "text": "loses all other card types and abilities ."
+       "text": "becomes"
       }
      ],
      "text": "-2: Target creature becomes a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color\" and loses all other card types and abilities.",
@@ -182,9 +269,74 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "unread-activated-if-target-player",
-       "text": "If target player has fewer than nine poison counters , they get a number of poison counters equal to the difference ."
+       "kind": 0,
+       "children": [
+        {
+         "$": "Effect",
+         "players": {
+          "$": "PlayerFilter",
+          "scope": 4
+         },
+         "is_targeted": true,
+         "text": "choose target player"
+        },
+        {
+         "$": "Effect",
+         "kind": 1,
+         "condition": {
+          "$": "Condition",
+          "kind": 2003,
+          "constraint": {
+           "$": "NumericConstraint",
+           "comparison": 3,
+           "value": {
+            "$": "Value",
+            "constant": 8
+           }
+          },
+          "text": "that player has poison counters",
+          "value": {
+           "$": "Value",
+           "kind": 8,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 13008
+           }
+          }
+         },
+         "children": [
+          {
+           "$": "Effect",
+           "kind": 57,
+           "players": {
+            "$": "PlayerFilter",
+            "scope": 13008
+           },
+           "amount": {
+            "$": "Value",
+            "kind": 13,
+            "operands": [
+             {
+              "$": "Value",
+              "constant": 9
+             },
+             {
+              "$": "Value",
+              "kind": 8,
+              "players": {
+               "$": "PlayerFilter",
+               "scope": 12
+              }
+             }
+            ]
+           },
+           "text": "poison counters"
+          }
+         ],
+         "text": "if"
+        }
+       ],
+       "text": "if target player"
       }
      ],
      "text": "-9: If target player has fewer than nine poison counters, they get a number of poison counters equal to the difference.",
@@ -207,58 +359,8 @@
      "once_each_turn": true
     }
    ],
-   "failures": [
-    {
-     "$": "ParseFailure",
-     "text": "-2: Target creature becomes a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color\" and loses all other card types and abilities.",
-     "reason": "not fully consumed",
-     "consumed": 22,
-     "remaining": [
-      "loses",
-      "all",
-      "other",
-      "card",
-      "types",
-      "and",
-      "abilities",
-      "."
-     ],
-     "rule": "activated"
-    },
-    {
-     "$": "ParseFailure",
-     "text": "-9: If target player has fewer than nine poison counters, they get a number of poison counters equal to the difference.",
-     "reason": "not fully consumed",
-     "remaining": [
-      "If",
-      "target",
-      "player",
-      "has",
-      "fewer",
-      "than",
-      "nine",
-      "poison",
-      "counters",
-      ",",
-      "they",
-      "get",
-      "a",
-      "number",
-      "of",
-      "poison",
-      "counters",
-      "equal",
-      "to",
-      "the",
-      "difference",
-      "."
-     ],
-     "rule": "activated"
-    }
-   ]
+   "failures": []
   }
  ],
- "bracket": [
-  "unread"
- ]
+ "bracket": []
 }

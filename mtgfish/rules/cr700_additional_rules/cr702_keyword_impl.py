@@ -239,7 +239,6 @@ KEYWORD_DUMMIES: dict[str, tuple[str, str]] = {
     "eternalize": ("exile this card from your graveyard and pay `pay_cost`: create a token copy of it, a 4/4 black Zombie with no mana cost (sorcery speed)", "702.129a"),
     "myriad": ("whenever this attacks, for each other opponent, create a token copy tapped and attacking that player (or their planeswalker); exile the tokens at end of combat", "702.116a"),
     "double team": ("a digital keyword: when this attacks, if it isn't a token, conjure a copy of it into your hand; both lose double team", ""),
-    "teamwork": ("an optional additional cost: tap untapped creatures you control with total power `amount` or more for the card's bonus", "702.194a"),
     "intensity": ("a digital mechanic: this has a starting intensity of `amount`, which the card's 'intensify' text raises", ""),
     "plot": ("during your main phase with the stack empty, exile this card from your hand and pay `pay_cost`; on a later turn you may cast it as a sorcery without paying its mana cost", "702.170a"),
     "partner with": ("when this enters, target player may search their library for the card named `keywords[0]`, reveal it, put it into their hand, then shuffle (and the deck-building pairing)", "702.124"),
@@ -2517,6 +2516,29 @@ def _bargain(instance: KeywordInstance) -> tuple[Ability, ...]:
                     Cost((sacrifice(
                         ObjectFilter(is_token=True, controller=yours), "sacrifice a token"
                     ),)),
+                )
+            ),
+        ),
+    )
+
+
+@register("Teamwork")
+def _teamwork(instance: KeywordInstance) -> tuple[Ability, ...]:
+    """CR 702.194a: "As an additional cost to cast this spell, you may tap any
+    number of creatures you control with total power N or more." "If this
+    spell was cast using teamwork" reads the payment (702.194b)."""
+    return (
+        _optional_cost(
+            instance,
+            Cost(
+                (
+                    CostComponent(
+                        CostKind.TAP_OTHER,
+                        amount=Value.of(max(1, instance.amount)),
+                        filter=ObjectFilter(types_all=CardType.CREATURE, controller=ControllerRelation.YOU),
+                        total_power=True,
+                        text=f"tap any number of creatures you control with total power {instance.amount} or more",
+                    ),
                 )
             ),
         ),

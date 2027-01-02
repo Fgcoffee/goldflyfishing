@@ -101,6 +101,7 @@ REMEMBERS = frozenset(
         EffectKind.TOP_CARDS_UNTIL,
         EffectKind.SEEK,
         EffectKind.CONJURE,
+        EffectKind.DISCOVER,
     }
 )
 
@@ -122,6 +123,7 @@ _RECORDS_ITSELF = frozenset(
         EffectKind.TOP_CARDS_UNTIL,
         EffectKind.SEEK,
         EffectKind.CONJURE,
+        EffectKind.DISCOVER,
     }
 )
 
@@ -279,6 +281,10 @@ def _settle_all(
             asked = None
             settled, state = _settle(effect, state, it_is_source)
         out.append(settled)
+        if effect.kind is EffectKind.DESIGNATE and effect.targets is not None:
+            # "If this spell was kicked, target creature you control deals
+            # damage equal to *its* power to ..." (Chocobo Kick): the one just named.
+            it_is_source = False
     return tuple(out), state
 
 

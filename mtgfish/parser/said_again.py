@@ -49,20 +49,75 @@ _DIFFERENCES = (
         re.compile(r"(?P<asked>\bif they control fewer (?P<what>\w+) than you, [^.\"]*\bequal to )the difference\b", re.IGNORECASE),
         r"\g<asked>the number of \g<what> you control minus the number of \g<what> they control",
     ),
+    # Where the amount is nothing when the question's answer is no, the question is the amount.
+    (
+        re.compile(r"\bif the (?:discovered|exiled) card's mana value is less than (?P<n>\d+), (?P<do>[^.\"]*\bequal to )the difference\b", re.IGNORECASE),
+        r"if that card's mana value is less than \g<n>, \g<do>\g<n> minus that card's mana value",
+    ),
+    (
+        re.compile(r"(?P<asked>\bif target player has fewer than (?P<n>\w+) poison counters, [^.\"]*\bequal to )the difference\b", re.IGNORECASE),
+        r"\g<asked>\g<n> minus the number of poison counters that player has",
+    ),
+    (
+        re.compile(r"(?P<asked>\bif the amount of mana spent to cast it was less than its mana value, [^.\"]*\bequal to )the difference\b", re.IGNORECASE),
+        r"\g<asked>its mana value minus the amount of mana spent to cast it",
+    ),
+    (
+        re.compile(r"(?P<asked>\bwith power greater than that creature's base power, [^.\"]*\bequal to )the difference\b", re.IGNORECASE),
+        r"\g<asked>its power minus its base power",
+    ),
+    (
+        re.compile(r"\bif it had power greater than this creature's power, (?P<do>[^.\"]*\bequal to )the difference\b", re.IGNORECASE),
+        r"\g<do>that creature's power minus this creature's power",
+    ),
+    (
+        re.compile(r"\bif that creature has greater power than this creature, (?P<do>[^.\"]*\bequal to )the difference\b", re.IGNORECASE),
+        r"\g<do>that creature's power minus this creature's power",
+    ),
+    (
+        re.compile(r"\bif that player lost less than (?P<n>\d+) life this turn, (?P<do>they lose life equal to )the difference\b", re.IGNORECASE),
+        r"\g<do>\g<n> minus the life they lost this turn",
+    ),
 )
 
 
 def _spelled_out(text: str, read):
     """A line with its "the difference" said as the subtraction it is."""
     for pattern, said in _DIFFERENCES:
-        spelled = pattern.sub(said, text)
+        spelled = re.sub(r"(?<=\. )[a-z]", lambda m: m[0].upper(), pattern.sub(said, text))
         if spelled != text and "the difference" not in spelled:
             return read([spelled])
     return None
 
 
+#: "{T}: Add one mana of any type that a land you control could produce. If this
+#: creature has a +1/+1 counter on it, add three mana of that type instead."
+_THAT_TYPE = re.compile(r"(?P<cost>[^:\"]+: )(?P<first>Add one mana of any type that [^.\"]+ could produce)\. (?P<if>If [^.\",]+, add )(?P<n>\w+) mana of that type instead\.")
+#: "Choose a color of a permanent you control. Add one mana of that color."
+_A_COLOUR_OF = re.compile(r"Choose a color of a (?P<what>permanent you control|card in your graveyard)\. Add one mana of that color\.")
+_AMONG = {"permanent you control": "permanents you control", "card in your graveyard": "cards in your graveyard"}
+
+
+def _of_that_type(said: re.Match, read):
+    """The one type chosen whichever amount it is: the limit stands outside the question (CR 106.7)."""
+    limited = read([f"{said['cost']}{said['first']}."])
+    either = read([f"{said['cost']}Add one mana of any one color. {said['if']}{said['n']} mana of any one color instead."])
+    if limited is None or either is None or len(limited) != 1 or len(either) != 1:
+        return None
+    limits = [e for e in limited[0].effects if e.rule == "mana-colour-limit"]
+    if len(limits) != 1:
+        return None
+    return [replace(either[0], effects=(*either[0].effects, *limits))]
+
+
 def said_again(text: str, read):
     """The abilities of a line that goes on to say the same of more."""
+    that_type = _THAT_TYPE.fullmatch(text)
+    if that_type is not None:
+        return _of_that_type(that_type, read)
+    if "Choose a color of a " in text:
+        said = _A_COLOUR_OF.sub(lambda m: f"Add one mana of any color among {_AMONG[m['what']]}.", text)
+        return None if said == text else read([said])
     if "the difference" in text:
         return _spelled_out(text, read)
     everywhere = _EVERYWHERE.fullmatch(text)

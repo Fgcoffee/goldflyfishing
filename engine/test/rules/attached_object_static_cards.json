@@ -1315,7 +1315,7 @@
           "source_only": true
          }
         },
-        "text": "base power and toughness 1/1"
+        "text": "base power and toughness"
        }
       ],
       "kind": 3,
@@ -2790,7 +2790,7 @@
           "source_only": true
          }
         },
-        "text": "base power and toughness 7/7"
+        "text": "base power and toughness"
        },
        {
         "$": "Effect",
@@ -3149,9 +3149,59 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "protection-from-chosen-or-each",
-        "text": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity."
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 3
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 3
+          },
+          "duration": 0,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "gets +3/+3"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "Protection",
+            "kind": 3,
+            "quality": {
+             "$": "ObjectFilter",
+             "designated": "outside your commander's color identity",
+             "zones": {
+              "$set": []
+             }
+            },
+            "text": "Protection"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "and has Protection"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
        }
       ],
       "kind": 3,
@@ -6180,9 +6230,48 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted permanent is a Construct creature with base power and toughness 5/5 in addition to its other types."
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "keywords": [
+           "Construct"
+          ],
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "becomes",
+          "types": 4
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 5
+          },
+          "duration": 0,
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "base power and toughness"
+         }
+        ],
+        "kind": 0,
+        "text": "is all that in addition to its other types"
        }
       ],
       "kind": 3,
@@ -6331,9 +6420,45 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted artifact is a creature with base power and toughness 5/5 in addition to its other types."
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "becomes",
+          "types": 4
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 5
+          },
+          "amount2": {
+           "$": "Value",
+           "constant": 5
+          },
+          "duration": 0,
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "base power and toughness"
+         }
+        ],
+        "kind": 0,
+        "text": "is all that in addition to its other types"
        }
       ],
       "kind": 3,
@@ -7461,9 +7586,101 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature has base power 0 and has \"At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.\""
+        "children": [
+         {
+          "$": "Effect",
+          "amount2": {
+           "$": "Value",
+           "kind": 20
+          },
+          "duration": 0,
+          "kind": 141,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "base power and toughness"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "effects": [
+             {
+              "$": "Effect",
+              "children": [
+               {
+                "$": "Effect",
+                "amount": {
+                 "$": "Value",
+                 "constant": 1
+                },
+                "kind": 52,
+                "players": {
+                 "$": "PlayerFilter"
+                },
+                "text": "lose life"
+               }
+              ],
+              "kind": 6,
+              "pay_cost": {
+               "$": "Cost",
+               "components": [
+                {
+                 "$": "CostComponent",
+                 "amount": {
+                  "$": "Value",
+                  "constant": 1
+                 },
+                 "filter": {
+                  "$": "ObjectFilter",
+                  "source_only": true
+                 },
+                 "kind": 10,
+                 "text": "sacrifice object (this permanent itself)"
+                }
+               ]
+              },
+              "players": {
+               "$": "PlayerFilter"
+              },
+              "text": "unless you pays sacrifice this"
+             }
+            ],
+            "kind": 2,
+            "text": "At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.",
+            "trigger": {
+             "$": "TriggerCondition",
+             "event_kinds": {
+              "$set": [
+               127
+              ]
+             },
+             "players": {
+              "$": "PlayerFilter"
+             },
+             "text": "at the beginning of upkeep"
+            }
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "and gains At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature."
+         }
+        ],
+        "kind": 0,
+        "text": "base power and toughness, and abilities"
        }
       ],
       "kind": 3,
@@ -8159,9 +8376,83 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Equipped creature gets +2/+2, has flying, and is a white Angel in addition to its other colors and types."
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/+2"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "flying",
+          "kind": 3,
+          "text": "flying"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gains flying"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "keywords": [
+           "Angel"
+          ],
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "becomes"
+         },
+         {
+          "$": "Effect",
+          "colors": 1,
+          "duration": 0,
+          "kind": 145,
+          "rule": "adds-colours",
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "becomes that color"
+         }
+        ],
+        "kind": 0,
+        "text": "is all that in addition to its other types"
        }
       ],
       "kind": 3,
@@ -8387,9 +8678,62 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets -1/-1 and is a black Zombie in addition to its other colors and types."
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets -1/-1"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 0,
+          "keywords": [
+           "Zombie"
+          ],
+          "kind": 146,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "becomes"
+         },
+         {
+          "$": "Effect",
+          "colors": 4,
+          "duration": 0,
+          "kind": 145,
+          "rule": "adds-colours",
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "becomes that color"
+         }
+        ],
+        "kind": 0,
+        "text": "is all that in addition to its other types"
        }
       ],
       "kind": 3,
@@ -10807,5 +11151,119 @@
   "ir_version": 2,
   "name": "Dryad Arbor",
   "oracle_id": "e996cd67-739c-40f4-b276-0042acf26c71"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 21780,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Spy Kit",
+     "oracle_text": "Equipped creature gets +1/+1 and has all names of nonlegendary creature cards in addition to its name.\nEquip {2}",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Spy Kit",
+   "oracle_id": "4d94f5bd-42c6-4d15-a693-8be189ec3746",
+   "scryfall_uri": "https://scryfall.com/card/cn2/79/spy-kit?utm_source=api"
+  },
+  "card_hash": "d9ff92a20a2e240e64b6e1be56f0a462",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "attached-object-static",
+        "text": "Equipped creature gets +1/+1 and has all names of nonlegendary creature cards in addition to its name."
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +1/+1 and has all names of nonlegendary creature cards in addition to its name."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {2}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "d9ff92a20a2e240e64b6e1be56f0a462",
+    "face": 0,
+    "face_name": "Spy Kit",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Spy Kit",
+    "oracle_id": "4d94f5bd-42c6-4d15-a693-8be189ec3746"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Spy Kit",
+  "oracle_id": "4d94f5bd-42c6-4d15-a693-8be189ec3746"
  }
 ]

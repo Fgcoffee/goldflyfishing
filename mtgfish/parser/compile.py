@@ -20,13 +20,13 @@ from ..rules.kernel.enums import Timing, Zone
 from ..rules.kernel.events import EventKind
 from ..rules.kernel.query import ALWAYS, Condition, ConditionKind, NumericConstraint, ObjectFilter, PlayerFilter, PlayerScope, Value, ValueKind
 from .counter_moves import so_many_paid
-from .clauses import AS_IT_ENTERS, _THE_COPIES, parse_effects, pile_references_ok
+from .clauses import AS_IT_ENTERS, TAP_OR_UNTAP_IT, _THE_COPIES, parse_effects, pile_references_ok
 from .errors import ParseFailure
 from .normalize import normalize
 from .permissions import standing
 from .split import Line, LineKind, split_abilities
 from .nouns import OWN_NAME, REVEALED_AS_A_COST
-from .tokens import Stream
+from .tokens import as_outer_quotes, Stream
 from .triggers import parse_trigger
 
 
@@ -1201,7 +1201,20 @@ def _is_permanent(face) -> bool:
 def _parse_line(
     line: Line, result: ParsedFace, *, is_permanent: bool
 ) -> list[Ability]:
+    known = len(result.failures)
     abilities = _parse_line_body(line, result, is_permanent=is_permanent)
+    if "instead" in line.text and not (abilities and all(map(understood, abilities))):
+        # "..., target player mills three cards. If five or more mana was
+        # spent to cast that spell, that player mills ten cards instead"
+        # (Exhibition Tidecaller): read whole with each (``either_way``).
+        from .clauses import either_way_first
+
+        fresh = ParsedFace(pays_with_objects=result.pays_with_objects)
+        with either_way_first():
+            again = _parse_line_body(line, fresh, is_permanent=is_permanent)
+        if again and not fresh.failures and all(map(understood, again)):
+            abilities = again
+            del result.failures[known:]
     if line.station:
         abilities = [_gate_on_station(ability, line.station) for ability in abilities]
     if not line.max_speed:
@@ -1316,7 +1329,7 @@ def _parse_line_body(
             return [either]
     if line.text.lower().startswith(("to solve - ", "to solve -- ")):
         return _to_solve(line, result)
-    if "equal to the difference" in line.text and not line.chapters:
+    if ("equal to the difference" in line.text or " of that type instead." in line.text or ": Choose a color of a " in line.text) and not line.chapters:
         again = _said_again(line, is_permanent)
         if again is not None:
             return again
@@ -2947,6 +2960,10 @@ def _mode_upgrade(
         condition = Condition(
             kind=ConditionKind.WAS_KICKED, text="this spell was kicked"
         )
+    elif stream.accept_phrase("this spell was cast using teamwork"):
+        if not is_spell:
+            return None
+        condition = Condition(kind=ConditionKind.WAS_KICKED, keyword="teamwork", text="it was cast using teamwork")  # CR 702.194b
     elif stream.at_phrase("you control a commander"):
         condition = parse_condition_text(stream)
         if condition is None:
@@ -3675,6 +3692,9 @@ def parse_inner_ability(text: str) -> Ability | None:
     if text.count('"') % 2 or text[:1] == '"':
         # Its own quotation marks, not those of an ability quoted in it.
         text = text.strip('"').strip()
+    text = as_outer_quotes(text)
+    # "Enchanted planeswalker has "[-8]: ..."": a loyalty cost as printed in a quotation (CR 606.1).
+    text = re.sub(r"^\[ ?([+−-]?) ?(\d+|X) ?\] ?:", r"\1\2:", text)
     if not text:
         return None
 
@@ -3689,6 +3709,13 @@ def parse_inner_ability(text: str) -> Ability | None:
 
     with an_ability_of_its_own():
         abilities = _parse_line(lines[0], scratch, is_permanent=True)
+    if len(abilities) == 1 and (abilities[0].unparsed or has_unread_placeholder(abilities[0])):
+        # As ``parse_face`` does, of a kind that's built: "Spells your opponents
+        # cast that target this creature cost {2} more to cast" (Jubilant Skybonder).
+        named = _dummy(_dc_replace(lines[0], text=re.sub(r" (?=[.,:;])", "", lines[0].text)), is_permanent=True)
+        if named is not None and working(named):
+            del scratch.failures[:]
+            abilities = [named]
     if scratch.failures or len(abilities) != 1:
         return None
     ability = abilities[0]
@@ -4215,7 +4242,7 @@ def _other_than_earlier_targets(effects):
     from dataclasses import replace
 
     if not any(
-        node.kind is EffectKind.CHOOSE_MODE
+        node.kind is EffectKind.CHOOSE_MODE and "as it resolves" not in node.keywords
         or node.kind is EffectKind.CONDITIONAL
         # "This ability costs {2} less to activate if it targets ...": nothing is chosen there.
         and any(child.rule != "activation-cost-change" for child in node.children)
@@ -4233,7 +4260,7 @@ def _other_than_earlier_targets(effects):
 
     def visit(node):
         nonlocal seen, refused, distinct_so_far
-        if distinct_so_far and _refers_back(node):
+        if distinct_so_far and _refers_back(node) and node.text != TAP_OR_UNTAP_IT:
             # "... up to one other target creature gets +1/+1. Those
             # creatures gain vigilance": the resolution remembers only what
             # the last instruction acted on, and "those creatures" means
@@ -4438,7 +4465,9 @@ def _bound(text: str, ability: Ability, result: ParsedFace, *, rule: str) -> Abi
         return Ability.unreadable(text)
     from ..rules.kernel.events import EventKind
 
-    if any(node.kind is EffectKind.ADD_COUNTERS and AS_IT_ENTERS in node.keywords for e in bound.effects for node in e.walk()) and not (
+    from .entering_with import not_folded
+
+    if any(node.kind is EffectKind.ADD_COUNTERS and AS_IT_ENTERS in node.keywords for e in bound.effects for node in not_folded(e)) and not (
         bound.trigger is not None and bound.trigger.event_kinds == {EventKind.CAST_SPELL} and not bound.trigger.alternatives
     ):
         result.failures.append(ParseFailure(text, "what enters with counters is no spell just cast", rule=rule))

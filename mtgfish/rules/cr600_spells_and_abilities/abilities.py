@@ -149,7 +149,8 @@ class TriggerCondition:
     #: player). 0: no constraint; 1: you; 2: you or a planeswalker you
     #: control; 3: an opponent; 4: an opponent or a planeswalker an opponent
     #: controls; 5: a battle; 6: a player, any player; 7: enchanted player
-    #: (the player the source Aura is attached to, CR 303.4b). "Attacks you" is
+    #: (the player the source Aura is attached to, CR 303.4b); 8: one or more
+    #: opponents, once for all of them (CR 603.2c). "Attacks you" is
     #: attacking that player, not a planeswalker or battle (CR 506.2,
     #: 508.1b). "One or more creatures attack a player" with 6 triggers once
     #: for each player they attack (one batch per defending player).

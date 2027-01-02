@@ -887,6 +887,8 @@ def _apply_text_change(current: Characteristics, effect: Effect) -> Characterist
     The substitution is carried in ``keywords`` as alternating from/to pairs.
     """
     pairs = effect.keywords
+    if effect.rule == "sets-name":  # CR 612.8
+        return current.replace(name=pairs[0])
     if len(pairs) < 2:
         return current
 

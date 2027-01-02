@@ -537,14 +537,14 @@ def _player_value(game: Game, value: Value, kind: ValueKind, controller: PlayerI
         elif kind is ValueKind.POISON_COUNTERS:
             amounts.append(player.poison)
         elif kind is ValueKind.COMMANDER_CASTS:
-            total += sum(player.commander_casts.values())
+            amounts.append(sum(player.commander_casts.values()))
         elif kind is ValueKind.EXPERIENCE:
             amounts.append(player.experience)
         elif kind is ValueKind.TURNS_BEGUN:
             amounts.append(player.turns_begun)
         else:
             amounts.append(player.energy)
-    return max(amounts)
+    return min(amounts) if value.counter_type == "the least" else max(amounts)
 
 
 def _arithmetic(

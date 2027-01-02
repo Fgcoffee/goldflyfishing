@@ -807,7 +807,8 @@ class ObjectFilter:
     #: source is attached to).
     blocks: str = ""
     #: A designation it has: "suspected" (CR 701.60b), "goaded" (CR
-    #: 701.15b) or "renowned" (CR 702.112b).
+    #: 701.15b) or "renowned" (CR 702.112b); also "with no abilities" and "with
+    #: abilities", of whatever it has now.
     designated: str = ""
     #: CR 701.54e: "your Ring-bearer" - the Ring-bearer of the player the
     #: filter is read for.
@@ -946,6 +947,9 @@ class ObjectFilter:
     #: "a spell *with {X} in its mana cost*" (CR 107.3, 202.1): True, an
     #: {X} among its mana cost's symbols; False, none; None, either.
     mana_cost_has_x: bool | None = None
+    #: "a card *with mana cost {0} or {1}*" (CR 202.1): its printed mana cost is
+    #: one of these. Not its mana value: a land has no mana cost at all.
+    mana_costs: tuple[str, ...] = ()
 
     # -- abilities ----------------------------------------------------------
     has_keyword: tuple[str, ...] = ()
@@ -1121,6 +1125,8 @@ class ObjectFilter:
 
     def _designation(self) -> str:
         """``designated`` as a card would say it: "was milled this turn", "is goaded"."""
+        if self.designated.startswith("with "):
+            return f"is {self.designated}"
         return self.designated if self.designated == "died" else f"{'was' if ' ' in self.designated else 'is'} {self.designated}"
 
     def _state(self) -> list[str]:
@@ -1209,6 +1215,8 @@ class ObjectFilter:
             parts.append("cast from " + " or ".join(sorted(z.name.lower() for z in self.cast_from)))
         if self.mana_cost_has_x is not None:
             parts.append(("with" if self.mana_cost_has_x else "without") + " {X} in its mana cost")
+        if self.mana_costs:
+            parts.append("with mana cost " + " or ".join(self.mana_costs))
         if self.entered_from:
             parts.append("entered or cast from " + " or ".join(sorted(z.name.lower() for z in self.entered_from)))
         if self.cast_for:

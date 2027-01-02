@@ -187,7 +187,6 @@
          },
          "duration": 1,
          "types": 5,
-         "rule": "replaces-types",
          "text": "becomes"
         },
         {
@@ -207,7 +206,7 @@
           "constant": 5
          },
          "duration": 1,
-         "text": "base 5/5"
+         "text": "base power and toughness"
         }
        ],
        "text": "becomes"

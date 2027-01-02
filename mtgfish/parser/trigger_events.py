@@ -148,6 +148,14 @@ def _attack_a_player(stream: Stream) -> TriggerCondition | None:
             batched=True,
             text="whenever enchanted player is attacked",
         )
+    if stream.accept_phrase("one or more of your opponents are attacked"):
+        return TriggerCondition(
+            event_kinds=frozenset({EventKind.ATTACKS}),
+            subject=_CREATURES,
+            attacked=8,
+            batched=True,
+            text="whenever your opponents are attacked",
+        )
     subject, players = _CREATURES, None
     if stream.accept_phrase("you attack"):
         subject = _YOUR_CREATURES
@@ -168,6 +176,13 @@ def _attack_a_player(stream: Stream) -> TriggerCondition | None:
             subject = replace(spec, controller=ControllerRelation.YOU)
     elif stream.accept_phrase("one of your opponents") or stream.accept_phrase("another one of your opponents"):
         attacked = 3
+    elif players.scope is PlayerScope.EACH_PLAYER and stream.accept_phrase("enchanted player with"):
+        # Curse of Shallow Graves: once, by whoever it is that attacks them.
+        subject, attacked = _one_or_more(stream), 7
+        if subject is None:
+            return None
+    elif stream.accept_phrase("one or more of your opponents"):
+        attacked = 8  # once, however many of them (Jolene)
     elif players.scope is PlayerScope.OPPONENT and stream.accept_phrase("you and/or one or more planeswalkers you control"):
         attacked = 2
     elif players.scope is PlayerScope.OPPONENT and stream.accept("you"):
@@ -292,9 +307,13 @@ def _player_damaged(stream: Stream) -> TriggerCondition | None:
             players = PlayerFilter(PlayerScope.OPPONENT)
         elif stream.accept_phrase("a player"):
             players = PlayerFilter(PlayerScope.EACH_PLAYER)
+        elif stream.at_phrase("one or more"):
+            players, _ = parse_player_filter(stream)
+            if players is None:
+                return None
         else:
             return None
-        if not stream.accept_phrase("is dealt"):
+        if not (stream.accept_phrase("is dealt") or stream.accept_phrase("are dealt")):
             return None
     kinds = _ANY_DAMAGE
     if stream.accept("combat"):

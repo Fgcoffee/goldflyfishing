@@ -12,6 +12,7 @@ import type { Game } from "../kernel/game";
 import { NO_PLAYER, type ObjectId, type PlayerId } from "../kernel/ids";
 import { flag, ir, list, num } from "./ir_read";
 import { ControllerRelation, ValueKind } from "./match/enums";
+import { commanderColorIdentity } from "./match/values";
 
 const CHOSEN_PARITY: number = ir("Comparison.CHOSEN_PARITY");
 const isFilter = (q: unknown): q is ObjectFilter => (q as { $?: string } | null | undefined)?.$ === "ObjectFilter";
@@ -19,8 +20,11 @@ const asksWhose = (spec: ObjectFilter): boolean =>
   num(spec.controller) === ControllerRelation.CHOSEN_PLAYER || num(spec.controller) === ControllerRelation.OPPONENT || num(spec.controller) === ControllerRelation.YOU;
 const byNumber = (spec: ObjectFilter): boolean =>
   spec.mana_value != null && (num(spec.mana_value.comparison) === CHOSEN_PARITY || num(spec.mana_value.value.kind) === ValueKind.CHOSEN_NUMBER);
+/** "Each color that's not in your commander's color identity" (Commander's Plate). */
+const OUTSIDE_IDENTITY = "outside your commander's color identity";
+const EVERY_COLOUR = 31;
 const unsettled = (spec: ObjectFilter): boolean =>
-  flag(spec.of_chosen_type) || flag(spec.of_chosen_color) || flag(spec.of_chosen_name) || flag(spec.source_only) || asksWhose(spec) || byNumber(spec) || list(spec.any_of).some(unsettled);
+  flag(spec.of_chosen_type) || flag(spec.of_chosen_color) || flag(spec.of_chosen_name) || flag(spec.source_only) || spec.designated === OUTSIDE_IDENTITY || asksWhose(spec) || byNumber(spec) || list(spec.any_of).some(unsettled);
 
 /** Matches nothing: both coloured and colourless. */
 const NOTHING = { must_be_coloured: true, must_be_colorless: true };
@@ -34,7 +38,10 @@ export function withChoiceOf(game: Game, source: ObjectId, controller: PlayerId,
   const giver = game.objects.get(source);
   const choices = [source, giver?.chosenType ?? "", giver?.chosenColor ?? 0, giver?.chosenName ?? "", giver?.chosenPlayer ?? NO_PLAYER, giver?.chosenNumber ?? null, giver?.chosenWord ?? ""];
   const opponents = game.players.filter((p) => p.id !== controller).map((p) => p.id);
-  const key = JSON.stringify([choices, controller]);
+  // CR 903.4f: undefined with no commander, and then it is protection from nothing.
+  const identity = asked.some((spec) => spec.designated === OUTSIDE_IDENTITY) ? commanderColorIdentity(game, controller) : null;
+  const outside = identity === null ? 0 : EVERY_COLOUR & ~identity;
+  const key = JSON.stringify([choices, controller, outside]);
   let written = WRITTEN.get(ability);
   if (written === undefined) WRITTEN.set(ability, (written = new Map()));
   const before = written.get(key);
@@ -50,6 +57,7 @@ export function withChoiceOf(game: Game, source: ObjectId, controller: PlayerId,
       out = { ...out, of_chosen_type: false, ...(type === "" ? NOTHING : card !== undefined ? { types_any: card as never } : { subtypes_all: [...list(spec.subtypes_all), type] }) };
     }
     if (flag(spec.of_chosen_color)) out = { ...out, of_chosen_color: false, ...(giver?.chosenColor ? { colors_any: giver.chosenColor as never } : NOTHING) };
+    if (spec.designated === OUTSIDE_IDENTITY) out = { ...out, designated: "", ...(outside === 0 ? NOTHING : { colors_any: outside as never }) };
     if (flag(spec.of_chosen_name)) out = { ...out, of_chosen_name: false, ...(giver?.chosenName ? { named: [giver.chosenName] } : NOTHING) };
     if (flag(spec.source_only)) out = { ...out, source_only: false, specific: [source] };
     if (byNumber(spec)) {
