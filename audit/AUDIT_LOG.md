@@ -1619,3 +1619,12 @@ Each newly working ability was read against its card. A star marks a fault that 
 - F299* (fixed): "Boast", "Exhaust", "Power-up" and "Max speed" before an activated ability's cost were dropped, so it could be activated any number of times and at any time (CR 702.142a, 702.177a, 702.178a, 702.193a). Forecast abilities now work from the hand (CR 702.57).
 - F300* (fixed): a mana ability with "activate only once each turn" was neither checked nor counted while paying for a spell, so it could pay for everything (Wall of Roots, Vivi Ornitier; about 17 cards; CR 602.5b, 605.3a).
 - New: "creatures you control can boast twice", "one additional time" and "as though they haven't been activated" (Birgi, God of Storytelling, Elvish Refueler).
+
+## 2 Jan 2027 (second part): Auras entering without being cast, and preventing damage
+
+- F301* (fixed): an Aura put onto the battlefield without being cast entered attached to nothing and was put into the graveyard at once (Replenish, Sun Titan, Retether). Its controller now chooses what it enchants, and one that can enchant nothing stays where it is (CR 303.4f-g).
+- F302* (fixed): "return this card to the battlefield/hand" on an Aura whose creature had just died never found the card, because the Aura had changed zones since (Angelic Destiny, Journey to Eternity, Nurgle's Rot, Screams from Within; CR 400.7f).
+- F303* (fixed): "if it's enchanted/equipped" asked whether this card itself was attached to something (Gunner Conscript, Merry, Krond the Dawn-Clad).
+- F304* (fixed): "damage ... by sources ..." looked only at permanents, never at spells (Energy Field, Light of Sanction, Prismatic Ward; CR 609.7).
+- F305* (fixed): "as long as ..., [prevention or replacement] and [another continuous effect]" kept only the first half in play (Woolly Razorback; CR 604.1).
+- New: "attached to ...", "from your hand or graveyard", "its activated abilities can't be activated" (Koma, Cosmos Serpent), and the prevention family: "prevent that damage" with what else the effect does (CR 615.5), "the next time" (615.8), "a source of your choice" (609.7a), and damage that can't be prevented still doing the rest (615.12).

@@ -2577,9 +2577,35 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "stated-replacement-effect",
-        "text": "If a source would deal damage to you, prevent that damage and put an incarnation counter on this enchantment."
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "incarnation",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "duration": 0,
+        "keywords": [
+         "each source"
+        ],
+        "kind": 55,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "prevent damage"
        }
       ],
       "kind": 3,

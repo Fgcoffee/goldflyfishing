@@ -10,6 +10,7 @@
  * logged as not executed and does nothing.
  */
 
+import "../cr300_card_types/auras";
 import { installReplacementHooks } from "./replacement_hooks";
 import { complete, PlayerScopeValues } from "../../ir";
 import { DEFAULTS } from "../../ir/defaults";
@@ -22,6 +23,7 @@ import {
   replacementFromEffect,
   entersWithAsACopy,
 } from "./replacement";
+import { allAtOnce, NEXT_TIME, SOURCE_OF_YOUR_CHOICE } from "./prevention";
 import { asksForX, CONSUMING_COSTS, CostKind } from "../cr100_game_concepts/costs";
 import { addPlayerCounters, playerCounterKinds, startEngines, type Player } from "../cr100_game_concepts/player";
 import { CardType, Color, Duration, Layout, LossReason, Phase, Step, Supertype, Zone } from "../../kernel/enums";
@@ -835,6 +837,11 @@ export function objectsOf(resolution: Resolution, effect: Effect, chosen: readon
   const game = resolution.game;
   const spec = effect.targets;
   const scope = { source: resolution.source, controller: resolution.controller, thatPlayer: boundPlayer(resolution), remembered: resolution.remembered };
+  if (spec?.and_all != null && !isTargeted(effect)) {
+    // "Exile enchanted creature and all Auras attached to it."
+    const first = objectsOf(resolution, { ...effect, targets: { ...spec, and_all: null } }, chosen);
+    return first.length > 0 ? [...first, ...andAllOthers(resolution, spec.and_all, first)] : first;
+  }
   if (spec != null && flag(spec.from_pile)) return fromPile(resolution, effect);
   if (spec != null && flag(spec.remembered) && str(spec.this_way) !== "") return amongThoseThisWay(resolution, effect);
   if (spec != null && flag(spec.remembered)) {
@@ -949,7 +956,14 @@ function whatTheSourceBecame(resolution: Resolution): GameObject | undefined {
     if (movedItself || resolution.remembered.includes(moved.id)) return moved;
   }
   const e = triggerEventOf(resolution);
-  if (e === null || !looksBackInTime(e) || e.data[0] !== resolution.source) return undefined;
+  if (e === null || !looksBackInTime(e)) return undefined;
+  if (e.data[0] !== resolution.source) {
+    // "When enchanted creature dies, return this card to its owner's hand" (CR 400.7f):
+    // the Aura went to the graveyard with it, or as a state-based action after it.
+    const left = game.objects.get(e.data[0] as ObjectId);
+    const wasOnIt = left !== undefined && (left.hadAttached?.includes(resolution.source) === true || game.objects.get(resolution.source)?.attachedTo === left.id);
+    return wasOnIt && moved?.previousId === resolution.source && moved.zone === Zone.GRAVEYARD && isLive(moved) ? moved : undefined;
+  }
   const card = latestObject(game.objects, e.objectId as ObjectId);
   if (card === undefined || !isLive(card) || card.zone === Zone.HAND || card.zone === Zone.LIBRARY) return undefined;
   return card.id === e.objectId || resolution.remembered.includes(card.id) || resolution.remembered.includes(e.objectId) ? card : undefined;
@@ -2074,6 +2088,23 @@ function currentIncarnations(resolution: Resolution): ObjectId[] {
  * the one-shot effect does. CR 603.7c: it remembers what this resolution
  * was talking about, as those objects are now.
  */
+/**
+ * "Return this card to the battlefield at the beginning of the next end step"
+ * (Gift of Immortality): the card this resolution can find now (CR 400.7e-f),
+ * which the delayed ability then follows.
+ */
+function withThisCardSettled(resolution: Resolution, effects: readonly Effect[]): readonly Effect[] {
+  const source = resolution.game.objects.get(resolution.source);
+  const card = source !== undefined && isLive(source) ? undefined : whatTheSourceBecame(resolution);
+  if (card === undefined) return effects;
+  const settle = (effect: Effect): Effect => ({
+    ...effect,
+    ...(flag(effect.targets?.source_only) && MOVES_THE_CARD.has(num(effect.kind)) ? { targets: { $: "ObjectFilter" as const, specific: [card.id], zones: { $set: [card.zone] as never } } } : {}),
+    ...(list(effect.children).length > 0 ? { children: list(effect.children).map(settle) } : {}),
+  });
+  return effects.map(settle);
+}
+
 export function createDelayedTrigger(
   resolution: Resolution,
   trigger: TriggerCondition,
@@ -2081,7 +2112,7 @@ export function createDelayedTrigger(
   options: { repeating?: boolean; remembered?: readonly ObjectId[]; x?: number } = {},
 ): void {
   resolution.game.delayedTriggers.push(
-    delayedTrigger(trigger, withX(effects, options.x ?? xOf(resolution)), resolution.controller, resolution.source, {
+    delayedTrigger(trigger, withX(withThisCardSettled(resolution, effects), options.x ?? xOf(resolution)), resolution.controller, resolution.source, {
       repeating: options.repeating ?? false,
       remembered: options.remembered ?? currentIncarnations(resolution),
     }),
@@ -2209,6 +2240,10 @@ registerExecutor(ir("EffectKind.REFLEXIVE_TRIGGER"), (resolution, effect) => {
         player: boundPlayer(resolution),
         amount: resolution.eventAmount,
         data: resolution.remembered.slice(),
+        // "When damage is prevented this way, ... to that source's controller" (New Way Forward).
+        ...(resolution.triggerEvent?.kind === EventKind.DAMAGE_PREVENTED
+          ? { source: resolution.triggerEvent.source, sourceController: resolution.triggerEvent.sourceController }
+          : {}),
       }),
       resolution.controller,
     ),
@@ -2853,7 +2888,25 @@ function whatItAttacks(game: Game, attacker: ObjectId): PlayerId | GameObject | 
   return walker !== undefined && walker.zone === Zone.BATTLEFIELD && hasType(characteristicsOf(game, walker), CardType.PLANESWALKER) ? walker : null;
 }
 
-registerExecutor(EK.DAMAGE, (resolution, effect) => {
+/** An amount counting what is "attached to that creature". */
+function countsWhatIsOnIt(amount: Value | null | undefined): boolean {
+  return amount != null && (flag(amount.filter?.attached_to?.remembered) || list(amount.operands).some(countsWhatIsOnIt));
+}
+
+/** An effect's amount with "it" being this object. */
+function amountAbout(resolution: Resolution, effect: Effect, id: ObjectId): number {
+  const { remembered } = resolution;
+  resolution.remembered = [id];
+  try {
+    return amountOf(resolution, effect);
+  } finally {
+    resolution.remembered = remembered;
+  }
+}
+
+registerExecutor(EK.DAMAGE, (resolution, effect) => allAtOnce(resolution.game, () => dealsDamage(resolution, effect)));
+
+function dealsDamage(resolution: Resolution, effect: Effect): void {
   const game = resolution.game;
   const amount = amountOf(resolution, effect);
   const [dealer, dealerController] = damageDealer(resolution, effect);
@@ -2881,7 +2934,10 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
   // "Deals 1 damage to each opponent" names no object: with neither targets
   // nor players the instruction is about its own source, but not here.
   if (effect.targets != null || effect.players == null) {
-    for (const obj of objectsOf(resolution, effect, chosen)) dealDamage(game, obj, amount, options);
+    const hit = objectsOf(resolution, effect, chosen);
+    // "2 damage to each creature for each Aura attached to that creature": counted for each, all before any is dealt.
+    const each = !isTargeted(effect) && countsWhatIsOnIt(effect.amount) ? hit.map((obj) => amountAbout(resolution, effect, obj.id)) : null;
+    hit.forEach((obj, i) => dealDamage(game, obj, each?.[i] ?? amount, options));
   }
   let recipients = targetedPlayers(legalOnes(resolution, effect, chosen));
   if (recipients.length > 0) resolution.chosenPlayers = recipients.slice(); // "that player"
@@ -2895,7 +2951,7 @@ registerExecutor(EK.DAMAGE, (resolution, effect) => {
   for (const pid of recipients) {
     dealDamage(game, pid, amountFor(resolution, effect, pid, amount), { source: dealer, sourceController: dealerController, lifelink });
   }
-});
+}
 
 /**
  * CR 601.2d, 608.2d: the division announced as the spell was cast (or the
@@ -3003,11 +3059,13 @@ registerExecutor(EK.FIGHT, (resolution, effect) => {
   const a = characteristicsOf(game, first);
   const b = characteristicsOf(game, second);
   if (!isCreature(a) || !isCreature(b)) return;
-  dealDamage(game, second, a.power ?? 0, {
-    source: first.id, sourceController: first.controller, deathtouch: hasKeyword(a, "Deathtouch"), lifelink: hasKeyword(a, "Lifelink"),
-  });
-  dealDamage(game, first, b.power ?? 0, {
-    source: second.id, sourceController: second.controller, deathtouch: hasKeyword(b, "Deathtouch"), lifelink: hasKeyword(b, "Lifelink"),
+  allAtOnce(game, () => {
+    dealDamage(game, second, a.power ?? 0, {
+      source: first.id, sourceController: first.controller, deathtouch: hasKeyword(a, "Deathtouch"), lifelink: hasKeyword(a, "Lifelink"),
+    });
+    dealDamage(game, first, b.power ?? 0, {
+      source: second.id, sourceController: second.controller, deathtouch: hasKeyword(b, "Deathtouch"), lifelink: hasKeyword(b, "Lifelink"),
+    });
   });
 });
 
@@ -3240,10 +3298,21 @@ registerExecutor(ir("EffectKind.ATTACH"), (resolution, effect) => {
   // "Return this card ..., then attach it to that creature" (Sword of the Meek): "it" is what was returned, "that creature" the trigger's.
   const bothReferred = flag(effect.targets?.remembered) && flag(effect.attached_to?.remembered);
   const e = bothReferred ? triggerEventOf(resolution) : null;
-  const [host] = e !== null ? [latestObject(game.objects, e.objectId)] : objectsOf(resolution, effect);
   const [named] = list(effect.children);
   const source = game.objects.get(resolution.source);
   let moving = source === undefined ? [] : [source];
+  if (named !== undefined && !isTargeted(effect) && effect.attached_to?.attached_to != null) {
+    // "Attach target Aura attached to a creature to another creature": one it can be on, other than that one.
+    moving = objectsOf(resolution, named);
+    const [one] = moving;
+    if (one === undefined) return;
+    const scope = { source: resolution.source, controller: resolution.controller, remembered: [one.id] };
+    const ids = matchHooks().find(game, { ...effect.targets!, count: null }, scope).filter((o) => o.id !== one.attachedTo && mayBeAttachedTo(game, one, o)).map((o) => o.id);
+    const [to] = ids.length === 0 ? [] : objectsOf(resolution, { ...effect, targets: { $: "ObjectFilter", specific: ids, count: effect.targets!.count } });
+    if (to !== undefined) attach(game, one, to);
+    return;
+  }
+  const [host] = e !== null ? [latestObject(game.objects, e.objectId)] : objectsOf(resolution, effect);
   if (named !== undefined) moving = objectsOf(resolution, named);
   else if (effect.attached_to != null) moving = objectsOf(resolution, { $: "Effect", kind: ir("EffectKind.DESIGNATE") as never, targets: effect.attached_to });
   if (host === undefined) return;
@@ -3542,6 +3611,35 @@ interface DamageSourceChooser {
   chooseDamageSource?(game: Game, chooser: PlayerId, options: readonly GameObject[]): ObjectId;
 }
 
+/** CR 609.7a: "a source of your choice", chosen as the effect is created. */
+function chosenSource(resolution: Resolution, spec: ObjectFilter | null): GameObject | null {
+  const scope = { source: resolution.source, controller: resolution.controller, allowStale: true };
+  const fits = (obj: GameObject): boolean => spec === null || matchHooks().matches(resolution.game, obj, spec, scope);
+  return pickSource(resolution.game, resolution.controller, fits);
+}
+
+/**
+ * A permanent, or a spell on the stack (CR 609.7a). With no agent's choice:
+ * the opponents' biggest attacking creature of that kind, else their biggest
+ * creature, else their topmost spell, else whatever there is.
+ */
+function pickSource(game: Game, me: PlayerId, fits: (obj: GameObject) => boolean): GameObject | null {
+  const permanent = permanents(game).filter(fits);
+  const stacked = game.stack.map((id) => game.objects.get(id)).filter((o): o is GameObject => o !== undefined && fits(o));
+  const options = [...permanent, ...stacked];
+  if (options.length === 0) return null;
+  const power = (o: GameObject): number => characteristicsOf(game, o).power ?? -1;
+  const attacking = new Set<ObjectId>([...((game.combat as { attacking?: Map<ObjectId, PlayerId> } | null)?.attacking?.keys() ?? [])]);
+  const byThreat = permanent
+    .filter((o) => o.controller !== me && isCreature(characteristicsOf(game, o)))
+    .sort((a, b) => Number(attacking.has(b.id)) - Number(attacking.has(a.id)) || power(b) - power(a) || a.id - b.id);
+  const theirSpells = stacked.filter((o) => o.controller !== me);
+  const fallback = byThreat[0] ?? theirSpells[theirSpells.length - 1] ?? options.find((o) => o.controller !== me) ?? options[0]!;
+  const agent = agentOf(game, me) as DamageSourceChooser | null;
+  const picked = agent?.chooseDamageSource?.(game, me, options);
+  return options.find((o) => o.id === picked) ?? fallback;
+}
+
 /**
  * Circle of Protection: Red: "The next time a red source of your choice would
  * deal damage to you this turn, prevent that damage." CR 609.7a: the source
@@ -3561,17 +3659,8 @@ function nextTimeShield(resolution: Resolution, effect: Effect): void {
     const c = characteristicsOf(game, obj);
     return (wanted.colors === 0 || (c.colors & wanted.colors) !== 0) && (wanted.types === 0 || (c.typeLine.types & wanted.types) !== 0);
   };
-  const theirs = permanents(game).filter((o) => o.controller !== me && fits(o));
-  const spells = game.stack.map((id) => game.objects.get(id)).filter((o): o is GameObject => o !== undefined && o.controller !== me && fits(o));
-  const options = [...theirs, ...spells];
-  if (options.length === 0) return;
-  const power = (o: GameObject): number => characteristicsOf(game, o).power ?? -1;
-  const attacking = new Set<ObjectId>([...((game.combat as { attacking?: Map<ObjectId, PlayerId> } | null)?.attacking?.keys() ?? [])]);
-  const byThreat = [...theirs].filter((o) => isCreature(characteristicsOf(game, o))).sort((a, b) => Number(attacking.has(b.id)) - Number(attacking.has(a.id)) || power(b) - power(a) || a.id - b.id);
-  const fallback = byThreat[0] ?? spells[spells.length - 1] ?? options[0]!;
-  const agent = agentOf(game, me) as DamageSourceChooser | null;
-  const picked = agent?.chooseDamageSource?.(game, me, options);
-  const source = options.find((o) => o.id === picked) ?? fallback;
+  const source = pickSource(game, me, fits);
+  if (source === null) return;
   const filter = { $: "ObjectFilter", specific: [source.id], colors_any: wanted.colors, types_any: wanted.types, zones: { $set: [Zone.BATTLEFIELD, Zone.STACK] } };
   const built = replacementFromEffect(
     { $: "Effect", kind: ir("EffectKind.PREVENT_DAMAGE"), players: { $: "PlayerFilter", scope: PS.SPECIFIC, specific: me }, damage_source: filter, duration: ir("Duration.END_OF_TURN"), text: str(effect.text) } as unknown as Effect,
@@ -4113,6 +4202,7 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
   const banned = searchingForbidden(game);
   const allFound: ObjectId[] = [];
   const before = resolution.remembered.slice();
+  const onto = toEnterOn(resolution, effect, before);
   for (const pid of playersOf(resolution, effect)) {
     const p = player(game, pid);
     const searcher = youSearch ? resolution.controller : pid;
@@ -4148,7 +4238,7 @@ registerExecutor(ir("EffectKind.SEARCH_LIBRARY"), (resolution, effect) => {
           return;
         }
         const toPlayer = keywords.includes("under your control") ? resolution.controller : pid;
-        moveObject(game, obj, where, { toPlayer, tapped: tapped && index < inFirst, counters });
+        moveObject(game, obj, where, { toPlayer, tapped: tapped && index < inFirst, counters, ...(onto !== undefined && where === Zone.BATTLEFIELD ? { onto } : {}) });
       });
     }
     // What asks is "searches *their* library": one searching another player's isn't it.
@@ -4350,7 +4440,9 @@ registerExecutor(ir("EffectKind.PUT_ONTO_BATTLEFIELD"), (resolution, effect) => 
   // "... tapped and attacking that opponent" (CR 508.4), or a planeswalker of theirs; nobody it can attack, and it isn't attacking.
   const named = keywords.includes("attacking that player") ? { defender: boundPlayer(resolution), orTheirPlaneswalker: keywords.includes("or their planeswalker") } : null;
   const paid = resolution.stackObject !== null ? resolution.stackObject.costPaidObjects.slice() : [];
+  const before = resolution.remembered.slice();
   const objects = objectsOf(resolution, effect);
+  const onto = toEnterOn(resolution, effect, before);
   // CR 110.2a: under the control of the player who put it there ("that player puts that card onto the battlefield").
   const putters = effect.players != null && !isTargeted(effect) ? playersOf(resolution, effect) : [];
   const who = putters.length === 1 ? putters[0]! : resolution.controller;
@@ -4363,6 +4455,7 @@ registerExecutor(ir("EffectKind.PUT_ONTO_BATTLEFIELD"), (resolution, effect) => 
       transformed: keywords.includes("transformed"),
       tapped,
       by: resolution.source,
+      ...(onto !== undefined ? { onto } : {}),
       ...(effect.counter_type ? { counters: [[effect.counter_type, Math.max(0, amountOf(resolution, effect))]] } : {}), // CR 122.6
     });
     permanent.controller = to;
@@ -4557,19 +4650,39 @@ registerExecutor(ir("EffectKind.PREVENT_DAMAGE"), (resolution, effect) => {
   const everything = constant !== null && constant < 0;
   const size = everything ? -1 : amountOf(resolution, effect);
   if (!everything && size <= 0) return;
+  const words = list(effect.keywords);
   // "Damage that would be dealt by it" (Ignoble Soldier): which one is known only now.
-  const damage_source = namedNow(resolution, effect, effect.damage_source ?? null);
+  let damage_source = namedNow(resolution, effect, effect.damage_source ?? null);
   if (damage_source === "nothing") return;
-  for (const [targets, players] of boundRecipients(resolution, effect, !everything)) {
-    const built = replacementFromEffect({ ...effect, targets, players, damage_source, is_targeted: false }, {
+  if (words.includes(SOURCE_OF_YOUR_CHOICE)) {
+    const chosen = chosenSource(resolution, damage_source);
+    if (chosen === null) return;
+    // CR 609.7b: its properties are asked about again as it would deal the damage.
+    damage_source = { ...(damage_source ?? { $: "ObjectFilter" }), specific: [chosen.id], zones: { $set: [] } } as ObjectFilter;
+  }
+  const pairs = boundRecipients(resolution, effect, !everything);
+  const more = list(effect.children).map((child) => aimedNow(resolution, child));
+  for (const [targets, players] of pairs) {
+    const built = replacementFromEffect({ ...effect, targets, players, damage_source, is_targeted: false, children: more }, {
       source: resolution.source, controller: resolution.controller, duration: num(effect.duration), createdTurn: game.turn,
     });
     if (built === null) continue;
     built.amount = size;
-    built.oneShot = !everything;
+    built.oneShot = !everything || words.includes(NEXT_TIME);
     registerReplacementEffect(game, built);
   }
 });
+
+/** What it does besides, with the targets chosen for it as the spell was cast (Channel Harm). */
+function aimedNow(resolution: Resolution, effect: Effect): Effect {
+  if (!isTargeted(effect) || num(effect.kind) === ir("EffectKind.REFLEXIVE_TRIGGER")) {
+    if (num(effect.kind) === ir("EffectKind.REFLEXIVE_TRIGGER")) return effect;
+    return { ...effect, children: list(effect.children).map((child) => aimedNow(resolution, child)) };
+  }
+  const [recipient] = boundRecipients(resolution, effect);
+  const [targets, players] = recipient ?? [{ $: "ObjectFilter", specific: [NO_OBJECT] } as ObjectFilter, null];
+  return { ...effect, targets, players, is_targeted: false };
+}
 
 /** CR 614.9: damage that would be dealt to one thing is dealt to another. */
 registerExecutor(ir("EffectKind.REDIRECT_DAMAGE"), (resolution, effect) => {
@@ -5636,7 +5749,35 @@ function commonestColour(game: Game, pid: PlayerId, barred: readonly string[]): 
   return Math.min(...[...tally].filter(([, c]) => c === best).map(([b]) => b));
 }
 
+/**
+ * "... onto the battlefield attached to enchanted creature / target opponent":
+ * what it can enter on, as target ids (the parser's `clauses._attached_to`, a
+ * DESIGNATE child); undefined when the text doesn't say (CR 303.4f, 303.4i).
+ * "Attached to a creature you control" leaves the pick to the one who puts it
+ * there. Read after the cards that move, whose targets come first.
+ */
+function toEnterOn(resolution: Resolution, effect: Effect, before: readonly ObjectId[]): number[] | undefined {
+  if (!list(effect.keywords).includes(ATTACHED_TO)) return undefined;
+  const child = list(effect.children).find((c) => num(c.kind) === ir("EffectKind.DESIGNATE"));
+  if (child === undefined) return [];
+  const moved = resolution.remembered;
+  resolution.remembered = [...before]; // "that creature": not the cards just chosen
+  try {
+    if (child.targets == null) return playersOf(resolution, child).map(playerTarget);
+    const { targets } = child;
+    if (isTargeted(child) || flag(targets.remembered)) return objectsOf(resolution, child).map((o) => o.id);
+    const scope = { source: resolution.source, controller: resolution.controller, thatPlayer: boundPlayer(resolution), remembered: before };
+    return matchHooks().find(resolution.game, { ...targets, count: null }, scope).map((o) => o.id);
+  } finally {
+    resolution.remembered = moved;
+  }
+}
+
 installReplacementHooks({
   // CR 614.1a, 614.6: what else the modified event does, at once; "that creature's power" is as it last was (CR 608.2h).
-  carryOut: (game, giver, effects, about) => execute(newResolution(game, giver.id, giver.controller, { remembered: [...about] }), effects),
+  carryOut: (game, giver, effects, about, e) =>
+    execute(newResolution(game, giver.id, giver.controller, {
+      remembered: [...about],
+      ...(e === undefined ? {} : { eventAmount: e.amount, triggerEvent: e, didIt: true }),
+    }), effects),
 });

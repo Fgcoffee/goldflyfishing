@@ -733,11 +733,13 @@ describe('"if you control an artifact and an enchantment", "... or there is a De
   it("Desert's Hold: a Desert in the graveyard is enough", () => {
     const b = board();
     createObject(b.game, extraCard("Desert"), 0, Zone.GRAVEYARD);
+    b.play("Grizzly Bears", 1); // an Aura enters attached to something, or not at all (CR 303.4f-g)
     const hold = moveObject(b.game, b.hand("Desert's Hold", 0), Zone.BATTLEFIELD);
     settle(b.game);
     expect(triggersFrom(b, hold)).toBe(1);
 
     const c = board();
+    c.play("Grizzly Bears", 1);
     const hold2 = moveObject(c.game, c.hand("Desert's Hold", 0), Zone.BATTLEFIELD);
     settle(c.game);
     expect(triggersFrom(c, hold2)).toBe(0);

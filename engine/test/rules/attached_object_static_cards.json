@@ -3508,9 +3508,7 @@
   "oracle_id": "87f22ec6-6668-4e15-b38c-fa1ac0292c6b"
  },
  {
-  "bracket": [
-   "unread"
-  ],
+  "bracket": [],
   "card": {
    "$": "CardDef",
    "color_identity": 1,
@@ -3583,9 +3581,26 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "unread-triggered-thats-attached-to",
-        "text": "that's attached to a creature ."
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "controller": 1,
+          "subtypes_all": [
+           "Aura"
+          ]
+         },
+         "kind": 2
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
        }
       ],
       "kind": 2,
@@ -3609,9 +3624,46 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets +1/+1 for each Aura you control that's attached to a creature."
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "controller": 1,
+          "subtypes_all": [
+           "Aura"
+          ]
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "controller": 1,
+          "subtypes_all": [
+           "Aura"
+          ]
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
        }
       ],
       "kind": 3,
@@ -3621,24 +3673,8 @@
     "card_hash": "8ab57cdc2c3768cab802148f4a729317",
     "face": 0,
     "face_name": "Sage's Reverie",
-    "failures": [
-     {
-      "$": "ParseFailure",
-      "consumed": 13,
-      "reason": "not fully consumed",
-      "remaining": [
-       "that's",
-       "attached",
-       "to",
-       "a",
-       "creature",
-       "."
-      ],
-      "rule": "triggered",
-      "text": "When this Aura enters, draw a card for each Aura you control that's attached to a creature."
-     }
-    ],
-    "fully_read": false,
+    "failures": [],
+    "fully_read": true,
     "ir_version": 2,
     "name": "Sage's Reverie",
     "oracle_id": "bd92cacd-c7d8-43a2-a261-ea4754fefdc5"
@@ -3770,9 +3806,66 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets +2/+2 for each Aura and Equipment attached to it."
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 2
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attached_to": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "subtypes_any": [
+             "Aura",
+             "Equipment"
+            ]
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 2
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attached_to": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "subtypes_any": [
+             "Aura",
+             "Equipment"
+            ]
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/+2"
        }
       ],
       "kind": 3,
@@ -4225,9 +4318,30 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Equipped creature gets +1/+0 for each Equipment attached to it."
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "subtypes_all": [
+           "Equipment"
+          ]
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+0"
        }
       ],
       "kind": 3,

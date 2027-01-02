@@ -311,9 +311,13 @@ export function matches(game: Game, obj: GameObject, spec: ObjectFilter, options
   if (lacksKw.length > 0 && lacksKw.some((k) => hasKeyword(chars, k))) return false;
 
   if (spec.attached_to) {
-    if (obj.attachedTo === NO_OBJECT) return false;
-    const host = game.objects.get(obj.attachedTo);
-    if (host === undefined || !matches(game, host, spec.attached_to, { source, controller })) return false;
+    if (spec.attached_to.remembered) {
+      // "... attached to it", or to it as it last was (CR 608.2h).
+      if (!(options.remembered ?? []).some((id) => obj.attachedTo === id || game.objects.get(id)?.hadAttached?.includes(obj.id))) return false;
+    } else {
+      const host = obj.attachedTo === NO_OBJECT ? undefined : game.objects.get(obj.attachedTo);
+      if (host === undefined || !matches(game, host, spec.attached_to, { source, controller, remembered: options.remembered })) return false;
+    }
   }
 
   if (spec.has_attached) {

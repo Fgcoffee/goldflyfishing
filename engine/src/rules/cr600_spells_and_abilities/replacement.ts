@@ -29,6 +29,7 @@ import { matchHooks } from "../../kernel/hooks";
 import { NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { emit } from "../emit";
 import { flag, ir, list, num, numSet, str, strs } from "../ir_read";
+import { besides, EACH_SOURCE, ONLY_IF_PREVENTED, spend } from "./prevention";
 import { addCounters } from "../cr100_game_concepts/actions";
 import { hasKeyword, hasSubtype, charsManaValue } from "../cr200_parts_of_a_card/characteristics";
 import { creatureTypesOf } from "../cr200_parts_of_a_card/typeline";
@@ -116,6 +117,12 @@ export interface ReplacementEffect {
   /** CR 615.5: a shield that is used up once it applies. */
   oneShot: boolean;
   used: boolean;
+  /** CR 615.5: what a prevention effect does besides (`prevention.ts`). */
+  besides: readonly Effect[];
+  /** "If *a source* would deal damage": each source's damage by itself. */
+  eachSource: boolean;
+  /** "... the damage prevented this way": nothing when none could be (CR 615.12). */
+  onlyIfPrevented: boolean;
   /** Damage events: which sources' damage is caught. */
   damageSource: ObjectFilter | null;
   /** CR 615: "dealt to and dealt by" one object. */
@@ -155,6 +162,9 @@ export function newReplacementEffect(
     isSelfReplacement: false,
     oneShot: false,
     used: false,
+    besides: [],
+    eachSource: false,
+    onlyIfPrevented: false,
     damageSource: null,
     bothWays: false,
     actor: null,
@@ -314,8 +324,12 @@ export function replacementFromEffect(
     createdTurn: options.createdTurn ?? 0,
   };
   if (num(effect.kind) === EK.PREVENT_DAMAGE) {
+    const words = strs(effect.keywords);
     return newReplacementEffect({
       ...common,
+      besides: children(effect),
+      eachSource: words.includes(EACH_SOURCE),
+      onlyIfPrevented: words.includes(ONLY_IF_PREVENTED),
       kind: ReplacementKind.PREVENT_DAMAGE,
       eventKinds: damageEvents(strs(effect.keywords)),
       preventShare: shareOf((effect as unknown as { prevent_share?: unknown }).prevent_share),
@@ -572,8 +586,11 @@ function perform(game: Game, effect: ReplacementEffect, e: GameEvent): GameEvent
     return null;
   }
   if (kind === ReplacementKind.PREVENT_DAMAGE) {
-    // CR 615.12: unpreventable damage: the effect applies and prevents nothing.
-    if (damageUnpreventable(game, e.source, e.kind === EventKind.COMBAT_DAMAGE_DEALT)) return e;
+    // CR 615.12: unpreventable damage: the effect applies and prevents nothing; what else it does still happens.
+    if (damageUnpreventable(game, e.source, e.kind === EventKind.COMBAT_DAMAGE_DEALT)) {
+      if (!effect.onlyIfPrevented) besides(game, effect, e, e.amount);
+      return e;
+    }
     // CR 615.1a: Gisela prevents half, rounded up; Temple Altisaur all but N.
     const prevented =
       effect.preventShare === "half-up" ? Math.ceil(e.amount / 2)
@@ -587,8 +604,9 @@ function perform(game: Game, effect: ReplacementEffect, e: GameEvent): GameEvent
       if (effect.amount <= 0) effect.used = true;
     } else if (effect.oneShot) {
       // CR 615.8: "the next time ... would deal damage": the next instance, all of it.
-      effect.used = true;
+      spend(game, effect);
     }
+    besides(game, effect, e, prevented);
     emit(game, event(EventKind.DAMAGE_PREVENTED, { objectId: e.objectId, player: e.player, source: e.source, amount: prevented }));
     return remaining <= 0 ? null : withAmount(e, remaining);
   }

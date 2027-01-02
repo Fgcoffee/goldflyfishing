@@ -37,6 +37,7 @@ import { pendingTrigger, type PendingTrigger } from "../cr600_spells_and_abiliti
 import { combatDamageToInitiativeHolder, combatDamageToMonarch } from "../cr700_additional_rules/designations";
 import { goadersOf } from "../cr700_additional_rules/goad";
 import { isARingBearer } from "../cr700_additional_rules/ring";
+import { allAtOnce } from "../cr600_spells_and_abilities/prevention";
 import { emit } from "../emit";
 import { ir, num } from "../ir_read";
 import { costText, isEmpty, type ManaCost } from "../mana/cost";
@@ -1085,18 +1086,20 @@ function damageRound(game: Game, combat: Combat, firstStrike: boolean): void {
       if (!hitters.includes(source.controller)) hitters.push(source.controller);
     }
   }
-  for (const [source, target, amount, deathtouch, lifelink] of assignments) {
-    // CR 725.4: combat damage to the monarch passes it on, before the damage.
-    if (typeof target === "number" && amount > 0) combatDamageToMonarch(game, target, source.controller);
-    dealDamage(game, target, amount, {
-      source: source.id,
-      sourceController: source.controller,
-      deathtouch,
-      lifelink,
-      combat: true,
-      isCommanderSource: source.isCommander,
-    });
-  }
+  allAtOnce(game, () => {
+    for (const [source, target, amount, deathtouch, lifelink] of assignments) {
+      // CR 725.4: combat damage to the monarch passes it on, before the damage.
+      if (typeof target === "number" && amount > 0) combatDamageToMonarch(game, target, source.controller);
+      dealDamage(game, target, amount, {
+        source: source.id,
+        sourceController: source.controller,
+        deathtouch,
+        lifelink,
+        combat: true,
+        isCommanderSource: source.isCommander,
+      });
+    }
+  });
   for (const [victim, hitters] of initiativeAttackers) combatDamageToInitiativeHolder(game, victim, hitters);
 }
 

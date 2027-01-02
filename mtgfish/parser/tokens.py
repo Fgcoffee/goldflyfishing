@@ -196,6 +196,9 @@ class Stream:
     beside_a_target: bool = False
     #: What "choose target ..." chose, which "the chosen creature" is.
     chosen: object = None
+    #: Set while reading what else a prevention effect does (CR 615.5): there
+    #: "the damage prevented this way" is an amount (``prevention``).
+    damage_prevented: bool = False
 
     @classmethod
     def of(cls, text: str) -> Stream:

@@ -32,8 +32,13 @@ export interface ReplacementHooks {
   auraLegalHosts(game: Game, obj: GameObject, playerId: PlayerId): number[];
   /** Attach it to one of `hosts`, chosen by its controller. */
   auraAttachAsItEnters(game: Game, aura: GameObject, hosts: number[]): void;
-  /** What else a replacement effect does, about these objects ("instead exile it *and you gain 2 life*", CR 614.1a). */
-  carryOut(game: Game, giver: GameObject, effects: readonly Effect[], about: readonly ObjectId[]): void;
+  /** CR 301.5e: Equipment told to enter attached to one of these. */
+  attachedAsItEnters(game: Game, obj: GameObject, onto: readonly number[]): void;
+  /**
+   * What else a replacement effect does, about these objects ("instead exile it *and you gain 2 life*", CR 614.1a); with
+   * `e`, what a prevention effect does besides, about the damage it prevented (CR 615.5).
+   */
+  carryOut(game: Game, giver: { id: ObjectId; controller: PlayerId }, effects: readonly Effect[], about: readonly ObjectId[], e?: GameEvent): void;
 }
 
 let HOOKS: ReplacementHooks = {
@@ -45,6 +50,7 @@ let HOOKS: ReplacementHooks = {
   auraGovernsEntry: () => false,
   auraLegalHosts: () => [],
   auraAttachAsItEnters: () => {},
+  attachedAsItEnters: () => {},
   carryOut: () => {},
 };
 

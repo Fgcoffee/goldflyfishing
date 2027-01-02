@@ -844,9 +844,33 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "stated-replacement-effect",
-        "text": "If this creature would be dealt damage, prevent that damage and remove a +1/+1 counter from it."
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 73,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "remove counters"
+         }
+        ],
+        "duration": 0,
+        "kind": 55,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "prevent damage"
        }
       ],
       "kind": 3,

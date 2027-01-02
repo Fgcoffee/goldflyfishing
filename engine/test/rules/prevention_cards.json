@@ -1,0 +1,2710 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 2975,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Comeuppance",
+     "oracle_text": "Prevent all damage that would be dealt to you and planeswalkers you control this turn by sources you don't control. If damage from a creature source is prevented this way, Comeuppance deals that much damage to that creature. If damage from a noncreature source is prevented this way, Comeuppance deals that much damage to the source's controller.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Comeuppance",
+   "oracle_id": "01f29158-2dc9-4b9d-b726-add5d3fd5782",
+   "scryfall_uri": "https://scryfall.com/card/mkc/58/comeuppance?utm_source=api"
+  },
+  "card_hash": "fb14a0e5721c51625a9027a01fade9ca",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "kind": 50,
+            "targets": {
+             "$": "ObjectFilter",
+             "trigger_source": true
+            },
+            "text": "deal damage"
+           }
+          ],
+          "damage_source": {
+           "$": "ObjectFilter",
+           "types_all": 4,
+           "zones": {
+            "$set": []
+           }
+          },
+          "kind": 0,
+          "text": "if the damage is from that source"
+         },
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "kind": 50,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 4001
+            },
+            "text": "deal damage"
+           }
+          ],
+          "damage_source": {
+           "$": "ObjectFilter",
+           "types_none": 4,
+           "zones": {
+            "$set": []
+           }
+          },
+          "kind": 0,
+          "text": "if the damage is from that source"
+         }
+        ],
+        "damage_source": {
+         "$": "ObjectFilter",
+         "controller": 2,
+         "zones": {
+          "$set": []
+         }
+        },
+        "duration": 1,
+        "keywords": [
+         "prevented this way"
+        ],
+        "kind": 55,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 32
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 0,
+      "text": "Prevent all damage that would be dealt to you and planeswalkers you control this turn by sources you don't control. If damage from a creature source is prevented this way, this deals that much damage to that creature. If damage from a noncreature source is prevented this way, this deals that much damage to the source's controller."
+     }
+    ],
+    "card_hash": "fb14a0e5721c51625a9027a01fade9ca",
+    "face": 0,
+    "face_name": "Comeuppance",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Comeuppance",
+    "oracle_id": "01f29158-2dc9-4b9d-b726-add5d3fd5782"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Comeuppance",
+  "oracle_id": "01f29158-2dc9-4b9d-b726-add5d3fd5782"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 9,
+   "commander_legal": true,
+   "edhrec_rank": 1137,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 9,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Deflecting Palm",
+     "oracle_text": "The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, Deflecting Palm deals that much damage to that source's controller.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Deflecting Palm",
+   "oracle_id": "dc5dffc8-fac5-4956-bac4-1ad2cc16f6be",
+   "scryfall_uri": "https://scryfall.com/card/mkc/205/deflecting-palm?utm_source=api"
+  },
+  "card_hash": "1fdeefc43ec6bcea819e3d0fed485905",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "kind": 50,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 4001
+          },
+          "text": "deal damage"
+         }
+        ],
+        "duration": 1,
+        "keywords": [
+         "next time",
+         "source of your choice",
+         "prevented this way"
+        ],
+        "kind": 55,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 0,
+      "text": "The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, this deals that much damage to that source's controller."
+     }
+    ],
+    "card_hash": "1fdeefc43ec6bcea819e3d0fed485905",
+    "face": 0,
+    "face_name": "Deflecting Palm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Deflecting Palm",
+    "oracle_id": "dc5dffc8-fac5-4956-bac4-1ad2cc16f6be"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Deflecting Palm",
+  "oracle_id": "dc5dffc8-fac5-4956-bac4-1ad2cc16f6be"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 104,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Elvish Mystic",
+     "oracle_text": "{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Elvish Mystic",
+   "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+   "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+  },
+  "card_hash": "ecb1628fc2b1bba3978227487655895e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "ecb1628fc2b1bba3978227487655895e",
+    "face": 0,
+    "face_name": "Elvish Mystic",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elvish Mystic",
+    "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elvish Mystic",
+  "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 14359,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Energy Field",
+     "oracle_text": "Prevent all damage that would be dealt to you by sources you don't control.\nWhen a card is put into your graveyard from anywhere, sacrifice this enchantment.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Energy Field",
+   "oracle_id": "fbf7a7f4-9915-4a53-84b3-e55e9f487323",
+   "scryfall_uri": "https://scryfall.com/card/usg/73/energy-field?utm_source=api"
+  },
+  "card_hash": "bb3ab36d420a24c7179edebba13d31d1",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "damage_source": {
+         "$": "ObjectFilter",
+         "controller": 2,
+         "zones": {
+          "$set": []
+         }
+        },
+        "duration": 0,
+        "kind": 55,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 3,
+      "text": "Prevent all damage that would be dealt to you by sources you don't control."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 31,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "sacrifice"
+       }
+      ],
+      "kind": 2,
+      "text": "When a card is put into your graveyard from anywhere, sacrifice this enchantment.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         4
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "owner": 1,
+        "zones": {
+         "$set": []
+        }
+       },
+       "text": "whenever something is put into a graveyard",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "bb3ab36d420a24c7179edebba13d31d1",
+    "face": 0,
+    "face_name": "Energy Field",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Energy Field",
+    "oracle_id": "fbf7a7f4-9915-4a53-84b3-e55e9f487323"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Energy Field",
+  "oracle_id": "fbf7a7f4-9915-4a53-84b3-e55e9f487323"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 17226,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Hallow",
+     "oracle_text": "Prevent all damage target spell would deal this turn. You gain life equal to the damage prevented this way.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Hallow",
+   "oracle_id": "60b6a31f-043e-4de3-ad37-67eec02114f8",
+   "scryfall_uri": "https://scryfall.com/card/dst/4/hallow?utm_source=api"
+  },
+  "card_hash": "d070a7f5f4b5a8420e2ec49d6ea7947f",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "targets": {
+           "$": "ObjectFilter",
+           "is_ability": false,
+           "zones": {
+            "$set": [
+             4
+            ]
+           }
+          },
+          "text": "choose target"
+         },
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": -1
+          },
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "kind": 51,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "gain life"
+           }
+          ],
+          "damage_source": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "duration": 1,
+          "keywords": [
+           "prevented this way"
+          ],
+          "kind": 55,
+          "text": "prevent damage"
+         }
+        ],
+        "kind": 0,
+        "text": "prevent its damage"
+       }
+      ],
+      "kind": 0,
+      "text": "Prevent all damage target spell would deal this turn. You gain life equal to the damage prevented this way."
+     }
+    ],
+    "card_hash": "d070a7f5f4b5a8420e2ec49d6ea7947f",
+    "face": 0,
+    "face_name": "Hallow",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hallow",
+    "oracle_id": "60b6a31f-043e-4de3-ad37-67eec02114f8"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hallow",
+  "oracle_id": "60b6a31f-043e-4de3-ad37-67eec02114f8"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": false,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 5,
+     "has_mana_cost": false,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Inkling",
+     "oracle_text": "Flying",
+     "power": "1",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Inkling"
+      ],
+      "supertypes": 32,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 15,
+   "mana_value": 0,
+   "name": "Inkling",
+   "oracle_id": "8af831ee-5487-41d8-9fa6-828a05d5cd9d",
+   "scryfall_uri": "https://scryfall.com/card/tsos/6/inkling?utm_source=api"
+  },
+  "card_hash": "74f985aaa94bac3753679ec760c2192a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     }
+    ],
+    "card_hash": "74f985aaa94bac3753679ec760c2192a",
+    "face": 0,
+    "face_name": "Inkling",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Inkling",
+    "oracle_id": "8af831ee-5487-41d8-9fa6-828a05d5cd9d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Inkling",
+  "oracle_id": "8af831ee-5487-41d8-9fa6-828a05d5cd9d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 5,
+   "commander_legal": true,
+   "edhrec_rank": 789,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 5,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Inkshield",
+     "oracle_text": "Prevent all combat damage that would be dealt to you this turn. For each 1 damage prevented this way, create a 2/1 white and black Inkling creature token with flying.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Inkshield",
+   "oracle_id": "da93264e-4e04-401a-9809-e4e1056cf604",
+   "scryfall_uri": "https://scryfall.com/card/soc/316/inkshield?utm_source=api"
+  },
+  "card_hash": "b9d4f3e2f14f3010ccfe34e8868f9f17",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "colors": 5,
+           "keywords": [
+            "flying"
+           ],
+           "power": {
+            "$": "Value",
+            "constant": 2
+           },
+           "subtypes": [
+            "Inkling"
+           ],
+           "toughness": {
+            "$": "Value",
+            "constant": 1
+           }
+          }
+         }
+        ],
+        "duration": 1,
+        "keywords": [
+         "combat",
+         "prevented this way"
+        ],
+        "kind": 55,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 0,
+      "text": "Prevent all combat damage that would be dealt to you this turn. For each 1 damage prevented this way, create a 2/1 white and black Inkling creature token with flying."
+     }
+    ],
+    "card_hash": "b9d4f3e2f14f3010ccfe34e8868f9f17",
+    "face": 0,
+    "face_name": "Inkshield",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Inkshield",
+    "oracle_id": "da93264e-4e04-401a-9809-e4e1056cf604"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Inkshield",
+  "oracle_id": "da93264e-4e04-401a-9809-e4e1056cf604"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 10760,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Leyline of Punishment",
+     "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nPlayers can't gain life.\nDamage can't be prevented.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Leyline of Punishment",
+   "oracle_id": "2608df54-dfbe-417d-aef5-49afbdfb03da",
+   "scryfall_uri": "https://scryfall.com/card/m11/148/leyline-of-punishment?utm_source=api"
+  },
+  "card_hash": "23a075c0f0e7392e55c8bbc2b84dea0e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "begin-game-on-battlefield",
+        "text": "If this card is in your opening hand, you may begin the game with it on the battlefield."
+       }
+      ],
+      "kind": 3,
+      "text": "If this card is in your opening hand, you may begin the game with it on the battlefield."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 91,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 2
+          },
+          "text": "can't gain_life"
+         }
+        ],
+        "text": "a player can't ..."
+       }
+      ],
+      "kind": 3,
+      "text": "Players can't gain life."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "damage-cant-be-prevented",
+        "text": "Damage can't be prevented."
+       }
+      ],
+      "kind": 3,
+      "text": "Damage can't be prevented."
+     }
+    ],
+    "card_hash": "23a075c0f0e7392e55c8bbc2b84dea0e",
+    "face": 0,
+    "face_name": "Leyline of Punishment",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Leyline of Punishment",
+    "oracle_id": "2608df54-dfbe-417d-aef5-49afbdfb03da"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Leyline of Punishment",
+  "oracle_id": "2608df54-dfbe-417d-aef5-49afbdfb03da"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 159,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Lightning Bolt",
+     "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Lightning Bolt",
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+  },
+  "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 3
+        },
+        "is_targeted": true,
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "deal damage to any target"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 3 damage to any target."
+     }
+    ],
+    "card_hash": "1aae90aa638b8d1060f42588743c44a9",
+    "face": 0,
+    "face_name": "Lightning Bolt",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Lightning Bolt",
+    "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Lightning Bolt",
+  "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 8104,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Martyr's Cause",
+     "oracle_text": "Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Martyr's Cause",
+   "oracle_id": "72d1c789-e79f-4f15-80d0-981d4120b085",
+   "scryfall_uri": "https://scryfall.com/card/ulg/13/martyrs-cause?utm_source=api"
+  },
+  "card_hash": "ca54f01a0f546a028783a79a69837c35",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "count": {
+           "$": "Value",
+           "constant": 1
+          },
+          "types_all": 4
+         },
+         "kind": 10,
+         "text": "sacrifice"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 1,
+        "is_targeted": true,
+        "keywords": [
+         "next time",
+         "source of your choice"
+        ],
+        "kind": 55,
+        "targets": {
+         "$": "ObjectFilter",
+         "includes_players": true,
+         "types_any": 38
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 1,
+      "text": "Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage."
+     }
+    ],
+    "card_hash": "ca54f01a0f546a028783a79a69837c35",
+    "face": 0,
+    "face_name": "Martyr's Cause",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Martyr's Cause",
+    "oracle_id": "72d1c789-e79f-4f15-80d0-981d4120b085"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Martyr's Cause",
+  "oracle_id": "72d1c789-e79f-4f15-80d0-981d4120b085"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 11,
+   "commander_legal": true,
+   "edhrec_rank": 11228,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 11,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "New Way Forward",
+     "oracle_text": "The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, New Way Forward deals that much damage to that source's controller and you draw that many cards.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "New Way Forward",
+   "oracle_id": "429368e6-3de1-4a44-a062-86cbbb73e243",
+   "scryfall_uri": "https://scryfall.com/card/tdm/211/new-way-forward?utm_source=api"
+  },
+  "card_hash": "14abef41d92ba616b75284fbb72d82a0",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "kind": 50,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 4001
+            },
+            "text": "deal damage"
+           },
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "kind": 20,
+            "players": {
+             "$": "PlayerFilter"
+            },
+            "text": "draw"
+           }
+          ],
+          "kind": 219,
+          "text": "when damage is prevented this way"
+         }
+        ],
+        "duration": 1,
+        "keywords": [
+         "next time",
+         "source of your choice",
+         "prevented this way"
+        ],
+        "kind": 55,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 0,
+      "text": "The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, this deals that much damage to that source's controller and you draw that many cards."
+     }
+    ],
+    "card_hash": "14abef41d92ba616b75284fbb72d82a0",
+    "face": 0,
+    "face_name": "New Way Forward",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "New Way Forward",
+    "oracle_id": "429368e6-3de1-4a44-a062-86cbbb73e243"
+   }
+  ],
+  "ir_version": 2,
+  "name": "New Way Forward",
+  "oracle_id": "429368e6-3de1-4a44-a062-86cbbb73e243"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 6346,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Hexproof"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Nine Lives",
+     "oracle_text": "Hexproof\nIf a source would deal damage to you, prevent that damage and put an incarnation counter on this enchantment.\nWhen there are nine or more incarnation counters on this enchantment, exile it.\nWhen this enchantment leaves the battlefield, you lose the game.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Nine Lives",
+   "oracle_id": "236e1f57-7ef5-455a-82a6-8ff6b85d8849",
+   "scryfall_uri": "https://scryfall.com/card/m21/28/nine-lives?utm_source=api"
+  },
+  "card_hash": "0f341ee03411fa89098350b0756a2075",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Hexproof",
+      "kind": 3,
+      "text": "Hexproof"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "incarnation",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "duration": 0,
+        "keywords": [
+         "each source"
+        ],
+        "kind": 55,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 3,
+      "text": "If a source would deal damage to you, prevent that damage and put an incarnation counter on this enchantment."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "exile"
+       }
+      ],
+      "kind": 2,
+      "text": "When there are nine or more incarnation counters on this enchantment, exile it.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "intervening_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 9
+         }
+        },
+        "counter_type": "incarnation",
+        "filter": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "kind": 11,
+        "text": "counters on this"
+       },
+       "is_state_trigger": true,
+       "text": "when counters on this"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 191,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "loses the game"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enchantment leaves the battlefield, you lose the game.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         2
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this leaves the battlefield",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "0f341ee03411fa89098350b0756a2075",
+    "face": 0,
+    "face_name": "Nine Lives",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Nine Lives",
+    "oracle_id": "236e1f57-7ef5-455a-82a6-8ff6b85d8849"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Nine Lives",
+  "oracle_id": "236e1f57-7ef5-455a-82a6-8ff6b85d8849"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 17,
+   "commander_legal": true,
+   "edhrec_rank": 14531,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 17,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 5,
+        "kind": 0,
+        "text": "{5}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Phantom Nishoba",
+     "oracle_text": "Trample\nThis creature enters with seven +1/+1 counters on it.\nWhenever this creature deals damage, you gain that much life.\nIf damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Cat",
+       "Beast",
+       "Spirit"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 7,
+   "name": "Phantom Nishoba",
+   "oracle_id": "e43e06fb-52b7-4f38-8fac-f31973b043f7",
+   "scryfall_uri": "https://scryfall.com/card/dmr/193/phantom-nishoba?utm_source=api"
+  },
+  "card_hash": "248be1ee744a9c25c7f48a26b1eaae47",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 7
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with seven +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 25
+        },
+        "kind": 51,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "gain life"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever this creature deals damage, you gain that much life.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         60,
+         61
+        ]
+       },
+       "source": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this deals damage"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "counter_type": "+1/+1",
+          "kind": 73,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "remove counters"
+         }
+        ],
+        "duration": 0,
+        "kind": 55,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 3,
+      "text": "If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature."
+     }
+    ],
+    "card_hash": "248be1ee744a9c25c7f48a26b1eaae47",
+    "face": 0,
+    "face_name": "Phantom Nishoba",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Phantom Nishoba",
+    "oracle_id": "e43e06fb-52b7-4f38-8fac-f31973b043f7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Phantom Nishoba",
+  "oracle_id": "e43e06fb-52b7-4f38-8fac-f31973b043f7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 3164,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Phyrexian Vindicator",
+     "oracle_text": "Flying\nIf damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target.",
+     "power": "5",
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Phyrexian",
+       "Horror"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Phyrexian Vindicator",
+   "oracle_id": "9b5cfbb7-21ed-491d-b77d-547e4d30a7da",
+   "scryfall_uri": "https://scryfall.com/card/one/27/phyrexian-vindicator?utm_source=api"
+  },
+  "card_hash": "bb2a385b0c3ca9085bc74d62820d2df7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "amount": {
+             "$": "Value",
+             "kind": 25
+            },
+            "is_targeted": true,
+            "kind": 50,
+            "targets": {
+             "$": "ObjectFilter",
+             "includes_players": true,
+             "other_than_source": true,
+             "types_any": 38
+            },
+            "text": "deal damage to any target"
+           }
+          ],
+          "kind": 219,
+          "text": "when damage is prevented this way"
+         }
+        ],
+        "duration": 0,
+        "keywords": [
+         "prevented this way"
+        ],
+        "kind": 55,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 3,
+      "text": "If damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target."
+     }
+    ],
+    "card_hash": "bb2a385b0c3ca9085bc74d62820d2df7",
+    "face": 0,
+    "face_name": "Phyrexian Vindicator",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Phyrexian Vindicator",
+    "oracle_id": "9b5cfbb7-21ed-491d-b77d-547e4d30a7da"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Phyrexian Vindicator",
+  "oracle_id": "9b5cfbb7-21ed-491d-b77d-547e4d30a7da"
+ },
+ {
+  "bracket": [
+   "unread"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 6714,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Protean Hydra",
+     "oracle_text": "This creature enters with X +1/+1 counters on it.\nIf damage would be dealt to this creature, prevent that damage and remove that many +1/+1 counters from it.\nWhenever a +1/+1 counter is removed from this creature, put two +1/+1 counters on it at the beginning of the next end step.",
+     "power": "0",
+     "toughness": "0",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Hydra"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Protean Hydra",
+   "oracle_id": "6e32b958-70d3-4f3d-b10e-d6c8cb27dd93",
+   "scryfall_uri": "https://scryfall.com/card/m11/194/protean-hydra?utm_source=api"
+  },
+  "card_hash": "842cb82620882da55a6e279b557632f3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "text": "enters with counters"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature enters with X +1/+1 counters on it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "counter_type": "+1/+1",
+          "kind": 73,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "remove counters"
+         }
+        ],
+        "duration": 0,
+        "kind": 55,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 3,
+      "text": "If damage would be dealt to this creature, prevent that damage and remove that many +1/+1 counters from it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "unread-trigger-a-counter-is",
+        "text": "Whenever a +1/+1 counter is removed from this creature"
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "kind": 213,
+        "text": "later",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           129
+          ]
+         },
+         "text": "at the next end step"
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever a +1/+1 counter is removed from this creature, put two +1/+1 counters on it at the beginning of the next end step.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "text": "Whenever a +1/+1 counter is removed from this creature"
+      }
+     }
+    ],
+    "card_hash": "842cb82620882da55a6e279b557632f3",
+    "face": 0,
+    "face_name": "Protean Hydra",
+    "failures": [
+     {
+      "$": "ParseFailure",
+      "reason": "unreadable trigger condition",
+      "remaining": [
+       "Whenever",
+       "a",
+       "+1/+1",
+       "counter",
+       "is",
+       "removed",
+       "from",
+       "this",
+       "creature",
+       ",",
+       "put",
+       "two",
+       "+1/+1",
+       "counters",
+       "on",
+       "it",
+       "at",
+       "the",
+       "beginning",
+       "of",
+       "the",
+       "next",
+       "end",
+       "step",
+       "."
+      ],
+      "rule": "trigger",
+      "text": "Whenever a +1/+1 counter is removed from this creature, put two +1/+1 counters on it at the beginning of the next end step."
+     }
+    ],
+    "fully_read": false,
+    "ir_version": 2,
+    "name": "Protean Hydra",
+    "oracle_id": "6e32b958-70d3-4f3d-b10e-d6c8cb27dd93"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Protean Hydra",
+  "oracle_id": "6e32b958-70d3-4f3d-b10e-d6c8cb27dd93"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 7824,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Pyroclasm",
+     "oracle_text": "Pyroclasm deals 2 damage to each creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Pyroclasm",
+   "oracle_id": "e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c",
+   "scryfall_uri": "https://scryfall.com/card/dsk/149/pyroclasm?utm_source=api"
+  },
+  "card_hash": "6ce08ce242adb2a434f9db64ab6cb0f6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to each creature."
+     }
+    ],
+    "card_hash": "6ce08ce242adb2a434f9db64ab6cb0f6",
+    "face": 0,
+    "face_name": "Pyroclasm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Pyroclasm",
+    "oracle_id": "e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Pyroclasm",
+  "oracle_id": "e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 3134,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Surge of Salvation",
+     "oracle_text": "You and permanents you control gain hexproof until end of turn. Prevent all damage that black and/or red sources would deal to creatures you control this turn.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Surge of Salvation",
+   "oracle_id": "b9a62c6b-5848-44b1-932b-8d5de2560976",
+   "scryfall_uri": "https://scryfall.com/card/mom/41/surge-of-salvation?utm_source=api"
+  },
+  "card_hash": "450f62a185214eee56d9f72ecce4710e",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "hexproof",
+            "kind": 3,
+            "text": "hexproof"
+           }
+          ],
+          "kind": 143,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "you gain hexproof"
+         },
+         {
+          "$": "Effect",
+          "duration": 1,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "hexproof",
+            "kind": 3,
+            "text": "hexproof"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "controller": 1
+          },
+          "text": "those permanents gain hexproof"
+         }
+        ],
+        "kind": 0,
+        "text": "you and your permanents gain hexproof"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "damage_source": {
+         "$": "ObjectFilter",
+         "colors_any": 12,
+         "zones": {
+          "$set": []
+         }
+        },
+        "duration": 1,
+        "kind": 55,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 0,
+      "text": "You and permanents you control gain hexproof until end of turn. Prevent all damage that black and/or red sources would deal to creatures you control this turn."
+     }
+    ],
+    "card_hash": "450f62a185214eee56d9f72ecce4710e",
+    "face": 0,
+    "face_name": "Surge of Salvation",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Surge of Salvation",
+    "oracle_id": "b9a62c6b-5848-44b1-932b-8d5de2560976"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Surge of Salvation",
+  "oracle_id": "b9a62c6b-5848-44b1-932b-8d5de2560976"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 3,
+   "commander_legal": true,
+   "edhrec_rank": 16322,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 3,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 3,
+        "kind": 5,
+        "text": "{W/U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 3,
+        "kind": 5,
+        "text": "{W/U}"
+       }
+      ]
+     },
+     "name": "Swans of Bryn Argoll",
+     "oracle_text": "Flying\nIf a source would deal damage to this creature, prevent that damage. The source's controller draws cards equal to the damage prevented this way.",
+     "power": "4",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bird",
+       "Spirit"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Swans of Bryn Argoll",
+   "oracle_id": "b187aeeb-5cf5-4b73-a3ef-f39188d2ba33",
+   "scryfall_uri": "https://scryfall.com/card/mm2/199/swans-of-bryn-argoll?utm_source=api"
+  },
+  "card_hash": "46834668931f6204786b95d7fa144250",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 4001
+          },
+          "text": "draw"
+         }
+        ],
+        "duration": 0,
+        "keywords": [
+         "each source",
+         "prevented this way"
+        ],
+        "kind": 55,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 3,
+      "text": "If a source would deal damage to this creature, prevent that damage. The source's controller draws cards equal to the damage prevented this way."
+     }
+    ],
+    "card_hash": "46834668931f6204786b95d7fa144250",
+    "face": 0,
+    "face_name": "Swans of Bryn Argoll",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Swans of Bryn Argoll",
+    "oracle_id": "b187aeeb-5cf5-4b73-a3ef-f39188d2ba33"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Swans of Bryn Argoll",
+  "oracle_id": "b187aeeb-5cf5-4b73-a3ef-f39188d2ba33"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 2196,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Mill"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "The Mindskinner",
+     "oracle_text": "The Mindskinner can't be blocked.\nIf a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards.",
+     "power": "10",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Nightmare"
+      ],
+      "supertypes": 2,
+      "types": 12
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "The Mindskinner",
+   "oracle_id": "2e3ec514-fc9e-4964-a493-2a6cc9e63630",
+   "scryfall_uri": "https://scryfall.com/card/dsk/66/the-mindskinner?utm_source=api"
+  },
+  "card_hash": "a0d23ee15e70c81cfe1cff74a6cacd8a",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "kind": 150,
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 24,
+          "subject": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "can't be_blocked"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "can't"
+       }
+      ],
+      "kind": 3,
+      "text": "this can't be blocked."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "kind": 22,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 3
+          },
+          "text": "mill"
+         }
+        ],
+        "damage_source": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "zones": {
+          "$set": []
+         }
+        },
+        "duration": 0,
+        "keywords": [
+         "each source"
+        ],
+        "kind": 55,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 1
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 3,
+      "text": "If a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards."
+     }
+    ],
+    "card_hash": "a0d23ee15e70c81cfe1cff74a6cacd8a",
+    "face": 0,
+    "face_name": "The Mindskinner",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "The Mindskinner",
+    "oracle_id": "2e3ec514-fc9e-4964-a493-2a6cc9e63630"
+   }
+  ],
+  "ir_version": 2,
+  "name": "The Mindskinner",
+  "oracle_id": "2e3ec514-fc9e-4964-a493-2a6cc9e63630"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 1317,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Trample"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Vigor",
+     "oracle_text": "Trample\nIf damage would be dealt to another creature you control, prevent that damage. Put a +1/+1 counter on that creature for each 1 damage prevented this way.\nWhen Vigor is put into a graveyard from anywhere, shuffle it into its owner's library.",
+     "power": "6",
+     "toughness": "6",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elemental",
+       "Incarnation"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Vigor",
+   "oracle_id": "70787d8b-0a40-43ea-837a-9617dc13e7e5",
+   "scryfall_uri": "https://scryfall.com/card/bbd/215/vigor?utm_source=api"
+  },
+  "card_hash": "cfa9d0f777674b01f1771265a1df4881",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "kind": 25
+          },
+          "counter_type": "+1/+1",
+          "kind": 72,
+          "targets": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "text": "add counters"
+         }
+        ],
+        "duration": 0,
+        "keywords": [
+         "prevented this way"
+        ],
+        "kind": 55,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "other_than_source": true,
+         "types_all": 4
+        },
+        "text": "prevent damage"
+       }
+      ],
+      "kind": 3,
+      "text": "If damage would be dealt to another creature you control, prevent that damage. Put a +1/+1 counter on that creature for each 1 damage prevented this way."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "keywords": [
+         "shuffle"
+        ],
+        "kind": 28,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "shuffle into library",
+        "zone": 0
+       }
+      ],
+      "kind": 2,
+      "text": "When this is put into a graveyard from anywhere, shuffle it into its owner's library.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         4
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever something is put into a graveyard"
+      }
+     }
+    ],
+    "card_hash": "cfa9d0f777674b01f1771265a1df4881",
+    "face": 0,
+    "face_name": "Vigor",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Vigor",
+    "oracle_id": "70787d8b-0a40-43ea-837a-9617dc13e7e5"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Vigor",
+  "oracle_id": "70787d8b-0a40-43ea-837a-9617dc13e7e5"
+ }
+]

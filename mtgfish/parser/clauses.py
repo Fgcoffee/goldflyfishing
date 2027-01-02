@@ -941,6 +941,7 @@ def _effect_run(stream: Stream, *, allow_or: bool, joins: list[str] | None = Non
             _face_down_tail,
             _arrives_tapped_tail,
             _arrives_with_counters_tail,
+            _entering_attached,
             _for_each_tail,
             _unless_tail,
             _as_long_as_tail,
@@ -1568,6 +1569,38 @@ def _as_long_as_tail(stream: Stream, effect: Effect) -> Effect | None:
         duration=Duration.WHILE_SOURCE_PERSISTS,
         text="as long as",
     )
+
+
+def _attached_to(stream: Stream) -> Effect | None:
+    """"(onto the battlefield) *attached to target creature*", "... to this",
+    "... to that player": what an Aura or Equipment enters on (CR 303.4i,
+    301.5e), as a child of the instruction that puts it there."""
+    mark = stream.mark()
+    if not stream.accept_phrase("attached to"):
+        return None
+    start = stream.mark()
+    host, targeted = parse_target(stream)
+    if host is not None and not host.includes_players:
+        return Effect(EffectKind.DESIGNATE, targets=host, is_targeted=targeted, text="what it enters attached to")
+    stream.reset(start)
+    who, targeted = parse_player_filter(stream)
+    if who is not None:
+        return Effect(EffectKind.DESIGNATE, players=who, is_targeted=targeted, text="who it enters attached to")
+    stream.reset(mark)
+    return None
+
+
+def _entering_attached(stream: Stream, effect: Effect) -> Effect | None:
+    """The end of "return this card to the battlefield *attached to that
+    creature*"; "you may put an Aura card from your hand onto the battlefield
+    attached to it" says it of what may be put there."""
+    if effect.kind is EffectKind.OPTIONAL and len(effect.children) == 1:
+        inside = _entering_attached(stream, effect.children[0])
+        return None if inside is None else replace(effect, children=(inside,))
+    if effect.kind is not EffectKind.PUT_ONTO_BATTLEFIELD or effect.children or effect.targets is None:
+        return None
+    host = _attached_to(stream)
+    return None if host is None else replace(effect, keywords=(*effect.keywords, ATTACHED_TO), children=(host,))
 
 
 def _delayed_tail(stream: Stream, effect: Effect) -> Effect | None:
@@ -5765,6 +5798,41 @@ def _names_the_prohibited_player(stream: Stream, start) -> bool:
     )
 
 
+#: Whose abilities: what the sentence before acted on.
+_WHOSE_ABILITIES = ("its", "their", "that permanent's", "that creature's", "that artifact's", "that land's", "those permanents'", "those creatures'")
+
+
+@clause("its-abilities-cant-be-activated")
+def _its_abilities_cant(stream: Stream) -> Effect | None:
+    """"(Tap target permanent.) *Its activated abilities can't be activated
+    this turn.*", "Activated abilities of that permanent can't be activated
+    ..." (CR 602.1, 606.1: loyalty and mana abilities are activated abilities
+    too, unless the text leaves them out)."""
+    from ..rules.cr500_turn_structure.restrictions import Act, Restriction
+
+    if any(stream.accept_phrase(whose) for whose in _WHOSE_ABILITIES):
+        if not stream.accept_phrase("activated abilities"):
+            return None
+    elif not (stream.accept_phrase("activated abilities of that") and stream.accept("permanent", "creature", "artifact", "land")):
+        return None
+    if not stream.accept_phrase("can't be activated"):
+        return None
+    duration = _duration(stream)
+    acts = [Act.ACTIVATE_ABILITY, Act.ACTIVATE_MANA_ABILITY, Act.ACTIVATE_LOYALTY_ABILITY]
+    if stream.accept_phrase("unless they're mana abilities"):
+        acts.remove(Act.ACTIVATE_MANA_ABILITY)
+    elif stream.at("unless"):
+        return None
+    it = ObjectFilter(remembered=True)
+    return Effect(
+        EffectKind.RESTRICTION,
+        targets=it,
+        duration=duration,
+        restrictions=tuple(Restriction(act=act, subject=it, text=f"can't {act.name.lower()}") for act in acts),
+        text="its activated abilities can't be activated",
+    )
+
+
 @clause("cant")
 def _cant(stream: Stream) -> Effect | None:
     """"This creature can't block.", "Enchanted creature can't attack."
@@ -7055,6 +7123,8 @@ class _Found:
     yours: bool = False
     shuffled: bool = False
     counters: tuple[Value, str] | None = None
+    #: "... onto the battlefield attached to that creature" (``_attached_to``)
+    onto: Effect | None = None
 
 
 def _third_person(phrase: str) -> str:
@@ -7153,6 +7223,7 @@ def _search_tail(stream: Stream) -> _Found | None:
                 if stream.accept_phrase("under your control"):
                     found.yours = True
                 found.counters = _with_counters_on_it(stream)
+                found.onto = _attached_to(stream)
             break
         else:
             stream.reset(before)
@@ -7362,6 +7433,8 @@ def _search(stream: Stream) -> Effect | None:
         keywords += (_SPLIT_REST[found.rest], *(("first two",) if found.first == 2 else ()))
     if found.yours:
         keywords += ("under your control",)
+    if found.onto is not None:
+        keywords += (ATTACHED_TO,)
     if found.destination is None:
         keywords += ("stays",)
     if not found.shuffled and whose is None and _shuffles_later(stream):
@@ -7381,6 +7454,7 @@ def _search(stream: Stream) -> Effect | None:
         amount=spec.count if spec.count is not None else Value.of(1),
         # "... onto the battlefield with two +1/+1 counters on it" (CR 122.6)
         **({"amount2": found.counters[0], "counter_type": found.counters[1]} if found.counters else {}),
+        children=(found.onto,) if found.onto is not None else (),
         keywords=keywords,
         text="search library",
     )
@@ -14754,6 +14828,13 @@ def _attach(stream: Stream) -> Effect | None:
         return None
     to_the_token = stream.at_phrase("the token")
     recipient, targeted = parse_target(stream)
+    if recipient is not None and what.attached_to is not None and recipient.other_than_source:
+        # "Attach target Aura attached to a creature to *another* creature":
+        # other than that one, which staying on does nothing (CR 701.3b).
+        recipient = replace(recipient, other_than_source=False)
+    if recipient is not None and recipient.of_chosen_type and not recipient.subtypes_any:
+        stream.reset(mark)
+        return None  # "to another permanent of that type": the old host's
     if recipient is None or to_the_token and what.remembered:
         # "You may attach it to the token" (Ajani's Chosen): two objects, and
         # only one of them is "it" to the resolution.
@@ -15225,15 +15306,20 @@ def _prevent_damage(stream: Stream) -> Effect | None:
     # Fog into a blanket that also stopped a Lightning Bolt. The shield already
     # chooses which events it watches, so the narrowing is carried on the
     # effect and read by ``_do_prevent_damage``.
-    combat_only = bool(stream.accept("combat"))
+    marker = ("combat",) if stream.accept("combat") else ("noncombat",) if stream.accept("noncombat") else ()
     if not stream.accept("damage"):
         return None
-    marker = ("combat",) if combat_only else ()
+    from .prevention import by_a_source_of_choice, its_damage, to_you_and_yours
+
     if not stream.accept_phrase("that would be dealt"):
-        return None
+        return its_damage(stream, amount, marker)
     # "that would be dealt *by* non-Spider creatures" - whose damage, rather
     # than to whom. It can sit before the recipient or after the duration.
     source = _dealt_by(stream)
+    # "that would be dealt *this turn* to Dogs you control": how long, said first.
+    early = Duration.PERMANENT
+    if source is None and stream.at_phrase("this turn to"):
+        early = _duration(stream)
     # "that would be dealt *to and dealt by* that creature" - the shield runs
     # both ways round one object (CR 615). Read before the recipient because
     # that is where the card writes it. It used to be consumed and dropped,
@@ -15243,11 +15329,16 @@ def _prevent_damage(stream: Stream) -> Effect | None:
     targets = players = None
     targeted = False
     if both_ways or stream.accept("to"):
-        if stream.accept_phrase("any target"):
+        both = to_you_and_yours(stream)
+        if both is not None:
+            targets, players = both
+        elif stream.accept_phrase("any target"):
             targets, targeted = replace(ANY_TARGET), True
         else:
             targets, targeted = parse_target(stream)
-        if targets is None:
+        if both is not None:
+            pass
+        elif targets is None:
             players, targeted = parse_player_filter(stream)
             if players is None:
                 return None
@@ -15266,13 +15357,22 @@ def _prevent_damage(stream: Stream) -> Effect | None:
         if both_ways and (targets is None or players is not None):
             return None
     duration = _duration(stream)
+    if duration is Duration.PERMANENT:
+        duration = early
+    chosen = None
     if source is None and not both_ways:
         source = _dealt_by(stream)
+        chosen = by_a_source_of_choice(stream) if source is None else None
+        if chosen is not None:
+            source, more = chosen
+            marker = (*marker, *more)
         if duration is Duration.PERMANENT:
             duration = _duration(stream)
-    if targets is None and players is None and source is None and targeted:
+    if targets is None and players is None and source is None and chosen is None and targeted:
         return None
-    return Effect(
+    from .prevention import with_the_rest
+
+    shield = Effect(
         EffectKind.PREVENT_DAMAGE,
         targets=targets,
         players=players,
@@ -15284,6 +15384,17 @@ def _prevent_damage(stream: Stream) -> Effect | None:
         keywords=marker,
         text="prevent damage",
     )
+    # "You gain life equal to the damage prevented this way." (CR 615.5)
+    return with_the_rest(stream, shield, standing=False) if stream.at(".") else shield
+
+
+@clause("prevent-that-damage")
+def _prevents_that_damage(stream: Stream) -> Effect | None:
+    """"If damage would be dealt to this creature, prevent that damage and
+    put that many +1/+1 counters on it" (CR 615.1, 615.5)."""
+    from .prevention import prevents_that
+
+    return prevents_that(stream)
 
 
 def _dealt_by(stream: Stream):
@@ -15302,7 +15413,10 @@ def _dealt_by(stream: Stream):
     if spec is None or spec.includes_players:
         stream.reset(mark)
         return None
-    return replace(spec, count=None, up_to=False)
+    spec = replace(spec, count=None, up_to=False)
+    if spec.zones == frozenset({Zone.BATTLEFIELD}) and any(t.lower in ("source", "sources") for t in stream.tokens[mark : stream.mark()]):
+        spec = replace(spec, zones=frozenset())  # CR 609.7: a spell as much as a permanent
+    return spec
 
 
 def _accepted_pronoun(stream: Stream, look: int) -> bool:

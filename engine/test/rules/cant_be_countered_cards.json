@@ -1870,12 +1870,23 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "next-time-this-turn",
-        "text": "The next time a source of your choice would deal damage to you this turn, prevent that damage."
+        "amount": {
+         "$": "Value",
+         "constant": -1
+        },
+        "duration": 1,
+        "keywords": [
+         "next time",
+         "source of your choice"
+        ],
+        "kind": 55,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "prevent damage"
        }
       ],
-      "kind": 3,
+      "kind": 0,
       "text": "The next time a source of your choice would deal damage to you this turn, prevent that damage."
      }
     ],

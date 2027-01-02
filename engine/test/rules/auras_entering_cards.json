@@ -1,0 +1,3740 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 2554,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Angelic Destiny",
+     "oracle_text": "Enchant creature\nEnchanted creature gets +4/+4, has flying and first strike, and is an Angel in addition to its other types.\nWhen enchanted creature dies, return this card to its owner's hand.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Angelic Destiny",
+   "oracle_id": "8ba36878-0816-44c7-b543-8ebfc28c2ecd",
+   "scryfall_uri": "https://scryfall.com/card/soc/134/angelic-destiny?utm_source=api"
+  },
+  "card_hash": "ca99a6f364acacbfc48e78823b35b505",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 4
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 4
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +4/+4"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "flying",
+          "kind": 3,
+          "text": "flying"
+         },
+         {
+          "$": "Ability",
+          "keyword": "first strike",
+          "kind": 3,
+          "text": "first strike"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gains flying, first strike"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "keywords": [
+         "Angel"
+        ],
+        "kind": 146,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "is X in addition to its other types"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature gets +4/+4, has flying and first strike, and is an Angel in addition to its other types."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 2,
+      "text": "When enchanted creature dies, return this card to its owner's hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "text": "whenever something dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "ca99a6f364acacbfc48e78823b35b505",
+    "face": 0,
+    "face_name": "Angelic Destiny",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Angelic Destiny",
+    "oracle_id": "8ba36878-0816-44c7-b543-8ebfc28c2ecd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Angelic Destiny",
+  "oracle_id": "8ba36878-0816-44c7-b543-8ebfc28c2ecd"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 31456,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Baki's Curse",
+     "oracle_text": "Baki's Curse deals 2 damage to each creature for each Aura attached to that creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Baki's Curse",
+   "oracle_id": "341a92b9-d6a0-499e-abb7-e2b7d7bc248c",
+   "scryfall_uri": "https://scryfall.com/card/hml/22/bakis-curse?utm_source=api"
+  },
+  "card_hash": "ddcd23bb6675d867017a08372ca69522",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 2
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attached_to": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "subtypes_all": [
+             "Aura"
+            ]
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "kind": 50,
+        "targets": {
+         "$": "ObjectFilter",
+         "types_all": 4
+        },
+        "text": "deal damage"
+       }
+      ],
+      "kind": 0,
+      "text": "this deals 2 damage to each creature for each Aura attached to that creature."
+     }
+    ],
+    "card_hash": "ddcd23bb6675d867017a08372ca69522",
+    "face": 0,
+    "face_name": "Baki's Curse",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Baki's Curse",
+    "oracle_id": "341a92b9-d6a0-499e-abb7-e2b7d7bc248c"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Baki's Curse",
+  "oracle_id": "341a92b9-d6a0-499e-abb7-e2b7d7bc248c"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 35,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Birds of Paradise",
+     "oracle_text": "Flying\n{T}: Add one mana of any color.",
+     "power": "0",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bird"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Birds of Paradise",
+   "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
+   "scryfall_uri": "https://scryfall.com/card/msc/170/birds-of-paradise?utm_source=api"
+  },
+  "card_hash": "d109eeb392999e35826c99ef902656ff",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 31,
+        "kind": 120,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add mana of any color"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add one mana of any color."
+     }
+    ],
+    "card_hash": "d109eeb392999e35826c99ef902656ff",
+    "face": 0,
+    "face_name": "Birds of Paradise",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Birds of Paradise",
+    "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Birds of Paradise",
+  "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 12423,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Deathtouch"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Bitterheart Witch",
+     "oracle_text": "Deathtouch\nWhen this creature dies, you may search your library for a Curse card, put it onto the battlefield attached to target player, then shuffle.",
+     "power": "1",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Shaman"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Bitterheart Witch",
+   "oracle_id": "67466d56-9f28-4bbe-ae54-6fd834581e77",
+   "scryfall_uri": "https://scryfall.com/card/isd/88/bitterheart-witch?utm_source=api"
+  },
+  "card_hash": "dcc17de37fcbd4186cf6cc7ee0ac06a7",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Deathtouch",
+      "kind": 3,
+      "text": "Deathtouch"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "children": [
+           {
+            "$": "Effect",
+            "is_targeted": true,
+            "kind": 59,
+            "players": {
+             "$": "PlayerFilter",
+             "scope": 4
+            },
+            "text": "who it enters attached to"
+           }
+          ],
+          "keywords": [
+           "attached to"
+          ],
+          "kind": 23,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "subtypes_all": [
+            "Curse"
+           ],
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "search library",
+          "zone": 2
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When this creature dies, you may search your library for a Curse card, put it onto the battlefield attached to target player, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "dcc17de37fcbd4186cf6cc7ee0ac06a7",
+    "face": 0,
+    "face_name": "Bitterheart Witch",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bitterheart Witch",
+    "oracle_id": "67466d56-9f28-4bbe-ae54-6fd834581e77"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bitterheart Witch",
+  "oracle_id": "67466d56-9f28-4bbe-ae54-6fd834581e77"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 11041,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Bonesplitter",
+     "oracle_text": "Equipped creature gets +2/+0.\nEquip {1}",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Bonesplitter",
+   "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+   "scryfall_uri": "https://scryfall.com/card/cmr/458/bonesplitter?utm_source=api"
+  },
+  "card_hash": "5658c07793a20821a7763f3a896ea33d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/+0"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +2/+0."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {1}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "5658c07793a20821a7763f3a896ea33d",
+    "face": 0,
+    "face_name": "Bonesplitter",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bonesplitter",
+    "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bonesplitter",
+  "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 9,
+   "commander_legal": true,
+   "edhrec_rank": 2379,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 9,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Bruenor Battlehammer",
+     "oracle_text": "Each creature you control gets +2/+0 for each Equipment attached to it.\nYou may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
+     "power": "5",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dwarf",
+       "Warrior"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Bruenor Battlehammer",
+   "oracle_id": "ea7de96f-db69-421d-a951-ffaeac140379",
+   "scryfall_uri": "https://scryfall.com/card/afr/219/bruenor-battlehammer?utm_source=api"
+  },
+  "card_hash": "11cf08bda1bd331570a9fed53e20afa8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 2
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attached_to": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "subtypes_all": [
+             "Equipment"
+            ]
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "gets +2/+0"
+       }
+      ],
+      "kind": 3,
+      "text": "Each creature you control gets +2/+0 for each Equipment attached to it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "player-may-pay-described",
+        "text": "You may pay {0} rather than pay the equip cost of the first equip ability you activate each turn."
+       }
+      ],
+      "kind": 3,
+      "text": "You may pay {0} rather than pay the equip cost of the first equip ability you activate each turn."
+     }
+    ],
+    "card_hash": "11cf08bda1bd331570a9fed53e20afa8",
+    "face": 0,
+    "face_name": "Bruenor Battlehammer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Bruenor Battlehammer",
+    "oracle_id": "ea7de96f-db69-421d-a951-ffaeac140379"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Bruenor Battlehammer",
+  "oracle_id": "ea7de96f-db69-421d-a951-ffaeac140379"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 22702,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Craw Wurm",
+     "oracle_text": "",
+     "power": "6",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Wurm"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 6,
+   "name": "Craw Wurm",
+   "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+   "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+  },
+  "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "cd6362c6d738c1ef2f02914bbdbc0c2f",
+    "face": 0,
+    "face_name": "Craw Wurm",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Craw Wurm",
+    "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Craw Wurm",
+  "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 24685,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       }
+      ]
+     },
+     "name": "Crown of the Ages",
+     "oracle_text": "{4}, {T}: Attach target Aura attached to a creature to another creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Crown of the Ages",
+   "oracle_id": "0b772ef2-b760-400b-8e5b-f4b98e6c935d",
+   "scryfall_uri": "https://scryfall.com/card/5ed/360/crown-of-the-ages?utm_source=api"
+  },
+  "card_hash": "95af3e3e49dbc8cbb4575917c3027680",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 4,
+            "kind": 0,
+            "text": "{4}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "attached_to": {
+         "$": "ObjectFilter",
+         "attached_to": {
+          "$": "ObjectFilter",
+          "types_all": 4
+         },
+         "subtypes_all": [
+          "Aura"
+         ]
+        },
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 59,
+          "targets": {
+           "$": "ObjectFilter",
+           "attached_to": {
+            "$": "ObjectFilter",
+            "types_all": 4
+           },
+           "subtypes_all": [
+            "Aura"
+           ]
+          },
+          "text": "the one attached"
+         }
+        ],
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 1
+         },
+         "types_all": 4
+        },
+        "text": "attach it to something"
+       }
+      ],
+      "kind": 1,
+      "text": "{4}, {T}: Attach target Aura attached to a creature to another creature."
+     }
+    ],
+    "card_hash": "95af3e3e49dbc8cbb4575917c3027680",
+    "face": 0,
+    "face_name": "Crown of the Ages",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Crown of the Ages",
+    "oracle_id": "0b772ef2-b760-400b-8e5b-f4b98e6c935d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Crown of the Ages",
+  "oracle_id": "0b772ef2-b760-400b-8e5b-f4b98e6c935d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 691,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Curse of Opulence",
+     "oracle_text": "Enchant player\nWhenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. (A Gold token is an artifact with \"Sacrifice this token: Add one mana of any color.\")",
+     "produced_mana": [
+      "B",
+      "G",
+      "R",
+      "U",
+      "W"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura",
+       "Curse"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Curse of Opulence",
+   "oracle_id": "ba0d3df2-3acf-46d7-8d64-8d67d1579adc",
+   "scryfall_uri": "https://scryfall.com/card/tdc/209/curse-of-opulence?utm_source=api"
+  },
+  "card_hash": "9a3d9dc049c007998cee1d7dfec8b6d6",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "PlayerFilter",
+       "scope": 2
+      },
+      "text": "Enchant player"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "subtypes": [
+          "Gold"
+         ],
+         "types": 1
+        }
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 35,
+          "players": {
+           "$": "PlayerFilter",
+           "scope": 6
+          },
+          "text": "create token",
+          "token": {
+           "$": "TokenSpec",
+           "subtypes": [
+            "Gold"
+           ],
+           "types": 1
+          }
+         }
+        ],
+        "condition": {
+         "$": "Condition",
+         "kind": 22,
+         "operands": [
+          {
+           "$": "Condition",
+           "kind": 6,
+           "text": "it's your turn"
+          }
+         ],
+         "text": "an opponent is attacking"
+        },
+        "kind": 1,
+        "text": "does the same"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "attacked": 7,
+       "batched": true,
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "types_all": 4
+       },
+       "text": "whenever enchanted player is attacked"
+      }
+     }
+    ],
+    "card_hash": "9a3d9dc049c007998cee1d7dfec8b6d6",
+    "face": 0,
+    "face_name": "Curse of Opulence",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Curse of Opulence",
+    "oracle_id": "ba0d3df2-3acf-46d7-8d64-8d67d1579adc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Curse of Opulence",
+  "oracle_id": "ba0d3df2-3acf-46d7-8d64-8d67d1579adc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 4909,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Lifelink",
+      "Vigilance",
+      "First strike"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Danitha, Benalia's Hope",
+     "oracle_text": "First strike, vigilance, lifelink\nWhen Danitha enters, you may put an Aura or Equipment card from your hand or graveyard onto the battlefield attached to Danitha.",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Knight"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Danitha, Benalia's Hope",
+   "oracle_id": "43b5dbe9-41f7-4082-944b-ea9d6292c6fd",
+   "scryfall_uri": "https://scryfall.com/card/dmu/15/danitha-benalias-hope?utm_source=api"
+  },
+  "card_hash": "10a443d8dfc3d86908d9796e0a32ce07",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "First strike",
+      "kind": 3,
+      "text": "First strike"
+     },
+     {
+      "$": "Ability",
+      "keyword": "vigilance",
+      "kind": 3,
+      "text": "vigilance"
+     },
+     {
+      "$": "Ability",
+      "keyword": "lifelink",
+      "kind": 3,
+      "text": "lifelink"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 59,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "what it enters attached to"
+           }
+          ],
+          "keywords": [
+           "attached to"
+          ],
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "owner": 1,
+           "subtypes_any": [
+            "Aura",
+            "Equipment"
+           ],
+           "zones": {
+            "$set": [
+             1,
+             3
+            ]
+           }
+          },
+          "text": "put onto the battlefield",
+          "zone": 2
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When this enters, you may put an Aura or Equipment card from your hand or graveyard onto the battlefield attached to this.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     }
+    ],
+    "card_hash": "10a443d8dfc3d86908d9796e0a32ce07",
+    "face": 0,
+    "face_name": "Danitha, Benalia's Hope",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Danitha, Benalia's Hope",
+    "oracle_id": "43b5dbe9-41f7-4082-944b-ea9d6292c6fd"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Danitha, Benalia's Hope",
+  "oracle_id": "43b5dbe9-41f7-4082-944b-ea9d6292c6fd"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 17840,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Dragon Breath",
+     "oracle_text": "Enchant creature\nEnchanted creature has haste.\n{R}: Enchanted creature gets +1/+0 until end of turn.\nWhen a creature with mana value 6 or greater enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Dragon Breath",
+   "oracle_id": "3535daf2-7dce-4fda-92ce-ad2a1ee95197",
+   "scryfall_uri": "https://scryfall.com/card/bbd/172/dragon-breath?utm_source=api"
+  },
+  "card_hash": "027b73153cbdd0ed7cde77ffe943f3ac",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "haste",
+          "kind": 3,
+          "text": "haste"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gains haste"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature has haste."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 1,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+0"
+       }
+      ],
+      "kind": 1,
+      "text": "{R}: Enchanted creature gets +1/+0 until end of turn."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 59,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "what it enters attached to"
+           }
+          ],
+          "from_zone": 3,
+          "keywords": [
+           "attached to"
+          ],
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true,
+           "zones": {
+            "$set": [
+             3
+            ]
+           }
+          },
+          "text": "return from a zone",
+          "zone": 2
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "When a creature with mana value 6 or greater enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "functions_in": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "mana_value": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 6
+         }
+        },
+        "types_all": 4
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "027b73153cbdd0ed7cde77ffe943f3ac",
+    "face": 0,
+    "face_name": "Dragon Breath",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Dragon Breath",
+    "oracle_id": "3535daf2-7dce-4fda-92ce-ad2a1ee95197"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Dragon Breath",
+  "oracle_id": "3535daf2-7dce-4fda-92ce-ad2a1ee95197"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 21829,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Eaten by Spiders",
+     "oracle_text": "Destroy target creature with flying and all Equipment attached to that creature.",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 64
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Eaten by Spiders",
+   "oracle_id": "d4c04cec-3a0d-4e86-95ed-8d367fe7220d",
+   "scryfall_uri": "https://scryfall.com/card/avr/177/eaten-by-spiders?utm_source=api"
+  },
+  "card_hash": "e158b401ed41586453116e5b62b6f915",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 29,
+        "targets": {
+         "$": "ObjectFilter",
+         "and_all": {
+          "$": "ObjectFilter",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "subtypes_all": [
+           "Equipment"
+          ]
+         },
+         "has_keyword": [
+          "flying"
+         ],
+         "types_all": 4
+        },
+        "text": "destroy"
+       }
+      ],
+      "kind": 0,
+      "text": "Destroy target creature with flying and all Equipment attached to that creature."
+     }
+    ],
+    "card_hash": "e158b401ed41586453116e5b62b6f915",
+    "face": 0,
+    "face_name": "Eaten by Spiders",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Eaten by Spiders",
+    "oracle_id": "d4c04cec-3a0d-4e86-95ed-8d367fe7220d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Eaten by Spiders",
+  "oracle_id": "d4c04cec-3a0d-4e86-95ed-8d367fe7220d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1127,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Ethereal Armor",
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control and has first strike.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Ethereal Armor",
+   "oracle_id": "dbba75f5-2404-4bd5-982b-f6c4effa5316",
+   "scryfall_uri": "https://scryfall.com/card/dsk/7/ethereal-armor?utm_source=api"
+  },
+  "card_hash": "5727f8bcab7069591ecad795274943ca",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 8
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "controller": 1,
+          "types_all": 8
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "first strike",
+          "kind": 3,
+          "text": "first strike"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gains first strike"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature gets +1/+1 for each enchantment you control and has first strike."
+     }
+    ],
+    "card_hash": "5727f8bcab7069591ecad795274943ca",
+    "face": 0,
+    "face_name": "Ethereal Armor",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ethereal Armor",
+    "oracle_id": "dbba75f5-2404-4bd5-982b-f6c4effa5316"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ethereal Armor",
+  "oracle_id": "dbba75f5-2404-4bd5-982b-f6c4effa5316"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 4,
+   "commander_legal": true,
+   "edhrec_rank": 2611,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 4,
+     "has_mana_cost": true,
+     "keywords": [
+      "Goad",
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 4,
+        "kind": 2,
+        "text": "{B}"
+       }
+      ]
+     },
+     "name": "Ghoulish Impetus",
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1, has deathtouch, and is goaded. (It attacks each combat if able and attacks a player other than you if able.)\nWhen enchanted creature dies, return this card to the battlefield at the beginning of the next end step.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Ghoulish Impetus",
+   "oracle_id": "276eccd6-4a76-46e8-b604-94472e618115",
+   "scryfall_uri": "https://scryfall.com/card/soc/214/ghoulish-impetus?utm_source=api"
+  },
+  "card_hash": "e439f2b05ba63bb059e7724850fe4300",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
+       },
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "deathtouch",
+          "kind": 3,
+          "text": "deathtouch"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gains deathtouch"
+       },
+       {
+        "$": "Effect",
+        "kind": 85,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "are goaded"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature gets +1/+1, has deathtouch, and is goaded."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "return",
+          "zone": 2
+         }
+        ],
+        "kind": 213,
+        "text": "later",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           129
+          ]
+         },
+         "text": "at the next end step"
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When enchanted creature dies, return this card to the battlefield at the beginning of the next end step.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "text": "whenever something dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "e439f2b05ba63bb059e7724850fe4300",
+    "face": 0,
+    "face_name": "Ghoulish Impetus",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ghoulish Impetus",
+    "oracle_id": "276eccd6-4a76-46e8-b604-94472e618115"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ghoulish Impetus",
+  "oracle_id": "276eccd6-4a76-46e8-b604-94472e618115"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1874,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Gift of Immortality",
+     "oracle_text": "Enchant creature\nWhen enchanted creature dies, return that card to the battlefield under its owner's control. Return this card to the battlefield attached to that creature at the beginning of the next end step.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Gift of Immortality",
+   "oracle_id": "2c11c72f-5b04-47d8-bdf8-8d9d197ebc1b",
+   "scryfall_uri": "https://scryfall.com/card/msc/134/gift-of-immortality?utm_source=api"
+  },
+  "card_hash": "dda1ef6f95a8d337cb879c76d5ae4151",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return",
+        "under_owners_control": true,
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 59,
+            "targets": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "text": "what it enters attached to"
+           }
+          ],
+          "keywords": [
+           "attached to"
+          ],
+          "kind": 33,
+          "targets": {
+           "$": "ObjectFilter",
+           "source_only": true
+          },
+          "text": "return",
+          "zone": 2
+         }
+        ],
+        "kind": 213,
+        "text": "later",
+        "trigger": {
+         "$": "TriggerCondition",
+         "event_kinds": {
+          "$set": [
+           129
+          ]
+         },
+         "text": "at the next end step"
+        }
+       }
+      ],
+      "kind": 2,
+      "text": "When enchanted creature dies, return that card to the battlefield under its owner's control. Return this card to the battlefield attached to that creature at the beginning of the next end step.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "source_only": true
+        }
+       },
+       "text": "whenever something dies",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "dda1ef6f95a8d337cb879c76d5ae4151",
+    "face": 0,
+    "face_name": "Gift of Immortality",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Gift of Immortality",
+    "oracle_id": "2c11c72f-5b04-47d8-bdf8-8d9d197ebc1b"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Gift of Immortality",
+  "oracle_id": "2c11c72f-5b04-47d8-bdf8-8d9d197ebc1b"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 8150,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Grizzly Bears",
+     "oracle_text": "",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Bear"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Grizzly Bears",
+   "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+   "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+  },
+  "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "6643d1780b76ab016f5e111c2c2702ba",
+    "face": 0,
+    "face_name": "Grizzly Bears",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Grizzly Bears",
+    "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Grizzly Bears",
+  "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 7900,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Gryff's Boon",
+     "oracle_text": "Enchant creature\nEnchanted creature gets +1/+0 and has flying.\n{3}{W}: Return this card from your graveyard to the battlefield attached to target creature. Activate only as a sorcery.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Gryff's Boon",
+   "oracle_id": "f62f3f4e-d506-43a9-91d8-bbc86e0a9167",
+   "scryfall_uri": "https://scryfall.com/card/inr/25/gryffs-boon?utm_source=api"
+  },
+  "card_hash": "f8d1c9da6e81849076939e94019bce50",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "duration": 0,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "gets +1/+0"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "flying",
+            "kind": 3,
+            "text": "flying"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "and has flying"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature gets +1/+0 and has flying."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 1,
+            "kind": 2,
+            "text": "{W}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "is_targeted": true,
+          "kind": 59,
+          "targets": {
+           "$": "ObjectFilter",
+           "types_all": 4
+          },
+          "text": "what it enters attached to"
+         }
+        ],
+        "from_zone": 3,
+        "keywords": [
+         "attached to"
+        ],
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return from a zone",
+        "zone": 2
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "kind": 1,
+      "text": "{3}{W}: Return this card from your graveyard to the battlefield attached to target creature. Activate only as a sorcery.",
+      "timing": 0
+     }
+    ],
+    "card_hash": "f8d1c9da6e81849076939e94019bce50",
+    "face": 0,
+    "face_name": "Gryff's Boon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Gryff's Boon",
+    "oracle_id": "f62f3f4e-d506-43a9-91d8-bbc86e0a9167"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Gryff's Boon",
+  "oracle_id": "f62f3f4e-d506-43a9-91d8-bbc86e0a9167"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 2004,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Kor Spiritdancer",
+     "oracle_text": "This creature gets +2/+2 for each Aura attached to it.\nWhenever you cast an Aura spell, you may draw a card.",
+     "power": "0",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Kor",
+       "Wizard"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Kor Spiritdancer",
+   "oracle_id": "2bfc7467-1316-43d3-9ca6-ff36cc2de607",
+   "scryfall_uri": "https://scryfall.com/card/soc/152/kor-spiritdancer?utm_source=api"
+  },
+  "card_hash": "5699c85c557897062775dd5b9b396572",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 2
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attached_to": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "subtypes_all": [
+             "Aura"
+            ]
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 2
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attached_to": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "subtypes_all": [
+             "Aura"
+            ]
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gets +2/+2"
+       }
+      ],
+      "kind": 3,
+      "text": "This creature gets +2/+2 for each Aura attached to it."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "kind": 20,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "draw"
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast an Aura spell, you may draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "subtypes_all": [
+         "Aura"
+        ],
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     }
+    ],
+    "card_hash": "5699c85c557897062775dd5b9b396572",
+    "face": 0,
+    "face_name": "Kor Spiritdancer",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Kor Spiritdancer",
+    "oracle_id": "2bfc7467-1316-43d3-9ca6-ff36cc2de607"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Kor Spiritdancer",
+  "oracle_id": "2bfc7467-1316-43d3-9ca6-ff36cc2de607"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 20344,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Equip"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       }
+      ]
+     },
+     "name": "Leonin Scimitar",
+     "oracle_text": "Equipped creature gets +1/+1.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Equipment"
+      ],
+      "types": 1
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Leonin Scimitar",
+   "oracle_id": "cde26d69-f3e7-4dd0-a53b-cd0ec812d717",
+   "scryfall_uri": "https://scryfall.com/card/j25/152/leonin-scimitar?utm_source=api"
+  },
+  "card_hash": "3c85d08f202e43f529476115c920947b",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "amount2": {
+         "$": "Value",
+         "constant": 1
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Equipped creature gets +1/+1."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "is_targeted": true,
+        "kind": 75,
+        "targets": {
+         "$": "ObjectFilter",
+         "controller": 1,
+         "types_all": 4
+        },
+        "text": "attach to target creature you control"
+       }
+      ],
+      "keyword": "Equip",
+      "kind": 1,
+      "text": "Equip {1}",
+      "timing": 0
+     }
+    ],
+    "card_hash": "3c85d08f202e43f529476115c920947b",
+    "face": 0,
+    "face_name": "Leonin Scimitar",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Leonin Scimitar",
+    "oracle_id": "cde26d69-f3e7-4dd0-a53b-cd0ec812d717"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Leonin Scimitar",
+  "oracle_id": "cde26d69-f3e7-4dd0-a53b-cd0ec812d717"
+ },
+ {
+  "bracket": [
+   "tutor"
+  ],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 3180,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Light-Paws, Emperor's Voice",
+     "oracle_text": "Whenever an Aura you control enters, if you cast it, you may search your library for an Aura card with mana value less than or equal to that Aura and with a different name than each Aura you control, put that card onto the battlefield attached to Light-Paws, then shuffle.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Fox",
+       "Advisor"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Light-Paws, Emperor's Voice",
+   "oracle_id": "1718a442-b878-4690-b608-a013de3d79fc",
+   "scryfall_uri": "https://scryfall.com/card/neo/25/light-paws-emperors-voice?utm_source=api"
+  },
+  "card_hash": "4c3081701edad1497d5ac37cf5185fef",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 1
+          },
+          "children": [
+           {
+            "$": "Effect",
+            "kind": 59,
+            "targets": {
+             "$": "ObjectFilter",
+             "source_only": true
+            },
+            "text": "what it enters attached to"
+           }
+          ],
+          "keywords": [
+           "attached to"
+          ],
+          "kind": 23,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "targets": {
+           "$": "ObjectFilter",
+           "count": {
+            "$": "Value",
+            "constant": 1
+           },
+           "mana_value": {
+            "$": "NumericConstraint",
+            "comparison": 3,
+            "value": {
+             "$": "Value",
+             "filter": {
+              "$": "ObjectFilter",
+              "remembered": true
+             },
+             "kind": 5
+            }
+           },
+           "shares": "name",
+           "shares_none": true,
+           "shares_with": [
+            {
+             "$": "ObjectFilter",
+             "controller": 1,
+             "subtypes_all": [
+              "Aura"
+             ]
+            }
+           ],
+           "subtypes_all": [
+            "Aura"
+           ],
+           "zones": {
+            "$set": []
+           }
+          },
+          "text": "search library",
+          "zone": 2
+         }
+        ],
+        "kind": 4,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "may"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever an Aura you control enters, if you cast it, you may search your library for an Aura card with mana value less than or equal to that Aura and with a different name than each Aura you control, put that card onto the battlefield attached to this, then shuffle.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "intervening_if": {
+        "$": "Condition",
+        "filter": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "kind": 23,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "you cast it"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "controller": 1,
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "subtypes_all": [
+         "Aura"
+        ]
+       },
+       "text": "whenever something enters"
+      }
+     }
+    ],
+    "card_hash": "4c3081701edad1497d5ac37cf5185fef",
+    "face": 0,
+    "face_name": "Light-Paws, Emperor's Voice",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Light-Paws, Emperor's Voice",
+    "oracle_id": "1718a442-b878-4690-b608-a013de3d79fc"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Light-Paws, Emperor's Voice",
+  "oracle_id": "1718a442-b878-4690-b608-a013de3d79fc"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 1454,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Mantle of the Ancients",
+     "oracle_text": "Enchant creature you control\nWhen this Aura enters, return any number of target Aura and/or Equipment cards from your graveyard to the battlefield attached to enchanted creature.\nEnchanted creature gets +1/+1 for each Aura and Equipment attached to it.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Mantle of the Ancients",
+   "oracle_id": "7424560f-557f-4bc9-a3e7-eb890c73aaa3",
+   "scryfall_uri": "https://scryfall.com/card/afc/8/mantle-of-the-ancients?utm_source=api"
+  },
+  "card_hash": "d4ac0b4092ea3a06fd2f63be48a90de8",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "controller": 1,
+       "types_all": 4
+      },
+      "text": "Enchant creature you control"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "kind": 59,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "what it enters attached to"
+         }
+        ],
+        "is_targeted": true,
+        "keywords": [
+         "attached to"
+        ],
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "subtypes_any": [
+          "Aura",
+          "Equipment"
+         ],
+         "up_to": true,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return",
+        "zone": 2
+       }
+      ],
+      "kind": 2,
+      "text": "When this Aura enters, return any number of target Aura and/or Equipment cards from your graveyard to the battlefield attached to enchanted creature.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         1
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "when this enters"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "subtypes_any": [
+           "Aura",
+           "Equipment"
+          ]
+         },
+         "kind": 2
+        },
+        "amount2": {
+         "$": "Value",
+         "filter": {
+          "$": "ObjectFilter",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "subtypes_any": [
+           "Aura",
+           "Equipment"
+          ]
+         },
+         "kind": 2
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +1/+1"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature gets +1/+1 for each Aura and Equipment attached to it."
+     }
+    ],
+    "card_hash": "d4ac0b4092ea3a06fd2f63be48a90de8",
+    "face": 0,
+    "face_name": "Mantle of the Ancients",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mantle of the Ancients",
+    "oracle_id": "7424560f-557f-4bc9-a3e7-eb890c73aaa3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mantle of the Ancients",
+  "oracle_id": "7424560f-557f-4bc9-a3e7-eb890c73aaa3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 24145,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Mark of Eviction",
+     "oracle_text": "Enchant creature\nAt the beginning of your upkeep, return enchanted creature and all Auras attached to that creature to their owners' hands.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Mark of Eviction",
+   "oracle_id": "d9193641-a7f4-40d3-ac62-15015acece4e",
+   "scryfall_uri": "https://scryfall.com/card/rav/58/mark-of-eviction?utm_source=api"
+  },
+  "card_hash": "91dc27520d08b7248d8f3828cf88e1ee",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "and_all": {
+          "$": "ObjectFilter",
+          "attached_to": {
+           "$": "ObjectFilter",
+           "remembered": true
+          },
+          "subtypes_all": [
+           "Aura"
+          ]
+         },
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 2,
+      "text": "At the beginning of your upkeep, return enchanted creature and all Auras attached to that creature to their owners' hands.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         127
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "at the beginning of upkeep"
+      }
+     }
+    ],
+    "card_hash": "91dc27520d08b7248d8f3828cf88e1ee",
+    "face": 0,
+    "face_name": "Mark of Eviction",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Mark of Eviction",
+    "oracle_id": "d9193641-a7f4-40d3-ac62-15015acece4e"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Mark of Eviction",
+  "oracle_id": "d9193641-a7f4-40d3-ac62-15015acece4e"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 9,
+   "commander_legal": true,
+   "edhrec_rank": 4468,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 9,
+     "has_mana_cost": true,
+     "keywords": [
+      "Haste"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Merry, Esquire of Rohan",
+     "oracle_text": "Haste\nMerry has first strike as long as it's equipped.\nWhenever you attack with Merry and another legendary creature, draw a card.",
+     "power": "2",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Halfling",
+       "Knight"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Merry, Esquire of Rohan",
+   "oracle_id": "4dce1f49-ddad-4748-893a-e10d831ee7d7",
+   "scryfall_uri": "https://scryfall.com/card/ltr/215/merry-esquire-of-rohan?utm_source=api"
+  },
+  "card_hash": "5826b2e98ea28d4fa799e32e0a2c1b9c",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Haste",
+      "kind": 3,
+      "text": "Haste"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "duration": 0,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "first strike",
+          "kind": 3,
+          "text": "first strike"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains first strike"
+       }
+      ],
+      "kind": 3,
+      "static_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "has_attached": {
+         "$": "ObjectFilter",
+         "subtypes_any": [
+          "Equipment"
+         ]
+        },
+        "source_only": true
+       },
+       "kind": 5,
+       "text": "it is ..."
+      },
+      "text": "this has first strike as long as it's equipped."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you attack with this and another legendary creature, draw a card.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         101
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever this and others attack",
+       "trigger_if": {
+        "$": "Condition",
+        "constraint": {
+         "$": "NumericConstraint",
+         "comparison": 5,
+         "value": {
+          "$": "Value",
+          "constant": 1
+         }
+        },
+        "filter": {
+         "$": "ObjectFilter",
+         "attacking": true,
+         "other_than_source": true,
+         "supertypes_all": 2,
+         "types_all": 4
+        },
+        "kind": 2,
+        "text": "enough others attack with it"
+       }
+      }
+     }
+    ],
+    "card_hash": "5826b2e98ea28d4fa799e32e0a2c1b9c",
+    "face": 0,
+    "face_name": "Merry, Esquire of Rohan",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Merry, Esquire of Rohan",
+    "oracle_id": "4dce1f49-ddad-4748-893a-e10d831ee7d7"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Merry, Esquire of Rohan",
+  "oracle_id": "4dce1f49-ddad-4748-893a-e10d831ee7d7"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 875,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Enchant"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Rancor",
+     "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0 and has trample.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Aura"
+      ],
+      "types": 8
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Rancor",
+   "oracle_id": "9d2d6479-531c-4ce1-b52b-00e36fa63b64",
+   "scryfall_uri": "https://scryfall.com/card/2x2/156/rancor?utm_source=api"
+  },
+  "card_hash": "a7cc554a56393fc13b6568ce9e135d72",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "functions_in": {
+       "$set": [
+        2,
+        4
+       ]
+      },
+      "keyword": "Enchant",
+      "kind": 3,
+      "quality": {
+       "$": "ObjectFilter",
+       "types_all": 4
+      },
+      "text": "Enchant creature"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "children": [
+         {
+          "$": "Effect",
+          "amount": {
+           "$": "Value",
+           "constant": 2
+          },
+          "duration": 0,
+          "kind": 140,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "gets +2/+0"
+         },
+         {
+          "$": "Effect",
+          "duration": 0,
+          "granted_abilities": [
+           {
+            "$": "Ability",
+            "keyword": "trample",
+            "kind": 3,
+            "text": "trample"
+           }
+          ],
+          "kind": 143,
+          "targets": {
+           "$": "ObjectFilter",
+           "has_attached": {
+            "$": "ObjectFilter",
+            "source_only": true
+           }
+          },
+          "text": "and has trample"
+         }
+        ],
+        "kind": 0,
+        "text": "gets P/T and gains abilities"
+       }
+      ],
+      "kind": 3,
+      "text": "Enchanted creature gets +2/+0 and has trample."
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 32,
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "return to hand"
+       }
+      ],
+      "kind": 2,
+      "text": "When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         3
+        ]
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "source_only": true
+       },
+       "text": "whenever something is put into a graveyard",
+       "uses_last_known_information": true
+      }
+     }
+    ],
+    "card_hash": "a7cc554a56393fc13b6568ce9e135d72",
+    "face": 0,
+    "face_name": "Rancor",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Rancor",
+    "oracle_id": "9d2d6479-531c-4ce1-b52b-00e36fa63b64"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Rancor",
+  "oracle_id": "9d2d6479-531c-4ce1-b52b-00e36fa63b64"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 1,
+   "commander_legal": true,
+   "edhrec_rank": 3903,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 1,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 1,
+        "kind": 2,
+        "text": "{W}"
+       }
+      ]
+     },
+     "name": "Replenish",
+     "oracle_text": "Return all enchantment cards from your graveyard to the battlefield. (Auras with nothing to enchant remain in your graveyard.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Replenish",
+   "oracle_id": "523ae937-5535-490d-96ea-07f331b5e5ad",
+   "scryfall_uri": "https://scryfall.com/card/uds/15/replenish?utm_source=api"
+  },
+  "card_hash": "89bc4aabb24ca5b8867a986cdeb08edd",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 33,
+        "targets": {
+         "$": "ObjectFilter",
+         "owner": 1,
+         "types_all": 8,
+         "zones": {
+          "$set": [
+           3
+          ]
+         }
+        },
+        "text": "return",
+        "zone": 2
+       }
+      ],
+      "kind": 0,
+      "text": "Return all enchantment cards from your graveyard to the battlefield."
+     }
+    ],
+    "card_hash": "89bc4aabb24ca5b8867a986cdeb08edd",
+    "face": 0,
+    "face_name": "Replenish",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Replenish",
+    "oracle_id": "523ae937-5535-490d-96ea-07f331b5e5ad"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Replenish",
+  "oracle_id": "523ae937-5535-490d-96ea-07f331b5e5ad"
+ }
+]

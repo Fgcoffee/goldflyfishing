@@ -50,13 +50,22 @@
    "abilities": [
     {
      "$": "Ability",
-     "kind": 3,
+     "kind": 0,
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "prevent-all-damage",
-       "text": "Prevent all damage that would be dealt this turn to creatures you control."
+       "kind": 55,
+       "targets": {
+        "$": "ObjectFilter",
+        "types_all": 4,
+        "controller": 1
+       },
+       "amount": {
+        "$": "Value",
+        "constant": -1
+       },
+       "duration": 1,
+       "text": "prevent damage"
       }
      ],
      "text": "Prevent all damage that would be dealt this turn to creatures you control."

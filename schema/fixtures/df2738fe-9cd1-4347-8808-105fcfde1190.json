@@ -60,9 +60,27 @@
      "effects": [
       {
        "$": "Effect",
-       "kind": 998,
-       "rule": "next-time-this-turn",
-       "text": "The next time a red source of your choice would deal damage to you this turn, prevent that damage."
+       "kind": 55,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "amount": {
+        "$": "Value",
+        "constant": -1
+       },
+       "duration": 1,
+       "damage_source": {
+        "$": "ObjectFilter",
+        "colors_any": 8,
+        "zones": {
+         "$set": []
+        }
+       },
+       "keywords": [
+        "next time",
+        "source of your choice"
+       ],
+       "text": "prevent damage"
       }
      ],
      "text": "{1}: The next time a red source of your choice would deal damage to you this turn, prevent that damage.",

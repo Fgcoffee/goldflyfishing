@@ -1856,8 +1856,8 @@ def _opens_with_a_back_reference(effects) -> bool:
     """Whether the first thing an ability acts on is "whatever was just
     referred to" - which, first thing in a resolution, is nothing."""
     for effect in effects:
-        for node in effect.walk():
-            if node.children or node.otherwise:
+        for node in _standing_nodes(effect):
+            if (node.children or node.otherwise) and node.kind is not EffectKind.PREVENT_DAMAGE:
                 continue
             return node.targets is not None and node.targets.remembered
     return False
@@ -3311,10 +3311,17 @@ def _lift_static_condition(body):
             text=f"{node.condition.text} and {inner.text}",
         )
         return both, parts
-    if not all(part.kind in CONTINUOUS_KINDS | _STANDING_KINDS for part in parts):
+    standing_too = CONTINUOUS_KINDS | _STANDING_KINDS
+    if not any(part.kind in standing_too for part in parts):
+        return ALWAYS, body
+    # "..., prevent all combat damage it would deal *and it has defender*": a replacement or prevention
+    # effect is read with the ability's condition too (``replacement.ts``), and the rest only with that.
+    if not all(part.kind in standing_too or part.kind in _INSTEAD_KINDS for part in parts):
         return ALWAYS, body
     return node.condition, parts
 
+
+_INSTEAD_KINDS = frozenset({EffectKind.REPLACEMENT, EffectKind.PREVENT_DAMAGE})
 
 #: More of what a static ability may say, which the engine reads off the
 #: ability with its condition.
@@ -3994,6 +4001,15 @@ _KINDS_A_STATIC_HOLDS = frozenset(
 _AS_IT_ENTERS = re.compile(r"\bas (?:this|it|he|she|they)\b[^.,]*\benters?\b", re.IGNORECASE)
 
 
+def _standing_nodes(effect: Effect):
+    """``effect.walk()`` without what a prevention effect does besides, which
+    happens with the damage it prevents (CR 615.5)."""
+    yield effect
+    if effect.kind is not EffectKind.PREVENT_DAMAGE:
+        for child in (*effect.children, *effect.otherwise):
+            yield from _standing_nodes(child)
+
+
 def _static_that_acts(ability: Ability) -> Ability:
     """"Destroy target token" read as a static ability of its own: a bullet
     of "When this enters, choose any number ..." whose heading didn't read
@@ -4012,6 +4028,7 @@ def _static_that_acts(ability: Ability) -> Ability:
     nodes = [node for effect in ability.effects for node in effect.walk()]
     if any(node.kind is EffectKind.DUMMY for node in nodes) or _AS_IT_ENTERS.search(ability.text):
         return ability
+    nodes = [node for effect in ability.effects for node in _standing_nodes(effect)]
     if ability.static_condition is not None and ability.static_condition.kind is ConditionKind.WORD_WAS_CHOSEN:
         return ability  # "\u2022 Khans - ...": an ability it has (``_anchored_line``)
     if not ability.text.startswith("•") and not any(
@@ -4081,6 +4098,14 @@ def _it_in_a_static(effects):
             effect = replace(effect, targets=about)
         elif effect.targets is not None and not effect.targets.remembered:
             about = effect.targets
+        if effect.kind is EffectKind.CONDITIONAL and about is None and effect.condition is not None:
+            # "As long as this creature has an ice counter on it, prevent all combat damage *it* would deal"
+            asked = effect.condition.filter
+            about = asked if asked is not None and asked.source_only else None
+        if effect.kind is EffectKind.PREVENT_DAMAGE:
+            if effect.damage_source == it and about is not None:
+                effect = replace(effect, damage_source=about)
+            return effect  # "on that creature": the one that would be dealt it (CR 615.5)
         kids = tuple(visit(child) for child in effect.children)
         return replace(effect, children=kids) if any(a is not b for a, b in zip(kids, effect.children)) else effect
 

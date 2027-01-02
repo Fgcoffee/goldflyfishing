@@ -642,7 +642,13 @@ def _self_or_attached(stream: Stream) -> ObjectFilter | None:
         # Soulbond (CR 702.95b): this creature and the one it's paired with.
         return ObjectFilter(in_pair_with_source=True)
 
+    how = stream.peek().lower
     if stream.accept("enchanted", "equipped", "fortified"):
+        if stream.done or stream.peek().text in (".", ",", ";"):
+            # "If it's equipped," "as long as it's enchanted.": what it is,
+            # by anything (CR 301.5, 303.4), not by this object.
+            by = {"enchanted": "Aura", "equipped": "Equipment", "fortified": "Fortification"}[how]
+            return ObjectFilter(has_attached=ObjectFilter(subtypes_any=(by,)))
         # "Equipped creature" is the permanent this Equipment is attached
         # *to* - which, from that permanent's point of view, is the one with
         # this Equipment among its attachments.
@@ -708,7 +714,12 @@ def parse_target(stream: Stream) -> tuple[ObjectFilter | None, bool]:
     spec = parse_object_filter(stream)
     if spec is not None:
         if targeted:
+            if spec.attached_to is not None and spec.attached_to.remembered:
+                stream.reset(mark)
+                return None, False  # "target Equipment attached to that creature": chosen before "that creature" is known
             spec = _that_targets(stream, _and_all_others(stream, _targets_together(stream, spec)))
+        elif spec.has_attached is not None or spec.source_only or spec.remembered:
+            spec = _and_all_others(stream, spec)  # "enchanted creature and all Auras attached to it"
         # "Up to two target creatures *each* get +1/+1": what all of them do.
         if (spec.count is not None or spec.up_to) and stream.at("each") and stream.peek(1).lower in _PLURAL_VERBS:
             stream.next()
@@ -852,7 +863,8 @@ def _and_all_others(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
         others = parse_object_filter(stream)
     finally:
         stream.beside_a_target = False
-    if others is None or others.shares_none or not any(o.remembered for o in others.shares_with):
+    of_it = others is not None and others.attached_to is not None and others.attached_to.remembered
+    if others is None or others.shares_none or not (of_it or any(o.remembered for o in others.shares_with)):
         stream.reset(mark)
         return spec
     return replace(spec, and_all=replace(others, other_than_source=False, count=None, up_to=False))
@@ -1909,13 +1921,20 @@ def _zone(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
     # of which matches. Only where the second zone word ends the phrase -
     # "from your graveyard or exile target creature" is a second instruction
     # whose verb happens to name a zone.
+    # A hand or a graveyard is never a verb: "from your hand or graveyard onto
+    # the battlefield", "... and/or graveyard", "or from the command zone".
     look = stream.mark()
+    both = stream.accept("and")
     if stream.accept("or"):
+        again = stream.accept("from")
         other = parse_zone(stream)
-        if other is not None and (stream.done or stream.peek().text in (".", ",", ";")):
+        ends = stream.done or stream.peek().text in (".", ",", ";")
+        if other is not None and (ends or other in (Zone.HAND, Zone.GRAVEYARD) or (again and other is Zone.COMMAND)):
             zones.add(other)
         else:
             stream.reset(look)
+    elif both:
+        stream.reset(look)
     spec = replace(spec, zones=frozenset(zones))
     if owner is not None:
         spec = replace(spec, owner=owner)
@@ -2008,7 +2027,7 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
             continue
 
         if stream.accept_phrase("with mana value"):
-            constraint = _comparison(stream)
+            constraint = _no_more_than_that(stream) or _comparison(stream)
             if constraint is None:
                 stream.reset(mark)
                 return spec
@@ -2181,6 +2200,19 @@ def _constraints(stream: Stream, spec: ObjectFilter) -> ObjectFilter:
 
         stream.reset(mark)
         return spec
+
+
+def _no_more_than_that(stream: Stream) -> NumericConstraint | None:
+    """"with mana value less than or equal to *that Aura*" (Light-Paws): the
+    mana value of the one just named, without saying so."""
+    mark = stream.mark()
+    if stream.accept_phrase("less than or equal to that"):
+        word = stream.next().lower
+        if (word in _SPOKEN_OF or word in ("aura", "equipment")) and (stream.done or stream.at("and") or stream.peek().text in (",", ".")):
+            stream.accept("and")
+            return NumericConstraint(Comparison.LE, Value(kind=ValueKind.MANA_VALUE, filter=ObjectFilter(remembered=True)))
+    stream.reset(mark)
+    return None
 
 
 def _other_than_this(stream: Stream) -> bool:
@@ -2773,8 +2805,9 @@ def _amount_this_way(stream: Stream) -> Value | None:
     """
     from ..rules.kernel.events import EventKind
     from .payments import paid_this_way
+    from .prevention import damage_prevented
 
-    paid = paid_this_way(stream)
+    paid = paid_this_way(stream) or damage_prevented(stream)
     if paid is not None:
         return paid
     mark = stream.mark()
@@ -3814,6 +3847,7 @@ def parse_for_each(stream: Stream) -> Value | None:
     control" puts the target in between. The clause layer applies it.
     """
     from .counter_moves import removed_this_way
+    from .prevention import damage_prevented
 
     mark = stream.mark()
     if not stream.accept_phrase("for each"):
@@ -3823,7 +3857,7 @@ def parse_for_each(stream: Stream) -> Value | None:
     # same count over the same set.
     stream.accept("of")
 
-    theirs = _players_counters(stream) or removed_this_way(stream)
+    theirs = _players_counters(stream) or removed_this_way(stream) or damage_prevented(stream)
     if theirs is not None:
         return theirs
     look = stream.mark()

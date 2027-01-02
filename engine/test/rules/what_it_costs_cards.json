@@ -4734,9 +4734,66 @@
       "effects": [
        {
         "$": "Effect",
-        "kind": 998,
-        "rule": "attached-object-static",
-        "text": "Enchanted creature gets +2/+2 for each Aura and Equipment attached to it."
+        "amount": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 2
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attached_to": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "subtypes_any": [
+             "Aura",
+             "Equipment"
+            ]
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "amount2": {
+         "$": "Value",
+         "kind": 12,
+         "operands": [
+          {
+           "$": "Value",
+           "constant": 2
+          },
+          {
+           "$": "Value",
+           "filter": {
+            "$": "ObjectFilter",
+            "attached_to": {
+             "$": "ObjectFilter",
+             "remembered": true
+            },
+            "subtypes_any": [
+             "Aura",
+             "Equipment"
+            ]
+           },
+           "kind": 2
+          }
+         ]
+        },
+        "duration": 0,
+        "kind": 140,
+        "targets": {
+         "$": "ObjectFilter",
+         "has_attached": {
+          "$": "ObjectFilter",
+          "source_only": true
+         }
+        },
+        "text": "gets +2/+2"
        }
       ],
       "kind": 3,

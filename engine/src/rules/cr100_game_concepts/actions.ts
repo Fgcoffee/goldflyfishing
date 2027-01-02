@@ -19,6 +19,7 @@ import { addCounters as putCounters, counterCount, isLive, isPermanent, objectTe
 import { allocateTimestamp, NO_OBJECT, NO_PLAYER, type ObjectId, type PlayerId } from "../../kernel/ids";
 import { shuffle } from "../../kernel/random";
 import { emit } from "../emit";
+import { allAtOnce } from "../cr600_spells_and_abilities/prevention";
 import { replacementHooks } from "../cr600_spells_and_abilities/replacement_hooks";
 import { printedCharacteristics } from "../cr600_spells_and_abilities/layers";
 import { Act, canBeSacrificed, canGetCounter, canHaveCounter, prohibited, restrictionText } from "../cr500_turn_structure/restrictions";
@@ -470,7 +471,11 @@ export interface DamageOptions {
  * destroyed here: lethal damage kills through the SBAs (CR 704.5g). Zero or
  * less deals none (CR 120.8, 107.1b). Returns how much was dealt.
  */
-export function dealDamage(game: Game, targetIn: GameObject | PlayerId, amountIn: number, options: DamageOptions = {}): number {
+export function dealDamage(game: Game, target: GameObject | PlayerId, amount: number, options: DamageOptions = {}): number {
+  return allAtOnce(game, () => dealIt(game, target, amount, options));
+}
+
+function dealIt(game: Game, targetIn: GameObject | PlayerId, amountIn: number, options: DamageOptions): number {
   let amount = amountIn;
   let target = targetIn;
   const source = options.source ?? NO_OBJECT;

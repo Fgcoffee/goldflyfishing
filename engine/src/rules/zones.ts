@@ -53,6 +53,8 @@ export interface MoveOptions {
   by?: ObjectId;
   /** Done to the new permanent as part of entering, before anything sees it enter (an Aura enters attached, CR 303.4). */
   asItEnters?: (permanent: GameObject) => void;
+  /** "... onto the battlefield attached to that creature": what an Aura or Equipment enters on, as target ids (CR 303.4i, 301.5e). */
+  onto?: readonly number[];
 }
 
 /** Alternative costs whose spells are exiled as they leave the stack. */
@@ -171,7 +173,9 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
   // CR 303.4f-g: an Aura entering other than as a resolving Aura spell.
   const auraEntersUnattached =
     toZone === Zone.BATTLEFIELD && fromZone !== Zone.STACK && !arrivesFaceDown && hooks.auraGovernsEntry(game, obj);
-  if (auraEntersUnattached && hooks.auraLegalHosts(game, obj, toPlayer ?? owner).length === 0) {
+  const hostsFor = (aura: GameObject, pid: PlayerId): number[] =>
+    hooks.auraLegalHosts(game, aura, pid).filter((id) => options.onto === undefined || options.onto.includes(id));
+  if (auraEntersUnattached && hostsFor(obj, toPlayer ?? owner).length === 0) {
     showFace(frontFace);
     return obj;
   }
@@ -280,7 +284,8 @@ export function moveObject(game: Game, obj: GameObject, toZoneIn: Zone, options:
 
   invalidateAllCharacteristics(game);
   if (onBattlefield) options.asItEnters?.(created);
-  if (auraEntersUnattached) hooks.auraAttachAsItEnters(game, created, hooks.auraLegalHosts(game, created, created.controller));
+  if (auraEntersUnattached) hooks.auraAttachAsItEnters(game, created, hostsFor(created, created.controller));
+  else if (onBattlefield && options.onto !== undefined) hooks.attachedAsItEnters(game, created, options.onto);
   // CR 122.6, 614.1c: entering with counters is having them put on it.
   for (const [counter, amount] of entering) addCounters(game, created, counter, amount, { source: created.id });
   // CR 406.7: exile to exile is not a zone change.

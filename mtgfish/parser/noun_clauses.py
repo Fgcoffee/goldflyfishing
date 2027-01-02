@@ -21,7 +21,7 @@ _ANYWHERE: frozenset[Zone] = frozenset()
 
 
 def more_said(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
-    for reader in (_parity, _power_or_toughness, _x_in_cost, _attached_to_it, _but_dont_own, _that_is_a, _whose_it_is, _no_counters):
+    for reader in (_parity, _power_or_toughness, _x_in_cost, _attached_to_it, _attached_to, _with_one_attached, _named_differently, _but_dont_own, _that_is_a, _whose_it_is, _no_counters):
         mark = stream.mark()
         found = reader(stream, spec)
         if found is not None:
@@ -91,6 +91,54 @@ def _attached_to_it(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
     if len(attached) > 1:
         return None if spec.any_of else replace(spec, any_of=attached)
     return None if spec.has_attached is not None else replace(spec, has_attached=kinds[0])
+
+
+def _attached_to(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
+    """"each Equipment *attached to it*", "an Aura *attached to this*", "target
+    Aura *that's attached to a creature you control*" (CR 301.5, 303.4)."""
+    from .nouns import parse_object_filter
+
+    if spec.attached_to is not None or spec.remembered or spec.source_only or spec.zones not in (frozenset(), frozenset({Zone.BATTLEFIELD})):
+        return None
+    stream.accept("that's") or stream.accept_phrase("that are") or stream.accept_phrase("that is")
+    if not stream.accept_phrase("attached to"):
+        return None
+    if stream.accept("it", "them"):
+        host = ObjectFilter(remembered=True)
+    elif stream.at("target", "another", "up", "one", "any"):
+        return None  # a choice of its own
+    else:
+        host = parse_object_filter(stream)
+    if host is None or host.includes_players or host.up_to or host.trigger_source:
+        return None
+    if stream.at_phrase("other than"):
+        return None  # "... other than this" in a granted ability: the granting Aura, which can't be said
+    return replace(spec, attached_to=replace(host, count=None))
+
+
+def _with_one_attached(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
+    """"a creature *with a legendary Equipment attached to it*", "enchant
+    creature *with another Aura attached to it*"."""
+    from .nouns import parse_object_filter
+
+    if spec.has_attached is not None or not stream.accept("with") or not stream.at("a", "an", "another"):
+        return None
+    on_it = parse_object_filter(stream)
+    if on_it is None or on_it.attached_to != ObjectFilter(remembered=True):
+        return None
+    return replace(spec, has_attached=replace(on_it, attached_to=None, count=None))
+
+
+def _named_differently(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
+    """"an Aura card *with a different name than each Aura you control*" (CR 201.2a)."""
+    from .nouns import parse_object_filter
+
+    if spec.shares or not stream.accept_phrase("with a different name than each"):
+        return None
+    other = parse_object_filter(stream)
+    if other is None or other.count is not None:
+        return None
+    return replace(spec, shares="name", shares_with=(other,), shares_none=True)
 
 
 def _but_dont_own(stream: Stream, spec: ObjectFilter) -> ObjectFilter | None:
