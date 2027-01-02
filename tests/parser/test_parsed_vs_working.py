@@ -112,12 +112,12 @@ def test_a_trigger_read_only_partly_is_approximate(card_db):
 
 
 def test_an_unread_trigger_keeps_an_outline_that_never_fires(card_db):
-    """Kutzil: the trigger can't be read, the body can. The outline watches
+    """Wedding Ring: the trigger can't be read, the body can. The outline watches
     no event (never fires) and waits on its unread-trigger-* placeholder."""
-    _, ability = _ability(card_db, "Kutzil, Malamet Exemplar", "Whenever one or more")
+    _, ability = _ability(card_db, "Wedding Ring", "Whenever an opponent who")
     assert ability.kind is AbilityKind.TRIGGERED and not ability.trigger.event_kinds
     first, *body = ability.effects
-    assert first.kind is EffectKind.DUMMY and first.rule == "unread-trigger-one-or-more"
+    assert first.kind is EffectKind.DUMMY and first.rule == "unread-trigger-an-opponent-who"
     assert [e.kind for e in body] == [EffectKind.DRAW]
     assert parsed(ability) and not understood(ability) and not working(ability)
 

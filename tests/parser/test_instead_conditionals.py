@@ -69,9 +69,6 @@ def test_court_of_ire_triggered_it_deals_more_instead(card_db):
 @pytest.mark.parametrize(
     "name",
     [
-        # "If that land is a Mountain": the land isn't the damage's target,
-        # which the conditional holding the target would make "that".
-        "Akoum Hellkite",
         # "gets -4/-4 instead": no duration, so read as written it'd last forever.
         "Festering Newt",
         # "X plus 2 damage": the amount isn't read.

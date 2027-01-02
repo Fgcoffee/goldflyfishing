@@ -381,16 +381,12 @@ def test_if_instead_replaces_the_effect_before_it():
     assert only.children[0].amount.constant == 3 and only.otherwise[0].amount.constant == 2
 
 
-@pytest.mark.parametrize("text", [
-    # ("that creature" as the first effect's target reads now: the
-    # conditional holds the target, test_choose_the_target_then_the_branch.)
-    # Different kinds of effect after more than one instruction: what
-    # "instead" replaces isn't plain. (After a single instruction it is that
-    # one: Withering Curse, tests/parser/test_instead_conditionals.py.)
-    "Draw a card. Scry 1. If you control a Forest, create a 1/1 white Spirit creature token instead.",
-])
-def test_if_instead_is_left_unread_when_it_refers_back(text):
-    assert parse_effects(Stream.of(text)) is None
+def test_if_instead_is_of_the_sentence_before():
+    """"... Scry 1. If you control a Forest, create ... instead": of a
+    different kind, and the instructions before that one are followed."""
+    first, either = parse_effects(Stream.of("Draw a card. Scry 1. If you control a Forest, create a 1/1 white Spirit creature token instead."))
+    assert first.kind is EffectKind.DRAW and either.kind is EffectKind.CONDITIONAL
+    assert [e.kind for e in either.children] == [EffectKind.CREATE_TOKEN] and [e.kind for e in either.otherwise] == [EffectKind.SCRY]
 
 
 @pytest.mark.parametrize("word, subtype", [("equipped", "Equipment"), ("enchanted", "Aura")])
@@ -1415,7 +1411,7 @@ def test_when_and_whenever_is_two_alternatives(card_db, name):
     assert not _unread(ability) and len(ability.trigger.alternatives) == 2
 
 
-@pytest.mark.parametrize("name, kind", [("Fight or Flight", "piles-choose-attackers"), ("Bogardan Hellkite", "divided-damage")])
+@pytest.mark.parametrize("name, kind", [("Bogardan Hellkite", "divided-damage")])
 def test_a_known_body_keeps_its_trigger(card_db, name, kind):
     """A trigger that reads whole, with a body in a known shape the engine
     can't do yet: that kind for the body, the trigger kept."""

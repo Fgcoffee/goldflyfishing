@@ -110,11 +110,14 @@ def test_the_rest_without_a_pile_is_refused():
     assert not pile_references_ok(effects)
 
 
-def test_the_rest_on_one_branch_of_if_you_dont_is_refused(card_db):
+def test_the_rest_after_if_you_dont_is_of_either(card_db):
+    """"You may put a land card from among them onto the battlefield tapped. If
+    you don't, put a card from among them into your hand. Put the rest ...\""""
     card = card_db.lookup("Planar Genesis")
     if card is None:
         pytest.skip("not in pool")
-    assert not parse_card(card).fully_parsed
+    (ability,) = parse_card(card).faces[0].abilities
+    assert [e.kind for e in ability.effects] == [EffectKind.LOOK_AT_TOP, EffectKind.OPTIONAL, EffectKind.IF_YOU_DONT, EffectKind.PUT_ON_LIBRARY]
 
 
 @pytest.mark.parametrize(

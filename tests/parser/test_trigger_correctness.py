@@ -103,7 +103,6 @@ def test_a_single_subject_is_not_batched(text):
     "text",
     [
         "Whenever two or more creatures attack, draw a card.",
-        "Whenever one or more players discard one or more cards, draw a card.",
         "Whenever an opponent attacks one or more planeswalkers you control, draw a card.",
     ],
 )
