@@ -305,7 +305,7 @@ export function activateAbility(game: Game, playerId: PlayerId, act: Action): Ga
   if (flag(ability.unparsed)) throw new CastError("ability could not be understood");
   const refusal = activationRefusal(game, playerId, source, ability);
   if (refusal !== null) throw new CastError(refusal);
-  if (activationLimitReached(source, ability, act.abilityIndex)) {
+  if (activationLimitReached(game, source, ability, act.abilityIndex)) {
     throw new CastError("that ability has already been activated as often as it may be");
   }
   // CR 107.3a, 601.2b: X is announced first; with no X a stray value is ignored.
@@ -359,7 +359,7 @@ function activate(game: Game, playerId: PlayerId, act: Action, source: GameObjec
   // A fresh record per activation.
   source.costPaidObjects = [];
   payActivation(game, source, ability, xValue, targets);
-  recordActivation(source, ability, act.abilityIndex);
+  recordActivation(game, source, ability, act.abilityIndex, playerId);
   noteChosenModes(game, source.id, effects, chosenModes);
 
   if (flag(ability.is_mana_ability)) {

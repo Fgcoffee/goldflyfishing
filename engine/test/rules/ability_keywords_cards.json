@@ -1,0 +1,1633 @@
+[
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 505,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Birgi, God of Storytelling",
+     "oracle_text": "Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.\nCreatures you control can boast twice during each of your turns rather than once.",
+     "power": "3",
+     "produced_mana": [
+      "R"
+     ],
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "God"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    },
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 4,
+        "kind": 0,
+        "text": "{4}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Harnfel, Horn of Bounty",
+     "oracle_text": "Discard a card: Exile the top two cards of your library. You may play those cards this turn.",
+     "produced_mana": [
+      "R"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "supertypes": 2,
+      "types": 1
+     }
+    }
+   ],
+   "layout": 4,
+   "mana_value": 3,
+   "name": "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+   "oracle_id": "fb81e4d3-1d8c-4779-be62-87cf49277e51",
+   "scryfall_uri": "https://scryfall.com/card/khm/123/birgi-god-of-storytelling-harnfel-horn-of-bounty?utm_source=api"
+  },
+  "card_hash": "b983dc27c76273856740653ea0475909",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 8,
+        "duration": 1,
+        "kind": 120,
+        "mana_produced": [
+         "{R}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {R}"
+       }
+      ],
+      "kind": 2,
+      "text": "Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.",
+      "trigger": {
+       "$": "TriggerCondition",
+       "event_kinds": {
+        "$set": [
+         20
+        ]
+       },
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "subject": {
+        "$": "ObjectFilter",
+        "count": {
+         "$": "Value",
+         "constant": 1
+        },
+        "is_ability": false,
+        "zones": {
+         "$set": [
+          4
+         ]
+        }
+       },
+       "text": "whenever a player casts a spell"
+      }
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "boast-twice",
+        "text": "Creatures you control can boast twice during each of your turns rather than once."
+       }
+      ],
+      "kind": 3,
+      "text": "Creatures you control can boast twice during each of your turns rather than once."
+     }
+    ],
+    "card_hash": "b983dc27c76273856740653ea0475909",
+    "face": 0,
+    "face_name": "Birgi, God of Storytelling",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+    "oracle_id": "fb81e4d3-1d8c-4779-be62-87cf49277e51"
+   },
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "zones": {
+           "$set": []
+          }
+         },
+         "kind": 11,
+         "text": "discard"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 30,
+        "targets": {
+         "$": "ObjectFilter",
+         "count": {
+          "$": "Value",
+          "constant": 2
+         },
+         "from_top": 2,
+         "owner": 1,
+         "zones": {
+          "$set": [
+           0
+          ]
+         }
+        },
+        "text": "exile"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "kind": 151,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "restrictions": [
+         {
+          "$": "Restriction",
+          "act": 1,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may play from elsewhere"
+         },
+         {
+          "$": "Restriction",
+          "act": 0,
+          "players": {
+           "$": "PlayerFilter"
+          },
+          "text": "may play from elsewhere"
+         }
+        ],
+        "targets": {
+         "$": "ObjectFilter",
+         "remembered": true
+        },
+        "text": "may play from elsewhere"
+       }
+      ],
+      "kind": 1,
+      "text": "Discard a card: Exile the top two cards of your library. You may play those cards this turn."
+     }
+    ],
+    "card_hash": "b983dc27c76273856740653ea0475909",
+    "face": 1,
+    "face_name": "Harnfel, Horn of Bounty",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+    "oracle_id": "fb81e4d3-1d8c-4779-be62-87cf49277e51"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+  "oracle_id": "fb81e4d3-1d8c-4779-be62-87cf49277e51"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 16779,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Exhaust"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Elvish Refueler",
+     "oracle_text": "During your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as though they haven't been activated.\nExhaust — {1}{G}: Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Elvish Refueler",
+   "oracle_id": "4b62f9fe-e3f4-4a21-aa6b-4dbd411d0c44",
+   "scryfall_uri": "https://scryfall.com/card/dft/161/elvish-refueler?utm_source=api"
+  },
+  "card_hash": "58a8478b2b75e0203cf8f1111a30b0b3",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "exhaust-again",
+        "text": "During your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as though they haven't been activated."
+       }
+      ],
+      "kind": 3,
+      "text": "During your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as though they haven't been activated."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 1,
+            "kind": 0,
+            "text": "{1}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 16,
+            "kind": 2,
+            "text": "{G}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "only_once": true,
+      "text": "Exhaust - {1}{G}: Put a +1/+1 counter on this creature."
+     }
+    ],
+    "card_hash": "58a8478b2b75e0203cf8f1111a30b0b3",
+    "face": 0,
+    "face_name": "Elvish Refueler",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Elvish Refueler",
+    "oracle_id": "4b62f9fe-e3f4-4a21-aa6b-4dbd411d0c44"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Elvish Refueler",
+  "oracle_id": "4b62f9fe-e3f4-4a21-aa6b-4dbd411d0c44"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 14362,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Boast"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Fearless Liberator",
+     "oracle_text": "Boast — {2}{R}: Create a 2/1 red Dwarf Berserker creature token. (Activate only if this creature attacked this turn and only once each turn.)",
+     "power": "2",
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Dwarf",
+       "Berserker"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Fearless Liberator",
+   "oracle_id": "b0b93253-6432-401e-9a01-94c41fb72c10",
+   "scryfall_uri": "https://scryfall.com/card/khm/135/fearless-liberator?utm_source=api"
+  },
+  "card_hash": "0f4308ceea35f71e953c5cebc557e3c2",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "activation_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 5,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "filter": {
+        "$": "ObjectFilter",
+        "attacked_this_turn": true,
+        "source_only": true
+       },
+       "kind": 5,
+       "text": "it entered or attacked this turn"
+      },
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "colors": 8,
+         "power": {
+          "$": "Value",
+          "constant": 2
+         },
+         "subtypes": [
+          "Dwarf",
+          "Berserker"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 1
+         }
+        }
+       }
+      ],
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "Boast - {2}{R}: Create a 2/1 red Dwarf Berserker creature token."
+     }
+    ],
+    "card_hash": "0f4308ceea35f71e953c5cebc557e3c2",
+    "face": 0,
+    "face_name": "Fearless Liberator",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Fearless Liberator",
+    "oracle_id": "b0b93253-6432-401e-9a01-94c41fb72c10"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Fearless Liberator",
+  "oracle_id": "b0b93253-6432-401e-9a01-94c41fb72c10"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 19182,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Max speed",
+      "Trample",
+      "Start your engines!"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Goblin Surveyor",
+     "oracle_text": "Trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nMax speed — {3}, Exile this card from your graveyard: Draw a card.",
+     "power": "3",
+     "toughness": "2",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Goblin",
+       "Scout"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Goblin Surveyor",
+   "oracle_id": "237758f3-84b2-4e5b-a2c7-b28c893e2790",
+   "scryfall_uri": "https://scryfall.com/card/dft/131/goblin-surveyor?utm_source=api"
+  },
+  "card_hash": "f7dbd2ee3bb207f5887378c0a9999a85",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Trample",
+      "kind": 3,
+      "text": "Trample"
+     },
+     {
+      "$": "Ability",
+      "keyword": "Start your engines!",
+      "kind": 3,
+      "text": "Start your engines!"
+     },
+     {
+      "$": "Ability",
+      "activation_condition": {
+       "$": "Condition",
+       "kind": 16,
+       "text": "at max speed"
+      },
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 3,
+            "kind": 0,
+            "text": "{3}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 12,
+         "text": "exile this"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "draw"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        3
+       ]
+      },
+      "kind": 1,
+      "text": "{3}, Exile this card from your graveyard: Draw a card."
+     }
+    ],
+    "card_hash": "f7dbd2ee3bb207f5887378c0a9999a85",
+    "face": 0,
+    "face_name": "Goblin Surveyor",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Goblin Surveyor",
+    "oracle_id": "237758f3-84b2-4e5b-a2c7-b28c893e2790"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Goblin Surveyor",
+  "oracle_id": "237758f3-84b2-4e5b-a2c7-b28c893e2790"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 29488,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Hill Giant",
+     "oracle_text": "",
+     "power": "3",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Giant"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 4,
+   "name": "Hill Giant",
+   "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+   "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+  },
+  "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "5d9f173bf4c7fdf5c64d9d113bb519d3",
+    "face": 0,
+    "face_name": "Hill Giant",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Hill Giant",
+    "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Hill Giant",
+  "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": false,
+     "mana_cost": {
+      "$": "ManaCost"
+     },
+     "name": "Island",
+     "oracle_text": "({T}: Add {U}.)",
+     "produced_mana": [
+      "U"
+     ],
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Island"
+      ],
+      "supertypes": 1,
+      "types": 16
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 0,
+   "name": "Island",
+   "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+   "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+  },
+  "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+  "faces": [
+   {
+    "abilities": [],
+    "card_hash": "b352a3c8d6e72f8aa5408d035e4e9211",
+    "face": 0,
+    "face_name": "Island",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Island",
+    "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Island",
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 54,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Llanowar Elves",
+     "oracle_text": "{T}: Add {G}.",
+     "power": "1",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "1",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Elf",
+       "Druid"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 1,
+   "name": "Llanowar Elves",
+   "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+   "scryfall_uri": "https://scryfall.com/card/fdn/227/llanowar-elves?utm_source=api"
+  },
+  "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 1,
+         "text": "{T}"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "text": "{T}: Add {G}."
+     }
+    ],
+    "card_hash": "6a062a94c65db7f2c17551d5a59f2b52",
+    "face": 0,
+    "face_name": "Llanowar Elves",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Llanowar Elves",
+    "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Llanowar Elves",
+  "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 26847,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Exhaust"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 2,
+        "kind": 0,
+        "text": "{2}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Pacesetter Paragon",
+     "oracle_text": "Exhaust — {2}{R}: Put a +1/+1 counter on this creature. It gains double strike until end of turn. (Activate each exhaust ability only once.)",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Pilot"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Pacesetter Paragon",
+   "oracle_id": "1acb289f-fb7f-4d83-aaef-4e7b9462c593",
+   "scryfall_uri": "https://scryfall.com/card/dft/140/pacesetter-paragon?utm_source=api"
+  },
+  "card_hash": "e7e7e5fcdccf2fcc0268f57c736b0d01",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "duration": 1,
+        "granted_abilities": [
+         {
+          "$": "Ability",
+          "keyword": "double strike",
+          "kind": 3,
+          "text": "double strike"
+         }
+        ],
+        "kind": 143,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "gains double strike"
+       }
+      ],
+      "kind": 1,
+      "only_once": true,
+      "text": "Exhaust - {2}{R}: Put a +1/+1 counter on this creature. It gains double strike until end of turn."
+     }
+    ],
+    "card_hash": "e7e7e5fcdccf2fcc0268f57c736b0d01",
+    "face": 0,
+    "face_name": "Pacesetter Paragon",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Pacesetter Paragon",
+    "oracle_id": "1acb289f-fb7f-4d83-aaef-4e7b9462c593"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Pacesetter Paragon",
+  "oracle_id": "1acb289f-fb7f-4d83-aaef-4e7b9462c593"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 2,
+   "commander_legal": true,
+   "edhrec_rank": 9735,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 2,
+     "has_mana_cost": true,
+     "keywords": [
+      "Forecast"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "kind": 1,
+        "text": "{X}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 2,
+        "kind": 2,
+        "text": "{U}"
+       }
+      ]
+     },
+     "name": "Skyscribing",
+     "oracle_text": "Each player draws X cards.\nForecast — {2}{U}, Reveal this card from your hand: Each player draws a card. (Activate only during your upkeep and only once each turn.)",
+     "type_line": {
+      "$": "TypeLine",
+      "types": 128
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Skyscribing",
+   "oracle_id": "c3416e6c-ec46-410c-ab80-6e8fdb89f42d",
+   "scryfall_uri": "https://scryfall.com/card/c13/57/skyscribing?utm_source=api"
+  },
+  "card_hash": "4273f42d56e0462a5073edc4cb771df5",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "kind": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "draw"
+       }
+      ],
+      "kind": 0,
+      "text": "Each player draws X cards."
+     },
+     {
+      "$": "Ability",
+      "activation_condition": {
+       "$": "Condition",
+       "constraint": {
+        "$": "NumericConstraint",
+        "comparison": 0,
+        "value": {
+         "$": "Value",
+         "constant": 1
+        }
+       },
+       "kind": 13,
+       "players": {
+        "$": "PlayerFilter"
+       },
+       "text": "only during your upkeep"
+      },
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 2,
+            "kind": 0,
+            "text": "{2}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 2,
+            "kind": 2,
+            "text": "{U}"
+           }
+          ]
+         }
+        },
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true,
+          "zones": {
+           "$set": [
+            1
+           ]
+          }
+         },
+         "kind": 18,
+         "text": "reveal this card from your hand"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 20,
+        "players": {
+         "$": "PlayerFilter",
+         "scope": 2
+        },
+        "text": "draw"
+       }
+      ],
+      "functions_in": {
+       "$set": [
+        1
+       ]
+      },
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "Forecast - {2}{U}, Reveal this card from your hand: Each player draws a card."
+     }
+    ],
+    "card_hash": "4273f42d56e0462a5073edc4cb771df5",
+    "face": 0,
+    "face_name": "Skyscribing",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Skyscribing",
+    "oracle_id": "c3416e6c-ec46-410c-ab80-6e8fdb89f42d"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Skyscribing",
+  "oracle_id": "c3416e6c-ec46-410c-ab80-6e8fdb89f42d"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 0,
+   "commander_legal": true,
+   "edhrec_rank": 15948,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "has_mana_cost": true,
+     "keywords": [
+      "Power-up"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       }
+      ]
+     },
+     "name": "Ultron Drone",
+     "oracle_text": "Power-up — {6}: Put two +1/+1 counters on this creature and create a 2/2 colorless Robot Villain artifact creature token. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+     "power": "2",
+     "toughness": "3",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Robot",
+       "Villain"
+      ],
+      "types": 5
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 3,
+   "name": "Ultron Drone",
+   "oracle_id": "51c1f21d-1512-4885-bfdc-58790cf77d51",
+   "scryfall_uri": "https://scryfall.com/card/msh/253/ultron-drone?utm_source=api"
+  },
+  "card_hash": "2ea62209672c0cbd25ca1b5dd43604ad",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 6,
+            "kind": 0,
+            "text": "{6}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       },
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "kind": 35,
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "create token",
+        "token": {
+         "$": "TokenSpec",
+         "power": {
+          "$": "Value",
+          "constant": 2
+         },
+         "subtypes": [
+          "Robot",
+          "Villain"
+         ],
+         "toughness": {
+          "$": "Value",
+          "constant": 2
+         },
+         "types": 5
+        }
+       }
+      ],
+      "kind": 1,
+      "only_once": true,
+      "reduced_by_own_mana_cost_on_entry": true,
+      "text": "Power-up - {6}: Put two +1/+1 counters on this creature and create a 2/2 colorless Robot Villain artifact creature token."
+     }
+    ],
+    "card_hash": "2ea62209672c0cbd25ca1b5dd43604ad",
+    "face": 0,
+    "face_name": "Ultron Drone",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Ultron Drone",
+    "oracle_id": "51c1f21d-1512-4885-bfdc-58790cf77d51"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Ultron Drone",
+  "oracle_id": "51c1f21d-1512-4885-bfdc-58790cf77d51"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 16,
+   "commander_legal": true,
+   "edhrec_rank": 3601,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 16,
+     "has_mana_cost": true,
+     "keywords": [
+      "Defender"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 1,
+        "kind": 0,
+        "text": "{1}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 16,
+        "kind": 2,
+        "text": "{G}"
+       }
+      ]
+     },
+     "name": "Wall of Roots",
+     "oracle_text": "Defender\nPut a -0/-1 counter on this creature: Add {G}. Activate only once each turn.",
+     "power": "0",
+     "produced_mana": [
+      "G"
+     ],
+     "toughness": "5",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Plant",
+       "Wall"
+      ],
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 2,
+   "name": "Wall of Roots",
+   "oracle_id": "3a21a6ae-b2f2-4f0c-acfd-5f3e8d63fd2f",
+   "scryfall_uri": "https://scryfall.com/card/tdc/278/wall-of-roots?utm_source=api"
+  },
+  "card_hash": "76f14e17fbb79fedd26ee5ceaf95bd0d",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Defender",
+      "kind": 3,
+      "text": "Defender"
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "amount": {
+          "$": "Value",
+          "constant": 1
+         },
+         "counter_type": "-0/-1",
+         "filter": {
+          "$": "ObjectFilter",
+          "source_only": true
+         },
+         "kind": 33,
+         "text": "put counters"
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 1
+        },
+        "colors": 16,
+        "kind": 120,
+        "mana_produced": [
+         "{G}"
+        ],
+        "players": {
+         "$": "PlayerFilter"
+        },
+        "text": "add {G}"
+       },
+       {
+        "$": "Effect",
+        "text": "activate only ..."
+       }
+      ],
+      "is_mana_ability": true,
+      "kind": 1,
+      "once_each_turn": true,
+      "text": "Put a -0/-1 counter on this creature: Add {G}. Activate only once each turn."
+     }
+    ],
+    "card_hash": "76f14e17fbb79fedd26ee5ceaf95bd0d",
+    "face": 0,
+    "face_name": "Wall of Roots",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wall of Roots",
+    "oracle_id": "3a21a6ae-b2f2-4f0c-acfd-5f3e8d63fd2f"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wall of Roots",
+  "oracle_id": "3a21a6ae-b2f2-4f0c-acfd-5f3e8d63fd2f"
+ },
+ {
+  "bracket": [],
+  "card": {
+   "$": "CardDef",
+   "color_identity": 8,
+   "commander_legal": true,
+   "edhrec_rank": 17983,
+   "faces": [
+    {
+     "$": "FaceDef",
+     "colors": 8,
+     "has_mana_cost": true,
+     "keywords": [
+      "Flying",
+      "Power-up"
+     ],
+     "mana_cost": {
+      "$": "ManaCost",
+      "symbols": [
+       {
+        "$": "ManaSymbol",
+        "generic": 3,
+        "kind": 0,
+        "text": "{3}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       },
+       {
+        "$": "ManaSymbol",
+        "colors": 8,
+        "kind": 2,
+        "text": "{R}"
+       }
+      ]
+     },
+     "name": "Wonder Man, Hollywood Hero",
+     "oracle_text": "Flying\nEach power-up ability of permanents you control can be activated an additional time.\nPower-up — {5}{R}{R}: Put two +1/+1 counters on Wonder Man. (Activate each power-up ability only . . . once? Reduce the cost by his mana cost if he entered this turn.)",
+     "power": "4",
+     "toughness": "4",
+     "type_line": {
+      "$": "TypeLine",
+      "subtypes": [
+       "Human",
+       "Performer",
+       "Hero"
+      ],
+      "supertypes": 2,
+      "types": 4
+     }
+    }
+   ],
+   "layout": 0,
+   "mana_value": 5,
+   "name": "Wonder Man, Hollywood Hero",
+   "oracle_id": "e2c49754-711e-43b3-82f1-5376a4d99701",
+   "scryfall_uri": "https://scryfall.com/card/msh/160/wonder-man-hollywood-hero?utm_source=api"
+  },
+  "card_hash": "87341f2e09adb15ca5bd6151a7322863",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "$": "Ability",
+      "keyword": "Flying",
+      "kind": 3,
+      "text": "Flying"
+     },
+     {
+      "$": "Ability",
+      "effects": [
+       {
+        "$": "Effect",
+        "kind": 998,
+        "rule": "ability-limit-raised",
+        "text": "Each power-up ability of permanents you control can be activated an additional time."
+       }
+      ],
+      "kind": 3,
+      "text": "Each power-up ability of permanents you control can be activated an additional time."
+     },
+     {
+      "$": "Ability",
+      "cost": {
+       "$": "Cost",
+       "components": [
+        {
+         "$": "CostComponent",
+         "kind": 0,
+         "mana": {
+          "$": "ManaCost",
+          "symbols": [
+           {
+            "$": "ManaSymbol",
+            "generic": 5,
+            "kind": 0,
+            "text": "{5}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           },
+           {
+            "$": "ManaSymbol",
+            "colors": 8,
+            "kind": 2,
+            "text": "{R}"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "$": "Effect",
+        "amount": {
+         "$": "Value",
+         "constant": 2
+        },
+        "counter_type": "+1/+1",
+        "kind": 72,
+        "targets": {
+         "$": "ObjectFilter",
+         "source_only": true
+        },
+        "text": "add counters"
+       }
+      ],
+      "kind": 1,
+      "only_once": true,
+      "reduced_by_own_mana_cost_on_entry": true,
+      "text": "Power-up - {5}{R}{R}: Put two +1/+1 counters on this."
+     }
+    ],
+    "card_hash": "87341f2e09adb15ca5bd6151a7322863",
+    "face": 0,
+    "face_name": "Wonder Man, Hollywood Hero",
+    "failures": [],
+    "fully_read": true,
+    "ir_version": 2,
+    "name": "Wonder Man, Hollywood Hero",
+    "oracle_id": "e2c49754-711e-43b3-82f1-5376a4d99701"
+   }
+  ],
+  "ir_version": 2,
+  "name": "Wonder Man, Hollywood Hero",
+  "oracle_id": "e2c49754-711e-43b3-82f1-5376a4d99701"
+ }
+]

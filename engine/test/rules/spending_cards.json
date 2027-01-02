@@ -1129,6 +1129,8 @@
        }
       ],
       "kind": 1,
+      "only_once": true,
+      "reduced_by_own_mana_cost_on_entry": true,
       "text": "Power-up - {5}{U}{U}: Each player shuffles their hand and graveyard into their library, then draws seven cards. Put a +1/+1 counter on this."
      }
     ],

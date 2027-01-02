@@ -1228,18 +1228,13 @@ def _gate_on_station(ability: Ability, threshold: int) -> Ability:
         constraint=NumericConstraint.at_least(threshold),
         text=f"this has {threshold} or more charge counters on it",
     )
-    def both(written):
-        if written is None or written.is_always:
-            return gate
-        return Condition(kind=ConditionKind.AND, operands=(gate, written), text=f"{gate.text} and {written.text}")
-
     if ability.kind is AbilityKind.TRIGGERED and ability.trigger is not None:
         # It has the ability as the event happens (CR 603.2); once triggered,
         # losing the ability, or the permanent, changes nothing (CR 113.7a).
-        return replace(ability, trigger=replace(ability.trigger, trigger_if=both(ability.trigger.trigger_if)))
+        return replace(ability, trigger=replace(ability.trigger, trigger_if=_both_hold(gate, ability.trigger.trigger_if)))
     if ability.kind is AbilityKind.ACTIVATED:
         # Asked when it is activated (CR 602.5b), as "Activate only if".
-        return replace(ability, activation_condition=both(ability.activation_condition))
+        return replace(ability, activation_condition=_both_hold(gate, ability.activation_condition))
     if ability.keyword and ability.kind is AbilityKind.STATIC:
         # A keyword is had or not had: the engine asks for "flying" by name
         # and never reads a condition on the keyword itself, so a gated one
@@ -1254,7 +1249,7 @@ def _gate_on_station(ability: Ability, threshold: int) -> Ability:
             text="gains " + ability.keyword,
         )
         return Ability.static(grant, condition=gate, text=ability.text)
-    return replace(ability, static_condition=both(ability.static_condition))
+    return replace(ability, static_condition=_both_hold(gate, ability.static_condition))
 
 
 def _gate_on_max_speed(ability: Ability) -> Ability:
@@ -1284,6 +1279,9 @@ def _gate_on_max_speed(ability: Ability) -> Ability:
         return replace(
             ability, trigger=replace(ability.trigger, trigger_if=gate)
         )
+    if ability.kind is AbilityKind.ACTIVATED:
+        # Asked when it is activated (CR 602.5b), as station's is.
+        return replace(ability, activation_condition=_both_hold(gate, ability.activation_condition))
     return replace(ability, static_condition=gate)
 
 
@@ -2401,7 +2399,44 @@ def _activated(line: Line, result: ParsedFace) -> list[Ability]:
             text=line.text,
         )
 
-    return [_finish(line.text, stream, effects, result, rule="activated", build=build)]
+    def said_by_keyword(body) -> Ability:
+        return _as_the_keyword_says(cost_text, build(body))
+
+    return [_finish(line.text, stream, effects, result, rule="activated", build=said_by_keyword)]
+
+
+_ABILITY_KEYWORD = re.compile(r"\s*(Boast|Exhaust|Power-up|Forecast) -", re.IGNORECASE)
+
+
+def _as_the_keyword_says(cost_text: str, ability: Ability) -> Ability:
+    """A keyword before the cost carries rules the printed text leaves to it:
+
+    * "Boast - [Cost]: [Effect]": only if this creature attacked this turn,
+      and only once each turn (CR 702.142a);
+    * "Exhaust - ...": only once (CR 702.177a);
+    * "Power-up - ...": only once, and for this permanent's mana cost less if
+      it entered this turn (CR 702.193a-b);
+    * "Forecast - ...": from a hand, only during its owner's upkeep and only
+      once each turn (CR 702.57a-b)."""
+    found = _ABILITY_KEYWORD.match(cost_text)
+    if found is None:
+        return ability
+    word = found.group(1).lower()
+    if word == "exhaust":
+        return _dc_replace(ability, only_once=True)
+    if word == "power-up":
+        return _dc_replace(ability, only_once=True, reduced_by_own_mana_cost_on_entry=True)
+    asked = _activation_condition(
+        "Activate only if this creature attacked this turn." if word == "boast" else "Activate only during your upkeep."
+    ).condition
+    return _dc_replace(ability, once_each_turn=True, activation_condition=_both_hold(asked, ability.activation_condition))
+
+
+def _both_hold(gate, written):
+    """One condition, or both of them."""
+    if written is None or written.is_always:
+        return gate
+    return Condition(kind=ConditionKind.AND, operands=(gate, written), text=f"{gate.text} and {written.text}")
 
 
 _ACTIVATORS = re.compile(r"\s*(Any player|Only your opponents) may activate this ability(?:,? (?:but|and) only ([^.]+))?\.$")
@@ -2456,7 +2491,7 @@ def _zones_paid_from(cost, effects=()) -> frozenset[Zone]:
     for component in cost.components:
         if component.filter is None or not component.filter.source_only:
             continue
-        if component.kind is CostKind.DISCARD:
+        if component.kind in (CostKind.DISCARD, CostKind.REVEAL):
             return frozenset({Zone.HAND})
         zone = EXILE_ZONES.get(component.kind)
         if zone is not None:

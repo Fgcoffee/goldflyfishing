@@ -455,7 +455,7 @@ function activatable(game: Game, playerId: PlayerId, sorcerySpeed: boolean): Act
       if (num(ability.timing, Timing.INSTANT) === Timing.SORCERY && !sorcerySpeed) return;
       // CR 209.2, 606.3: loyalty abilities are sorcery-speed.
       if (flag(ability.is_loyalty_ability) && !sorcerySpeed) return;
-      if (activationLimitReached(obj, ability, index)) return;
+      if (activationLimitReached(game, obj, ability, index)) return;
       if (activationForbiddenByChosenName(game, obj, flag(ability.is_mana_ability))) return; // Pithing Needle (CR 602.5)
       if (!activatedBy(obj, ability, playerId, () => canPayActivation(game, obj, ability))) return;
       if (abilityIsTargeted(ability) && !abilityTargetsAvailable(game, obj, ability, playerId)) return;

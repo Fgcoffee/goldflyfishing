@@ -52,7 +52,7 @@ import { functionsHere, standingConditionHolds } from "./static_effects";
 import { monarch } from "./cr700_additional_rules/designations";
 
 /** The dummy shapes the engine carries out; the parser can report their cards as read. */
-export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-spent-rider", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "stated-replacement-effect", "mill-more-instead"]);
+export const IMPLEMENTED_DUMMIES: ReadonlySet<string> = new Set(["untap-during-others-untap-step", "may-choose-not-to-untap", "activation-cost-change", "begin-game-on-battlefield", "next-spell-rider", "mana-not-lost", "mana-spent-trigger", "mana-spent-rider", "mana-colour-limit", "protection-chosen-colour", "keyword-storm", "keyword-hideaway", "keyword-evolve", "keyword-fabricate", "keyword-annihilator", "keyword-aftermath", "keyword-eternalize", "keyword-embalm", "keyword-living-weapon", "keyword-dethrone", "keyword-harmonize", "keyword-splice", "keyword-encore", "keyword-myriad", "keyword-plot", "keyword-impending", "keyword-champion", "keyword-compleated", "create-emblem", "keyword-miracle", "keyword-devour", "keyword-backup", "keyword-sunburst", "keyword-training", "keyword-for-mirrodin", "keyword-graft", "keyword-partner-with", "keyword-recover", "max-one-blocker", "self-exile-instead-of-graveyard", "cast-only-during-declare-attackers", "can-be-your-commander", "attack-only-if-defender-controls", "must-be-blocked-if-able", "prepared", "keyword-gravestorm", "doesnt-untap-next-untap-step", "keyword-soulbond", "choose-discard-from-hand", "lure", "deck-construction-only", "becomes-creature-until-end-of-turn", "cast-only-restriction", "next-time-this-turn", "keyword-ripple", "extra-tokens-instead", "enters-with-counters", "others-enter-with-additional-counters", "spell-cost-increase", "self-shuffle-instead-of-graveyard", "legend-rule-off", "entering-doesnt-trigger", "chosen-name-cant-be-cast", "chosen-name-cant-be-activated", "nonbasic-lands-are-type", "level-band", "level-band-pt", "players-cant-search-libraries", "delayed-trigger-for-duration", "activate-as-though-haste", "draw-count-limit", "triggers-additional-time", "counter-placement-replacement", "graveyard-replacement", "would-die-instead", "spell-count-limit", "damage-cant-be-prevented", "mana-production-multiplied", "lace-colour", "prevent-all-damage", "damage-to-described-recipients", "copy-spell", "create-token-copy", "blocker-filter-restriction", "min-blockers", "block-additional-creatures", "max-attackers-blockers", "maximum-hand-size-change", "additional-land-plays", "mana-doesnt-empty", "prevent-damage-if-would-be-dealt", "gain-control", "becomes-creature-with-quoted-ability", "damage-redirect", "attack-as-though-no-defender", "pt-defined-by-count", "divided-damage", "escapes-with-counters", "attack-block-alone-restriction", "damage-to-each-of-n-targets", "attached-object-static", "coin-flip-replacement", "coin-flips-come-up-heads", "draw-more-instead", "draw-replacement", "discards-counted-cards", "action-amount-replacement", "stated-replacement-effect", "mill-more-instead", "boast-twice", "ability-limit-raised", "exhaust-again"]);
 
 const DUMMY = ir("EffectKind.DUMMY") as number;
 /**
@@ -3892,6 +3892,44 @@ export function protectionGrant(effect: Effect, colour: number, other: "" | "col
     text: `Protection from ${word}`,
   } as unknown as Ability;
   return { ...effect, kind: ir("EffectKind.GRANT_ABILITY") as never, rule: "", granted_abilities: [protection], text: `gains protection from ${word}` };
+}
+
+// -- boast-twice, ability-limit-raised, exhaust-again ------------------------------------------
+
+/** The keyword an activated ability is of: "Boast - {1}: ..." (CR 702.142a, 702.177a, 702.193a). */
+const abilityWord = (ability: Ability): string => /^(boast|exhaust|power-up) -/i.exec(String(ability.text ?? "").trim())?.[1]?.toLowerCase() ?? "";
+const LIMITS_RAISED: ReadonlySet<string> = new Set(["boast-twice", "ability-limit-raised", "exhaust-again"]);
+const exhaustedKey = (pid: PlayerId): string => `exhaust|${pid}`;
+
+/**
+ * How often an ability with "only once each turn" can be activated this turn:
+ * twice for a boast ability of a creature during its controller's turn with
+ * Birgi ("twice ... rather than once", so a second Birgi adds nothing).
+ */
+export function timesEachTurn(game: Game, source: GameObject, ability: Ability): number {
+  if (abilityWord(ability) !== "boast" || game.activePlayer !== source.controller) return 1;
+  if (!hasType(characteristicsOf(game, source), CardType.CREATURE)) return 1;
+  return permanents(game, source.controller).some((p) => dummiesOf(game, p, LIMITS_RAISED).some((e) => e.rule === "boast-twice")) ? 2 : 1;
+}
+
+/** How often an ability with "only once" can be: Wonder Man's "an additional time" for each; any number with Elvish Refueler (CR 702.177b). */
+export function timesEver(game: Game, source: GameObject, ability: Ability): number {
+  const word = abilityWord(ability);
+  if (word === "") return 1;
+  const raised = permanents(game, source.controller).flatMap((p) => dummiesOf(game, p, LIMITS_RAISED));
+  if (word === "exhaust") {
+    const again = raised.some((e) => e.rule === "exhaust-again") && game.activePlayer === source.controller && !game.turnHistory.has(exhaustedKey(source.controller));
+    return again ? Infinity : 1;
+  }
+  return 1 + raised.filter((e) => e.rule === "ability-limit-raised" && abilityOfYours(String(e.text ?? "")) === word).length;
+}
+
+/** "Each power-up ability of permanents you control can be activated an additional time." */
+const abilityOfYours = (text: string): string => /^each ([a-z-]+) ability of permanents you control can be activated an additional time\.?$/i.exec(text.trim())?.[1]?.toLowerCase() ?? "";
+
+/** "As long as you haven't activated an exhaust ability this turn" (CR 702.177b): noted as one is activated. */
+export function noteExhaust(game: Game, ability: Ability, playerId: PlayerId): void {
+  if (abilityWord(ability) === "exhaust") game.turnHistory.set(exhaustedKey(playerId), 1);
 }
 
 // -- keyword-storm ------------------------------------------------------------------------

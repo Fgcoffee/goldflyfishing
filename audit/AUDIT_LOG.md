@@ -1613,3 +1613,9 @@ Each newly working ability was read against its card. A star marks a fault that 
 - F297 (fixed): "the exiled card's **owner** manifests dread" was done by the ability's controller (Unidentified Hovership, counted since this morning; CR 701.62a).
 - F298* (fixed): after "whenever **one or more** ... attack (deal combat damage, are put into your graveyard, enter)", "they", "those creatures" and "each of them" were only the first of the batch (CR 603.2c): Hedge Shredder, Heroes in a Half Shell, Vulture, Angelic Guardian, Lightmine Field, Aloy; and today's Kambal, Profiteering Mayor, Tyvar the Bellicose, Polluted Cistern. The Python engine still keeps only the first.
 - Tokens made by "for each of them, create a token that's a copy of it" enter together (CR 608.2c), one "one or more tokens enter" trigger for all of them (Kambal).
+
+## 2 Jan 2027: limits on activated abilities
+
+- F299* (fixed): "Boast", "Exhaust", "Power-up" and "Max speed" before an activated ability's cost were dropped, so it could be activated any number of times and at any time (CR 702.142a, 702.177a, 702.178a, 702.193a). Forecast abilities now work from the hand (CR 702.57).
+- F300* (fixed): a mana ability with "activate only once each turn" was neither checked nor counted while paying for a spell, so it could pay for everything (Wall of Roots, Vivi Ornitier; about 17 cards; CR 602.5b, 605.3a).
+- New: "creatures you control can boast twice", "one additional time" and "as though they haven't been activated" (Birgi, God of Storytelling, Elvish Refueler).

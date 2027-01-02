@@ -11,7 +11,7 @@
  * checked before any mana leaves the pool, and a failure throws CastError.
  */
 
-import { activatesAsThoughHaste } from "../dummies";
+import { activatesAsThoughHaste, noteExhaust, timesEachTurn, timesEver } from "../dummies";
 import type { Ability, Cost, CostComponent } from "../../ir";
 import { CardType, Color, Zone } from "../../kernel/enums";
 import { event, EventKind } from "../../kernel/events";
@@ -716,14 +716,15 @@ const isUnparsedEffect = (e: { kind?: unknown }): boolean => num(e.kind) === UNP
 export const LOYALTY_ACTIVATIONS = -1;
 
 /** Whether a limit on how often this ability is activated has been hit (CR 602.5b, 606.3). */
-export function activationLimitReached(source: GameObject, ability: Ability, index: number): boolean {
+export function activationLimitReached(game: Game, source: GameObject, ability: Ability, index: number): boolean {
   const thisTurn = source.activationsThisTurn;
   if (flag(ability.is_loyalty_ability) && ((thisTurn.get(LOYALTY_ACTIVATIONS) ?? 0) || (thisTurn.get(index) ?? 0))) return true;
-  if (flag(ability.once_each_turn) && (thisTurn.get(index) ?? 0) >= 1) return true;
-  return flag(ability.only_once) && (source.activationsEver.get(index) ?? 0) >= 1;
+  if (flag(ability.once_each_turn) && (thisTurn.get(index) ?? 0) >= timesEachTurn(game, source, ability)) return true;
+  return flag(ability.only_once) && (source.activationsEver.get(index) ?? 0) >= timesEver(game, source, ability);
 }
 
-export function recordActivation(source: GameObject, ability: Ability, index: number): void {
+export function recordActivation(game: Game, source: GameObject, ability: Ability, index: number, playerId: PlayerId): void {
+  noteExhaust(game, ability, playerId);
   const thisTurn = source.activationsThisTurn;
   thisTurn.set(index, (thisTurn.get(index) ?? 0) + 1);
   source.activationsEver.set(index, (source.activationsEver.get(index) ?? 0) + 1);

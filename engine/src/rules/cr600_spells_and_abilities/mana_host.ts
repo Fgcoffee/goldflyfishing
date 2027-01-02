@@ -29,7 +29,7 @@ import {
 import { manaKind, type ManaKind, type ManaPool, type PaymentContext } from "../mana/pool";
 import { CastError } from "./cast_error";
 import { activationManaCost } from "./activation_costs";
-import { canPayActivation, payActivation } from "./paying";
+import { activationLimitReached, canPayActivation, payActivation, recordActivation } from "./paying";
 import { characteristicsOf } from "./layers";
 import { chooseModes, legalModes, modalEffect } from "./modes";
 import {
@@ -104,6 +104,7 @@ export const MANA_HOST: ManaPlanHost<Game> = {
   activate(game, playerId, option, ability) {
     const obj = game.objects.get(option.source)!;
     payActivation(game, obj, ability);
+    recordActivation(game, obj, ability, indexOf(game, obj, ability, option.abilityIndex), playerId);
     const modes = option.modes.length > 0 ? chooseModes(game, obj, list(ability.effects), playerId, { announced: option.modes }) : [];
     resolveManaAbility(
       newResolution(game, obj.id, playerId, { chosenModes: modes, manaColor: option.color, manaColors: option.colors ?? null }),
@@ -141,6 +142,8 @@ export function manaOptions(game: Game, playerId: PlayerId): ManaOption[][] {
     const options: ManaOption[] = [];
     (characteristicsOf(game, obj).abilities as readonly Ability[]).forEach((ability, index) => {
       if (!isUsableManaAbility(ability) || !canPayActivation(game, obj, ability)) return;
+      // CR 602.5b: "Activate only once each turn" (Wall of Roots) holds while paying too.
+      if (activationLimitReached(game, obj, ability, index)) return;
       // F99, CR 602.5 / 605.1a: Phyrexian Revoker stops mana abilities too, paying included.
       if (activationForbiddenByChosenName(game, obj, true)) return;
       // CR 602.5: a prohibition on activating its mana abilities (Arrest: "its activated abilities can't be activated") holds while paying too.
@@ -160,6 +163,12 @@ export function manaOptions(game: Game, playerId: PlayerId): ManaOption[][] {
   return perSource;
 }
 
+/** Where the ability stands among the permanent's abilities now: the place planned, unless an effect ended and moved it. */
+function indexOf(game: Game, obj: GameObject, ability: Ability, planned: number): number {
+  const abilities = characteristicsOf(game, obj).abilities as readonly Ability[];
+  return planned < abilities.length && irEqual(abilities[planned], ability) ? planned : Math.max(0, abilities.findIndex((a) => irEqual(a, ability)));
+}
+
 /** The planned ability if its source is still there, still has it (by identity) and can pay (F61). */
 export function stillActivatable(game: Game, option: ManaOption): Ability | null {
   const obj = game.objects.get(option.source);
@@ -172,6 +181,7 @@ export function stillActivatable(game: Game, option: ManaOption): Ability | null
     if (ability === undefined) return null;
   }
   if (activationForbiddenByChosenName(game, obj, true)) return null; // F99
+  if (activationLimitReached(game, obj, ability!, indexOf(game, obj, ability!, option.abilityIndex))) return null; // CR 602.5b
   if (prohibited(game, Act.ACTIVATE_MANA_ABILITY, { obj, player: obj.controller }) !== null) return null; // CR 602.5
   return canPayActivation(game, obj, ability!) ? ability! : null;
 }

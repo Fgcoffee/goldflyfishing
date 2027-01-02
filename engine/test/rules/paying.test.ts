@@ -92,9 +92,9 @@ describe("activation costs (CR 602.2b, 605.3b)", () => {
     const board = new Board();
     const bears = board.play("Grizzly Bears");
     const once: Ability = { ...pump(0), once_each_turn: true };
-    expect(activationLimitReached(bears, once, 0)).toBe(false);
-    recordActivation(bears, once, 0);
-    expect(activationLimitReached(bears, once, 0)).toBe(true);
+    expect(activationLimitReached(board.game, bears, once, 0)).toBe(false);
+    recordActivation(board.game, bears, once, 0, 0);
+    expect(activationLimitReached(board.game, bears, once, 0)).toBe(true);
   });
 });
 

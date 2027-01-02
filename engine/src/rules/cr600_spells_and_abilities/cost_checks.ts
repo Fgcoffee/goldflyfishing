@@ -295,6 +295,11 @@ export function shownFor(
 ): GameObject[] | null {
   const scope = { source, controller: playerId };
   const spec = component.filter ?? ({ $: "ObjectFilter" } as ObjectFilter);
+  if (flag(spec.source_only)) {
+    // "Reveal this card from your hand" (forecast, CR 702.57b).
+    const own = game.objects.get(source);
+    return own !== undefined && own.zone === Zone.HAND ? [own] : null;
+  }
   const board = componentKind(component) === CostKind.BEHOLD
     ? matchHooks().find(game, inZone(spec, Zone.BATTLEFIELD, { controller: ControllerRelationValues.YOU as never, count: null }), scope)
     : [];

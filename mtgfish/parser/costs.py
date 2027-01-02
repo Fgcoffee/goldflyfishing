@@ -690,8 +690,13 @@ def _blight(stream: Stream) -> CostComponent | None:
 
 
 def _reveal(stream: Stream) -> CostComponent | None:
-    """"Reveal a Pirate card from your hand" (Daring Buccaneer)."""
+    """"Reveal a Pirate card from your hand" (Daring Buccaneer), "Reveal this
+    card from your hand" (forecast, CR 702.57b)."""
     mark = stream.mark()
+    if stream.accept_phrase("reveal this card from your hand"):
+        return CostComponent(
+            CostKind.REVEAL, filter=replace(SELF, zones=frozenset({Zone.HAND})), amount=Value.of(1), text="reveal this card from your hand"
+        )
     if not stream.accept("reveal") or stream.at("this"):
         stream.reset(mark)
         return None
